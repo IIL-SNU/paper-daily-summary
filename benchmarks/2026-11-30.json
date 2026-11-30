@@ -2,6 +2,30 @@
  "date": "2026-11-30",
  "results": [
   {
+   "benchmark": "CalibGS, 희소뷰 콘빔 CT 기하 정렬 오차 자가보정 3D Gaussian Splatting",
+   "metric": "baseline 대비 개선폭(dB) / 실측 검증",
+   "value": 8,
+   "value_str": "큰 기하학적 정렬 오차 상황의 시뮬레이션 데이터셋에서 가장 강력한 baseline보다 8dB 이상 개선, 산업용 마이크로 CT·실험실 CBCT 실측 데이터에서도 효과 확인",
+   "paper": "https://arxiv.org/abs/2611.35796",
+   "paper_title": "Self-Calibrating Gaussian Splatting for Sparse-View Cone-Beam CT under Geometric Misalignment"
+  },
+  {
+   "benchmark": "LesionGuard-CT, 희소뷰 CT 폐 결절 측정 보존형 재구성(LIDC-IDRI/LUNA16, 60뷰)",
+   "metric": "PSNR / SSIM / 결절 지름 MAE / 결절 Dice",
+   "value": 36.4,
+   "value_str": "60뷰 기준 PSNR 36.4dB·SSIM 0.951·결절 지름 MAE 1.04mm·Dice 0.790(최강 비교군 FLIC는 36.0dB·0.948·1.23mm·0.750); lesion 항 제거 시 MAE 1.25mm·놓친 병변 8→14개로 악화",
+   "paper": "https://arxiv.org/abs/2611.36508",
+   "paper_title": "LesionGuard-CT: Task-Constrained Sparse-View Reconstruction for Reliable Pulmonary Nodule Measurement"
+  },
+  {
+   "benchmark": "UltimateFlow, event 카메라+RGB 프레임 융합 옵티컬 플로우(DSEC 벤치마크)",
+   "metric": "EPE(End-Point Error) / 순위",
+   "value": 0.554,
+   "value_str": "DSEC 옵티컬플로우 벤치마크 39개 참가작 중 1위, EPE 0.554",
+   "paper": "https://arxiv.org/abs/2611.36861",
+   "paper_title": "UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors"
+  },
+  {
    "benchmark": "Monolithic optics-electronics integration (MOEI), 메타표면-CQD 이미지센서 공동설계",
    "metric": "외부 양자효율(EQE) / 광대역 응답 개선율 / MTF 개선율",
    "value": 82,

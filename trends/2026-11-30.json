@@ -1,80 +1,44 @@
 {
   "date": "2026-11-30",
   "source_listing_date": "2026-11-30",
-  "source_mode": "journal-only",
-  "note": "2026-11-30(월) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Thursday, 26 November 2026\"을 가리켜(post_date=2026-11-30 > listing_date=2026-11-26) arXiv 섹션은 발행하지 않는다. fetch_arxiv.py new를 5개 카테고리 전부 독립적으로 재실행했는데 편수(cs.LG 271·cs.CV 288·cs.AI 248·eess.IV 13·eess.SP 21)가 지난 목요일(11/26)·금요일(11/27, journal-only)과 완전히 동일해 같은 목요일 배치가 나흘째 재노출되는 것으로 확인했다(추수감사절 연휴 이후 arXiv 공지 주기가 아직 복구되지 않은 것으로 추정, out/arxiv_stale_backup/에 격리 보관, classify에서 제외, 커밋 대상 아님). Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로, 금요일부터 이어진 공백(주말 포함)을 메우기 위해 --days 3으로 넓혀 재수집했다(랩 키워드 9개). Crossref 쿼리 9개 중 5개는 1차 시도에서 성공(264건)했고 나머지 4개(lensless imaging/quantitative phase imaging/computer-generated holography/virtual staining)는 HTTP 429 rate-limit에 걸려 5초 간격으로 개별 재시도해 각 60건씩 모두 복구했다(병합 전 504건). OpenAlex enrich 패스는 417/504편에 인용수·개념·초록을 보강했고, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 3)으로 61편을 추가 확보했다. 병합·중복 제거 후 classify.py가 524건을 스캔해 137건(26.1%)을 9개 ROI 버킷에 배정했다. Calendar Audit 결과 지난 평일(11/23~11/27) daily는 모두 존재해 누락 복구는 불필요했고, journal-only 상태인 2026-11-27(fetch_arxiv_pastweek_date.py cs.CV 2026-11-27로 재확인, \"date section not found\")과 2026-11-12(2026-11-13 Calendar Audit에서 이미 최종 확정)는 아직 /pastweek 섹션이 생기지 않아 업그레이드 대상에서 제외했다. 오늘의 핵심은 (1) 메타표면이 단일 광학 소자를 넘어 이미지센서 칩·심장 MRI RF 보정·광컴퓨팅+홀로그램 암호화·정량위상영상까지 동시에 흡수하는 다기능 플랫폼으로 번지는 신호(5편), (2) 광음향·OCT·자기유도·음향 단층촬영이라는 서로 다른 4개 모달리티가 각자 독립적으로 물리적 불확실성(검출기 위치 오차·수차·적은 채널)을 보정하는 재구성 알고리즘을 개발한 신호(4편, 광음향 BAE 모델링이 워크플로 시간을 80.1% 단축), (3) OCT가 눈 질환을 넘어 신경퇴행성 질환(알츠하이머·파킨슨·다발경화증) 메타분석과 약물(하이드록시클로로퀸) 독성 모니터링으로 확장되는 신호(3편), (4) 확산모델과 Mamba 같은 선형복잡도 상태공간모델이 의료/3D/멀티뷰 영상 복원·생성의 기본 설계로 자리잡는 신호(3편, MedMamba3D가 transformer 대비 PSNR +3.7dB)다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy는 오늘 0편(지난 금요일 3편에서 완전히 비었음)이고, Lensless/Coded Imaging도 1편(abstract 없음)뿐이다.",
+  "source_mode": "new",
+  "note": "2026-11-30(월) daily 실행 — journal-only에서 arXiv+저널 완성본으로 업그레이드. Date Source Contract 재점검 결과 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 5개 카테고리 전부 /new listing이 \"Monday, 30 November 2026\"으로 갱신되어 post_date와 일치함을 확인했다(앞선 실행에서 나흘째 재노출되던 목요일 11/26 배치가 드디어 해소됨 — 추수감사절 연휴로 밀렸던 arXiv 공지 주기가 복구된 것으로 추정). fetch_arxiv.py new를 5개 카테고리 전부 재실행해 cs.LG 394·cs.CV 410·cs.AI 410·eess.IV 27·eess.SP 45(new+cross, replacements 제외, 총 1,286편)를 확보했고, 이 편수는 직전까지 재노출되던 11/26 스냅샷(271·288·248·13·21)과 전부 다르며 arxiv_id YYMM prefix도 2611로 2026년 11월과 일치해 진짜 새 배치임을 확인했다. Crossref 저널 수집은 9개 랩 키워드 쿼리로 --days 3(저널은 arXiv listing과 무관하게 매 실행 수행하는 독립 소스이며, 직전 journal-only 실행과의 연속성을 위해 동일 윈도우 유지)을 재실행해 473건을 확보했고, OpenAlex enrich 패스가 366/473편에 인용수·개념·초록을 보강했으며, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 3)으로 61편을 추가했다. classify.py가 arXiv 1,286편 + 저널(Crossref 473 + OpenAlex 61, 중복 제거 전)을 병합해 전체 1,566건을 스캔했고, 499건(31.9%, 과거 27~31% 범위 상단)을 9개 ROI 버킷에 배정했다. 오늘의 핵심은 (1) arXiv 쪽에서 3DGS(3D Gaussian Splatting) 연구가 '동적 장면을 실시간으로 따라가는가'를 넘어 '기하가 왜곡된 입력(정렬 오차·narrow baseline·sparse view)에서도 맞는가'로 평가축을 옮긴 점(CalibGS가 기하 오차 보정으로 8dB 이상 개선), (2) event 카메라 연구가 센서 단독 성능 증명을 넘어 RGB 융합·통신·시뮬레이션·장기 기억 등 다른 과제와 적극적으로 묶이는 점(UltimateFlow가 DSEC 벤치마크 39개 참가작 중 1위), (3) 병리학(histology)이 단일 염색 변환을 넘어 공간전사체·MRI·IHC/단백체·생존분석 등 다른 모달리티와의 정합으로 확장되는 점이다. 저널 쪽에서는 직전 journal-only 실행에서 이미 확인된 메타표면 다기능 플랫폼화(5편), 단층촬영 4개 모달리티의 물리적 불확실성 보정(여기에 arXiv의 unrolled reconstruction 2편이 같은 방향으로 합류), OCT의 신경퇴행성 질환·약물 독성 확장 신호가 그대로 이어졌다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy는 오늘도 0편으로 비어 있고, Lensless/Coded Imaging도 3편 중 실질 신호는 1편(Spiraloid PSF)뿐이다.",
   "daily_new_counts": {
     "by_cat": {
-      "cs.LG": 0,
-      "cs.CV": 0,
-      "cs.AI": 0,
-      "eess.IV": 0,
-      "eess.SP": 0
+      "cs.LG": 394,
+      "cs.CV": 410,
+      "cs.AI": 410,
+      "eess.IV": 27,
+      "eess.SP": 45
     },
     "scope": "new+cross; replacements excluded",
-    "journal_count": 524
+    "journal_count": 473
   },
   "totals": {
-    "total_scanned": 524,
-    "selected": 137
+    "total_scanned": 1566,
+    "selected": 499
   },
   "classified": {
-    "total_scanned": 524,
-    "selected": 137,
+    "total_scanned": 1566,
+    "selected": 499,
     "by_bucket": {
       "Fourier Ptychography/Microscopy": 0,
-      "Lensless/Coded Imaging": 1,
-      "Phase Imaging/Holography": 19,
-      "Meta-Optics/Diffractive": 27,
-      "Light-Field/Novel Sensors": 2,
-      "Tomography/3D Imaging": 36,
-      "Virtual Staining/Pathology": 18,
-      "Reconstruction/Inverse Problems": 4,
-      "Deep Learning Methods": 30
+      "Lensless/Coded Imaging": 3,
+      "Phase Imaging/Holography": 23,
+      "Meta-Optics/Diffractive": 30,
+      "Light-Field/Novel Sensors": 9,
+      "Tomography/3D Imaging": 62,
+      "Virtual Staining/Pathology": 54,
+      "Reconstruction/Inverse Problems": 42,
+      "Deep Learning Methods": 276
     }
   },
-  "daily_thesis": "오늘도 arXiv가 나흘째 목요일(11/26) 배치에 머물러 있어(추수감사절 영향 추정) 저널(Crossref/OpenAlex) 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 버킷은 Fourier Ptychography 0편·Lensless 1편으로 오늘따라 유난히 얇지만, 그 바깥에서는 메타표면이 센서 칩·심장 MRI·광컴퓨팅+암호화까지 흡수하는 다기능화, 서로 다른 4개 단층촬영 모달리티가 각자 물리적 불확실성 보정 알고리즘을 독자 개발하는 흐름, OCT가 신경퇴행성 질환·약물 독성 모니터링으로 번지는 흐름, 확산모델·Mamba가 의료/3D/멀티뷰 영상 복원의 기본값이 되는 흐름이 뚜렷했습니다.",
+  "daily_thesis": "오늘은 journal-only 상태였던 2026-11-30이 arXiv /new listing 복구로 완성본으로 업그레이드된 날입니다. arXiv 쪽 핵심 신호는 3D Gaussian Splatting이 '동적 장면을 실시간으로 따라가는가'를 넘어 '정렬 오차·narrow baseline·sparse view처럼 입력 자체가 왜곡됐을 때도 기하를 믿을 수 있는가'로 평가축을 옮긴 점(CalibGS가 기하 오차 보정만으로 8dB 이상 개선)과, event 카메라 연구가 센서 단독 성능 증명에서 RGB 융합·통신·시뮬레이션·장기 기억 같은 다른 과제와 묶이는 통합 단계로 넘어간 점(UltimateFlow가 DSEC 벤치마크 1위)입니다. 저널 쪽에서는 메타표면의 다기능 플랫폼화, 단층촬영 4개 모달리티의 물리적 불확실성 보정, OCT의 신경퇴행성 질환·약물 독성 확장이라는 직전 journal-only 흐름이 그대로 이어졌고, 여기에 arXiv의 unrolled reconstruction 2편이 '측정 불확실성을 명시적으로 모델링한다'는 같은 방향으로 합류했습니다.",
   "arxiv_gate": {
-    "status": "post_date_after_listing_date",
-    "checked_categories": [
-      "cs.LG",
-      "cs.CV",
-      "cs.AI",
-      "eess.IV",
-      "eess.SP"
-    ],
-    "listing_date_observed": "2026-11-26",
+    "status": "ok",
+    "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
+    "listing_date_observed": "2026-11-30",
     "post_date": "2026-11-30",
-    "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 재실행한 fetch_arxiv.py new 결과가 11/26·11/27 발행본과 카운트가 완전히 동일해(cs.LG 271·cs.CV 288·cs.AI 248·eess.IV 13·eess.SP 21) 같은 목요일 배치 재노출로 확인, out/arxiv_stale_backup/에 격리 보관(커밋 대상 아님)."
-  },
-  "weekly_retrospective_context": {
-    "iso_week": "2026-48",
-    "week_start": "2026-11-23",
-    "week_end": "2026-11-27",
-    "weekly_new_counts_sum": {
-      "by_cat": {
-        "cs.LG": 1106,
-        "cs.CV": 1255,
-        "cs.AI": 1247,
-        "eess.IV": 55,
-        "eess.SP": 125
-      },
-      "scope": "sum of Mon-Fri 2026-11-23~2026-11-27 daily_new_counts.by_cat (new+cross; replacements excluded; Fri 2026-11-27 source_mode=journal-only so its arXiv contribution is 0)"
-    },
-    "weekly_totals": {
-      "total_scanned": 5158,
-      "selected": 1561
-    },
-    "weekly_classified_by_bucket": {
-      "Fourier Ptychography/Microscopy": 15,
-      "Lensless/Coded Imaging": 6,
-      "Phase Imaging/Holography": 48,
-      "Meta-Optics/Diffractive": 66,
-      "Light-Field/Novel Sensors": 24,
-      "Tomography/3D Imaging": 257,
-      "Virtual Staining/Pathology": 186,
-      "Reconstruction/Inverse Problems": 140,
-      "Deep Learning Methods": 819
-    }
+    "action": "5개 카테고리 모두 /new listing이 \"Monday, 30 November 2026\"으로 post_date와 일치해 daily mode(source_mode=new)로 업그레이드 발행. 직전까지 나흘째 재노출되던 11/26 목요일 배치(271·288·248·13·21)와 오늘 편수(394·410·410·27·45)가 전부 달라 진짜 새 배치임을 확인했다."
   }
 }
