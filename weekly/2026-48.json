@@ -1,0 +1,306 @@
+{
+  "date": "2026-11-30",
+  "iso_week": "2026-48",
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-27",
+  "weekly_thesis": "이번 주는 월요일 \"모델이 물리·해부학 법칙을 실제로 지키는가\"라는 의심이 3D 복원 도구(Gaussian splatting) 쪽으로 옮겨가며 \"믿을 수 있는 기하\"에서 \"실시간으로 버티는 기하\"를 거쳐 \"움직이는 장면을 계속 쫓는 기하\"로 화·수·목 사흘 연속 진화했고, 동시에 의료·판독 AI에 대한 신뢰 의심이 화요일 \"자체 확신 점수를 못 믿는다\"는 경고에서 금요일 \"생성형 AI가 판독을 돕기 시작했지만 실패 사례도 함께 쌓인다\"는 그림으로 번진 한 주였습니다. 그 사이 5주 넘게 비어 있던 랩 핵심 ROI(Fourier Ptychography)에는 수요일 PtychoFM 단 한 편이 \"반복계산 → 실시간 foundation model\"이라는, 편수보다 질로 뚜렷한 균열을 냈습니다.",
+  "hot_vs_cold": {
+    "hot": [
+      {
+        "cluster": "3D 복원 도구(Gaussian splatting)가 \"믿을 수 있는 기하인가\"에서 \"실시간으로 버티는가\"를 거쳐 \"움직이는 장면을 계속 쫓을 수 있는가\"로 사흘 연속 진화",
+        "why": "화요일 REVEAL·LMnOP가 희소 뷰에서도 안정적인 기하와 불확실성 추정을 다뤘다면, 수요일 HiGS·GOLD-SLAM·AnyPrune은 그 신뢰성을 실시간 SLAM 시스템의 메모리·지연시간 제약 안에서 유지하는 문제로 넘어갔고, 목요일 LinearVGGT·BreathSplat은 아예 정적 장면이 아니라 1024프레임 연속 스트리밍이나 호흡으로 계속 움직이는 흉부처럼 멈추지 않는 장면을 끊김 없이 쫓는 문제로 질문 자체를 바꿨습니다. 즉 '한 장면을 얼마나 예쁘게 복원하는가'를 겨루던 연구가, 사흘 만에 로봇·의료 장비 위에서 상시 가동할 수 있는 도구인지를 차례로 검증하는 배포 단계로 들어선 셈입니다.",
+        "papers": [
+          "https://arxiv.org/abs/2611.29236",
+          "https://arxiv.org/abs/2611.31918",
+          "https://arxiv.org/abs/2611.33650",
+          "https://arxiv.org/abs/2611.33392"
+        ]
+      },
+      {
+        "cluster": "의료·판독 AI 신뢰 의심이 \"자체 확신 점수를 믿을 수 없다\"는 화요일 경고에서 \"생성형 AI가 판독을 돕기 시작했지만 실패 사례도 함께 쌓인다\"는 금요일 그림으로 확장",
+        "why": "화요일 두 논문은 판독 AI가 스스로 내놓는 확신 점수를 그대로 믿으면 안 된다는 걸 수치로 보였습니다 — 확신 점수와 실제 정답 여부의 관계(AUROC)가 동전 던지기 수준인 0.499였고, 질문 형식만 바꿔도 정답률이 14.8%포인트 출렁였습니다. 금요일에는 이 의심이 \"그래서 생성형 AI/LLM을 실제 판독에 써도 되는가\"로 이어졌는데 답은 엇갈렸습니다 — 골밀도 추정 논문에서는 간단한 5-fold 교차검증 선형회귀가 LLM보다 더 정확했고, 전신 CT 판독 보조 VLM(Merlin)에서는 실제 임상 보고서에 섞인 오류 사례가 따로 분석됐습니다.",
+        "papers": [
+          "https://arxiv.org/abs/2611.28993",
+          "https://arxiv.org/abs/2611.28997",
+          "https://doi.org/10.3390/diagnostics16233939",
+          "https://doi.org/10.2214/ajr.26.36057"
+        ]
+      },
+      {
+        "cluster": "Event/spike 카메라가 틈새 고속 센서에서 깊이·추적·분할·탐지까지 표준 비전 태스크를 통째로 재현하는 범용 신호원으로 넓어짐",
+        "why": "화~목요일 사흘 동안 나온 논문들은 이 센서로 깊이 추정, 임의 움직임 추적, 다중 에이전트 위치 추정, 객체 탐지처럼 원래 RGB 카메라가 맡던 표준 비전 태스크를 통째로 재현했고, 목요일 SPIRE는 실제 환경 AP50 67.07이라는 구체적 탐지 성능까지 보였습니다. 틈새 센서가 'RGB를 대체할 수 있는 범용 입력'으로 역할을 넓히고 있다는 뜻입니다.",
+        "papers": [
+          "https://arxiv.org/abs/2611.28275",
+          "https://arxiv.org/abs/2611.31720",
+          "https://arxiv.org/abs/2611.32883",
+          "https://arxiv.org/abs/2611.34828"
+        ]
+      }
+    ],
+    "cold": [
+      {
+        "cluster": "계산광학 핵심 ROI(Fourier Ptychography·Lensless)는 arXiv 실질 신호가 월·화·목·금 거의 전부 0편 — 양적으로는 5주 넘게 유지되던 공백 그대로",
+        "why": "FP+Lensless 버킷의 arXiv 출처 실질 신호는 월 0, 화 0, 수 2(PtychoFM·PhyEvo-Mic-RSI), 목 0, 금 0(저널만)으로, 지난주 두 차례 반등(화 4, 목 3)과 달리 이번 주는 수요일 단 하루를 빼면 다시 완전히 비었습니다. 다만 그 수요일 하루가 양이 아니라 질로 중요했다는 점(아래 클러스터 참고)이 이번 주의 특이점입니다."
+      },
+      {
+        "cluster": "Meta-Optics/Diffractive 버킷이 이미징을 벗어나 레이더·무선통신 하드웨어에 계속 잠식 — 지난주보다 이번 주 더 심해짐",
+        "why": "목·금요일에 나온 메타표면 논문들은 이미징이 아니라 레이더 표적 신호 합성, 밀리미터파 빔조향(±55°), 통신용 재구성형 소자 쪽이었습니다. 지난주 weekly가 지적한 '통신·레이더 응용 쏠림'이 이번 주는 수·목 이틀 모두 이미징 관련 실질 신호 0편으로 한층 심해졌습니다."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "cluster": "3D 복원 도구(Gaussian splatting)가 \"믿을 수 있는 기하인가\"에서 \"실시간으로 버티는가\"를 거쳐 \"움직이는 장면을 계속 쫓을 수 있는가\"로 사흘 연속 진화",
+      "papers": [
+        {
+          "title": "REVEAL: Reliable 3DGS via Sparse-View Uncertainty Estimation",
+          "arxiv": "https://arxiv.org/abs/2611.29236",
+          "importance_tags": ["[평가축]"]
+        },
+        {
+          "title": "HiGS: Hierarchical Gaussian Splatting under Real-Time System Constraints",
+          "arxiv": "https://arxiv.org/abs/2611.31918",
+          "importance_tags": ["[실사용전환]"]
+        },
+        {
+          "title": "LinearVGGT: Linear-Time Online Visual Geometry Transformer",
+          "arxiv": "https://arxiv.org/abs/2611.33650",
+          "importance_tags": ["[방법전환]", "[스케일업]"]
+        },
+        {
+          "title": "BreathSplat: Grounding One Smooth Motion in the Breathing Phase for 4D Cone-Beam CT",
+          "arxiv": "https://arxiv.org/abs/2611.33392",
+          "importance_tags": ["[방법전환]"]
+        }
+      ],
+      "why": "Gaussian splatting은 원래 장면을 작은 타원체 입자들로 나타내 사진처럼 렌더링하는 기법으로 출발했습니다. 화요일에는 그 결과를 얼마나 믿을 수 있는지(불확실성 추정, 희소 뷰에서도 안정적인 기하)가 중심이었고, 수요일에는 그 믿을 수 있는 기하를 실시간 SLAM 시스템의 메모리·지연시간 제약 안에서 유지할 수 있는지로 넘어갔으며, 목요일에는 정적인 장면이 아니라 계속 움직이거나 스트리밍되는 장면(1024프레임 연속 입력, 호흡으로 움직이는 흉부)을 끊김 없이 쫓을 수 있는지로 질문 자체가 바뀌었습니다. 한 장면을 예쁘게 복원하는 경쟁에서, 실제 로봇·의료 장비에 상시 올려둘 수 있는 도구인지를 검증하는 배포 단계로 사흘 만에 넘어간 것입니다.",
+      "confidence": "High",
+      "confidence_note": "화·수·목 사흘 연속, 서로 다른 응용(로봇/드론 SLAM, 4D 흉부 CT, 범용 스트리밍 기하 추정) 10편 이상이 같은 '정적 렌더링 → 실시간/동적 배포' 축으로 수렴, 구체 수치(27ms/frame, 12배 가속) 다수 동반",
+      "lab_action": "LinearVGGT의 상수-지연시간 스트리밍 구조와 BreathSplat의 위상-고정 4D 표현을 랩이 쓰는 홀로그램/광단층 시계열 복원 파이프라인에 1주 내 시범 적용해, 프레임당 지연시간과 메모리 사용량이 기존 배치 방식 대비 얼마나 줄어드는지 측정한다"
+    },
+    {
+      "cluster": "의료·판독 AI 신뢰 의심이 \"자체 확신 점수를 믿을 수 없다\"는 화요일 경고에서 \"생성형 AI가 판독을 돕기 시작했지만 실패 사례도 함께 쌓인다\"는 금요일 그림으로 확장",
+      "papers": [
+        {
+          "title": "Diagnosing Verbalized Confidence in a Medical VLM for Colorectal Histopathology",
+          "arxiv": "https://arxiv.org/abs/2611.28993",
+          "importance_tags": ["[경고신호]", "[평가축]"]
+        },
+        {
+          "title": "Elicitation Format Changes Zero-Shot Classification Accuracy",
+          "arxiv": "https://arxiv.org/abs/2611.28997",
+          "importance_tags": ["[경고신호]"]
+        },
+        {
+          "title": "Accuracy and Agreement of GPT-5.6 Sol-Generated Bone Density Estimates vs QCT",
+          "arxiv": "https://doi.org/10.3390/diagnostics16233939",
+          "importance_tags": ["[경고신호]", "[평가축]"]
+        },
+        {
+          "title": "Clinical Errors Within Radiology Reports Generated Using the Merlin Abdominal CT VLM",
+          "arxiv": "https://doi.org/10.2214/ajr.26.36057",
+          "importance_tags": ["[경고신호]"]
+        }
+      ],
+      "why": "화요일 두 논문은 판독 AI가 스스로 내놓는 '이 진단에 얼마나 확신하는가'라는 점수를 그대로 믿으면 안 된다는 걸 보였습니다 — 확신 점수와 실제 정답 여부의 관계(AUROC)가 동전 던지기 수준인 0.499였고, 질문 형식만 바꿔도 정답률이 14.8%포인트나 출렁였습니다. 금요일에는 이 의심이 '그래서 생성형 AI/LLM을 실제로 판독에 써도 되는가'로 이어졌는데 답은 엇갈렸습니다 — 뼈 밀도를 추정하는 논문에서는 간단한 5-fold 교차검증 선형회귀 베이스라인이 LLM보다 더 정확했고, 전신 CT 판독 보조 VLM(Merlin)에서는 실제 임상 보고서에 들어간 오류 사례가 따로 분석됐습니다. '정확도가 높아 보인다'는 인상과 '그 확신을 믿어도 되는가'는 다른 질문이라는 걸 닷새 사이에 두 번 다른 각도로 확인한 셈입니다.",
+      "confidence": "High",
+      "confidence_note": "화·금 이틀, 서로 다른 모달리티(병리 조직 분류, 골밀도 추정, 전신 CT 판독)에서 '확신/정확도를 액면 그대로 믿으면 안 된다'는 같은 메타적 결론 반복, 구체 수치(AUROC 0.499, 14.8pp 변동, 단순 베이스라인 승리) 다수 동반",
+      "lab_action": "Diagnosing Verbalized Confidence가 쓴 AUROC 기반 확신-정답 일치도 측정법을 랩이 보유한 영상 분류/복원 모델의 출력 확신 점수에 1주 내 적용해, 모델이 실제로 틀릴 가능성이 높은 입력에서 확신도도 함께 낮아지는지 확인한다"
+    },
+    {
+      "cluster": "계산광학 핵심 ROI는 양적으로 여전히 얇지만, 수요일 PtychoFM 한 편이 \"반복계산 → 실시간 foundation model\"이라는 질적 전환 신호를 냄",
+      "papers": [
+        {
+          "title": "PtychoFM: A Foundation Model for Ptychographic Imaging",
+          "arxiv": "https://arxiv.org/abs/2611.32830",
+          "importance_tags": ["[방법전환]", "[스케일업]"]
+        },
+        {
+          "title": "PhyEvo-Mic-RSI: Physics-Guided Evolutionary Boundary Recognition for Electron Microscopy",
+          "arxiv": "https://arxiv.org/abs/2611.32325",
+          "importance_tags": ["[방법전환]"]
+        }
+      ],
+      "why": "Fourier ptychography 복원은 원래 고해상도 이미지 한 장을 얻기 위해 수백~수천 번의 반복 최적화를 거치는, 분 단위로 느린 계산이었습니다. PtychoFM은 이 과정을 통째로 foundation model 추론으로 바꿔 싱크로트론 빔라인 현장에서 초당 200프레임 실시간 복원을 해냈습니다. 같은 날 PhyEvo-Mic-RSI도 전자현미경 이미지의 경계 인식 능력을 5.13%에서 72.11%로 끌어올려 '반복계산을 학습된 모델로 대체한다'는 같은 방향을 다른 현미경 장비에서 재확인했습니다. 월·화·목·금요일은 이 버킷 쌍(FP+Lensless)의 arXiv 실질 신호가 사실상 0편에 머물러 '구조적으로 얇음'이라는 5주 넘은 판단이 그대로였지만, 수요일 하루만큼은 편수가 아니라 신호의 질 자체가 달라졌습니다.",
+      "confidence": "Medium",
+      "confidence_note": "수요일 하루에 집중된 신호라 양적 반등(한 버킷 3편 이상)에는 못 미치지만, '반복계산 → 실시간 foundation model' 전환은 랩 핵심 ROI에 직접 해당하는 질적으로 뚜렷한 사건이라 Medium으로 둔다",
+      "lab_action": "PtychoFM의 실시간 추론 구조(사전학습된 foundation model + 빔라인 스트리밍 입력)를 랩 보유 FPM 데이터셋에 1주 내 재현해, 기존 반복 위상복원 대비 복원 속도와 해상도 손실을 비교한다"
+    },
+    {
+      "cluster": "Event/spike 카메라가 틈새 고속 센서에서 깊이·추적·분할·탐지까지 표준 비전 태스크를 통째로 재현하는 범용 신호원으로 넓어짐",
+      "papers": [
+        {
+          "title": "eSPG: Event-based Sparse Point-cloud Generation for Depth Estimation",
+          "arxiv": "https://arxiv.org/abs/2611.28275",
+          "importance_tags": ["[방법전환]"]
+        },
+        {
+          "title": "EventSSM: State-Space Modeling for Event-Camera Sequence Understanding",
+          "arxiv": "https://arxiv.org/abs/2611.31720",
+          "importance_tags": ["[인프라]"]
+        },
+        {
+          "title": "TrackAnyMotion: Arbitrary Motion Tracking from Event Streams",
+          "arxiv": "https://arxiv.org/abs/2611.32883",
+          "importance_tags": ["[방법전환]"]
+        },
+        {
+          "title": "SPIRE: Spike-Camera Object Detection under Extreme Conditions",
+          "arxiv": "https://arxiv.org/abs/2611.34828",
+          "importance_tags": ["[실사용전환]", "[표준후보]"]
+        }
+      ],
+      "why": "Event/spike 카메라는 원래 초고속 움직임처럼 일반 카메라가 못 찍는 극한 상황에서만 쓰는 틈새 센서로 다뤄졌습니다. 화~목요일 사흘 동안 나온 논문들은 이 센서로 깊이 추정, 임의 움직임 추적, 다중 에이전트 위치 추정, 객체 탐지처럼 원래 RGB 카메라가 맡던 표준 비전 태스크를 통째로 재현했고, 목요일 SPIRE는 실제 환경에서 AP50 67.07이라는 구체적 탐지 성능까지 보였습니다. '일반 카메라로 안 되는 특수 상황용' 센서가 'RGB를 대체할 수 있는 범용 비전 입력'으로 역할이 넓어지고 있다는 뜻이고, 랩이 다루는 저조도·고속 영상 복원에도 이 신호원을 끌어올 여지가 생깁니다.",
+      "confidence": "High",
+      "confidence_note": "화·수·목 사흘 연속, 서로 다른 표준 비전 태스크(깊이·추적·분할·탐지) 5편 이상이 같은 '이벤트 신호를 표준 태스크에 통째로 적용'하는 설계를 반복",
+      "lab_action": "SPIRE·E-MAPS가 쓰는 이벤트/스파이크 신호 전처리 파이프라인을 랩의 저조도·고속 영상 복원 벤치마크 1개에 1주 내 이식해, 기존 RGB 전용 복원 대비 극한 조건(저조도, 고속 움직임)에서의 성능 차이를 비교한다"
+    },
+    {
+      "cluster": "Meta-optics가 이미징을 벗어나 레이더·무선통신 하드웨어로 계속 잠식 — 지난주보다 이번 주 더 심해짐",
+      "papers": [
+        {
+          "title": "Reconfigurable Multi-Channel Holography via Phase-Change Metasurfaces",
+          "arxiv": "https://doi.org/10.1002/lpor.72265",
+          "importance_tags": ["[방법전환]", "[표준후보]"]
+        },
+        {
+          "title": "Dynamic Metasurface Antennas for AFDM-Based Joint Radar-Communication",
+          "arxiv": "https://doi.org/10.1109/twc.2026.3757417",
+          "importance_tags": ["[실사용전환]"]
+        },
+        {
+          "title": "Programmable Radar Target Synthesizer via Reconfigurable Metasurface",
+          "arxiv": "https://doi.org/10.1002/lpor.72270",
+          "importance_tags": ["[실사용전환]"]
+        },
+        {
+          "title": "Multifunctional Integrated Metasurface for mmWave Beam Steering",
+          "arxiv": "https://doi.org/10.1002/lpor.72273",
+          "importance_tags": ["[실사용전환]"]
+        }
+      ],
+      "why": "메타표면(meta-optics)은 원래 빛의 위상을 픽셀 단위로 조절해 렌즈 없이 이미징하는 랩의 핵심 ROI 기술입니다. 목·금요일에 나온 메타표면 논문들은 이미징이 아니라 레이더 표적 신호를 흉내 내거나, 밀리미터파 통신 빔을 ±55도로 조향하거나, 재구성형 다중 채널 소자를 레이더/무선 응용에 맞춰 설계하는 쪽이었습니다. 지난주 weekly도 '통신·레이더 응용 쏠림'을 지적했는데, 이번 주는 그 쏠림이 더 심해져 이미징 관련 실질 신호가 수·목 이틀 모두 0편에 머물렀습니다. 메타표면이라는 하드웨어 자체는 계속 발전하고 있지만, 그 발전의 수혜가 랩이 원하는 이미징 응용으로 돌아오지 않고 있다는 뜻입니다.",
+      "confidence": "Medium",
+      "confidence_note": "목·금 이틀, 서로 다른 응용(홀로그래피 다중채널, 레이더 표적 합성, mmWave 빔조향) 4편이 같은 '통신/레이더 쏠림' 패턴을 반복했지만, 이미징 메타표면 자체가 완전히 사라진 건 아니라 Medium으로 둔다",
+      "lab_action": "Reconfigurable Multi-Channel Holography의 재구성형 위상 변조 소자 설계를 랩의 메타표면 기반 이미징 프로토타입에 적용 가능한지 검토하고, 통신/레이더용 설계와 이미징용 설계가 갈라지는 지점(파장대역, 위상 분해능)을 1주 내 정리한다"
+    }
+  ],
+  "predictions": [
+    {
+      "title": "arXiv Thanksgiving 백로그가 이번 주 초 비정상적인 캐치업 급증으로 나타난다",
+      "claim": "11/26(목)부터 5개 추적 카테고리의 /new listing이 멈춰 금·토·일 공지가 아직 반영되지 않았습니다(추정 원인: 미국 추수감사절 연휴). 이번 주 초 이 적체가 한꺼번에 풀리며 평소보다 눈에 띄게 큰 하루치 묶음으로 나타나는지 확인합니다.",
+      "rationale": "arXiv는 공지가 밀리면 보통 다음 영업일에 여러 날짜분을 한 번에 반영합니다. 지난주 금요일(11/27)이 이미 journal-only로 발행된 만큼, 이번 주 초 listing이 정상화되는 순간 평소보다 큰 편수로 나타날 가능성이 높습니다.",
+      "hit_condition": "이번 주 5영업일 중 특정 하루의 new+cross 합계가 지난주 일평균(약 758편)의 1.5배 이상이거나, 공지 자체에 여러 날짜분이 섞여 있다는 신호(예: 평소보다 넓은 arxiv_id YYMM 분포)가 확인된다",
+      "miss_condition": "모든 날짜가 평소 범위(약 600~900편/일) 안에서 정상적으로 이어지고 특별한 캐치업 신호가 없다"
+    },
+    {
+      "title": "3DGS \"동적·스트리밍 추적\" 테마가 다음 주에도 지배적 3D ROI 주제로 이어진다",
+      "claim": "목요일 LinearVGGT·BreathSplat에서 처음 뚜렷해진 '정적 장면이 아니라 계속 움직이는 장면을 실시간으로 쫓는' 3DGS/기하 추정 흐름이, 이번 주에도 더 넓은 응용으로 이어지는지 확인합니다.",
+      "rationale": "화(신뢰성)→수(실시간 제약)→목(동적 추적)으로 사흘 연속 질문이 깊어진 패턴은 한 주짜리 우연이라기보다 3DGS 커뮤니티가 다음 단계로 넘어가는 신호일 가능성이 있습니다.",
+      "hit_condition": "이번 주 5일 중 3일 이상에서 3DGS/기하 추정 클러스터에 정적 장면이 아니라 동적·스트리밍·시간축 처리를 다루는 논문이 1편 이상 등장한다",
+      "miss_condition": "이번 주 5일 중 1일 이하에서만 관련 논문이 등장하고, 3DGS 관련 신호가 다시 정적 장면 렌더링 품질 경쟁으로 돌아간다"
+    },
+    {
+      "title": "PtychoFM 스타일 \"반복계산 → 실시간 foundation model\" 전환이 다른 계산광학 핵심 ROI(홀로그램·렌즈리스)로 확산되는지",
+      "claim": "수요일 PtychoFM이 ptychography에서 보여준 전환이, 비슷한 반복계산 병목을 가진 홀로그램 위상 복원이나 렌즈리스 이미징에서도 재현되는지 확인합니다.",
+      "rationale": "한 번의 foundation-model 전환이 같은 반복계산 구조를 공유하는 인접 ROI로 번지는 경우가 많았던 과거 패턴(예: diffusion/flow 기반 복원 확산)에 비춰, 이번 주 재현 여부가 랩 핵심 ROI의 다음 단계를 가늠하는 지표가 됩니다.",
+      "hit_condition": "이번 주 5일 중 1일 이상에서 홀로그램·렌즈리스·위상복원 버킷에 foundation model/실시간 추론을 표방하는 논문이 1편 이상 등장한다",
+      "miss_condition": "이번 주 5일 내내 이 버킷들에서 foundation-model급 실시간 전환 신호가 전혀 등장하지 않는다"
+    }
+  ],
+  "prediction_review": [
+    {
+      "title": "◐ \"표준 평가 관행이 성능을 부풀린다\"는 경고가 다음 주에도 의료영상 밖의 새 도메인으로 계속 번진다",
+      "label": "◐",
+      "reason": "지난주 금요일 네 도메인에서 동시에 터졌던 '표준 분할/교차검증/백테스트가 성능을 부풀린다'는 정확히 같은 형태의 경고는 이번 주 어느 날에도 재현되지 않아 엄밀하게는 미달입니다. 다만 화요일(확신 점수-정답 관계 AUROC 0.499, 질문 형식만으로 14.8%포인트 변동)과 금요일(LLM이 단순 5-fold CV 베이스라인에 패배)에 '표준적으로 보고되는 숫자를 액면 그대로 믿으면 안 된다'는 같은 계열의 경고가 형태를 바꿔 2일 등장해, 완전한 미스보다는 부분 적중으로 판단합니다."
+    },
+    {
+      "title": "✗ Gaussian splatting의 물리 도메인 확장이 5일째(월요일)까지 이어진다",
+      "label": "✗",
+      "reason": "적중 조건이 가리킨 '다음 주 월요일(2026-11-23)'에는 Gaussian splatting 관련 논문이 클러스터·must-read 어디에도 등장하지 않아 스트릭이 그 자리에서 끊겼습니다. 이번 주 전체로 봐도 RGB가 아닌 물리 측정에 맞춘 재설계 신호는 목요일 BreathSplat(4D Cone-Beam CT) 단 1일뿐이라 적중 조건(3일 이상)에 크게 못 미칩니다. 다만 3DGS 에너지 자체는 사라지지 않고 '신뢰성→실시간→동적추적'이라는 다른 축으로 옮겨가며 화~목 사흘 연속 이어졌습니다."
+    },
+    {
+      "title": "✗ 계산광학 핵심 ROI의 \"구조적 공백\" 패턴이 다음 주에 다시 뚜렷해지는지, 아니면 이번 주의 반등이 진짜 전환점인지",
+      "label": "✗",
+      "reason": "일별 FP+Lensless arXiv 실질 신호 합산은 월 0, 화 0, 수 2, 목 0, 금 0(저널만)으로, 적중 조건인 '2일 이상에서 3편 이상'을 충족한 날이 하루도 없어 수치상으로는 명백한 미스입니다. 다만 수요일의 2편(PtychoFM·PhyEvo-Mic-RSI)은 편수가 아니라 '반복계산을 실시간 foundation model로 대체한다'는 질적 전환이라, 지난주의 화·목 양적 반등과는 다른 방식으로 이 ROI에 의미 있는 사건이 있었습니다."
+    }
+  ],
+  "themes": [
+    {
+      "title": "3D 복원 도구가 \"믿을 수 있는 기하\"에서 \"실시간·동적 배포가 가능한 기하\"로",
+      "summary": "화요일 신뢰성 검증, 수요일 실시간 시스템 제약, 목요일 동적/스트리밍 추적까지 사흘 연속 같은 기술(Gaussian splatting/기하 추정)이 배포 단계의 서로 다른 관문을 차례로 통과했습니다. 다음 주에는 이 흐름이 더 넓은 응용(의료 외 로봇·드론)으로 번지는지, 아니면 이번 주가 정점이었는지를 지켜봅니다.",
+      "confidence": "High"
+    },
+    {
+      "title": "의료·판독 AI 신뢰 의심이 자체 확신 불신에서 생성형 AI 판독보조 도입+실패사례 축적으로",
+      "summary": "화요일 확신 점수에 대한 의심이 금요일에는 실제 판독 보조 LLM/VLM의 성공·실패 사례 분석으로 구체화됐습니다. 다음 주에는 이 흐름이 '그래서 어떤 조건에서는 써도 되는가'라는 긍정적 경계 설정으로 넘어가는지, 아니면 경고만 계속 쌓이는지가 관전 포인트입니다.",
+      "confidence": "High"
+    },
+    {
+      "title": "계산광학 핵심 ROI, 양은 그대로지만 PtychoFM으로 처음 질적 전환 신호 — 확산 여부가 다음 주 관건",
+      "summary": "5주 넘게 이어진 편수 기준 공백은 이번 주도 그대로였지만, 수요일 PtychoFM 한 편이 '반복계산 → 실시간 foundation model'이라는 랩 핵심 ROI에 직접 해당하는 전환을 보였습니다. 다음 주에는 이 전환이 홀로그램·렌즈리스 같은 인접 ROI로 번지는지가 확산 여부를 가릅니다.",
+      "confidence": "Medium"
+    }
+  ],
+  "top5": [
+    {
+      "title": "PtychoFM: A Foundation Model for Ptychographic Imaging",
+      "arxiv": "https://arxiv.org/abs/2611.32830",
+      "why": "반복 위상복원을 통째로 foundation model 실시간 추론(싱크로트론 현장 200fps)으로 바꿔, 5주 넘게 양적으로 비어 있던 랩 핵심 ROI에 질적으로 가장 뚜렷한 전환 신호를 낸 사례입니다. 이번 주 세 번째 클러스터(계산광학 핵심 ROI 질적 전환)를 가장 직접적인 수치로 보여줍니다.",
+      "tag": "[방법전환]"
+    },
+    {
+      "title": "Non-penetrating World Models",
+      "arxiv": "https://arxiv.org/abs/2611.27963",
+      "why": "World model이 물체를 뚫고 지나가는 등 물리 법칙을 어기는 비율을 74%에서 16%로 낮춰, 이번 주를 연 월요일의 '그럴듯함'에서 '물리적으로 맞는가'로의 평가축 전환을 가장 구체적인 숫자로 보여줬습니다.",
+      "tag": "[경고신호]"
+    },
+    {
+      "title": "Diagnosing Verbalized Confidence in a Medical VLM for Colorectal Histopathology",
+      "arxiv": "https://arxiv.org/abs/2611.28993",
+      "why": "확신 점수와 실제 정답 여부의 관계(AUROC)가 동전 던지기 수준인 0.499로 나와, 이번 주 전반을 관통한 '의료 AI 신뢰 의심' 흐름의 출발점이 된 논문입니다.",
+      "tag": "[경고신호]"
+    },
+    {
+      "title": "LinearVGGT: Linear-Time Online Visual Geometry Transformer",
+      "arxiv": "https://arxiv.org/abs/2611.33650",
+      "why": "1024프레임 연속 스트리밍을 프레임당 27ms 상수 지연시간으로 처리해, 3DGS/기하 추정이 '실시간·동적 배포'로 넘어가는 이번 주 흐름을 대표하는 가장 극적인 속도 수치를 보여줍니다.",
+      "tag": "[스케일업]"
+    },
+    {
+      "title": "Accuracy and Agreement of GPT-5.6 Sol-Generated Bone Density Estimates vs QCT",
+      "arxiv": "https://doi.org/10.3390/diagnostics16233939",
+      "why": "LLM 기반 골밀도 추정이 간단한 5-fold 교차검증 선형회귀 베이스라인에 졌다는 결과로, 월요일 world model 경고와 수미상관을 이루며 한 주를 마무리하는 의료 AI 신뢰 경고입니다.",
+      "tag": "[경고신호]"
+    }
+  ],
+  "next_week_actions": [
+    {
+      "title": "PtychoFM의 실시간 foundation-model 추론 구조를 랩 FPM 데이터셋에 재현",
+      "action": "사전학습된 foundation model + 빔라인 스트리밍 입력 구조를 랩 보유 Fourier ptychography 데이터셋에 1주 내 재현해, 기존 반복 위상복원 대비 복원 속도와 해상도 손실을 비교한다",
+      "expected_output": "반복계산 대비 foundation-model 추론의 속도·해상도 trade-off 비교표"
+    },
+    {
+      "title": "Diagnosing Verbalized Confidence의 AUROC 기반 확신-정답 일치도 측정을 랩 모델에 적용",
+      "action": "랩이 보유한 영상 분류/복원 모델의 출력 확신 점수에 같은 측정법을 1주 내 적용해, 모델이 실제로 틀릴 가능성이 높은 입력에서 확신도도 함께 낮아지는지 확인한다",
+      "expected_output": "입력 난이도별 확신 점수-정답률 AUROC 표"
+    },
+    {
+      "title": "LinearVGGT·BreathSplat의 스트리밍 구조를 랩 시계열 복원 파이프라인에 이식",
+      "action": "상수-지연시간 스트리밍 처리와 위상-고정 4D 표현을 랩의 홀로그램/광단층 시계열 복원 파이프라인에 1주 내 시범 적용해, 프레임당 지연시간과 메모리 사용량을 기존 배치 방식과 비교한다",
+      "expected_output": "배치 vs 스트리밍 처리의 지연시간·메모리 비교표"
+    }
+  ],
+  "skim_only": [
+    {
+      "title": "[Watch-only] 구조광(편광/OAM) 광통신의 물리기반 신경망 인코딩/복원",
+      "note": "금요일 하루만 등장한 단발 신호라 독립 클러스터로 올리지 않았지만, 물리 기반 신경망 인코딩이 통신용 구조광에도 적용되는 흐름이라 다음 주 반복 여부를 지켜봅니다.",
+      "confidence": "Low"
+    },
+    {
+      "title": "[Watch-only] OCT/OCTA의 심혈관·환경노출 위험평가 확장",
+      "note": "화요일(NAVI-OCTA)과 금요일(OCTA Cardiovascular Biomarkers, AI-derived coronary plaque) 이틀 등장했지만 모두 저널 출처라 아직 독립 클러스터로 올리기엔 이릅니다. 안과 영상이 전신질환 바이오마커로 쓰이는 흐름이 다음 주에도 이어지는지 확인합니다.",
+      "confidence": "Low"
+    }
+  ]
+}
