@@ -6,7 +6,7 @@
     <atom:link href="https://iilab.io/paper-daily-summary/feed.xml" rel="self" type="application/rss+xml" />
     <description>cs.LG · cs.CV · cs.AI · eess.IV · eess.SP arXiv new submissions and Crossref journal articles, bucketed by lab ROI (Fourier Ptychography/Microscopy, Lensless/Coded Imaging, Phase Imaging/Holography, Meta-Optics/Diffractive, Light-Field/Novel Sensors, Tomography/3D Imaging, Virtual Staining/Pathology, Reconstruction/Inverse Problems, Deep Learning Methods). Daily briefing with insights.</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 30 Nov 2026 10:18:13 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 14:23:40 +0900</lastBuildDate>
     <ttl>720</ttl>
     <item>
       <title>Imaging Intelligence Weekly Retrospective — 2026-11-30 (Week 48)</title>
@@ -14,6 +14,13 @@
       <guid isPermaLink="true">https://iilab.io/paper-daily-summary/posts/2026-11-30-weekly.html</guid>
       <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
       <description><![CDATA[지난주 가장 뚜렷하게 이어진 흐름은 3D 복원 도구가 배포 단계의 관문을 하나씩 통과한 것이었습니다. 화요일(11/24)에는 REVEAL·LMnOP가 희소 뷰에서도 안정적인 기하와 불확실성 추정을 다뤄 "이 복원 결과를 믿어도 되는가"를 물었고, 수요일(11/25)에는 HiGS·GOLD-SLAM·AnyPrune이 그 신뢰성을 실시간 SLAM 시스템의 메모리·지연시간 제약 안에서 유지할 수 있는지로 질문을 옮겼습니다. 목요일(11/26)에는 LinearVGGT가 1024프레임 연속 입력을 프레임당 27ms 상수 지연시간으로 처리하고 BreathSplat이 호흡으로 계속 움직이는 흉부를 4D Cone-Beam CT로 쫓으며, 질문 자체가 "정적인 한 장면을 얼마나 예쁘게 복…]]></description>
+    </item>
+    <item>
+      <title>Imaging Intelligence Daily Briefing — 2026-11-30 (월요일)</title>
+      <link>https://iilab.io/paper-daily-summary/posts/2026-11-30.html</link>
+      <guid isPermaLink="true">https://iilab.io/paper-daily-summary/posts/2026-11-30.html</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
+      <description><![CDATA[오늘 2026-11-30 확인 기준 5개 추적 카테고리 전부 /new listing이 여전히 "Thursday, 26 November 2026"을 가리켜(post_date가 listing_date보다 나흘 앞서 있고, 지난 목요일 11/26이 미국 추수감사절이라 arXiv 공지 주기가 밀린 뒤 아직 복구되지 않은 것으로 추정) arXiv 섹션은 발행하지 않고, Crossref/OpenAlex 저널 수집만으로 classify.py를 돌렸습니다. Crossref 9개 쿼리는 5개만 1차 성공, 나머지 4개는 429 rate-limit에 걸려 5초 간격 재시도로 복구했고, --days를 평소 1에서 3으로 넓혀 총 504건을 모았습니다. OpenAlex enrich가 417/…]]></description>
     </item>
     <item>
       <title>Imaging Intelligence Daily Briefing — 2026-11-27 (금요일)</title>
@@ -420,13 +427,6 @@
       <guid isPermaLink="true">https://iilab.io/paper-daily-summary/posts/2026-08-28.html</guid>
       <pubDate>Fri, 28 Aug 2026 09:00:00 +0900</pubDate>
       <description><![CDATA[오늘(8/28, 금) arXiv 5개 카테고리 listing이 정상적으로 금요일 치로 갱신되어 486편(new+cross)을 새로 확보했습니다. 어제(8/26)는 계산광학 하드웨어 버킷이 통째로 조용했던 하루였는데(Fourier Ptychography/Lensless 모두 0편), 오늘도 그 기조가 이어져 Fourier Ptychography는 0편, Lensless/Coded Imaging도 1편뿐입니다. 다만 오늘은 그 빈자리를 채우는 신호가 어제보다 더 또렷했습니다. Tomography/3D Imaging 버킷 안에서 3D Gaussian Splatting을 압축·다중 에이전트 SLAM·방해 요소 필터링·다중 물체 편집 같은 실제 배포 문제에 적용한 논문 4편이 같…]]></description>
-    </item>
-    <item>
-      <title>Imaging Intelligence Daily Briefing — 2026-08-27 (목요일)</title>
-      <link>https://iilab.io/paper-daily-summary/posts/2026-08-27.html</link>
-      <guid isPermaLink="true">https://iilab.io/paper-daily-summary/posts/2026-08-27.html</guid>
-      <pubDate>Thu, 27 Aug 2026 09:00:00 +0900</pubDate>
-      <description><![CDATA[오늘(8/27, 목) arXiv 5개 카테고리 listing이 정상적으로 목요일 치로 갱신되어 530편(new+cross)을 새로 확보했습니다. 어제(8/26)는 diffusion model 자체의 이론(생성 궤적 분기, 손실 하한, 일반화·암기 경계)을 파고드는 논문 5편이 한꺼번에 나왔던 날이었는데, 오늘은 이론보다 "우리가 이미 쓰는 최적화 도구가 언제 믿을 만한지"를 검증하는 쪽으로 무게중심이 다시 한 번 옮겨갔습니다. Gaussian Splatting을 카메라 밖 촬영 물리(광음향, 수중)에 옮겨 쓰는 논문 3편과, PINN의 실패 원인·처방을 통제된 실험으로 가려내는 논문 5~6편이 오늘의 실질적인 두 축입니다.]]></description>
     </item>
   </channel>
 </rss>

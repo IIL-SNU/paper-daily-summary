@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang=ko>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Daily Briefing — 2026-11-30</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:1rem 1.5rem;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.75;color:#1a1a1a;font-size:15px;word-break:keep-all}
+h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem;margin-top:1rem}
+h2{font-size:1.1rem;margin-top:2rem;color:#2a2a6e;padding-bottom:.3rem;border-bottom:1px solid #e0e0f0}
+h3{font-size:1rem;margin-top:1.2rem;color:#0d1117}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.87rem}
+th,td{border:1px solid #ccc;padding:.55rem .8rem;vertical-align:top;text-align:left}
+th{background:#f0f0f8;font-size:.83rem;font-weight:600}
+blockquote{border-left:4px solid #2a2a6e;padding:.6rem 1.1rem;margin:1rem 0;background:#f8f8ff;border-radius:0 6px 6px 0;color:#0c0c3a;font-size:.95rem}
+a{color:#2a2a6e}
+a:hover{text-decoration:underline}
+.home{display:inline-block;padding:6px 12px;background:#f3f4f6;color:#374151;border:1px solid #d1d5db;border-radius:7px;font-size:13px;font-weight:500;margin:0 0 14px;text-decoration:none}
+.meta{font-size:13px;color:#3b434d;padding:11px 16px;background:#f6f8fa;border-left:3px solid #7c3aed;border-radius:6px;margin:12px 0 20px}
+.meta div{margin:2px 0}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:9px;background:#fef3c7;color:#854d0e;border:1px solid #fde68a;margin-left:4px}
+.pill.a{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.pill.b{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.ins{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:13px 18px;margin:10px 0}
+.ins h3{margin-top:0;color:#14532d}
+.ins .conf-note{font-size:12.5px;color:#166534;margin-top:4px}
+.dd{background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:18px 24px;margin:14px 0}
+.dd h3{margin-top:0;color:#713f12}
+.tag{font-weight:600;color:#854d0e;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px;margin:12px 0 3px}
+.risk{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:13px 17px;margin:10px 0;font-size:13.5px;color:#7c2d12}
+.risk p{margin:.4rem 0}
+.bucket-bar{font-family:monospace;display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13.5px}
+.bucket-bar .nm{flex:0 0 250px;color:#475569}
+.bucket-bar .bar{flex:1;height:13px;background:#eef2ff;border-radius:3px;overflow:hidden}
+.bucket-bar .fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#7c3aed)}
+.bucket-bar .n{flex:0 0 48px;text-align:right;font-variant-numeric:tabular-nums}
+.skim{background:#f9f9f9;border:1px solid #e5e7eb;border-radius:7px;padding:11px 16px;margin:8px 0;font-size:13.5px;color:#555}
+.roi-item{margin:.7rem 0;font-size:.88rem;padding:.5rem .8rem;border-left:3px solid #c7d2fe;background:#fafbff}
+.roi-item strong{color:#2a2a6e}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid #e5e7eb;color:#666;font-size:12.5px;line-height:1.7}
+hr{border:none;border-top:1px solid #e5e7eb;margin:2rem 0}
+</style>
+<style id=dark-theme>
+html[data-theme=dark] body{background:#0d1117;color:#c9d1d9}
+html[data-theme=dark] .container{background:#161b22;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] h4{color:#e6edf3}
+html[data-theme=dark] a{color:#58a6ff}
+html[data-theme=dark] hr{border-color:#30363d}
+html[data-theme=dark] .lead,html[data-theme=dark] .cats,html[data-theme=dark] .sub,html[data-theme=dark] .footer,html[data-theme=dark] .conf-note,html[data-theme=dark] small,html[data-theme=dark] .entry .d,html[data-theme=dark] .entry .s,html[data-theme=dark] .br .nm,html[data-theme=dark] .bucket-bar .nm{color:#8b949e}
+html[data-theme=dark] .entry,html[data-theme=dark] .entry .t{color:#e6edf3}
+/* neutral light surfaces -> dark slate */
+html[data-theme=dark] .meta,html[data-theme=dark] .home,html[data-theme=dark] .skim,html[data-theme=dark] .roi-item,html[data-theme=dark] .tc,html[data-theme=dark] blockquote,html[data-theme=dark] .thesis,html[data-theme=dark] th,html[data-theme=dark] table.cl th,html[data-theme=dark] .entry,html[data-theme=dark] pre,html[data-theme=dark] code{background:#1c2330;border-color:#30363d;color:#c9d1d9}
+html[data-theme=dark] .home:hover,html[data-theme=dark] .entry:hover{background:#222b3a;border-color:#3d4759}
+html[data-theme=dark] table,html[data-theme=dark] th,html[data-theme=dark] td{border-color:#30363d}
+html[data-theme=dark] .br .bar,html[data-theme=dark] .bucket-bar .bar{background:#21304a}
+/* semantic tinted boxes -> dark tint + readable accent text */
+html[data-theme=dark] .ins,html[data-theme=dark] .action-card{background:#13241b;border-color:#1f3b2a}
+html[data-theme=dark] .hot,html[data-theme=dark] .hot-box{background:#291719;border-color:#4a2327}
+html[data-theme=dark] .cold,html[data-theme=dark] .cold-box,html[data-theme=dark] .pred-card{background:#15212f;border-color:#243a52}
+html[data-theme=dark] .dd,html[data-theme=dark] .theme-card{background:#272110;border-color:#473c14}
+html[data-theme=dark] .risk{background:#271d10;border-color:#473414}
+html[data-theme=dark] .pill{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .tag{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .pill.a{background:#291719;color:#fca5a5;border-color:#4a2327}
+html[data-theme=dark] .pill.b{background:#15212f;color:#93c5fd;border-color:#243a52}
+html[data-theme=dark] .entry.wk{background:#272110;border-color:#5c4d1a}
+/* floating toggle button */
+#themeToggle{position:fixed;top:14px;right:14px;z-index:99;width:38px;height:38px;border-radius:50%;border:1px solid #d0d7de;background:#fff;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s}
+#themeToggle:hover{transform:scale(1.08)}
+html[data-theme=dark] #themeToggle{background:#21262d;border-color:#30363d;color:#e6edf3}
+@media print{#themeToggle{display:none}}
+html[data-theme=light] body{background-color:#fff}
+</style>
+<script>(function(){try{var k='theme',s=localStorage.getItem(k);if(!s)s=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+</head>
+<body>
+<a class=home href="../index.html">← 홈</a>
+<h1>Imaging Intelligence Daily Briefing — 2026-11-30 (월요일)</h1>
+<div class=meta>
+  <div>📅 발행일: 2026-11-30 (월요일) · Journal-only mode (source_mode=journal-only)</div>
+  <div>📚 소스: Date Source Contract 점검 결과 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 5개 카테고리 전부 /new listing이 여전히 "Thursday, 26 November 2026"을 가리킵니다(post_date=2026-11-30 &gt; listing_date=2026-11-26). fetch_arxiv.py new를 5개 카테고리 전부 독립적으로 재실행했는데 편수(cs.LG 271·cs.CV 288·cs.AI 248·eess.IV 13·eess.SP 21)가 지난 목요일(11/26)·금요일(11/27, journal-only)과 완전히 동일해, 같은 목요일 배치가 나흘째 재노출되는 것으로 확인했습니다(추수감사절 연휴 이후 arXiv 공지 주기가 아직 복구되지 않은 것으로 추정, out/arxiv_stale_backup/에 격리 보관·커밋 대상 아님). Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로, 금요일부터 이어진 공백(주말 포함)을 메우기 위해 --days 3으로 넓혀 재수집했습니다(랩 키워드 9개). Crossref 쿼리 9개 중 5개는 1차 시도에서 성공(264건)했고 나머지 4개(lensless imaging/quantitative phase imaging/computer-generated holography/virtual staining)는 HTTP 429 rate-limit에 걸려 5초 간격으로 개별 재시도해 각 60건씩 모두 복구했습니다(병합 전 504건). OpenAlex enrich 패스는 417/504편에 인용수·개념·초록을 보강했고, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 3)으로 61편을 추가 확보했습니다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-11-30 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정입니다.</div>
+  <div>🔢 arXiv: 오늘 미발행(0편, 나흘째 같은 목요일 배치 재노출로 확인돼 제외)</div>
+  <div>🔢 저널: 병합·중복 제거 후 스캔 524건 → ROI 배정 137건 (26.1%)</div>
+</div>
+<h2>📌 오늘의 결론</h2>
+<blockquote>
+오늘도 <strong>arXiv가 나흘째 지난 목요일(11/26) 배치에 머물러 있어(추수감사절 연휴 영향 추정) 저널(Crossref/OpenAlex) 수집만으로 발행하는 journal-only 날</strong>입니다. 계산광학 핵심 버킷은 Fourier Ptychography/Microscopy가 오늘 0편(지난 금요일 3편에서 완전히 비었음), Lensless/Coded Imaging도 1편(abstract 없음)뿐이라 유난히 얇지만, 그 바깥에서는 네 가지 흐름이 뚜렷합니다. 메타표면이 단일 광학 소자를 넘어 이미지센서 칩·심장 MRI RF 보정·광컴퓨팅+홀로그램 암호화·정량위상영상까지 동시에 흡수하는 다기능 플랫폼으로 번지는 신호(5편, 심장 MRI 패드가 사람 20명 대상 신호대잡음비 2배 향상을 실제로 검증), 광음향·OCT·자기유도·음향 단층촬영이라는 서로 다른 4개 모달리티가 각자 독립적으로 물리적 불확실성(검출기 위치 오차·수차·적은 채널)을 보정하는 재구성 알고리즘을 개발한 신호(광음향 베이지안 모델링이 복원 워크플로 시간을 80.1% 단축), OCT가 눈 질환을 넘어 신경퇴행성 질환(알츠하이머·파킨슨·다발경화증) 메타분석과 하이드록시클로로퀸 약물 독성 모니터링으로 확장되는 신호, 그리고 확산모델과 Mamba 같은 선형복잡도 상태공간모델이 의료/3D/멀티뷰 영상 복원·생성의 기본 설계로 자리잡는 신호(MedMamba3D가 transformer 대비 PSNR +3.7dB)입니다.
+</blockquote>
+<h2>🔭 주간 동향</h2>
+<p>오늘 2026-11-30 확인 기준 5개 추적 카테고리 전부 /new listing이 여전히 "Thursday, 26 November 2026"을 가리켜(post_date가 listing_date보다 나흘 앞서 있고, 지난 목요일 11/26이 미국 추수감사절이라 arXiv 공지 주기가 밀린 뒤 아직 복구되지 않은 것으로 추정) arXiv 섹션은 발행하지 않고, Crossref/OpenAlex 저널 수집만으로 classify.py를 돌렸습니다. Crossref 9개 쿼리는 5개만 1차 성공, 나머지 4개는 429 rate-limit에 걸려 5초 간격 재시도로 복구했고, --days를 평소 1에서 3으로 넓혀 총 504건을 모았습니다. OpenAlex enrich가 417/504편에 인용수·개념·초록을 보강했고, OpenAlex works 보충 수집으로 61편을 추가했습니다. 병합·중복 제거 후 스캔 524건 중 137건(26.1%)이 9개 ROI 버킷에 배정됐는데, 버킷 분포는 Tomography/3D Imaging(36편)과 Meta-Optics/Diffractive(27편)가 가장 크지만, Tomography 쪽은 상당수가 순수 임상 증례(사후 혈관 평가, 비장 외상 CT, 부비동 근접 평가 등)라 버킷 크기가 실질 신호 밀도를 뜻하지는 않습니다. 버킷별 논문을 다시 읽어본 결과 오늘 가장 뚜렷한 신호는 네 갈래입니다 — (1) 메타표면이 이미지센서 칩·심장 MRI·광컴퓨팅+보안·정량위상영상까지 흡수하는 다기능 플랫폼으로 번지는 흐름(5편), (2) 광음향·OCT·자기유도·음향 단층촬영 네 모달리티가 각자 물리적 불확실성을 보정하는 재구성 알고리즘을 독자 개발하는 흐름(4편, 광음향 BAE 모델링 워크플로 80.1% 단축), (3) OCT가 신경퇴행성 질환 메타분석·약물 독성 모니터링으로 확장되는 흐름(3편), (4) 확산모델·Mamba가 의료/3D/멀티뷰 복원·생성의 기본 설계가 되는 흐름(3편, MedMamba3D PSNR +3.7dB). 반대로 Fourier Ptychography/Microscopy는 오늘 0편으로 완전히 비었고(지난 금요일엔 그나마 3편이었습니다), Lensless/Coded Imaging도 abstract 없는 1편뿐입니다.</p>
+<h2>🧭 어제와 달라진 점</h2>
+<p>지난 영업일인 11/27(금)도 오늘과 같은 journal-only 날이었지만 속을 들여다보면 거의 완전히 다른 흐름입니다. 11/27엔 메타표면이 '광학 이미징에서 레이더·무선통신 하드웨어로' 번지는 신호가 대표였는데(5편 모두 RF/마이크로파 대역), 오늘은 같은 메타표면 버킷이 커도(27편) 대표 신호가 '센서 칩·심장 MRI·광컴퓨팅+보안·정량위상영상'이라는 전혀 다른 응용군으로 바뀌었습니다 — 즉 "메타표면이 광학 이미징 바깥으로 계속 번진다"는 큰 방향은 이어지지만, 번지는 목적지가 매일 바뀌고 있습니다. 11/27엔 OCT/OCTA가 심혈관·환경노출로 번졌는데, 오늘은 같은 'OCT 확장' 흐름이 신경퇴행성 질환(뇌)과 약물 독성 모니터링이라는 또 다른 장기·용도로 넘어갔습니다. 완전히 새로 등장한 축은 광음향·자기유도·음향 단층촬영이 각자 물리적 불확실성을 보정하는 흐름과, 확산모델·Mamba가 의료/3D/멀티뷰 복원의 기본 설계가 되는 흐름입니다. 11/27에 짚었던 '생성형 AI/LLM이 영상 판독에 들어오되 정량 판독에서는 못 미더움' 클러스터와 '구조광 기반 광통신' 관찰은 오늘 저널 수집분에서 재현되지 않아 쉬어가는 모습입니다(단, 구조광 관련 신호는 오늘 SLM 피드백 제어·뉴로모픽 컴퓨팅이라는 다른 형태로 이어졌습니다). 계산광학 핵심 ROI는 11/26 이후 사흘 연속 Fourier Ptychography·Lensless가 거의 비어 있어, 저널 쪽에서 이 두 버킷의 실질 신호가 눈에 띄게 얇아지는 추세가 이어지고 있습니다.</p>
+<h2>🧩 오늘의 클러스터 지도</h2>
+<table>
+<thead>
+<tr><th>Cluster</th><th>대표 논문</th><th>왜 중요?</th><th>Confidence</th><th>Lab action</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>메타표면이 단일 기능 소자를 넘어 센서 칩·심장 MRI·광컴퓨팅+보안까지 흡수하는 다기능 플랫폼으로 확장</strong></td>
+  <td>
+    <a href="https://doi.org/10.1117/1.ap.9.1.016010" target=_blank>Monolithic optics-electronics integration of codesigned metasurface with CQD image sensor</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1002/lpor.72290" target=_blank>Cascaded Rotated Metasurface Neural Networks for Reconfigurable Diffractive Computing and Angle-Keyed Holographic Encryption</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.18127/j15604136-202604-03" target=_blank>Metasurface-based pads to improve quantitative cardiac MRI parameters</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.3390/photonics13121122" target=_blank>Double-Phase Encoded Asymmetric Differentiator Metasurface for Quantitative Phase Imaging</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.70401/lma.2026.0023" target=_blank>Meta-optics for advanced computational imaging</a> <span class="pill">JNL</span>
+  </td>
+  <td>메타표면(빛의 파장보다 작은 나노 구조를 평면에 배열해 전자기파의 위상·진폭·편광을 원하는 대로 바꾸는 인공 소재)은 지금까지 한 장치가 한 가지 역할(렌즈, 빔 조향, 필터 등)만 맡는 경우가 많았는데, 오늘 저널에서는 다섯 편이 동시에 '한 장의 메타표면이 완전히 다른 성격의 문제를 함께 해결'하는 방향을 보여줬습니다. 이미지센서 논문은 메타표면을 콜로이드 양자점 센서 위에 직접 공정으로 올려 붙여 400~1200nm 전 대역에서 평균 82%의 외부양자효율을 얻었고, 기준 소자 대비 광대역 응답이 44%, 변조전달함수가 51% 좋아져 저조도에서도 잡음이 뚜렷이 줄었습니다. 캐스케이드 회전 메타표면 신경망 논문은 메타표면 기반 회절 신경망(빛이 여러 층의 메타표면을 통과하며 그 자체로 연산을 수행하는 광컴퓨팅)에 '층 사이 회전각'이라는 새 설계 자유도를 더해, 단일층에서는 손글씨 숫자·패션 이미지를 약 90% 정확도로 분류하고 두 층을 겹치면 8채널짜리 각도-열쇠 홀로그램 암호화까지 구현했습니다. 심장 MRI 패드 논문은 메타표면을 환자 몸 위에 올려두는 액세서리로 써서, 3T MRI에서 자기장이 조직 크기와 비슷해지며 생기는 불균일 문제를 가볍고 저렴한 패드로 줄였고, 실제 건강한 자원자 20명 대상으로 신호대잡음비를 2배로 높이고 심근 T1 측정값의 편차를 거의 절반으로 줄였습니다. 정량위상영상(QPI) 메타표면 논문은 단일 유전체 메타표면 한 장으로 위상 기울기의 부호까지 구분하는 비대칭 미분 소자를 만들어 0.3~1.4%의 낮은 재구성 오차를 보였고, 계산영상 리뷰 논문은 이 모든 흐름을 '메타광학이 물리적 광 인코딩과 디지털 복원 알고리즘을 함께 설계하는 하드웨어 플랫폼이 되고 있다'는 한 장의 지도로 정리했습니다. 다섯 편을 합치면, 메타표면 설계 커뮤니티의 관심이 '빛을 어떻게 원하는 모양으로 바꿀 것인가'에서 '그 변조 능력을 센서·의료영상·컴퓨팅·보안이라는 서로 다른 시스템에 어떻게 통째로 흡수시킬 것인가'로 넘어가고 있다는 뜻이고, 랩이 쌓아온 메타아톰 위상 설계 노하우가 이미징 렌즈 하나를 넘어 센서 공정·MRI 보조기구·광학 보안 소자로도 재사용될 여지가 커지고 있다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 저널(Advanced Photonics, Laser &amp; Photonics Reviews, Biomedical Radioelectronics, Photonics, Light Manipulation and Applications) 5편이 각각 완전히 다른 물리 시스템에서 독립적으로 같은 방향을 보였고, 3편은 abstract에 구체적 수치가 있습니다.</small></td>
+  <td>랩의 메타아톰 위상 설계·FDTD 시뮬레이터로 CR-MNN의 '층간 회전으로 과제 전환' 아이디어를 1주 내 소규모로 재현하고, Double-Phase QPI 메타표면 설계를 랩 위상 복원 파이프라인과 PSNR/오차율 기준으로 비교한다.</td>
+</tr>
+<tr>
+  <td><strong>광음향·OCT·자기유도·음향 단층촬영, 서로 다른 모달리티가 각자 물리적 불확실성을 보정하는 재구성 알고리즘을 독자 개발</strong></td>
+  <td>
+    <a href="https://doi.org/10.1142/s1793545826500367" target=_blank>Efficient Bayesian Approximation-Error Modeling of Detector-Position Uncertainty in Photoacoustic Tomography</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1364/boe.610921" target=_blank>Efficient metric-based computational aberration correction in optical coherence tomography</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.20935/acadbiomedeng8668" target=_blank>Multiresolution sinc-wavelet reconstruction for single-coil magnetic induction tomography</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1080/14733315.2026.2764085" target=_blank>Acoustic tomography with physics-informed neural networks for indoor flow and temperature field reconstruction</a> <span class="pill">JNL</span>
+  </td>
+  <td>단층촬영(tomography)은 보통 측정 장비가 이상적으로 교정돼 있다고 가정하고 재구성 알고리즘을 설계하는데, 오늘 저널에서는 서로 완전히 다른 4개 모달리티가 '실제로는 측정이 완벽하지 않다'는 전제에서 출발한 보정 방법을 독립적으로 내놨습니다. 광음향 단층촬영 논문은 검출기의 정확한 위치를 모른 채 찍으면 복원 영상에 구조적 잡음이 생기는 문제를, 베이지안 근사오차(BAE) 모델링으로 그 불확실성 자체를 확률적으로 흡수하는 방식으로 풀었습니다. 기존엔 이 보정에 필요한 통계값을 몬테카를로 방식으로 미리 계산하느라 수만 번의 파동방정식을 풀어야 해서 매우 느렸는데, 이 논문은 전치 일관적인 '역상호 그린함수' 연산자 라이브러리를 오프라인에서 한 번만 만들어두고 이후엔 보간과 행렬곱만으로 처리하게 해서, 36개 검출기·2만 개 훈련 샘플 기준 전체 작업 시간을 80.1% 줄였고(오프라인 64.46시간→2.76시간, 전파 횟수 49,282회→1,406회), 온라인 복원은 0.4초 이내로 유지했습니다. OCT 수차 보정 논문은 다양한 목적함수·기울기 계산법·최적화 알고리즘 조합을 체계적으로 비교해 어떤 조합이 가장 안정적으로 수차를 보정하는지를 평가 기준 자체로 삼았고, 단일 코일 자기유도 단층촬영 논문은 적은 채널만으로도 복원이 가능하도록 신호를 sinc-wavelet 기반 다중 해상도로 분해하는 틀을 제시했습니다. 실내 공기 흐름·온도장을 복원하는 음향 단층촬영 논문은 물리 법칙을 직접 신경망에 심은 PINN으로 복원해, 기본 조건에서 오차를 공급 기류 속도·온도차의 5% 이내로, 속도 성분의 결정계수(R²)는 0.96까지 끌어올렸습니다. 네 편을 합치면, '측정 장비가 완벽하지 않다'는 현실적 제약을 재구성 알고리즘 설계 단계부터 명시적으로 모델링하는 접근이 광음향·OCT·자기유도·음향이라는 전혀 다른 물리 원리의 단층촬영 네 곳에서 동시에 독립적으로 재발견되고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>서로 다른 저널 4편이 독립적으로 같은 설계 사고를 택했지만, abstract로 구체 수치가 확인되는 건 광음향 BAE와 음향 PINN 2편뿐입니다(나머지 2편은 abstract 없음, 제목·저널 맥락 기준).</small></td>
+  <td>광음향 BAE 모델링의 '오프라인 라이브러리 사전 구축 + 온라인 보간' 구조를 랩의 FPM/렌즈리스 복원 파이프라인에 적용해, 조명 위치나 마스크 정렬 오차 같은 하드웨어 불확실성을 같은 방식으로 흡수할 수 있는지 1주 내 검증한다.</td>
+</tr>
+<tr>
+  <td><strong>OCT가 눈 질환을 넘어 신경퇴행성 질환 메타분석과 약물 독성 모니터링 도구로 확장</strong></td>
+  <td>
+    <a href="https://doi.org/10.62486/ijn202277" target=_blank>OCT markers of neurodegeneration in Alzheimer's disease, Parkinson's disease and multiple sclerosis (systematic review &amp; meta-analysis)</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1016/j.pdpdt.2026.105734" target=_blank>Retinal microvascular and functional changes in hydroxychloroquine users (OCTA + microperimetry)</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1007/s00417-026-07624-3" target=_blank>Structure-function relationship between central visual field sensitivities and papillomacular bundle thickness</a> <span class="pill">JNL</span>
+  </td>
+  <td>OCT(빛의 간섭으로 망막층을 비침습적으로 촬영하는 기법)는 원래 녹내장·황반변성 같은 눈 자체의 질환을 들여다보는 용도로 시작됐는데, 오늘 저널에서는 그 쓰임이 두 방향으로 더 번지는 신호가 보였습니다. 첫째는 뇌 질환입니다. 17개 연구를 모은 메타분석은 망막신경섬유층(RNFL) 두께가 알츠하이머병에서 평균 5.15㎛, 파킨슨병에서 6.90㎛, 다발경화증에서는 10.45㎛나 더 얇아진다는 것을 보여, 눈 안쪽 망막을 찍는 OCT 한 장이 뇌 안에서 일어나는 신경세포 손실을 '창문처럼' 비춰볼 수 있다는 근거를 숫자로 모았습니다(다만 질환마다 수치가 겹치는 부분이 있어 이 지표 하나만으로 어떤 병인지 구분하기는 아직 어렵습니다). 둘째는 약물 안전성 모니터링입니다. 장기간 하이드록시클로로퀸(류마티스·루푸스 치료제)을 복용한 환자 90명을 5년 이상/미만 복용군과 대조군으로 나눠 OCTA와 미세시야검사를 함께 본 연구는, 5년 이상 복용군에서 망막 민감도와 혈관 밀도가 눈에 띄게 낮아져 있었고(민감도 18.82 대 19.65dB, p&lt;0.001), 5년 미만 집단에서는 혈관 밀도와 기능 저하가 서로 맞물려 움직이다가 5년을 넘기면 그 연결이 끊어진다는 '구조와 기능이 따로 노는 시점'을 포착했습니다. 녹내장 환자의 구조-기능 대응 연구는 한 장의 OCT B-스캔만으로 시야검사 결과와 대응하는 지도를 그릴 수 있는지를 봐서, 검사 두 개를 따로 할 필요를 줄이는 실용적 방법론으로 이어집니다. 세 편을 합치면, OCT가 '눈 질환 진단 도구'에서 '뇌·전신 약물 영향을 비침습적으로 추적하는 바이오마커 플랫폼'으로 계속 넓어지고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>신경퇴행 메타분석(17개 연구 통합)과 하이드록시클로로퀸 연구(90명 전향적 비교) 2편은 구체적 수치가 abstract에 모두 있어 신뢰도가 높지만, 녹내장 구조-기능 연구는 단일기관 205안 규모라 외부 검증이 더 필요합니다.</small></td>
+  <td>랩이 보유한 OCT/위상 기반 3D 망막 복원 결과에, 신경퇴행 메타분석이 쓴 '구역별 RNFL/GCIPL 두께 풀링' 통계 틀을 적용해 비침습 바이오마커로서의 재현성을 1주 내 점검한다.</td>
+</tr>
+<tr>
+  <td><strong>확산모델·Mamba 같은 선형복잡도 상태공간모델이 의료/3D/멀티뷰 영상 복원·생성의 기본 설계로 자리잡음</strong></td>
+  <td>
+    <a href="https://doi.org/10.1080/13682199.2026.2755897" target=_blank>F2-DDPM: fast and frequency-aware diffusion models for medical image restoration and translation</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1186/s12859-026-06742-3" target=_blank>A novel approach for integrating Mamba and diffusion in 3D medical imaging (MedMamba3D)</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1038/s41598-026-81686-5" target=_blank>GeoSet: set-to-set generation of multi-view images from unordered viewpoints via diffusion models</a> <span class="pill">OAX</span>
+  </td>
+  <td>불과 몇 년 전만 해도 확산모델(잡음을 점점 걷어내며 영상을 만들어가는 생성모델)은 자연영상 생성에서 주로 쓰였는데, 오늘 저널에서는 그 설계가 의료영상 복원·3D 볼륨 재구성·멀티뷰 영상 생성이라는 서로 다른 세 과제의 기본 뼈대로 쓰이는 걸 확인할 수 있었습니다. F2-DDPM은 확산모델이 느린 반복 샘플링 때문에 실전에 쓰기 어렵다는 문제를, 로그-SNR 영역에서 균일하게 나눈 10단계짜리 짧은 경로와 저해상도 주파수 정보를 함께 보는 '시간-주파수 적응형' U-Net으로 풀어, CT 저선량 노이즈 제거와 MRI 간 영상 변환 모두에서 속도를 유지하면서 화질을 끌어올렸습니다. MedMamba3D는 한 걸음 더 나아가, 확산모델 혼자서는 3D 의료영상에서 해부학적 일관성이 흔들리고 불확실성 추정이 부정확하다는 약점을, Mamba(선형 복잡도로 긴 시퀀스를 처리하는 상태공간모델)·3D U-Net·확산모델·불확실성 융합 모듈 네 가지를 한 구조에 합쳐 보완했습니다. 그 결과 BraTS 2021·fastMRI·MIMIC-CXR 세 데이터셋에서 transformer 대비 PSNR이 3.7dB, 확산모델 단독 대비로도 3.4dB 더 좋았고, 데이터의 90%가 빠진 상황에서도 복원이 버텼으며 분할 성능도 8.9%p 좋아졌습니다. GeoSet은 순서가 정해지지 않은 여러 시점의 사진들을 입력받아 일관된 멀티뷰 이미지 집합 자체를 확산모델로 생성하는 문제를 다뤄, 확산모델이 단일 영상 복원을 넘어 여러 장의 영상을 서로 들어맞게 한 번에 만드는 집합 생성 문제로도 뻗어가고 있음을 보였습니다. 세 편을 합치면, 확산모델이 '생성형 샘플러' 하나로 머무르지 않고 Mamba 같은 효율적인 구조와 결합해 의료·3D·멀티뷰라는 서로 다른 복원·생성 문제 전반의 기본 설계 언어가 되어가고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>세 그룹이 독립적으로 수행했고 MedMamba3D·F2-DDPM 2편은 abstract에 구체 수치가 있어 신뢰도가 높지만, GeoSet은 벤치마크 수치가 확인되지 않아 제목·방법론 기준입니다.</small></td>
+  <td>MedMamba3D의 'Mamba 인코더 + U-Net 해부학적 prior + 확산 고주파 생성 + 불확실성 가중 융합' 구조를 랩의 3D 복원(홀로그램 단층·OCT 볼륨) 파이프라인에 1주 내 이식해, 기존 순수 확산모델 대비 PSNR과 결측 데이터 강건성을 비교한다.</td>
+</tr>
+<tr>
+  <td><strong>구조광 생성과 분광 기반 뉴로모픽 컴퓨팅이 각자 하드웨어 자유도를 탐색 (관찰 중)</strong></td>
+  <td>
+    <a href="https://doi.org/10.1002/lpor.72261" target=_blank>General In Situ Feedback Control of Cascaded Liquid Crystal Spatial Light Modulators</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1126/sciadv.aei3204" target=_blank>Spectral dynamics reservoir computing: High-performance neuromorphic computation from coarse spectra</a> <span class="pill">JNL</span>
+  </td>
+  <td>두 논문 모두 '빛의 물리적 자유도를 어떻게 더 정밀하게 혹은 더 효율적으로 다룰 것인가'를 다루지만 방향은 반대입니다. 캐스케이드 액정 공간광변조기(SLM) 논문은 여러 장의 SLM을 겹쳐 원하는 구조광을 만들 때 온도 변화나 픽셀 편차 같은 실험적 결함 때문에 실제 패턴이 설계와 어긋나는 문제를, 물리 모델 기반 매니폴드 제약 경사하강 알고리즘으로 실시간 피드백 보정했습니다. 반대로 분광 기반 뉴로모픽 컴퓨팅 논문은 정밀한 신호를 더 얻으려 하는 대신, 물질이 내는 거친 스펙트럼 정보만으로도 선택적 필터링과 포락선 검출을 결합해 고속·고성능의 비폰노이만 방식 신경모방 연산을 할 수 있음을 보였습니다. 하나는 '빛을 더 정밀하게 설계하는' 쪽이고 다른 하나는 '빛의 거친 정보만으로도 충분히 계산할 수 있는' 쪽이라, 두 편만으로 하나의 흐름이라 부르기는 이르지만 둘 다 광학 하드웨어 자체의 새로운 자유도를 탐색한다는 공통점이 있어 지켜볼 가치가 있습니다.</td>
+  <td>Low<br><small>서로 다른 저널(Laser &amp; Photonics Reviews, Science Advances)에 실린 2편뿐이고 서로 인용·벤치마크를 공유하지 않아, 하나의 흐름인지는 다음 주 저널 수집에서 같은 주제가 반복되는지 봐야 합니다.</small></td>
+  <td>두 논문을 바로 실험에 배정하기보다 랩의 구조광 생성·분광 센싱 장비에 참고용으로만 보관하고, 다음 주 저널 수집에서 같은 주제가 반복되는지 관찰한다.</td>
+</tr>
+</tbody>
+</table>
+<h2>🔬 도메인 Watch Lens</h2>
+<div class=skim>
+<ul>
+<li>Fourier Ptychography/Microscopy: 0편. 오늘 저널 수집에서 이 핵심 ROI를 겨냥한 논문이 전혀 없었습니다. 지난 금요일 3편에서 완전히 비어, 최근 며칠째 이 ROI의 저널 신호가 눈에 띄게 줄고 있습니다.</li>
+<li>Lensless/Coded Imaging: 1편("Spiraloid rotating point spread function", abstract 없음)뿐입니다. 제목만으로는 회전형 나선 점확산함수(PSF) 설계로 보이나 본문 확인 전까지는 Skim-only로 둡니다.</li>
+<li>Light-Field/Novel Sensors: 2편(구조광 생성 SLM 피드백 제어, 분광 뉴로모픽 컴퓨팅) 모두 오늘 클러스터5(관찰 중)로 묶였습니다. 참고로 Virtual Staining/Pathology 버킷에 키워드 오탐으로 분류된 "Photothermal nonlinear super-resolution imaging of silicon nanoparticles enabled by structured vector beams"(abstract 있음, 구조화 벡터빔으로 실리콘 나노입자 초해상 이미징)도 성격상 이 ROI에 가까워 함께 참고할 만합니다.</li>
+<li>Meta-Optics/Diffractive: 27편 중 오늘은 통신/레이더 응용(지난 금요일 대표 신호)보다 센서·MRI·광컴퓨팅·QPI 통합 응용이 더 두드러져, 클러스터1로 묶일 만큼 광학 설계 방법론 신호가 뚜렷합니다.</li>
+</ul>
+</div>
+<h2>📐 arXiv(방법) vs 저널(응용) 대비</h2>
+<p>오늘도 arXiv가 발행되지 않아 이 대비 자체를 할 수 없는 날입니다. 참고로 오늘 저널 내부에서는 "reconfigurable"(재구성 가능한)이라는 단어가 메타표면 클러스터(광컴퓨팅+암호화)와 OCT 수차 보정 논문 양쪽에서 반복적으로 등장했는데, 메타표면 쪽에서는 '제작 후에도 광학 소자의 기능 자체를 바꾼다'는 의미로, OCT 쪽에서는 '측정 후에도 어떤 최적화 조합을 쓸지 다시 고를 수 있다'는 의미로 쓰여 같은 단어가 가리키는 대상이 분야에 따라 달라진다는 점이 흥미로웠습니다. arXiv가 다시 올라오면 그다음 날부터는 방법론 쪽 키워드와의 대비를 재개합니다.</p>
+<h2>🧭 예측 회고 루프</h2>
+<p>오늘은 월요일이지만 daily 실행이라 전체 예측 채점은 생략합니다(지난주 2026-48 전체 회고와 이번 주 예측은 오늘 10:00 KST 별도 weekly 실행이 이미 수행했습니다 — <a href="2026-11-30-weekly.html">weekly 보기</a> 참고). 다만 weekly가 낸 세 예측 중 오늘(이번 주 1일차) 관측치를 짚어두면: (1) "arXiv Thanksgiving 백로그가 이번 주 초 비정상적인 캐치업 급증으로 나타난다"는 예측은, 오늘도 5개 카테고리 전부 지난 목요일(11/26) 배치가 변동 없이 그대로 재노출돼 캐치업 신호가 전혀 없었습니다 — 오히려 적체가 하루 더 길어진 셈이라, 지금까지는 미스 방향에 가까운 관측치입니다(다만 월요일 하루치라 아직 단정하기는 이르고, 캐치업이 화요일 이후 한꺼번에 몰릴 가능성은 남아 있습니다). (2) "3DGS 동적·스트리밍 추적 테마가 지배적 3D ROI 주제로 이어진다"는 예측은, 오늘 arXiv 자체가 없어 애초에 관측할 수 없는 날입니다. (3) "PtychoFM 스타일 반복계산→실시간 foundation model 전환이 홀로그램·렌즈리스로 확산되는지"는, 오늘 Phase Imaging/Holography 19편·Lensless 1편을 다시 훑어봤지만 foundation-model/실시간 추론을 표방하는 논문은 없어(대신 메타표면 기반 단일 소자 QPI처럼 하드웨어 자체를 간소화하는 접근이 대표였습니다) 아직 판단을 보류합니다. 다음 예측 회고는 2026-12-07(월) weekly가 이번 주(12/1~12/5) 전체를 되돌아보며 수행합니다.</p>
+<h2>💡 오늘의 인사이트</h2>
+
+<div class=ins>
+  <h3>1. 메타표면이 단일 기능 소자를 넘어 센서 칩·심장 MRI·광컴퓨팅+보안까지 흡수하는 다기능 플랫폼으로 확장</h3>
+  <p>메타표면-CQD 이미지센서 공동설계가 82% 외부양자효율·MTF 51% 향상을 달성했고, 캐스케이드 회전 메타표면 신경망이 광컴퓨팅(약 90% 분류 정확도)과 8채널 홀로그램 암호화를 한 소자에서 구현했으며, 메타표면 MRI 패드는 실제 20명 대상으로 신호대잡음비를 2배 높였습니다.</p>
+  <p class=conf-note>Confidence: High</p>
+</div>
+
+<div class=ins>
+  <h3>2. 광음향·OCT·자기유도·음향 단층촬영이 각자 물리적 불확실성을 보정하는 재구성 알고리즘을 독자 개발</h3>
+  <p>광음향 단층촬영의 베이지안 근사오차 모델링이 검출기 위치 불확실성 보정 워크플로 시간을 80.1% 단축(2만 샘플 기준 64.46h→2.76h)했고, 같은 '불확실성 명시적 모델링' 설계가 OCT 수차 보정·자기유도 단층·실내 음향 단층(PINN, RMSE&lt;5%)에서도 독립적으로 재발견됐습니다.</p>
+  <p class=conf-note>Confidence: Medium</p>
+</div>
+
+<div class=ins>
+  <h3>3. OCT가 눈 질환을 넘어 신경퇴행성 질환 메타분석과 약물 독성 모니터링 도구로 확장</h3>
+  <p>17개 연구를 모은 메타분석이 알츠하이머·파킨슨·다발경화증 환자의 망막신경섬유층이 각각 5.15~10.45㎛ 얇아진다는 걸 보였고, 하이드록시클로로퀸 장기 복용자 연구는 5년을 기점으로 망막의 구조-기능 연결이 끊어지는 패턴을 OCTA+미세시야검사로 포착했습니다.</p>
+  <p class=conf-note>Confidence: Medium</p>
+</div>
+
+<div class=ins>
+  <h3>4. 확산모델·Mamba가 의료/3D/멀티뷰 영상 복원·생성의 기본 설계로 자리잡음</h3>
+  <p>MedMamba3D가 Mamba·3D U-Net·확산모델·불확실성 융합을 결합해 transformer 대비 PSNR +3.7dB, 90% 결측에도 강건한 복원을 달성했고, F2-DDPM은 10단계 경로로 CT/MRI 복원·변환 속도를 유지하면서 화질을 끌어올렸으며, GeoSet은 확산모델을 멀티뷰 집합 생성으로 확장했습니다.</p>
+  <p class=conf-note>Confidence: Medium</p>
+</div>
+
+<div class=ins>
+  <h3>5. 구조광 생성·분광 뉴로모픽 컴퓨팅이 각자 하드웨어 자유도를 탐색 (관찰 중)</h3>
+  <p>캐스케이드 액정 SLM의 실시간 피드백 보정과 거친 스펙트럼만으로 작동하는 분광 뉴로모픽 컴퓨팅이 각각 '더 정밀한 구조광'과 '거친 정보로도 충분한 계산'이라는 반대 방향에서 광학 하드웨어의 새 자유도를 탐색했습니다.</p>
+  <p class=conf-note>Confidence: Low</p>
+</div>
+
+<h2>🔬 추천 연구주제</h2>
+
+<div class=dd>
+  <h3>A. 메타표면 패드의 'B1 필드 보정 + 경량 패치' 설계를 랩의 광학 기반 MRI 보조 센서 실험에 참고</h3>
+  <p>이 논문은 메타표면 패드를 환자 몸 위에 얹는 것만으로 3T MRI의 B1 필드 불균일을 줄이고(변동계수 20%→13%) 심근 T1 측정 편차를 거의 절반으로 낮췄는데, 랩이 보유한 메타표면 위상 설계 노하우를 영상 재구성이 아니라 '측정 자체의 물리적 조건을 개선하는 보조 소자'로 쓰는 새로운 응용 경로로 검토할 가치가 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문: Metasurface-based pads to improve quantitative cardiac MRI parameters (DOI 10.18127/j15604136-202604-03) — 설계 파라미터 본문 확인 필요</li>
+    <li>공통 benchmark: 랩이 접근 가능한 MRI 팬텀 또는 시뮬레이션 B1 필드 모델</li>
+    <li>비교축: 패드 유무에 따른 B1 필드 변동계수·SNR·T1 측정 편차</li>
+    <li>실패해도 남는 결과: 이득이 없더라도, 메타표면 설계를 '측정 보조 소자'로 재프레이밍하는 접근 자체는 다음 응용 탐색에 재사용 가능하다.</li>
+  </ul>
+</div>
+
+<div class=dd>
+  <h3>B. 광음향 BAE 모델링의 오프라인 라이브러리 구조를 랩 FPM/렌즈리스 복원의 하드웨어 불확실성 보정에 이식</h3>
+  <p>이 논문은 검출기 위치 불확실성을 매번 다시 계산하는 대신 오프라인에서 한 번만 연산자 라이브러리를 구축해 온라인 복원을 0.4초 이내로 유지하면서도 워크플로 시간을 80.1% 줄였는데, 랩의 Fourier ptychography·렌즈리스 복원도 조명·마스크 정렬 오차 같은 반복되는 하드웨어 불확실성을 같은 구조로 흡수할 수 있는지 검증할 가치가 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문: Efficient Bayesian Approximation-Error Modeling of Detector-Position Uncertainty in PAT (DOI 10.1142/s1793545826500367) — 연산자 라이브러리 구현 세부는 본문 확인 필요</li>
+    <li>공통 benchmark: 랩 보유 FPM/렌즈리스 복원 파이프라인의 held-out 데이터셋</li>
+    <li>비교축: 하드웨어 불확실성 명시적 모델링 유무에 따른 복원 정확도·오프라인/온라인 연산 시간</li>
+    <li>실패해도 남는 결과: 이득이 없더라도, '오프라인 사전계산 + 온라인 보간' 구조 자체는 다음 복원 파이프라인 설계에 재사용 가능하다.</li>
+  </ul>
+</div>
+
+<div class=dd>
+  <h3>C. MedMamba3D의 Mamba+U-Net+확산+불확실성 융합 구조를 랩 3D 복원 파이프라인에 이식</h3>
+  <p>이 논문은 Mamba·3D U-Net·확산모델·불확실성 가중 융합을 한 구조에 합쳐 transformer 대비 PSNR +3.7dB, 90% 결측 데이터에서도 강건한 복원을 달성했는데, 랩의 홀로그램 단층/OCT 볼륨 복원에도 같은 하이브리드 구조가 연산량 대비 화질·결측 강건성을 함께 끌어올릴 수 있는지 검증할 가치가 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문: A novel approach for integrating Mamba and diffusion in 3D medical imaging (DOI 10.1186/s12859-026-06742-3) — 코드 공개 여부 본문 확인 필요</li>
+    <li>공통 benchmark: 랩 보유 3D 홀로그램 단층/OCT 볼륨 데이터셋의 held-out 세트</li>
+    <li>비교축: 기존 순수 확산모델·순수 transformer 대비 PSNR/ECE와 결측 데이터(50~90%) 강건성</li>
+    <li>실패해도 남는 결과: 이득이 없더라도, Mamba 인코더를 3D 복원 네트워크에 끼워 넣는 구현 템플릿은 다음 설계에 재사용 가능하다.</li>
+  </ul>
+</div>
+
+<h2>📊 오늘의 버킷 현황</h2>
+<p><small>막대 너비: Deep Learning Methods(30편, catch-all)를 제외한 버킷 중 최댓값인 Tomography/3D Imaging(36편)을 100%로 정규화. Deep Learning Methods는 catch-all이라 100% 고정(라벨엔 실제 편수 표시). 0편 버킷(Fourier Ptychography/Microscopy)도 0% 막대로 표시합니다.</small></p>
+
+<div class=bucket-bar><span class=nm>Fourier Ptychography/Microscopy</span><span class=bar><span class=fill style="width:0%"></span></span><span class=n>0편</span></div>
+<div class=bucket-bar><span class=nm>Lensless/Coded Imaging</span><span class=bar><span class=fill style="width:2.8%"></span></span><span class=n>1편</span></div>
+<div class=bucket-bar><span class=nm>Phase Imaging/Holography</span><span class=bar><span class=fill style="width:52.8%"></span></span><span class=n>19편</span></div>
+<div class=bucket-bar><span class=nm>Meta-Optics/Diffractive</span><span class=bar><span class=fill style="width:75%"></span></span><span class=n>27편</span></div>
+<div class=bucket-bar><span class=nm>Light-Field/Novel Sensors</span><span class=bar><span class=fill style="width:5.6%"></span></span><span class=n>2편</span></div>
+<div class=bucket-bar><span class=nm>Tomography/3D Imaging</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>36편</span></div>
+<div class=bucket-bar><span class=nm>Virtual Staining/Pathology</span><span class=bar><span class=fill style="width:50%"></span></span><span class=n>18편</span></div>
+<div class=bucket-bar><span class=nm>Reconstruction/Inverse Problems</span><span class=bar><span class=fill style="width:11.1%"></span></span><span class=n>4편</span></div>
+<div class=bucket-bar><span class=nm>Deep Learning Methods (catch-all)</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>30편</span></div>
+
+<p><small>⚠️ 참고: Tomography/3D Imaging(36편)은 막대가 가장 길지만 상당수가 순수 임상 증례(사후 혈관 평가, 부비동-대구치 근접 평가, 흉부 방사선 피폭 최적화 등)이거나 "tomography" 단어만 겹치는 논문이고, 실질 신호는 광음향 BAE 모델링·OCT 신경퇴행 메타분석·하이드록시클로로퀸 OCTA 정도입니다. Virtual Staining/Pathology(18편)도 치아 색소 침착·식물 생리·VR 교육 등 "staining" 단어만 겹치는 무관 논문이 다수라 실질 신호가 Lipid Droplet 리뷰·MACSima 2편 정도입니다. 반대로 Meta-Optics/Diffractive(27편)는 막대 길이 대비 실질 신호 비율이 오늘 가장 높은 버킷입니다.</small></p>
+
+<h2>🗂 버킷별 주요 논문</h2>
+
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1016/j.optlastec.2026.117204" target=_blank>Spiraloid rotating point spread function (SR-PSF)</a></strong> [JNL]<br>
+  왜 주요: Lensless/Coded Imaging의 오늘 유일한 배정 논문. 제목 기준 회전형 나선 PSF 설계로 추정되나 abstract가 없어 본문 확인 전까지는 참고용입니다.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.3390/photonics13121122" target=_blank>Double-Phase Encoded Asymmetric Differentiator Metasurface for Quantitative Phase Imaging</a></strong> [JNL]<br>
+  왜 주요: Phase Imaging/Holography의 오늘 must-read. 단일 유전체 메타표면으로 위상 기울기의 부호까지 구분하는 비대칭 미분 소자를 구현, 0.3~1.4%의 낮은 재구성 오차.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1007/s00340-026-08742-w" target=_blank>Adaptive aberration correction for self-interference digital holography via physics-driven paired GAN</a></strong> [JNL]<br>
+  왜 주요: 물리 기반 paired GAN(PPGAN)으로 복원 영상과 Zernike 계수를 함께 예측해, 기존 딥러닝 수차 보정의 윤곽 흐림·허위 정보 문제를 adversarial 학습으로 완화.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1117/1.ap.9.1.016010" target=_blank>Monolithic optics-electronics integration of codesigned metasurface with CQD image sensor</a></strong> [JNL]<br>
+  왜 주요: Meta-Optics/Diffractive의 오늘 must-read. 메타표면을 양자점 이미지센서에 직접 공정으로 올려 82% 외부양자효율·MTF 51% 향상.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1002/lpor.72290" target=_blank>Cascaded Rotated Metasurface Neural Networks for Reconfigurable Diffractive Computing and Angle-Keyed Holographic Encryption</a></strong> [JNL]<br>
+  왜 주요: 층간 회전을 새 설계 자유도로 추가해 제작 후에도 과제를 바꿀 수 있는 회절 신경망·광학 암호화를 동시에 구현(약 90% 분류 정확도, 8채널 암호화).
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.18127/j15604136-202604-03" target=_blank>Metasurface-based pads to improve quantitative cardiac MRI parameters</a></strong> [JNL]<br>
+  왜 주요: 20명 in vivo 검증으로 심장 MRI 신호대잡음비 2배 향상·T1 측정 편차 절반 감소를 보인, 오늘 전체에서 가장 임상적으로 단단한 결과.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1002/lpor.72261" target=_blank>General In Situ Feedback Control of Cascaded Liquid Crystal Spatial Light Modulators</a></strong> [JNL]<br>
+  왜 주요: Light-Field/Novel Sensors의 오늘 신호 중 하나. 물리 기반 매니폴드 제약 경사하강으로 캐스케이드 SLM의 구조광 생성 오차를 실시간 보정.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1126/sciadv.aei3204" target=_blank>Spectral dynamics reservoir computing: High-performance neuromorphic computation from coarse spectra</a></strong> [JNL]<br>
+  왜 주요: Science Advances 게재. 거친 스펙트럼 정보만으로 고속·고성능 비폰노이만 신경모방 연산을 구현.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1142/s1793545826500367" target=_blank>Efficient Bayesian Approximation-Error Modeling of Detector-Position Uncertainty in Photoacoustic Tomography</a></strong> [JNL]<br>
+  왜 주요: Tomography/3D Imaging의 오늘 must-read. 검출기 위치 불확실성 보정 워크플로 시간을 80.1% 단축하면서도 온라인 복원은 0.4초 이내 유지.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.62486/ijn202277" target=_blank>OCT markers of neurodegeneration in Alzheimer's disease, Parkinson's disease and multiple sclerosis</a></strong> [JNL]<br>
+  왜 주요: 17개 연구를 모은 메타분석으로 OCT 망막신경섬유층 두께가 3개 신경퇴행성 질환에서 각각 다른 폭(5.15~10.45㎛)으로 얇아짐을 정량화.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1016/j.pdpdt.2026.105734" target=_blank>Retinal microvascular and functional changes in hydroxychloroquine users</a></strong> [JNL]<br>
+  왜 주요: 90명 전향적 비교로 하이드록시클로로퀸 5년 복용을 기점으로 망막 구조-기능 연결이 끊어지는 패턴을 OCTA+미세시야검사로 포착.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.3390/cells15232166" target=_blank>Lipid Droplet Imaging and Quantitative Analysis in Cell-Based MASLD Models</a></strong> [JNL]<br>
+  왜 주요: Virtual Staining/Pathology의 오늘 유일한 실질 신호. 형광 기반 지질방울 정량화 방법들의 장단점과 적용 조건을 정리한 리뷰.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1002/1873-3468.70510" target=_blank>MACSima imaging cyclic staining technology for stem cell-derived graft composition analysis</a></strong> [JNL]<br>
+  왜 주요: 순환 염색(cyclic staining)+마커 지우기로 다중 마커를 한 조직에서 순차 분석, 파킨슨병 전임상 모델의 이식편 구성을 공간 해상도까지 포함해 정량화.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.18127/j15604136-202606-04" target=_blank>Comparative analysis of image reconstruction methods in electrical impedance tomography</a></strong> [JNL]<br>
+  왜 주요: Reconstruction/Inverse Problems의 오늘 신호. GREIT·Gauss-Newton·반복 절대값 방법을 3D 사지 모델로 비교해 GREIT이 포함물 위치 정확도에서 가장 우수함을 확인.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1186/s12859-026-06742-3" target=_blank>A novel approach for integrating Mamba and diffusion in 3D medical imaging (MedMamba3D)</a></strong> [JNL]<br>
+  왜 주요: Deep Learning Methods catch-all 중 오늘 가장 중요한 신호. Mamba+U-Net+확산+불확실성 융합으로 transformer 대비 PSNR +3.7dB(catch-all 과대표 방지를 위해 2편으로 제한).
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1080/13682199.2026.2755897" target=_blank>F2-DDPM: fast and frequency-aware diffusion models for medical image restoration and translation</a></strong> [JNL]<br>
+  왜 주요: Deep Learning Methods catch-all 중 두 번째 신호. 10단계 경로의 시간-주파수 적응형 확산모델로 CT 저선량 복원·MRI 변환 속도-화질 균형 개선.
+</div>
+
+<h2>📈 벤치마크 SOTA 추이</h2>
+<table>
+<thead><tr><th>Benchmark</th><th>Metric</th><th>Result</th><th>Paper</th></tr></thead>
+<tbody>
+<tr><td>Monolithic optics-electronics integration(MOEI), 메타표면-CQD 이미지센서 공동설계</td><td>외부 양자효율(EQE) / 광대역 응답 개선율 / MTF 개선율</td><td>400~1200nm 전 대역 평균 EQE 82%, 기준 소자(57%) 대비 광대역 응답 44% 향상, MTF 51% 향상 및 저조도 잡음 감소</td><td><a href="https://doi.org/10.1117/1.ap.9.1.016010" target=_blank>MOEI Metasurface-CQD Sensor</a></td></tr>
+<tr><td>Cascaded Rotated Metasurface Neural Networks(CR-MNN), 재구성형 회절 광컴퓨팅+홀로그램 암호화</td><td>분류 정확도 / 암호화 채널 수</td><td>단일층 듀얼채널 전광학 분류 약 90% 정확도, 2층 캐스케이드 시 8채널 각도-키 홀로그램 암호화</td><td><a href="https://doi.org/10.1002/lpor.72290" target=_blank>CR-MNN</a></td></tr>
+<tr><td>메타표면 기반 패드, 3T 심장 MRI 정량 영상 개선(건강 자원자 20명 in vivo)</td><td>신호대잡음비(SNR) / B1 필드 변동계수 / T1 맵핑 IQR</td><td>SNR 2배 증가(p&lt;0.00001), B1 필드 변동계수 20%→13%, SAR 효율 +25%, 심근 T1 IQR 129±79ms→87±36ms(p=0.02)</td><td><a href="https://doi.org/10.18127/j15604136-202604-03" target=_blank>Metasurface Cardiac MRI Pads</a></td></tr>
+<tr><td>Bayesian Approximation-Error(BAE) 모델링, 광음향 단층촬영 검출기 위치 불확실성 보정</td><td>워크플로 소요 시간 단축률 / 오프라인 연산 시간 / 전파 횟수</td><td>36-검출기·N=20,000 훈련 샘플 기준 워크플로 시간 80.1% 단축, 오프라인 시간 64.46h→2.76h, 전파 횟수 49,282회→1,406회, 온라인 복원 0.4초 이내</td><td><a href="https://doi.org/10.1142/s1793545826500367" target=_blank>BAE Photoacoustic Tomography</a></td></tr>
+<tr><td>MedMamba3D, 3D 의료영상 볼륨 재구성(BraTS 2021/fastMRI/MIMIC-CXR)</td><td>PSNR 개선폭(vs transformer / vs diffusion) / ECE / Dice 개선폭</td><td>transformer 대비 PSNR +3.7dB, diffusion 대비 +3.4dB, ECE=0.08, 90% 결측 데이터에서도 강건, Dice +8.9%</td><td><a href="https://doi.org/10.1186/s12859-026-06742-3" target=_blank>MedMamba3D</a></td></tr>
+</tbody>
+</table>
+
+<h2>🌟 오늘의 must-read</h2>
+
+<div class=dd>
+  <h3>[TIER A] Metasurface-based pads to improve quantitative cardiac MRI parameters</h3>
+  <div class=tag>[실사용전환] [표준후보]</div>
+  <p><strong>왜 A급인가:</strong> 오늘 클러스터1(메타표면 다기능 플랫폼화)의 대표 논문이자, 오늘 전체 수집분 중 유일하게 실제 사람 20명을 대상으로 한 in vivo 임상 검증 수치(SNR, p-value 포함)를 제시한 논문입니다. 시뮬레이션이나 abstract 추정이 아니라 실제 임상 스캐너에서 재현된 결과라 다른 어떤 저널 논문보다 신뢰도가 높습니다.</p>
+  <p><strong>핵심:</strong> 3T 심장 MRI는 자기장의 전자기파 파장이 사람 몸 크기와 비슷해지면서 정상파(standing wave) 같은 간섭 효과가 생겨, 심장 부위의 RF 자기장(B1)이 공간적으로 고르지 않게 됩니다. 이 때문에 심근 T1 이완시간처럼 정량적으로 측정해야 하는 값이 부정확해지는데, 기존에 쓰던 유전체 패드는 무겁고 비싸며 시간이 지나면 재료 특성이 변질되는 문제가 있었습니다. 이 논문은 그 자리를 가볍고 저렴한 메타표면 패드로 대체해, 가슴 위아래에 두 장을 놓는 것만으로 심장 부위 B1 필드의 변동계수를 20%에서 13%로 줄이고 SAR 효율을 25% 높였습니다. 수치 시뮬레이션에 그치지 않고 건강한 자원자 20명을 3T 스캐너와 MOLLI 시퀀스(T1 맵핑에 쓰이는 촬영법)로 실제 촬영한 결과, 패드를 썼을 때 신호대잡음비가 통계적으로 유의하게 2배 증가했고(p&lt;0.00001), 심근 T1 이완시간의 사분위범위(측정값이 얼마나 들쭉날쭉한지)도 129±79ms에서 87±36ms로 줄어(p=0.02) T1 맵핑의 정확도가 실제로 좋아졌음을 확인했습니다.</p>
+  <p><strong>약점:</strong> 건강한 자원자 20명(평균 26세)만을 대상으로 한 단일 기관 연구라, 실제 심장질환 환자나 다른 체형·나이대에서도 같은 효과가 재현될지는 추가 검증이 필요합니다. 또한 패드의 정확한 메타표면 설계 파라미터(단위 셀 구조, 공진 주파수 튜닝 방법)는 abstract만으로는 본문 확인이 필요합니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 보유한 메타표면 위상 설계 노하우를 '영상을 직접 복원하는 알고리즘'이 아니라 '측정 자체의 물리적 조건(B1 균일도)을 개선하는 보조 소자'로 재프레이밍해볼 가치가 있습니다. 랩이 접근 가능한 MRI 팬텀이나 시뮬레이션 환경에서 비슷한 패드 설계를 검증해볼 수 있습니다.</p>
+</div>
+
+<div class=dd>
+  <h3>[TIER A] Efficient Bayesian Approximation-Error Modeling of Detector-Position Uncertainty in Photoacoustic Tomography</h3>
+  <div class=tag>[방법전환] [실사용전환]</div>
+  <p><strong>왜 A급인가:</strong> 오늘 클러스터2(단층촬영 모달리티들의 물리적 불확실성 보정)를 대표하는 논문이자, 랩의 핵심 ROI인 Reconstruction/Inverse Problems·Tomography/3D Imaging에 가장 직접적으로 닿는 방법론입니다. 검출기 위치 오차라는 문제는 FPM·렌즈리스 이미징의 조명/마스크 정렬 오차와 구조적으로 닮아 있어 랩 파이프라인에 바로 참고할 수 있는 레시피를 제공합니다.</p>
+  <p><strong>핵심:</strong> 희소·제한각(sparse limited-view) 광음향 단층촬영에서는 검출기의 정확한 좌표를 모르면 복원 영상에 구조적인 잡음(artifact)이 생깁니다. 베이지안 근사오차(BAE) 모델링은 이 불확실성을 가능도함수(likelihood)에 흡수시켜 처리할 수 있지만, 기존 몬테카를로 추정 방식은 오차 통계를 구하려고 수천 쌍의 파동방정식을 풀어야 해서 매우 느렸습니다. 이 논문은 '전치 일관적인 역상호 그린함수 연산자 라이브러리'라는 개념을 도입해, 무작위 초기 압력 분포 샘플링과 기하학에 의존하는 파동 전파 계산을 분리했습니다. 검출기별로 역상호 시뮬레이션을 미리 계산해두고, 정합된 수신·주입 연산자, 적응형 방사 보간, 대칭성이 허용할 때의 C4 회전 재사용까지 결합해 오프라인에서 한 번만 소스에 무관한 라이브러리를 구축합니다. 이후에는 임의의 BAE 훈련 샘플을 추가 파동방정식 계산 없이 보간과 행렬-벡터 곱만으로 평가할 수 있습니다. 36개 검출기·2만 개 훈련 샘플 규모의 수치 실험에서 이 라이브러리는 전체 워크플로 시간을 80.1% 줄였고(오프라인 시간 64.46시간→2.76시간, 전파 횟수 49,282회→1,406회), 직접 시뮬레이션 결과와 거의 동등한 연산자 작용·오차 평균/공분산·강화오차모델(EEM) 복원 결과를 재현했습니다. 180도·130도 제한각 기하에서 EEM은 검출기 불일치로 인한 잡음을 억제했고, 실제 링 배열 측정 데이터에서도 라이브러리 기반 복원과 픽셀별 기준 복원이 사실상 동등했으며, 온라인 복원은 0.4초 이내로 유지됐습니다.</p>
+  <p><strong>약점:</strong> 36개 검출기 규모의 수치 실험과 링 배열 측정 데이터로 검증됐지만, 검출기 수가 훨씬 많거나 배열 대칭성이 낮은 비정형 배치에서도 같은 속도 향상(C4 회전 재사용 등 대칭성 의존 최적화)이 유지될지는 본문에서 추가 확인이 필요합니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩의 FPM/렌즈리스 복원 파이프라인에서 조명 위치나 코드 마스크 정렬 오차 같은 반복되는 하드웨어 불확실성을, 이 논문의 '오프라인 라이브러리 사전 구축 + 온라인 보간' 구조로 흡수할 수 있는지 1주 내 소규모로 검증해볼 가치가 있습니다.</p>
+</div>
+
+<h2>⚠️ 리스크·한계 필터</h2>
+
+<div class=risk>
+  <p><strong>[오늘 리포트 자체의 구조적 한계]</strong></p>
+  <p>[Dataset risk] 오늘도 arXiv가 발행되지 않아(나흘째) journal-only로 발행했습니다. 전체 스캔 524건 대비 선택 137건(26.1%)이라는 배정 비율은 평소 저널 범위 안이지만, 그중 상당수(특히 Tomography/3D Imaging 36편, Virtual Staining/Pathology 18편)는 계산 영상 방법론이 아니라 순수 임상 증례이거나 키워드만 겹치는 무관 논문입니다.</p>
+  <p>[Metric risk] Crossref 메타데이터에 abstract가 등록되지 않은 논문이 많아(오늘 클러스터 대표 논문 17편 중 abstract로 수치가 확인되는 건 9편 정도), 대부분의 판단이 제목·저널 정보 기준이라 abstract 기반 판단보다 불확실성이 큽니다.</p>
+  <p>[Claim risk] 메타표면 MRI 패드, 광음향 BAE 모델링 등 오늘의 must-read는 단일 연구실·단일 임상 사이트 결과라, 다른 기관·다른 하드웨어 조건에서도 같은 수치가 재현될지는 독립 검증이 필요합니다.</p>
+</div>
+
+<div class=risk>
+  <p><strong>[개별 논문 리스크]</strong></p>
+  <p>[Dataset risk] 메타표면 심장 MRI 패드 연구는 건강한 자원자 20명(평균 26세)만을 대상으로 해, 실제 심장질환 환자나 고령층에서도 같은 개선폭이 재현될지 확인이 필요합니다.</p>
+  <p>[Baseline risk] OCT 신경퇴행 메타분석은 17개 연구를 풀링했지만 장비·세그멘테이션 방법이 서로 달라 이질성(heterogeneity)이 높다고 스스로 밝혔고, 질환 간 수치가 겹치는 부분이 있어 단독 진단 지표로 쓰기엔 특이도가 부족합니다.</p>
+  <p>[Deployment risk] 캐스케이드 회전 메타표면 신경망·메타표면 이미지센서는 모두 실험실 시제품 단계이고, 대량 생산 공정의 수율이나 실제 카메라 시스템 통합 시의 내구성은 본문과 후속 연구 확인이 필요합니다.</p>
+</div>
+
+<h2>🧊 Skim-only 후보</h2>
+<div class=skim>
+<ul>
+<li>Virtual Staining/Pathology 18편 중 대다수 — 치아 폴리아미드 색소 안정성, 식물 염색체 염색, 솔라 에너지 채택 현장조사, 소말리아 방사선과 역사처럼 "staining"/"radiology" 단어만 겹치는 완전 무관 논문입니다.</li>
+<li>Tomography/3D Imaging 순수 임상 증례·행정 다수 — 사후 말초혈관 평가, 부비동-대구치 근접 평가(리비아), 비뇨기 증상 모바일 앱 사용자 경험, 방사선 피폭 최적화 narrative review 등 CT/PET를 "사용"하지만 영상 재구성 방법론에는 기여하지 않는 순수 임상·행정 응용입니다.</li>
+<li>Reconstruction/Inverse Problems 내 일부 — "reliability-controlled heterogeneous dual-teacher"처럼 반지도 분할(segmentation) 논문은 재구성(reconstruction) 알고리즘이라기보다 라벨링 효율화에 가까워 핵심 ROI와는 결이 다릅니다.</li>
+<li>Deep Learning Methods 30편 중 다수 — 하수관 로봇 모션 트래킹, 전동 제초 로봇 정렬, 5G 안테나 설계용 그래프 신경망, 가상 커미셔닝 유체 모델 등 범용 제어·설계 응용 6~7편은 계산 영상 복원과는 거리가 있어 메모만 남깁니다.</li>
+</ul>
+</div>
+
+<h2>📄 부록 — 전체 ROI 논문 압축 목록</h2>
+<p><small>오늘 137건 전체를 개별 bullet로 쓰는 대신, 클러스터 지도의 대표 논문과 버킷별 주요 논문 중심으로 압축했습니다. 하위 롱테일(키워드 오탐·순수 임상/행정 응용)은 Watch Lens·Skim-only 섹션에서 버킷/카운트만 표시하고 개별 bullet은 생략합니다.</small></p>
+
+<h3>메타표면의 다기능 플랫폼화 (5편)</h3>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1117/1.ap.9.1.016010" target=_blank>Monolithic optics-electronics integration of codesigned metasurface with CQD image sensor</a></strong> <span class=pill>JNL</span><br>
+  문제: 메타표면-이미지센서 통합이 기존엔 물리적으로 얹는 방식이라 광-전 결합이 약해지고 제작이 복잡함 / 방법: 전자빔 리소그래피로 메타표면을 양자점 센서에 직접 공정 / 의미: EQE 82%, MTF 51% 향상으로 저조도 촬영 신뢰성 개선 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1002/lpor.72290" target=_blank>Cascaded Rotated Metasurface Neural Networks</a></strong> <span class=pill>JNL</span><br>
+  문제: 기존 메타표면 회절 신경망은 설계 단계에서 기능이 고정돼 동적 재구성이 어려움 / 방법: 층간 회전을 새 설계 자유도로 추가(CR-MNN) / 의미: 약 90% 분류 정확도의 재구성형 광컴퓨팅 + 8채널 홀로그램 암호화 동시 구현 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.18127/j15604136-202604-03" target=_blank>Metasurface-based pads to improve quantitative cardiac MRI parameters</a></strong> <span class=pill>JNL</span><br>
+  문제: 3T 심장 MRI의 B1 필드 불균일을 기존 유전체 패드로는 무겁고 비효율적으로만 해결 / 방법: 경량 메타표면 패드를 가슴 위아래에 배치 / 의미: in vivo 20명 검증 SNR 2배, T1 IQR 절반 감소 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.3390/photonics13121122" target=_blank>Double-Phase Encoded Asymmetric Differentiator Metasurface for QPI</a></strong> <span class=pill>JNL</span><br>
+  문제: 대칭 미분기 기반 QPI는 위상 기울기의 부호를 구분하지 못함 / 방법: 이중 위상 인코딩+원편광 다중화로 단조 비대칭 전달함수 합성 / 의미: 0.3~1.4% 재구성 오차의 컴팩트 단일층 QPI / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.70401/lma.2026.0023" target=_blank>Meta-optics for advanced computational imaging</a></strong> <span class=pill>JNL</span><br>
+  문제: 계산영상에서 edge 배치 시 딥러닝 연산 병목과 굴절 광학의 물리적 소형화 한계가 공존 / 방법: 메타광학의 물리 인코딩+디지털 복원 공동설계 리뷰 / 의미: 메타광학을 계산영상 하드웨어 플랫폼으로 종합 정리 / 우선순위: Read
+</div>
+
+<h3>단층촬영 모달리티들의 물리적 불확실성 보정 (4편)</h3>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1142/s1793545826500367" target=_blank>Efficient Bayesian Approximation-Error Modeling of Detector-Position Uncertainty in PAT</a></strong> <span class=pill>JNL</span><br>
+  문제: 검출기 위치 불확실성이 광음향 단층촬영 복원에 구조적 잡음을 유발하나 기존 보정은 극히 느림 / 방법: 역상호 그린함수 연산자 라이브러리 오프라인 사전구축 / 의미: 워크플로 80.1% 단축, 온라인 복원 0.4초 이내 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1364/boe.610921" target=_blank>Efficient metric-based computational aberration correction in OCT</a></strong> <span class=pill>JNL</span><br>
+  문제: OCT 계산 수차 보정에 쓸 목적함수·최적화 조합이 체계적으로 비교된 적 없음 / 방법: 다양한 objective/gradient/optimizer 조합을 체계적으로 평가(abstract 없음, 제목 기준) / 의미: 수차 보정 설계 선택의 평가 기준 제시 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.20935/acadbiomedeng8668" target=_blank>Multiresolution sinc-wavelet reconstruction for single-coil magnetic induction tomography</a></strong> <span class=pill>JNL</span><br>
+  문제: 단일 코일(적은 채널)만으로는 자기유도 단층촬영 복원이 어려움 / 방법: sinc 스케일링·웨이블릿 함수 기반 다중 해상도 분해 / 의미: 적은 채널 환경에서도 적용 가능한 재구성 틀 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1080/14733315.2026.2764085" target=_blank>Acoustic tomography with physics-informed neural networks</a></strong> <span class=pill>JNL</span><br>
+  문제: 실내 공간의 기류·온도장 복원이 역문제로서 불안정함 / 방법: PINN 기반 음향 단층촬영 역해석 / 의미: 기본 조건 RMSE&lt;5%, R²=0.96 / 우선순위: Read
+</div>
+
+<h3>OCT의 신경퇴행성 질환·약물 독성 확장 (3편)</h3>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.62486/ijn202277" target=_blank>OCT markers of neurodegeneration in Alzheimer's, Parkinson's and MS</a></strong> <span class=pill>JNL</span><br>
+  문제: OCT 망막층 두께가 신경퇴행성 질환의 비침습 바이오마커로 쓸 수 있는지 불확실 / 방법: 17개 연구 체계적 문헌고찰+메타분석 / 의미: 질환별 RNFL 박화 폭 정량화(5.15~10.45㎛), 특이도는 아직 제한적 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1016/j.pdpdt.2026.105734" target=_blank>Retinal microvascular and functional changes in hydroxychloroquine users</a></strong> <span class=pill>JNL</span><br>
+  문제: HCQ 장기 복용의 망막 독성을 임상적으로 드러나기 전에 조기 포착하기 어려움 / 방법: OCTA+미세시야검사 90명 전향적 비교 / 의미: 5년 기점 구조-기능 연결 단절 패턴 발견 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1007/s00417-026-07624-3" target=_blank>Structure-function relationship in glaucoma via single OCT B-scan</a></strong> <span class=pill>JNL</span><br>
+  문제: 구조(OCT)와 기능(시야검사) 검사를 따로 해야 하는 비효율 / 방법: 단일 수직 B-스캔으로 구조-기능 지도 작성(205안) / 의미: 검사 단순화 가능성 / 우선순위: Read
+</div>
+
+<h3>확산모델·Mamba의 복원·생성 기본값화 (3편)</h3>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1186/s12859-026-06742-3" target=_blank>MedMamba3D</a></strong> <span class=pill>JNL</span><br>
+  문제: 3D 의료영상 복원에서 CNN(좁은 수용영역)·transformer(이차복잡도)·확산모델(해부학적 비일관성) 각각의 한계 / 방법: Mamba+3D U-Net+확산+불확실성 융합 하이브리드 / 의미: transformer 대비 PSNR +3.7dB, 90% 결측 강건 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1080/13682199.2026.2755897" target=_blank>F2-DDPM</a></strong> <span class=pill>JNL</span><br>
+  문제: 의료 확산모델이 가속 샘플링 시 디테일 복원이 약해짐 / 방법: 10단계 Log-SNR 경로+시간-주파수 적응형 U-Net+스펙트럼 일관성 손실 / 의미: 속도 유지하며 PSNR/SSIM 개선(CT 저선량, MRI 변환) / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1038/s41598-026-81686-5" target=_blank>GeoSet</a></strong> <span class=pill>OAX</span><br>
+  문제: 순서 없는 멀티뷰 영상 집합 생성 시 기존 자기회귀 방식은 오차 누적·순환 불일치 발생 / 방법: 순열 등변 구조+카메라 기하 인코딩의 집합 기반 확산 / 의미: 확산모델을 단일 복원에서 집합 생성으로 확장 / 우선순위: Read
+</div>
+
+<h3>구조광·뉴로모픽 컴퓨팅 관찰 중 (2편)</h3>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1002/lpor.72261" target=_blank>Cascaded LC SLM In Situ Feedback Control</a></strong> <span class=pill>JNL</span><br>
+  문제: 캐스케이드 SLM의 실험적 결함(온도·픽셀 편차)이 구조광 생성 품질을 떨어뜨림 / 방법: 물리 기반 매니폴드 제약 경사하강 실시간 피드백 / 의미: 구조광·matter field 생성 정밀도 개선 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1126/sciadv.aei3204" target=_blank>Spectral dynamics reservoir computing</a></strong> <span class=pill>JNL</span><br>
+  문제: 물리 저장소 컴퓨팅에서 고속 처리 시 스펙트럼 정보가 거칠어지는 시간-주파수 트레이드오프 / 방법: 선택적 필터링+포락선 검출 기반 SDRC 프레임워크 / 의미: 거친 스펙트럼만으로도 고속·고성능 뉴로모픽 연산 / 우선순위: Read
+</div>
+
+<h2>🔗 참고 링크</h2>
+<ul>
+<li><a href="https://arxiv.org/list/cs.LG/new" target=_blank>arXiv cs.LG /new</a></li>
+<li><a href="https://arxiv.org/list/cs.CV/new" target=_blank>arXiv cs.CV /new</a></li>
+<li><a href="https://arxiv.org/list/cs.AI/new" target=_blank>arXiv cs.AI /new</a></li>
+<li><a href="https://arxiv.org/list/eess.IV/new" target=_blank>arXiv eess.IV /new</a></li>
+<li><a href="https://arxiv.org/list/eess.SP/new" target=_blank>arXiv eess.SP /new</a></li>
+<li><a href="../feed.xml" target=_blank>RSS Feed</a></li>
+</ul>
+
+<footer>
+이미징/계산광학 랩 자동 브리핑. arXiv(cs.LG·cs.CV·cs.AI·eess.IV·eess.SP) + Crossref/OpenAlex 저널 수집 기반. 오늘은 arXiv가 나흘째 지난 목요일 공지에 머물러 있어 저널(Crossref/OpenAlex)만으로 발행하는 journal-only 잠정본입니다.
+</footer>
+
+<a class=home href="../index.html">← 홈</a>
+
+<button id=themeToggle type=button aria-label="다크 모드 전환">🌙</button>
+<script>(function(){var k='theme',r=document.documentElement,b=document.getElementById('themeToggle');function u(){b.textContent=r.dataset.theme==='dark'?'☀️':'🌙';}u();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme);}catch(e){}u();});})();</script>
+</body>
+</html>
