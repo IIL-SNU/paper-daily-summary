@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-01",
+ "source_listing_date": "2026-12-01",
+ "source_mode": "journal-only",
+ "note": "2026-12-01(화) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Monday, 30 November 2026\"을 가리켜(post_date=2026-12-01 > listing_date=2026-11-30) arXiv 섹션은 발행하지 않는다. Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했다. Crossref 쿼리 9개 중 3개(Fourier ptychography/lensless imaging/metasurface optics)는 1차 시도에서 성공(126건)했고 나머지 6개(computational microscopy/quantitative phase imaging/computer-generated holography/light field microscopy/optical diffraction tomography/virtual staining)는 HTTP 429 rate-limit에 걸려 5초 간격으로 개별 재시도해 각 60건씩 모두 복구했다(병합 전 486건, 중복 제거 후 429건). OpenAlex enrich 패스는 14/429편에 인용수·개념을 보강했고(모두 인용 0, 최신 등록분이라 아직 인용되지 않음), OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 52편을 추가 확보했다. 병합·중복 제거 후 classify.py가 481건을 스캔해 134건(27.9%)을 9개 ROI 버킷에 배정했다. Calendar Audit 결과 지난 평일(11/23~11/27, 11/30)은 모두 완성본(source_mode=new)으로 존재해 누락 복구는 불필요했다. 오늘의 핵심은 (1) 디지털 병리가 새 가상 염색 모델을 만드는 것보다 그 모델·염색 자체의 신뢰도를 검증하는 쪽으로 내려간 신호(5편, 가상 다중면역형광 모델이 FFPE와 냉동 조직에서 특이도가 완전히 달라짐), (2) 메타표면 버킷(21편) 대부분이 통신/레이더 안테나이고 이미징 전용 응용은 5편뿐이라는 신호(적외선 센서 양자효율 +46.3%p 개선 포함), (3) physics-informed 복원이 CT와 라만 분광이라는 다른 신호에서 같은 데이터부족·고잡음 문제를 공략하는 신호(3편, X-ray tomography 방사선량 최대 80% 감소), (4) 홀로그래피/QPI가 세포를 찍는 도구에서 돌리고 분할하는 도구로 확장되는 신호(4편, Light: Science & Applications 게재), (5) OCT/단층촬영이 안과를 넘어 반도체 품질검사·전신 장기 아틀라스로 병렬 확산되는 신호(3편, IGBT 본딩와이어 검출률 97%대)다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy·Lensless/Coded Imaging은 오늘도 둘 다 0편이다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-01 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정이다.",
+ "arxiv_gate": {
+  "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
+  "listing_date_observed": "2026-11-30",
+  "post_date": "2026-12-01",
+  "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 5개 카테고리 전부 /new listing이 Monday 2026-11-30을 가리켜 post_date보다 하루 뒤처져 있음을 확인."
+ },
+ "daily_new_counts": {
+  "by_cat": {
+   "cs.LG": 0,
+   "cs.CV": 0,
+   "cs.AI": 0,
+   "eess.IV": 0,
+   "eess.SP": 0
+  },
+  "scope": "new+cross; replacements excluded",
+  "journal_count": 481
+ },
+ "totals": {
+  "total_scanned": 481,
+  "selected": 134
+ },
+ "classified": {
+  "total_scanned": 481,
+  "selected": 134,
+  "by_bucket": {
+   "Fourier Ptychography/Microscopy": 0,
+   "Lensless/Coded Imaging": 0,
+   "Phase Imaging/Holography": 17,
+   "Meta-Optics/Diffractive": 21,
+   "Light-Field/Novel Sensors": 3,
+   "Tomography/3D Imaging": 29,
+   "Virtual Staining/Pathology": 22,
+   "Reconstruction/Inverse Problems": 5,
+   "Deep Learning Methods": 37
+  }
+ },
+ "daily_thesis": "오늘도 arXiv가 지난 월요일(11/30) 배치에 머물러 있어 저널 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 버킷(Fourier Ptychography·Lensless)은 둘 다 0편으로 비어 있지만, 그 바깥에서는 디지털 병리의 검증 전환, 메타표면 버킷 속 이미징 신호 솎아내기, physics-informed 복원의 CT-분광 확산, 홀로그래피의 조작 도구화, OCT의 비안과 병렬 확산이라는 다섯 흐름이 뚜렷합니다."
+}

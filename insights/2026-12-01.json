@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-01",
+ "source_mode": "journal-only",
+ "clusters": [
+  {
+   "cluster": "디지털 병리가 \"새 변환 모델 만들기\"에서 \"그 모델·염색 자체가 믿을 만한지 검증하기\"로 내려감",
+   "papers": [
+    {
+     "title": "Evaluating Virtual Multiplex Immunofluorescence from H&E in Ovarian Cancer",
+     "doi": "https://doi.org/10.3390/biology15232208",
+     "importance_tags": ["[경고신호]", "[위험보류]"]
+    },
+    {
+     "title": "Digistain: a novel spectroscopic imaging biomarker, an objective quantitative adjunct to histopathological grading in DCIS",
+     "doi": "https://doi.org/10.1186/s13000-026-01881-w",
+     "importance_tags": ["[평가축]", "[방법전환]"]
+    },
+    {
+     "title": "Comparative Analysis of Colour Normalisation Techniques for Lung Carcinoma Classification using Whole Slide Images",
+     "doi": "https://doi.org/10.7860/jcdr/2026/85023.24731",
+     "importance_tags": ["[평가축]", "[경고신호]"]
+    },
+    {
+     "title": "HieroBact: clinically coherent hierarchical bacterial classification from Gram-stained images",
+     "doi": "https://doi.org/10.12928/telkomnika.v24i6.28022",
+     "importance_tags": ["[방법전환]", "[표준후보]"]
+    },
+    {
+     "title": "Multifactorial Evaluation of Histological Deparaffinization: Effects of Agent, Temperature, and Exposure Time on H&E Staining",
+     "doi": "https://doi.org/10.3390/mps9060176",
+     "importance_tags": ["[평가축]", "[인프라]"]
+    }
+   ],
+   "why": "가상 염색(virtual staining)은 H&E 영상만 보고 면역형광이나 분자마커 패턴을 예측하는 기술인데, 지금까지는 그 예측이 그럴듯하게 생성되는지를 주로 봤다면 오늘 저널에서는 그 결과가 실제로 믿을 수 있는지를 꽤 깐깐하게 따지는 논문들이 동시에 나왔습니다. Evaluating Virtual mIF 논문은 GigaTIME, GigaTIME-Flash, HEX라는 가상 다중면역형광 모델들을 실제 질량분석 단백체 데이터와 대조해, 같은 모델이라도 포르말린 고정 파라핀(FFPE) 조직에서는 특이도가 검출됐지만(S=0.093, p<0.001) 냉동 절편에서는 검출되지 않았다는(S=0.001, p=0.27) 걸 보였고, 백금 항암제 반응 예측에서는 어떤 가상 단백질 모델을 더해도 AUROC가 0.5를 넘지 못했습니다(GigaTIME 0.410, UNI 단독 0.460) — 즉 가상 염색이 조직 처리 방식과 과제에 따라 신뢰도가 크게 흔들린다는 경고 신호입니다. Digistain은 염색 자체를 적외선 분광으로 대체해, 병리의사 눈에 의존하던 유관상피내암(DCIS) 등급 판정을 핵-세포질 비율이라는 정량 지표로 바꾸려는 시도로, 23개 검체 파일럿에서 등급 간 구분 AUC가 0.911(고등급 대 저등급)까지 나왔습니다. Colour Normalisation 논문은 H&E 염색 편차를 보정하는 네 가지 방법을 5,000개 폐암 WSI 패치에서 비교해 Reinhard 방식이 91%로 가장 높은 분류 정확도를 냈지만, 모든 방법에서 학습-검증 성능 격차가 커서 과적합과 일반화 한계가 있다는 점도 스스로 인정했습니다. HieroBact는 그람염색 영상을 그람반응-형태-종이라는 임상 의사결정 위계 그대로 분류하는 계층적 모델을, Deparaffinization 논문은 자일렌 대체 시약·온도·시간 20가지 조합이 H&E 염색 품질에 주는 영향을 체계적으로 쟀습니다. 다섯 편을 합치면, 디지털 병리/가상 염색 커뮤니티의 관심이 새 변환 모델을 만드는 것에서 그 모델과 염색 전처리 자체가 조직 상태·장비·프로토콜에 따라 흔들리는 지점을 찾아내는 쪽으로 내려가고 있다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저널 5편이 각각 다른 각도(단백체 대조, 분광 대체, 염색 정규화, 계층 분류, 전처리 최적화)에서 독립적으로 '검증·표준화' 질문을 던졌고, 그중 4편은 abstract에 구체적인 수치(p-value, AUC, 정확도)가 있습니다.",
+   "lab_action": "Evaluating Virtual mIF의 FFPE-vs-frozen 특이도 격차 검증 설계(질량분석 단백체 대조)를 랩의 가상 염색/라벨-프리 이미징 결과에 적용해 조직 전처리 방식별 신뢰도 격차를 1주 내 재현 점검하고, Deparaffinization의 20-조건 비교 설계를 랩 염색 전처리 QC 체크리스트로 가져온다."
+  },
+  {
+   "cluster": "메타표면 버킷(21편) 대부분이 통신·레이더 안테나이고, 이미징 전용 응용은 5편뿐 — 솎아내야 보이는 신호",
+   "papers": [
+    {
+     "title": "Metasurface-controlled photogeneration for high-uniformity small-pixel InAs/InAsSb infrared focal plane arrays",
+     "doi": "https://doi.org/10.1186/s43074-026-00295-7",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Full-Field Metasurface Characterization with Polarization Sensitive Coherent Modulation Imaging",
+     "doi": "https://doi.org/10.1088/2040-8986/aec7e7",
+     "importance_tags": ["[평가축]", "[인프라]"]
+    },
+    {
+     "title": "Polarization-Sensitive PbSe Colloidal Quantum Dot Midwave Infrared Photodetector Enabled by a Buried Cavity-Coupled Ti Metasurface",
+     "doi": "https://doi.org/10.1021/acsami.6c17797",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Metasurface-Enabled See-Through Contact Lenses",
+     "doi": "https://doi.org/10.1002/nap2.70389",
+     "importance_tags": ["[스케일업]", "[실사용전환]"]
+    },
+    {
+     "title": "Frequency-decoupled invertible deep unfolding hyperspectral reconstruction with snapshot short-wave infrared metasurface",
+     "doi": "https://doi.org/10.1016/j.isprsjprs.2026.11.031",
+     "importance_tags": ["[방법전환]"]
+    }
+   ],
+   "why": "오늘 Meta-Optics/Diffractive 버킷에 21편이 잡혔지만 실제로 열어보면 16편이 레이더 산란·안테나 편파 변환·전자전 스텔스·THz 바이오센서 같은 통신/레이더 응용이라 계산광학 이미징과는 거리가 멉니다. 랩이 참고할 만한 건 5편뿐입니다. IRFPA 논문은 적외선 영상센서에서 양자효율·암전류·공간 균일도가 전부 흡수층 두께라는 같은 변수에 묶여 있던 문제를, 흡수층을 두껍게 만들지 않고 메타표면으로 빛을 흡수층 안에 가둬 광생성 자체를 제어하는 방식으로 풀어 8가지 형상을 동일한 1024×768 FPA에서 비교했고, 140K에서 양자효율 66.01%(기존 SiNx 반사방지막 대비 +46.3%)와 흑체 응답 불균일도 0.79%(기존 2.46%)를 동시에 달성했습니다. Full-Field PS-CMI 논문은 메타표면이 빛의 세기·위상·편광을 한 번에 조절할 수 있게 되면서도 그 결과물을 측정하는 방법이 부족했던 공백을, 45도 편광 성분 하나만 추가로 찍어 두 편광 성분 사이의 상대위상 모호성을 없애는 방식으로 메워 USAF 타겟과 메타렌즈에서 검증했습니다 — 메타표면을 만드는 연구에서 검증하는 연구로 옮겨가는 인프라형 논문입니다. PbSe 양자점 MWIR 광검출기 논문은 얇은 양자점 흡수층의 한계를 금속 메타표면 공동구조로 보완해, 2.5μm에서 편광비 2.07을 내는 편광 구분형 적외선 검출기를 만들었습니다. 콘택트렌즈 논문은 메타표면을 눈에 직접 얹는 착용형 광학 플랫폼으로 보고, 실제로 콘택트렌즈 형태에서 홀로그램 이미지 투사를 구현했습니다. 다섯 편을 합치면, 메타표면이 통신 쪽으로 번지는 것과 별개로 적외선 이미징 센서와 웨어러블 광학에서는 흡수층 두께·화질·편광이라는 물리적 제약을 메타표면으로 우회하는 흐름이 뚜렷하고, 동시에 랩이 이 버킷을 읽을 때 통신 응용과 이미징 응용을 분리해서 봐야 한다는 실무적 교훈도 줍니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 저널 4편(PhotoniX, Journal of Optics, ACS Applied Materials & Interfaces, Nanophotonics)이 '흡수층 제약 우회'라는 같은 설계 목표를 공유하고 그중 3편은 abstract에 구체 수치가 있지만, hyperspectral deep unfolding 논문은 abstract가 없어 제목 기준입니다.",
+   "lab_action": "Full-Field PS-CMI의 '45도 편광 성분 추가로 상대위상 모호성 제거' 트릭을 랩의 메타표면 위상판 캐릭터라이제이션 설비에 1주 내 재현하고, IRFPA/PbSe CQD 두 논문의 '흡수층 두께 비의존적 광생성 제어' 설계를 랩이 쓰는 이미지센서 시뮬레이션에 이식해 양자효율-공간균일도 트레이드오프가 실제로 풀리는지 비교한다."
+  },
+  {
+   "cluster": "Physics-informed 복원이 CT와 라만 분광이라는 서로 다른 신호에서 '제한된 데이터·고잡음'이라는 같은 약점을 공략",
+   "papers": [
+    {
+     "title": "GeoResProx: Geometry- and Projection-Residual-Conditioned Proximal Unrolling for Limited-Angle CT Reconstruction",
+     "doi": "https://doi.org/10.1007/s10278-026-02573-z",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Physics-informed hybrid algorithms for solving inverse problems in limited-data and high-noise x-ray tomography",
+     "doi": "https://doi.org/10.65322/j.srd.05192026.15",
+     "importance_tags": ["[방법전환]", "[실사용전환]"]
+    },
+    {
+     "title": "RPA-Net: A Physics-Informed Peak-Attention Network for Raman Spectroscopy-Based Skin Cancer Classification",
+     "doi": "https://doi.org/10.1007/s10278-026-02565-z",
+     "importance_tags": ["[방법전환]", "[위험보류]"]
+    }
+   ],
+   "why": "세 편 모두 데이터가 부족하거나 잡음이 심할 때 물리 법칙을 신경망 안에 직접 박아 넣는다는 같은 설계 철학을 서로 다른 영상/신호에 적용했습니다. GeoResProx는 투영 각도가 제한된 CT(limited-angle CT, 전체를 다 못 찍고 일부 각도에서만 찍은 CT)에서 기하학적 구조와 투영 잔차를 함께 반영하는 근접 연산을 반복적으로 풀어가는 deep unfolding(최적화 알고리즘의 반복 단계를 신경망 한 층씩으로 펼쳐 학습하는 방식) 구조를 제안했습니다(abstract가 공개되지 않아 제목과 저널 맥락 기준). Physics-informed hybrid X-ray tomography 논문은 한 걸음 더 명시적으로, 기존 결정론적 복원 알고리즘과 제약 없는 딥러닝 모델 둘 다 초저선량·희소뷰 데이터에서 수학적으로 불안정해지고 인공물을 만든다는 점을 지적하며, 라돈 변환(CT가 찍는 투영과 실제 단면을 잇는 수학적 변환)이라는 물리 모델을 신경망에 직접 넣고 국소 잡음 추정에 따라 정규화 가중치를 계속 바꾸는 적응형 튜닝 엔진으로 보완해, 진단 방사선량을 최대 80%까지 줄이면서도 구조적 충실도를 유지했다고 보고했습니다. RPA-Net은 영상이 아니라 1차원 신호인 라만 분광(레이저를 쏘아 분자 진동 정보를 읽는 기법)에 같은 사고를 적용해, 스펙트럼의 중요한 피크 위치에 주의를 집중하는 물리 기반 attention 구조로 피부암 분류를 시도했습니다(단 54개 스펙트럼의 탐색적 2차 분석이라 표본이 매우 작습니다). 세 편을 합치면, 물리 모델을 신경망에 심어 데이터 부족·고잡음을 견디게 한다는 설계가 CT라는 영상 재구성 문제를 넘어 분광이라는 신호 처리 문제까지 같은 틀로 퍼지고 있다는 뜻입니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 저널 3편이 physics-informed라는 같은 설계를 공유하지만, GeoResProx·RPA-Net 2편은 abstract가 없어 제목/저널 맥락 기준이고 구체 수치(80% 선량 감소)가 확인되는 건 X-ray tomography 논문 1편뿐입니다.",
+   "lab_action": "Physics-informed hybrid X-ray tomography의 '라돈 변환 신경망 내장 + 적응형 파라미터 튜닝' 구조를 랩의 희소뷰 광학 단층촬영(OCT/OPT) 복원에 1주 내 이식해, 기존 순수 딥러닝 복원 대비 인공물 발생률과 저선량/희소뷰 조건 안정성을 비교한다."
+  },
+  {
+   "cluster": "홀로그래피·정량위상영상이 살아있는 단일세포를 '찍는' 도구에서 '조작·분할하는' 도구로 확장",
+   "papers": [
+    {
+     "title": "Holographic light patterns steer single-cell rotation via interfacial flows",
+     "doi": "https://doi.org/10.1038/s41377-026-02501-4",
+     "importance_tags": ["[방법전환]", "[문제정의]"]
+    },
+    {
+     "title": "Microbial cell-adaptive segmentation in quantitative phase imaging",
+     "doi": "https://doi.org/10.1371/journal.pcbi.1013738",
+     "importance_tags": ["[인프라]", "[표준후보]"]
+    },
+    {
+     "title": "Biophysical and biomechanical characterization of healthy and sickle cell disease red blood cells using lateral shearing digital holographic microscopy",
+     "doi": "https://doi.org/10.1364/ao.620207",
+     "importance_tags": ["[실사용전환]"]
+    },
+    {
+     "title": "Operator learning for wavefront reconstruction problems",
+     "doi": "https://doi.org/10.1016/j.optlastec.2026.117120",
+     "importance_tags": ["[방법전환]"]
+    }
+   ],
+   "why": "네 편 모두 홀로그래피·정량위상영상(QPI, 염색 없이 빛의 위상 변화만으로 세포를 보는 기법)을 다루지만, 결이 '더 잘 찍는 법'에서 '찍은 걸로 뭘 더 할 것인가'로 갈라집니다. Holographic light patterns 논문(Light: Science & Applications)이 가장 인상적인데, 홀로그램으로 설계한 빛 패턴을 금속(플라즈모닉) 기판에 쏘아 국소적으로 가열하면 표면에 열-삼투 흐름이 생기고, 그 패턴을 바꾸는 것만으로 세포가 긴 축과 짧은 축 중 어느 쪽으로 회전할지를 비접촉으로 조종할 수 있음을 보였습니다 — 홀로그래피가 '본다'를 넘어 '세포의 물리적 자세를 원격 제어한다'로 넘어간 사례입니다. mCAS는 QPI로 찍은 미생물 영상에서 그동안 모듈화되고 정확하면서도 계산이 가벼운 분할(segmentation) 방법이 없었다는 공백을, 위상 경계 신호를 활용하는 객체 기반 파이프라인으로 메웠습니다. 적혈구 생체역학 논문(Applied Optics, abstract 미공개)은 레터럴 시어링 디지털 홀로그래피 현미경으로 건강한 적혈구와 겸상적혈구를 생체역학적으로 비교한 것으로 보이고, Operator learning for wavefront reconstruction(abstract 미공개, 제목 기준)은 파면 복원 문제 자체를 신경망 연산자 학습으로 푸는 방법론적 시도로 읽힙니다. 네 편을 합치면, 홀로그래피·QPI 커뮤니티가 세포를 라벨 없이 더 선명하게 찍는 질문에 머무르지 않고, 그 빛을 이용해 세포를 돌리고 대량으로 자동 분할하고 복원 자체를 데이터 기반 연산자로 학습시키는 쪽으로 확장하고 있다는 뜻입니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 저널 4편 중 홀로그래피 세포 조작(Light Sci & Appl)·QPI 분할(PLOS Comp Bio) 2편은 abstract에 구체 메커니즘이 있어 신뢰도가 높지만, 나머지 2편은 abstract가 없어 제목 기준입니다.",
+   "lab_action": "Holographic light patterns 논문의 '국소 가열 패턴으로 세포 회전축 제어' 메커니즘을 랩의 홀로그래픽 광트랩/SLM 설비로 1주 내 재현 가능성 검토하고, mCAS의 위상-경계 기반 분할 파이프라인을 랩 QPI 데이터셋에 적용해 기존 분할 방법 대비 처리 속도/정확도를 비교한다."
+  },
+  {
+   "cluster": "OCT·단층촬영이 안과 임상을 넘어 반도체 품질검사·전신 장기 아틀라스 연구로 병렬 확산",
+   "papers": [
+    {
+     "title": "Evaluation of IGBT Bonding Wire Profiles with Deep Learning Object Detection-Assisted Optical Coherence Tomography",
+     "doi": "https://doi.org/10.3390/photonics13121134",
+     "importance_tags": ["[실사용전환]", "[방법전환]"]
+    },
+    {
+     "title": "Hierarchical Phase-Contrast Tomography Imaging: Applicability in biomedical research",
+     "doi": "https://doi.org/10.1093/bjr/tqag279",
+     "importance_tags": ["[스케일업]", "[인프라]"]
+    },
+    {
+     "title": "Influences of Tissue Optical Properties on Diffuse Correlation Tomography Blood Flow Imaging",
+     "doi": "https://doi.org/10.3390/photonics13121132",
+     "importance_tags": ["[평가축]"]
+    }
+   ],
+   "why": "세 편 모두 OCT/단층촬영이라는 같은 기술군이 안과 임상 바깥의 전혀 다른 세 현장에서 쓰이는 모습을 보여줍니다. IGBT 본딩와이어 논문은 전력 반도체 모듈 고장의 가장 큰 원인인 본딩와이어 노화를 스펙트럼 영역 OCT(SD-OCT)로 추적하면서, SD-OCT 특유의 거울상 허상(Hermitian 대칭 때문에 실제 축방향 측정 범위가 반으로 줄어드는 문제)을 딥러닝 객체 탐지로 자동 구분해, 단 120장의 학습 영상만으로 진짜·허상 특징 검출률 97.41%/98.81%를 달성하고 측정 가능 범위를 절반에서 확장했습니다 — 안과용으로 큰 OCT 기술을 전력전자 품질검사 현장에 그대로 옮겨온 사례입니다. HiP-CT(계층적 위상대비 단층촬영)는 사람 장기 전체를 파괴하지 않고 여러 배율로 들여다보는 기법으로, Human Organ Atlas Hub 프로젝트 안에서 대장 장신경계 지도, 활로 4징 환자의 심근·방실전도 구조 분석, 유방암 유관 구조 특성화라는 완전히 다른 세 연구에 쓰였습니다 — 장기 하나를 통째로 다중 스케일로 스캔한다는 발상 자체가 기존 OCT/CT의 국소 관심영역 패러다임과 다릅니다. Diffuse Correlation Tomography(DCT) 논문은 혈류를 비침습적으로 영상화하는 데 꼭 필요한 조직 광학 특성을 잘못 추정하면 복원된 혈류 영상이 어떻게 왜곡되는지를 정량 모델로 보여, 산란계수를 1% 과소추정하면 혈류지수가 1.61% 과대추정되고 흡수계수를 1% 과소추정하면 0.35% 과소추정된다는 구체적 수치를 냈습니다. 세 편을 합치면, OCT/단층촬영 기술이 안과 질환을 찍는 원래 자리를 벗어나 산업 품질검사·전신 장기 연구·조직 혈류 모니터링이라는 서로 다른 현장으로 계속 흩어지고 있고, 각 현장마다 그 기술의 물리적 한계를 새로 맞닥뜨리고 있다는 뜻입니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 저널 3편이 OCT/단층촬영을 안과 바깥 현장에 적용했다는 공통점이 있고 모두 abstract에 구체 수치가 있지만, 세 현장(반도체·장기아틀라스·혈류)이 서로 참조하거나 벤치마크를 공유하지는 않아 '하나의 흐름'이라기보다 '같은 도구의 병렬 확산'에 가깝습니다.",
+   "lab_action": "IGBT 본딩와이어 논문의 '거울상 허상-실제 구조 자동 구분 딥러닝' 아이디어를 랩의 SD-OCT 기반 영상 파이프라인에 적용해 허상 억제 성능을 1주 내 비교하고, DCT 논문의 광학특성 오차-혈류 영상 왜곡 정량 모델을 랩이 보유한 확산광학 혈류 측정 설비 보정에 참고한다."
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "Evaluating Virtual mIF의 FFPE-vs-frozen 특이도 격차 검증 설계를 랩 가상 염색 파이프라인에 적용",
+   "claim": "이 논문은 같은 가상 다중면역형광 모델이 조직 처리 방식(FFPE vs 냉동)에 따라 질량분석 단백체 대비 특이도가 완전히 달라진다는 걸(S=0.093 vs S=0.001) 보였는데, 랩이 보유한 가상 염색/라벨-프리 이미징 결과도 같은 방식으로 조직 전처리별 신뢰도 격차가 숨어 있는지 검증할 가치가 있습니다.",
+   "supporting_papers": [
+    {"title": "Evaluating Virtual Multiplex Immunofluorescence from H&E in Ovarian Cancer", "doi": "https://doi.org/10.3390/biology15232208"}
+   ]
+  },
+  {
+   "title": "Physics-informed hybrid X-ray tomography의 라돈 변환 내장 구조를 랩 희소뷰 광학 단층촬영에 이식",
+   "claim": "이 논문은 라돈 변환이라는 물리 모델을 신경망에 직접 내장하고 국소 잡음에 따라 정규화를 적응적으로 조정해 진단 방사선량을 최대 80%까지 줄였다고 보고했는데, 랩의 희소뷰 OCT/OPT 복원 파이프라인도 같은 구조로 저선량·희소뷰 조건에서 인공물을 줄일 수 있는지 1주 내 검증할 가치가 있습니다.",
+   "supporting_papers": [
+    {"title": "Physics-informed hybrid algorithms for solving inverse problems in limited-data and high-noise x-ray tomography", "doi": "https://doi.org/10.65322/j.srd.05192026.15"}
+   ]
+  },
+  {
+   "title": "Full-Field PS-CMI의 '45도 편광 추가' 트릭을 랩 메타표면 캐릭터라이제이션 설비에 적용",
+   "claim": "이 논문은 메타표면이 변조한 빛의 세기·위상·편광을 한 번에 측정하는 공백을, 45도 편광 성분 하나만 추가로 찍어 상대위상 모호성을 없애는 방식으로 메웠는데, 랩이 설계한 메타표면 위상판도 같은 방법으로 완전한 편광 상태까지 검증할 수 있는지 재현해볼 가치가 있습니다.",
+   "supporting_papers": [
+    {"title": "Full-Field Metasurface Characterization with Polarization Sensitive Coherent Modulation Imaging", "doi": "https://doi.org/10.1088/2040-8986/aec7e7"}
+   ]
+  }
+ ]
+}
