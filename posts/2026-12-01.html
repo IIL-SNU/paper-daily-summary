@@ -76,22 +76,29 @@ html[data-theme=light] body{background-color:#fff}
 <script>(function(){try{var k='theme',s=localStorage.getItem(k);if(!s)s=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=s;}catch(e){}})();</script>
 </head>
 <body>
+
 <a class=home href="../index.html">← 홈</a>
+
 <h1>Imaging Intelligence Daily Briefing — 2026-12-01 (화요일)</h1>
+
 <div class=meta>
-  <div>📅 발행일: 2026-12-01 (화요일) · Journal-only mode (source_mode=journal-only)</div>
-  <div>📚 소스: Date Source Contract 점검 결과 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 5개 카테고리 전부 /new listing이 여전히 "Monday, 30 November 2026"을 가리킵니다(post_date=2026-12-01 &gt; listing_date=2026-11-30). Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했습니다. Crossref 쿼리 9개 중 3개(Fourier ptychography/lensless imaging/metasurface optics)는 1차 시도에서 성공(126건)했고 나머지 6개는 HTTP 429 rate-limit에 걸려 5초 간격으로 개별 재시도해 각 60건씩 모두 복구했습니다(병합 전 486건, 중복 제거 후 429건). OpenAlex enrich 패스는 14/429편에 인용수·개념을 보강했고(모두 인용 0 — 최신 등록분이라 아직 인용되지 않음), OpenAlex works 보충 수집으로 52편을 추가했습니다. 병합·중복 제거 후 classify.py가 481건을 스캔해 134건(27.9%)을 9개 ROI 버킷에 배정했습니다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-01 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정입니다.</div>
-  <div>🔢 arXiv: 오늘 미발행(0편, listing이 하루 전 월요일 배치에 머물러 있어 제외)</div>
-  <div>🔢 저널: 병합·중복 제거 후 스캔 481건 → ROI 배정 134건 (27.9%)</div>
+  <div>📅 발행일: 2026-12-01 (화요일) · arXiv+저널 완성본(source_mode=new) — journal-only에서 업그레이드</div>
+  <div>📚 소스: Date Source Contract 재점검 결과 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 5개 카테고리 전부 /new listing이 "Tuesday, 1 December 2026"으로 갱신되어 post_date와 일치함을 확인했습니다(어제 오후 journal-only로 먼저 발행했던 이 날짜가 arXiv 복구로 완성본 업그레이드됩니다). 오늘 수집된 arXiv ID의 약 99%가 "2611."(11월) prefix를 달고 있는데, 이는 월말 공지 주기에서 흔한 현상(제출은 11월에 됐지만 공지가 12월 1일에 올라감)이라 파서 오류가 아닙니다. arXiv new+cross 1,801편(cs.LG 555·cs.CV 576·cs.AI 600·eess.IV 16·eess.SP 54)에 저널 435편(Crossref, OpenAlex enrich 12건·works 보충 52편)을 더해 재분류했습니다.</div>
+  <div>🔢 arXiv: 1,801편(new+cross, replacements 제외) · 저널: Crossref 435편 + OpenAlex 보충 52편</div>
+  <div>🔢 전체 스캔 1,893건 → ROI 배정 589건 (31.1%)</div>
 </div>
+
 <h2>📌 오늘의 결론</h2>
 <blockquote>
-오늘도 <strong>arXiv listing이 어제(11/30) 배치에 머물러 있어 저널(Crossref/OpenAlex) 수집만으로 발행하는 journal-only 날</strong>입니다. 계산광학 핵심 버킷인 Fourier Ptychography/Microscopy와 Lensless/Coded Imaging은 오늘도 둘 다 0편으로 비어 있지만, 그 바깥에서는 다섯 가지 흐름이 뚜렷합니다. 디지털 병리가 새 가상 염색 모델을 만드는 것보다 그 모델·염색 자체가 조직 상태에 따라 믿을 만한지를 검증하는 쪽으로 내려간 신호(5편, 가상 다중면역형광 모델의 특이도가 FFPE와 냉동 조직에서 완전히 달라짐), 메타표면 버킷(21편) 대부분이 통신·레이더 안테나이고 이미징 전용 응용은 5편뿐이라는 신호(적외선 센서 양자효율 +46.3%p 개선 포함), physics-informed 재구성이 CT와 라만 분광이라는 서로 다른 신호에서 같은 데이터부족·고잡음 문제를 공략하는 신호(3편, X-ray tomography 방사선량 최대 80% 감소), 홀로그래피·정량위상영상이 세포를 찍는 도구에서 돌리고 분할하는 도구로 확장되는 신호(4편, Light: Science &amp; Applications 게재), 그리고 OCT·단층촬영이 안과 임상을 넘어 반도체 품질검사·전신 장기 아틀라스 연구로 병렬 확산되는 신호(3편, IGBT 본딩와이어 검출률 97%대)입니다.
+오늘은 <strong>journal-only로 먼저 나갔던 2026-12-01이 arXiv /new listing 복구로 완성본으로 업그레이드된 날</strong>입니다. arXiv 쪽 가장 뚜렷한 신호는 Tomography/3D Imaging 버킷(70편) 안에서 VGGT 계열 feed-forward 3D 복원(카메라 자세와 장면 기하를 한 번의 순전파로 바로 추정하는 방식) 논문이 대거 몰린 것인데, 지금까지는 "이 방식이 전통적인 Structure-from-Motion(여러 장의 사진에서 점 대응을 찾아 카메라 위치와 3D 구조를 함께 복원하는 고전 기법)만큼 정확한가"가 관심사였다면, 오늘은 "입력이 나빠지거나(열화), 영상이 길어지거나(장기 시퀀스), 결과를 보여줄 때 그 결과를 얼마나 믿을 수 있는지"를 따지는 네 편이 동시에 나왔습니다. Rethinking 3DGS for Degraded Inputs는 비전 파운데이션 모델이 입력(카메라 자세, 노출 등)을 먼저 복구해주면 기존에 "3DGS 전용으로 추가했던 보정 장치들"의 효과가 394개 비교 중 338개(86%)에서 줄어들고 일부는 오히려 해가 된다는 것을 보여 "어떤 보정이 여전히 필요한가"를 다시 묻게 만들었고, Keystone은 복잡한 하이브리드 파이프라인 대신 "초기 카메라 자세가 어디서 왔든 반복적으로 다듬기만 하면" 고전 SfM과 거의 같은 정확도에 도달한다는 것을 보여 "초기화보다 정제가 중요하다"는 반직관적 결론을 냈습니다. 두 번째 축은 디지털 병리(histology) 연구인데, 어제까지는 가상 염색·모달리티 정합이 중심이었다면 오늘 arXiv에서는 WSI(전체 슬라이드 영상)를 수천 개 패치로 쪼개 라벨 하나로 학습하는 MIL(다중 인스턴스 학습) 구조 자체의 "주의(attention)가 실제로 병변을 보고 있는가"를 캐묻는 논문 네 편이 나왔습니다. 저널 쪽은 어제 journal-only 실행에서 확인된 다섯 흐름 — 가상 염색/병리 전처리 신뢰도 검증, 메타표면 버킷 속 통신 응용 솎아내기, physics-informed CT·분광 복원, 홀로그래피의 조작 도구화, OCT의 비안과 확산 — 이 Crossref 재수집(435편)에서도 대표 논문 전부가 그대로 확인돼 그대로 이어집니다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy는 오늘 1편이 잡혔지만 SynSAR(레이더 시뮬레이터)로 "aperture synthesis" 키워드 오탐일 뿐이라 사실상 0편이고, Lensless/Coded Imaging도 오늘 0편입니다.
 </blockquote>
+
 <h2>🔭 주간 동향</h2>
-<p>오늘 2026-12-01 확인 기준 5개 추적 카테고리 전부 /new listing이 여전히 "Monday, 30 November 2026"을 가리켜(post_date가 listing_date보다 하루 앞서 있음) arXiv 섹션은 발행하지 않고, Crossref/OpenAlex 저널 수집만으로 classify.py를 돌렸습니다. Crossref 9개 쿼리 중 3개만 1차 성공(126건)했고 나머지 6개는 429 rate-limit에 걸려 5초 간격 재시도로 복구했으며, 병합·중복 제거 후 429건을 모았습니다. OpenAlex enrich가 14/429편에 인용수·개념을 보강했지만(모두 인용 0, 최신 등록분이라 아직 인용되지 않은 상태) 보강률은 낮았고, OpenAlex works 보충 수집으로 52편을 추가했습니다. 병합·중복 제거 후 스캔 481건 중 134건(27.9%)이 9개 ROI 버킷에 배정됐는데, 버킷 분포는 Tomography/3D Imaging(29편)과 Virtual Staining/Pathology(22편)가 가장 크지만, 이 두 버킷은 상당수가 순수 안과·방사선과 임상 증례이거나 "staining"/"tomography" 단어만 겹치는 무관 논문이라 버킷 크기가 실질 신호 밀도를 뜻하지는 않습니다. 버킷별 논문을 다시 읽어본 결과 오늘 가장 뚜렷한 신호는 다섯 갈래입니다 — (1) 디지털 병리/가상 염색이 새 변환 모델을 만드는 것에서 그 모델과 염색 전처리 자체의 신뢰도를 검증하는 쪽으로 내려간 흐름(5편), (2) 메타표면 버킷(21편) 중 16편이 통신/레이더 안테나이고 이미징 전용 응용은 적외선 센서·웨어러블 광학 5편뿐이라는 흐름, (3) physics-informed 재구성이 CT와 라만 분광이라는 다른 신호에서 같은 데이터부족·고잡음 문제를 공략하는 흐름(3편), (4) 홀로그래피·QPI가 세포를 찍는 도구에서 돌리고 분할하는 도구로 확장되는 흐름(4편), (5) OCT/단층촬영이 안과를 넘어 반도체 품질검사·전신 장기 아틀라스 연구로 병렬 확산되는 흐름(3편)입니다. 반대로 Fourier Ptychography/Microscopy·Lensless/Coded Imaging은 오늘도 둘 다 0편으로 완전히 비어, 최근 며칠째 이 두 핵심 ROI의 저널 신호가 거의 없는 상태가 이어지고 있습니다.</p>
-<h2>🧭 어제와 달라진 점</h2>
-<p>어제(11/30, 월)는 arXiv listing이 드디어 갱신돼 1,286편의 arXiv 신규 공지(cs.LG 394·cs.CV 410·cs.AI 410·eess.IV 27·eess.SP 45)와 저널 473건을 합쳐 1,759건을 스캔하고 499건(5개 클러스터: 3D Gaussian Splatting 신뢰성 축 이동, Event 카메라 응용 확산, 병리학의 타 모달리티 정합, 메타표면 다기능 플랫폼화, 단층촬영 4모달리티 불확실성 보정)을 뽑아낸 날이었습니다. 오늘은 다시 arXiv listing이 하루 묶여 있어(여전히 월요일 배치) 저널만으로 발행하는 날로 되돌아갔고, 스캔 규모도 481건으로 확 줄었습니다. 내용 면에서도 결이 다릅니다 — 어제의 메타표면 클러스터는 "센서 칩·심장 MRI·광컴퓨팅까지 흡수하는 다기능 플랫폼"이라는 긍정적 확장 서사였다면, 오늘은 같은 메타표면 버킷을 열어보니 21편 중 16편이 통신/레이더 안테나라 "이미징 신호를 솎아내야 보인다"는 결이 다른 관찰입니다. 어제의 단층촬영 클러스터가 "광음향·OCT·자기유도·음향 4개 모달리티가 각자 물리적 불확실성을 보정"하는 데 초점을 맞췄다면, 오늘은 OCT/단층촬영이 "안과를 넘어 반도체 품질검사·전신 장기 아틀라스로 병렬 확산"되는 응용 다양성 쪽에 초점이 맞춰져 있어 같은 기술군이라도 매일 다른 각도로 관찰되고 있습니다. 완전히 새로 등장한 축은 디지털 병리의 "검증 전환"(가상 염색 모델의 FFPE-frozen 신뢰도 격차)과 physics-informed 복원이 CT를 넘어 라만 분광까지 퍼지는 흐름이며, 어제 다뤘던 3D Gaussian Splatting·Event 카메라 테마는 오늘 저널 수집분에서 재현되지 않았습니다(arXiv가 없는 날이라 애초에 관측 대상이 아닙니다).</p>
+<p>오늘 2026-12-01 arXiv 5개 추적 카테고리 전부 /new listing이 화요일자(Tuesday, 1 December 2026)로 갱신되어(post_date == listing_date) journal-only였던 이 daily를 arXiv+저널 완성본으로 업그레이드합니다. arXiv new+cross 1,801편에 저널 435편(Crossref, OpenAlex enrich 12건·works 보충 52편)을 병합·중복 제거한 뒤 전체 1,893건을 스캔했고, 589건(31.1%, 과거 29~33% 범위 안)이 9개 ROI 버킷에 배정됐습니다. 버킷 분포는 Deep Learning Methods catch-all(349편)과 Tomography/3D Imaging(70편)이 가장 크고, Virtual Staining/Pathology(65편)·Reconstruction/Inverse Problems(56편)가 뒤를 잇습니다. 버킷별 논문을 다시 훑어본 결과 오늘 arXiv 쪽 가장 뚜렷한 신호는 두 갈래입니다 — (1) VGGT 계열 feed-forward 3D 복원 연구가 "고전 SfM만큼 정확한가"라는 질문에서 "입력이 나쁠 때·시퀀스가 길어질 때·결과를 못 믿을 수도 있을 때" 무엇이 달라지는지를 따지는 신뢰성 질문으로 옮겨갔고, (2) 디지털 병리의 MIL(다중 인스턴스 학습) 연구가 분류 정확도 숫자 자체보다 "그 모델이 실제로 병변을 보고 판단했는가"라는 근거 검증 쪽으로 내려갔습니다. 저널 쪽은 어제 journal-only 실행에서 확인된 다섯 흐름(디지털 병리 검증 전환, 메타표면 버킷 속 통신 응용 솎아내기, physics-informed CT/분광 복원, 홀로그래피의 조작 도구화, OCT의 비안과 병렬 확산)이 오늘 Crossref 재수집(435편)에서도 대표 논문 5편 전부 재확인돼 그대로 이어졌습니다. 반대로 Fourier Ptychography/Microscopy는 오늘 1편(SynSAR, 레이더 시뮬레이터로 "aperture synthesis" 키워드 오탐)이 잡혔지만 실질 신호는 사실상 0편이고, Lensless/Coded Imaging도 오늘 0편으로 완전히 비었습니다.</p>
+
+<h2>🧭 어제/지난주와 달라진 점</h2>
+<p>어제(11/30, 월)는 3D Gaussian Splatting(점 대신 반투명한 타원체를 장면에 흩뿌리는 렌더링 기법, 3DGS) 연구가 "장면을 잘 그리는가"에서 "기하가 왜곡된 입력(희소뷰 CBCT, narrow baseline)에서도 맞는가"로 옮겨간 날이었고, 대표 논문은 CalibGS·LesionGuard-CT처럼 의료 CT·광학 복원의 "기하 왜곡 보정"에 초점이 맞춰져 있었습니다. 오늘은 같은 Tomography/3D Imaging 버킷을 다시 열어봤는데 결이 다른 신호가 보입니다 — 어제가 "입력 기하가 명시적으로 어긋나 있을 때"를 다뤘다면, 오늘은 VGGT 같은 feed-forward 파운데이션 모델이 "카메라 자세·장면 구조를 한 번에 통째로 추정"하는 패러다임 자체가 얼마나 믿을 만한지, 특히 입력이 좋아지고 있는 상황에서 기존에 붙였던 보정 장치들이 여전히 필요한지(Rethinking 3DGS), 긴 영상에서 기하가 어긋나지 않고 유지되는지(VGGT-Long++, Stable3R), 결과를 보여줄 때 어디가 틀렸는지 사후에 알 수 있는지(Foresight)를 묻는 논문 네 편이 동시에 나와, "기하 신뢰성"이라는 큰 주제 안에서도 어제는 CT 쪽 명시적 오차 모델링이었다면 오늘은 범용 feed-forward 3D 복원의 구조적 신뢰성이라는 다른 하위 질문으로 이동했습니다. 디지털 병리 쪽도 변화가 있는데, 어제는 H&amp;E를 공간전사체·MRI·IHC/단백체 같은 다른 모달리티와 정합하는 확장형 질문이 중심이었다면, 오늘 arXiv에서 나온 네 편(ChromaNest, Scout, PEAR-MIL, PathGeneLink)은 모달리티 확장이 아니라 "지금 쓰는 MIL 모델의 attention이 실제로 병변을 보고 있는가, 아니면 데이터 누수나 우연한 상관에 기대고 있는가"를 캐묻는 쪽입니다. 저널 쪽 다섯 흐름(병리 검증, 메타표면 솎아내기, physics-informed 복원, 홀로그래피 조작, OCT 비안과 확산)은 어제와 동일하게 이어지며 대표 논문도 그대로입니다.</p>
+
 <h2>🧩 오늘의 클러스터 지도</h2>
 <table>
 <thead>
@@ -99,126 +106,150 @@ html[data-theme=light] body{background-color:#fff}
 </thead>
 <tbody>
 <tr>
-  <td><strong>디지털 병리가 "새 변환 모델 만들기"에서 "그 모델·염색 자체가 믿을 만한지 검증하기"로 내려감</strong></td>
+  <td><strong>VGGT 계열 feed-forward 3D 복원이 "고전 SfM만큼 정확한가"에서 "입력이 나쁠 때·시퀀스가 길 때·결과를 못 믿을 수도 있을 때 무엇이 달라지는가"로 이동</strong></td>
   <td>
-    <a href="https://doi.org/10.3390/biology15232208" target=_blank>Evaluating Virtual Multiplex Immunofluorescence from H&amp;E in Ovarian Cancer</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1186/s13000-026-01881-w" target=_blank>Digistain: spectroscopic imaging biomarker for DCIS grading</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.7860/jcdr/2026/85023.24731" target=_blank>Comparative Analysis of Colour Normalisation Techniques for Lung Carcinoma WSI</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.12928/telkomnika.v24i6.28022" target=_blank>HieroBact: hierarchical bacterial classification from Gram-stained images</a> <span class="pill">OAX</span><br>
-    <a href="https://doi.org/10.3390/mps9060176" target=_blank>Multifactorial Evaluation of Histological Deparaffinization</a> <span class="pill">JNL</span>
+    <a href="https://arxiv.org/abs/2611.38785" target=_blank>Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models</a> <span class="pill">CV</span><br>
+    <a href="https://arxiv.org/abs/2611.39121" target=_blank>Keystone: Proper Refinement Matters More Than Accurate SfM Initialization</a> <span class="pill">CV</span><br>
+    <a href="https://arxiv.org/abs/2611.41137" target=_blank>VGGT-Long++: Globally Consistent Long-Sequence 3D Reconstruction</a> <span class="pill">CV</span><br>
+    <a href="https://arxiv.org/abs/2611.41353" target=_blank>Foresight: Post-hoc Predictive Uncertainty for Dynamic Gaussian Splatting</a> <span class="pill">CV</span>
   </td>
-  <td>가상 염색(virtual staining)은 H&amp;E 영상만 보고 면역형광이나 분자마커 패턴을 예측하는 기술인데, 지금까지는 그 예측이 그럴듯하게 생성되는지를 주로 봤다면 오늘 저널에서는 그 결과가 실제로 믿을 수 있는지를 꽤 깐깐하게 따지는 논문들이 동시에 나왔습니다. Evaluating Virtual mIF 논문은 GigaTIME, GigaTIME-Flash, HEX라는 가상 다중면역형광 모델들을 실제 질량분석 단백체 데이터와 대조해, 같은 모델이라도 포르말린 고정 파라핀(FFPE) 조직에서는 특이도가 검출됐지만(S=0.093, p&lt;0.001) 냉동 절편에서는 검출되지 않았다는(S=0.001, p=0.27) 걸 보였고, 백금 항암제 반응 예측에서는 어떤 가상 단백질 모델을 더해도 AUROC가 0.5를 넘지 못했습니다(GigaTIME 0.410, UNI 단독 0.460) — 즉 가상 염색이 조직 처리 방식과 과제에 따라 신뢰도가 크게 흔들린다는 경고 신호입니다. Digistain은 염색 자체를 적외선 분광으로 대체해, 병리의사 눈에 의존하던 유관상피내암(DCIS) 등급 판정을 핵-세포질 비율이라는 정량 지표로 바꾸려는 시도로, 23개 검체 파일럿에서 등급 간 구분 AUC가 0.911(고등급 대 저등급)까지 나왔습니다. Colour Normalisation 논문은 H&amp;E 염색 편차를 보정하는 네 가지 방법을 5,000개 폐암 WSI 패치에서 비교해 Reinhard 방식이 91%로 가장 높은 분류 정확도를 냈지만, 모든 방법에서 학습-검증 성능 격차가 커서 과적합과 일반화 한계가 있다는 점도 스스로 인정했습니다. HieroBact는 그람염색 영상을 그람반응-형태-종이라는 임상 의사결정 위계 그대로 분류하는 계층적 모델을, Deparaffinization 논문은 자일렌 대체 시약·온도·시간 20가지 조합이 H&amp;E 염색 품질에 주는 영향을 체계적으로 쟀습니다. 다섯 편을 합치면, 디지털 병리/가상 염색 커뮤니티의 관심이 새 변환 모델을 만드는 것에서 그 모델과 염색 전처리 자체가 조직 상태·장비·프로토콜에 따라 흔들리는 지점을 찾아내는 쪽으로 내려가고 있다는 뜻입니다.</td>
-  <td>High<br><small>서로 다른 저널 5편이 각각 다른 각도(단백체 대조, 분광 대체, 염색 정규화, 계층 분류, 전처리 최적화)에서 독립적으로 '검증·표준화' 질문을 던졌고, 그중 4편은 abstract에 구체적인 수치(p-value, AUC, 정확도)가 있습니다.</small></td>
-  <td>Evaluating Virtual mIF의 FFPE-vs-frozen 특이도 격차 검증 설계(질량분석 단백체 대조)를 랩의 가상 염색/라벨-프리 이미징 결과에 적용해 조직 전처리 방식별 신뢰도 격차를 1주 내 재현 점검하고, Deparaffinization의 20-조건 비교 설계를 랩 염색 전처리 QC 체크리스트로 가져온다.</td>
+  <td>VGGT(비디오/이미지 여러 장을 한 번의 순전파로 카메라 자세와 3D 구조까지 통째로 추정하는 feed-forward 파운데이션 모델) 계열 연구가 오늘 Tomography/3D Imaging 버킷(70편)에서 가장 큰 덩어리를 이뤘는데, 예전에는 "이 feed-forward 방식이 특징점 매칭을 쓰는 고전 Structure-from-Motion(SfM)만큼 정확한 카메라 자세를 낼 수 있는가"가 핵심 질문이었다면, 오늘은 그 질문을 지나 "입력이 나빠지거나 영상이 길어지거나 결과를 눈으로 보여줄 때도 이 방식을 믿을 수 있는가"를 묻는 네 편이 동시에 나왔습니다. Rethinking 3DGS는 최근 비전 파운데이션 모델들이 카메라 자세·노출·깊이 같은 정보를 3DGS 학습 전에 미리 복구해줄 수 있게 되면서, 기존에 "3DGS 전용으로 추가했던 깊이 안내·카메라 재조정 같은 보정 장치"가 여전히 필요한지를 394개의 짝지은 비교 실험으로 검증했습니다. 결과는 338개(86%)에서 그 보정 장치의 이득이 줄었고, 카메라 자세를 모르거나 노출이 나쁜 상황에서는 평균적으로 오히려 손해였습니다 — 즉 입력이 좋아질수록 기존 보정 장치 중 일부는 득보다 실이 크다는 뜻입니다. Keystone은 한 걸음 더 나가 "초기 카메라 자세를 얼마나 정확하게 구하느냐"보다 "그 초기값을 얼마나 잘 다듬느냐(반복적인 삼각측량+번들 조정)"가 최종 정확도를 더 많이 좌우한다는 걸 보여, feed-forward 모델이 낸 다소 부정확한 초기 자세로 시작해도 복잡한 하이브리드 파이프라인 없이 고전 SfM과 거의 같은 정확도에 도달했습니다. VGGT-Long++는 긴 영상을 여러 조각으로 나눠 복원할 때 조각 사이 기하가 어긋나는 문제를, 단순한 유사변환 하나로 맞추는 대신 장거리 스케일 제약과 깊이·아핀 정렬을 함께 써서 KITTI·Oxford Spires·VBR 세 데이터셋에서 평균 궤적 오차(ATE RMSE) 10.55m·1.41m·3.59m를 냈습니다. Foresight는 지금까지 아무도 묻지 않았던 질문인 "이미 학습이 끝난 동적 3DGS 모델이, 한 번도 본 적 없는 새 시점·새 시간에서 렌더링한 결과가 틀렸는지 아닌지를 정답 없이 사후에 알 수 있는가"를 다뤄, 학습에 쓰인 시점에서 관측된 오차에 "그 시점이 새 렌더링을 얼마나 제약하는지"를 곱해 픽셀별 불확실성을 추정하는 방법으로 기존 정적 장면용 방법보다 11~35% 낮은 오차 지역화 성능(AUSE)을 보였습니다. 네 편을 합치면, feed-forward 3D 복원 연구의 무게중심이 "고전 기법 대비 정확도 경쟁"에서 "이 방식을 실제로 신뢰하고 배포할 수 있는 조건이 무엇인가"로 넘어가고 있다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 저자군 4편이 각각 다른 각도(입력 품질 의존성, 초기화 vs 정제, 장시퀀스 일관성, 사후 불확실성)에서 "feed-forward 3D 복원의 신뢰성"이라는 같은 축을 독립적으로 세웠고, Keystone·VGGT-Long++ 2편은 표준 벤치마크 수치(KITTI/Oxford Spires/VBR 등)로 검증됩니다.</small></td>
+  <td>Rethinking 3DGS의 "입력 복구 후 보정 장치 재검증" 설계를 랩의 3DGS/NeRF 파이프라인에 적용해, 카메라 자세·노출을 파운데이션 모델로 먼저 복구한 뒤에도 기존에 쓰던 깊이 안내·재조정 모듈이 실제로 이득을 주는지 1주 내 ablation으로 재검증한다.</td>
 </tr>
 <tr>
-  <td><strong>메타표면 버킷(21편) 대부분이 통신·레이더 안테나이고, 이미징 전용 응용은 5편뿐 — 솎아내야 보이는 신호</strong></td>
+  <td><strong>디지털 병리 MIL(다중 인스턴스 학습)이 "분류 정확도"에서 "attention이 실제로 병변을 보고 판단했는가"로 내려감</strong></td>
   <td>
-    <a href="https://doi.org/10.1186/s43074-026-00295-7" target=_blank>Metasurface-controlled photogeneration for InAs/InAsSb infrared focal plane arrays</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1088/2040-8986/aec7e7" target=_blank>Full-Field Metasurface Characterization with Polarization Sensitive Coherent Modulation Imaging</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1021/acsami.6c17797" target=_blank>Polarization-Sensitive PbSe CQD MWIR Photodetector via Buried Cavity-Coupled Ti Metasurface</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1002/nap2.70389" target=_blank>Metasurface-Enabled See-Through Contact Lenses</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1016/j.isprsjprs.2026.11.031" target=_blank>Frequency-decoupled invertible deep unfolding hyperspectral reconstruction with snapshot SWIR metasurface</a> <span class="pill">JNL</span>
+    <a href="https://arxiv.org/abs/2611.38606" target=_blank>ChromaNest: Leakage-Audited H&amp;E Histopathology Classification</a> <span class="pill">CV</span><br>
+    <a href="https://arxiv.org/abs/2611.39859" target=_blank>One Prior, Every Encoder: Distilling Where to Look into Histopathology MIL</a> <span class="pill">CV</span><br>
+    <a href="https://arxiv.org/abs/2611.40601" target=_blank>PEAR-MIL: Prototype Evidence Aggregation and Retrieval MIL</a> <span class="pill">CV</span><br>
+    <a href="https://arxiv.org/abs/2611.38715" target=_blank>PathGeneLink: Morphology-Grounded Evaluation of Virtual Molecular Predictions</a> <span class="pill">CV</span>
   </td>
-  <td>오늘 Meta-Optics/Diffractive 버킷에 21편이 잡혔지만 실제로 열어보면 16편이 레이더 산란·안테나 편파 변환·전자전 스텔스·THz 바이오센서 같은 통신/레이더 응용이라 계산광학 이미징과는 거리가 멉니다. 랩이 참고할 만한 건 5편뿐입니다. IRFPA 논문은 적외선 영상센서에서 양자효율·암전류·공간 균일도가 전부 흡수층 두께라는 같은 변수에 묶여 있던 문제를, 흡수층을 두껍게 만들지 않고 메타표면으로 빛을 흡수층 안에 가둬 광생성 자체를 제어하는 방식으로 풀어 8가지 형상을 동일한 1024×768 FPA에서 비교했고, 140K에서 양자효율 66.01%(기존 SiNx 반사방지막 대비 +46.3%)와 흑체 응답 불균일도 0.79%(기존 2.46%)를 동시에 달성했습니다. Full-Field PS-CMI 논문은 메타표면이 빛의 세기·위상·편광을 한 번에 조절할 수 있게 되면서도 그 결과물을 측정하는 방법이 부족했던 공백을, 45도 편광 성분 하나만 추가로 찍어 두 편광 성분 사이의 상대위상 모호성을 없애는 방식으로 메워 USAF 타겟과 메타렌즈에서 검증했습니다 — 메타표면을 만드는 연구에서 검증하는 연구로 옮겨가는 인프라형 논문입니다. PbSe 양자점 MWIR 광검출기 논문은 얇은 양자점 흡수층의 한계를 금속 메타표면 공동구조로 보완해, 2.5μm에서 편광비 2.07을 내는 편광 구분형 적외선 검출기를 만들었습니다. 콘택트렌즈 논문은 메타표면을 눈에 직접 얹는 착용형 광학 플랫폼으로 보고, 실제로 콘택트렌즈 형태에서 홀로그램 이미지 투사를 구현했습니다. 다섯 편을 합치면, 메타표면이 통신 쪽으로 번지는 것과 별개로 적외선 이미징 센서와 웨어러블 광학에서는 흡수층 두께·화질·편광이라는 물리적 제약을 메타표면으로 우회하는 흐름이 뚜렷하고, 동시에 랩이 이 버킷을 읽을 때 통신 응용과 이미징 응용을 분리해서 봐야 한다는 실무적 교훈도 줍니다.</td>
-  <td>Medium<br><small>서로 다른 저널 4편(PhotoniX, Journal of Optics, ACS Applied Materials &amp; Interfaces, Nanophotonics)이 '흡수층 제약 우회'라는 같은 설계 목표를 공유하고 그중 3편은 abstract에 구체 수치가 있지만, hyperspectral deep unfolding 논문은 abstract가 없어 제목 기준입니다.</small></td>
-  <td>Full-Field PS-CMI의 '45도 편광 성분 추가로 상대위상 모호성 제거' 트릭을 랩의 메타표면 위상판 캐릭터라이제이션 설비에 1주 내 재현하고, IRFPA/PbSe CQD 두 논문의 '흡수층 두께 비의존적 광생성 제어' 설계를 랩이 쓰는 이미지센서 시뮬레이션에 이식해 양자효율-공간균일도 트레이드오프가 실제로 풀리는지 비교한다.</td>
+  <td>WSI(whole-slide image, 조직 슬라이드 전체를 초고해상도로 스캔한 영상)는 너무 커서 보통 수천 개 패치로 쪼갠 뒤 슬라이드 하나짜리 라벨로만 학습하는 MIL(multiple instance learning, 다중 인스턴스 학습) 방식을 씁니다. 예전에는 이 MIL 모델이 벤치마크에서 얼마나 높은 정확도를 내는지가 주 관심사였다면, 오늘 arXiv에서 나온 네 편은 그 정확도 숫자 뒤에 숨어 있던 "이 모델이 정말로 병변을 보고 판단한 것인가"라는 질문을 캐묻습니다. ChromaNest는 공개 벤치마크들을 다시 쪼개본 결과, 무작위로 나눈 테스트셋에 학습 데이터와 거의 똑같은 타일(근접 중복)이 섞여 들어간 비율이 데이터셋에 따라 35.9%에서 100%까지 된다는 것을 발견했습니다 — 즉 기존에 보고되던 "거의 만점"에 가까운 정확도 중 상당수가 데이터 누수 때문이었을 수 있다는 뜻입니다. 이 논문은 염색 특성을 모델 안에 직접 반영하고 환자·근접중복을 제거한 분할법으로 다시 평가해, 외부 코호트에서도 적응 없이 96.84%를 유지하면서 염색이 ±30% 흔들려도 기존 모델보다 34~38% 덜 망가진다는 걸 보였습니다. One Prior, Every Encoder(Scout)는 "저데이터 상황에서 MIL 성능을 좌우하는 건 분류기 자체가 아니라 어떤 패치에 주목할지 고르는 능력(evidence selection)"이라는 점을 병변 주석을 정답 삼아 확인하고, 그 "주목하는 능력"만 따로 증류해 어떤 패치 인코더에도 재사용 가능하게 만들었습니다. PEAR-MIL은 attention만으로 슬라이드를 요약하면 놓치는 보완적 근거를 프로토타입 기반 검색으로 보충했고, PathGeneLink는 H&amp;E에서 유전자 발현을 예측하는 모델을 평가할 때 "예측값과 실측값의 상관계수"만 보는 기존 방식이 "그 예측이 실제 조직 형태학적으로 말이 되는가"는 전혀 검증하지 않는다는 공백을, 임상의 검토를 거친 유전자-형태 연관 지식베이스로 메웠습니다. 네 편을 합치면, 병리 MIL 연구의 관심이 "정확도를 얼마나 더 높이는가"에서 "그 정확도가 실제로 믿을 만한 근거에서 나왔는가"로 내려가고 있다는 뜻이고, 이는 어제 저널 클러스터에서 확인된 "가상 염색 모델의 조직별 신뢰도 격차" 문제의식과도 같은 방향입니다.</td>
+  <td>High<br><small>서로 다른 저자군 4편이 데이터 누수 감사, 근거 선택 증류, 보완적 근거 검색, 형태학적 타당성 검증이라는 서로 다른 조각에서 "MIL 신뢰성"이라는 같은 축을 독립적으로 세웠고, 전부 공개 벤치마크(BreakHis, Camelyon16/17, TCGA-NSCLC 등) 수치를 보고합니다.</small></td>
+  <td>ChromaNest의 "perceptual-hash 근접중복 제거 분할(SSIP)" 방법을 랩이 쓰는 병리/라벨-프리 이미징 벤치마크 분할 과정에 적용해, 기존 무작위 분할 대비 성능이 얼마나 과대평가돼 있었는지 1주 내 재검증한다.</td>
 </tr>
 <tr>
-  <td><strong>Physics-informed 복원이 CT와 라만 분광이라는 서로 다른 신호에서 '제한된 데이터·고잡음'이라는 같은 약점을 공략</strong></td>
+  <td><strong>디지털 병리가 "새 변환 모델 만들기"에서 "그 모델·염색 자체가 믿을 만한지 검증하기"로 내려감 (저널, 어제와 동일 신호 지속)</strong></td>
   <td>
-    <a href="https://doi.org/10.1007/s10278-026-02573-z" target=_blank>GeoResProx: Proximal Unrolling for Limited-Angle CT Reconstruction</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed hybrid algorithms for limited-data and high-noise x-ray tomography</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1007/s10278-026-02565-z" target=_blank>RPA-Net: Physics-Informed Peak-Attention Network for Raman Spectroscopy Skin Cancer Classification</a> <span class="pill">JNL</span>
+    <a href="https://doi.org/10.3390/biology15232208" target=_blank>Evaluating Virtual Multiplex Immunofluorescence from H&amp;E in Ovarian Cancer</a> <span class="pill b">JNL</span><br>
+    <a href="https://doi.org/10.1186/s13000-026-01881-w" target=_blank>Digistain: spectroscopic imaging biomarker for DCIS grading</a> <span class="pill b">JNL</span><br>
+    <a href="https://doi.org/10.7860/jcdr/2026/85023.24731" target=_blank>Comparative Analysis of Colour Normalisation Techniques for Lung Carcinoma WSI</a> <span class="pill b">JNL</span>
   </td>
-  <td>세 편 모두 데이터가 부족하거나 잡음이 심할 때 물리 법칙을 신경망 안에 직접 박아 넣는다는 같은 설계 철학을 서로 다른 영상/신호에 적용했습니다. GeoResProx는 투영 각도가 제한된 CT(limited-angle CT, 전체를 다 못 찍고 일부 각도에서만 찍은 CT)에서 기하학적 구조와 투영 잔차를 함께 반영하는 근접 연산을 반복적으로 풀어가는 deep unfolding(최적화 알고리즘의 반복 단계를 신경망 한 층씩으로 펼쳐 학습하는 방식) 구조를 제안했습니다(abstract가 공개되지 않아 제목과 저널 맥락 기준). Physics-informed hybrid X-ray tomography 논문은 한 걸음 더 명시적으로, 기존 결정론적 복원 알고리즘과 제약 없는 딥러닝 모델 둘 다 초저선량·희소뷰 데이터에서 수학적으로 불안정해지고 인공물을 만든다는 점을 지적하며, 라돈 변환(CT가 찍는 투영과 실제 단면을 잇는 수학적 변환)이라는 물리 모델을 신경망에 직접 넣고 국소 잡음 추정에 따라 정규화 가중치를 계속 바꾸는 적응형 튜닝 엔진으로 보완해, 진단 방사선량을 최대 80%까지 줄이면서도 구조적 충실도를 유지했다고 보고했습니다. RPA-Net은 영상이 아니라 1차원 신호인 라만 분광(레이저를 쏘아 분자 진동 정보를 읽는 기법)에 같은 사고를 적용해, 스펙트럼의 중요한 피크 위치에 주의를 집중하는 물리 기반 attention 구조로 피부암 분류를 시도했습니다(단 54개 스펙트럼의 탐색적 2차 분석이라 표본이 매우 작습니다). 세 편을 합치면, 물리 모델을 신경망에 심어 데이터 부족·고잡음을 견디게 한다는 설계가 CT라는 영상 재구성 문제를 넘어 분광이라는 신호 처리 문제까지 같은 틀로 퍼지고 있다는 뜻입니다.</td>
-  <td>Medium<br><small>서로 다른 저널 3편이 physics-informed라는 같은 설계를 공유하지만, GeoResProx·RPA-Net 2편은 abstract가 없어 제목/저널 맥락 기준이고 구체 수치(80% 선량 감소)가 확인되는 건 X-ray tomography 논문 1편뿐입니다.</small></td>
-  <td>Physics-informed hybrid X-ray tomography의 '라돈 변환 신경망 내장 + 적응형 파라미터 튜닝' 구조를 랩의 희소뷰 광학 단층촬영(OCT/OPT) 복원에 1주 내 이식해, 기존 순수 딥러닝 복원 대비 인공물 발생률과 저선량/희소뷰 조건 안정성을 비교한다.</td>
+  <td>어제 journal-only로 먼저 발행했을 때 확인한 신호가 오늘 435편 재수집에서도 대표 논문 전부 그대로 확인됐습니다. 가상 염색(virtual staining)은 H&amp;E 영상만 보고 면역형광이나 분자마커 패턴을 예측하는 기술인데, 예전에는 그 예측이 그럴듯하게 생성되는지를 주로 봤다면 이 세 편은 그 결과가 실제로 믿을 수 있는지를 깐깐하게 따집니다. Evaluating Virtual mIF는 가상 다중면역형광 모델이 포르말린 고정 파라핀(FFPE) 조직에서는 단백체 대조 특이도가 검출됐지만(S=0.093, p&lt;0.001) 냉동 절편에서는 검출되지 않았고(S=0.001, p=0.27), 임상적으로 가장 중요한 백금 항암제 반응 예측에서는 어떤 가상 모델을 더해도 AUROC가 0.5를 넘지 못했다는(0.410~0.460) 경고 신호를 냈습니다. Digistain은 염색 자체를 적외선 분광으로 대체해 병리의사 눈에 의존하던 등급 판정을 정량 지표로 바꿔 AUC 0.911을 냈고, Colour Normalisation 비교 연구는 염색 정규화 네 방법 중 Reinhard가 91%로 가장 높았지만 모든 방법이 학습-검증 격차 때문에 과적합 문제가 있다는 것을 스스로 인정했습니다. 위 arXiv 클러스터(MIL 신뢰성 검증)와 겹쳐 읽으면, 병리 영상 파이프라인 전체(염색 전처리→변환 모델→분류기)에서 "각 단계가 실제로 믿을 만한가"를 따지는 압력이 arXiv·저널 양쪽에서 동시에 커지고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>어제 journal-only 발행 때 확인한 저널 5편 중 대표 3편의 DOI가 오늘 재수집(435편)에서도 그대로 확인됐고, 오늘 arXiv MIL 신뢰성 클러스터와 같은 방향(검증 전환)을 독립적으로 가리킵니다.</small></td>
+  <td>Evaluating Virtual mIF의 FFPE-vs-frozen 특이도 격차 검증 설계(질량분석 단백체 대조)를 랩의 가상 염색/라벨-프리 이미징 결과에 적용해 조직 전처리 방식별 신뢰도 격차를 1주 내 재현 점검한다.</td>
 </tr>
 <tr>
-  <td><strong>홀로그래피·정량위상영상이 살아있는 단일세포를 '찍는' 도구에서 '조작·분할하는' 도구로 확장</strong></td>
+  <td><strong>메타표면 버킷(19편) 대부분이 통신·레이더 응용이고, 이미징 전용 신호는 여전히 소수 (저널, 어제와 동일 신호 지속)</strong></td>
   <td>
-    <a href="https://doi.org/10.1038/s41377-026-02501-4" target=_blank>Holographic light patterns steer single-cell rotation via interfacial flows</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1371/journal.pcbi.1013738" target=_blank>Microbial cell-adaptive segmentation in quantitative phase imaging (mCAS)</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1364/ao.620207" target=_blank>Biophysical/biomechanical RBC characterization via lateral shearing digital holographic microscopy</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1016/j.optlastec.2026.117120" target=_blank>Operator learning for wavefront reconstruction problems</a> <span class="pill">JNL</span>
+    <a href="https://doi.org/10.1186/s43074-026-00295-7" target=_blank>Metasurface-controlled photogeneration for InAs/InAsSb IRFPA</a> <span class="pill b">JNL</span><br>
+    <a href="https://doi.org/10.1088/2040-8986/aec7e7" target=_blank>Full-Field Metasurface Characterization with PS-CMI</a> <span class="pill b">JNL</span><br>
+    <a href="https://doi.org/10.1021/acsami.6c17797" target=_blank>Polarization-Sensitive PbSe CQD MWIR Photodetector</a> <span class="pill b">JNL</span>
   </td>
-  <td>네 편 모두 홀로그래피·정량위상영상(QPI, 염색 없이 빛의 위상 변화만으로 세포를 보는 기법)을 다루지만, 결이 '더 잘 찍는 법'에서 '찍은 걸로 뭘 더 할 것인가'로 갈라집니다. Holographic light patterns 논문(Light: Science &amp; Applications)이 가장 인상적인데, 홀로그램으로 설계한 빛 패턴을 금속(플라즈모닉) 기판에 쏘아 국소적으로 가열하면 표면에 열-삼투 흐름이 생기고, 그 패턴을 바꾸는 것만으로 세포가 긴 축과 짧은 축 중 어느 쪽으로 회전할지를 비접촉으로 조종할 수 있음을 보였습니다 — 홀로그래피가 '본다'를 넘어 '세포의 물리적 자세를 원격 제어한다'로 넘어간 사례입니다. mCAS는 QPI로 찍은 미생물 영상에서 그동안 모듈화되고 정확하면서도 계산이 가벼운 분할(segmentation) 방법이 없었다는 공백을, 위상 경계 신호를 활용하는 객체 기반 파이프라인으로 메웠습니다. 적혈구 생체역학 논문(Applied Optics, abstract 미공개)은 레터럴 시어링 디지털 홀로그래피 현미경으로 건강한 적혈구와 겸상적혈구를 생체역학적으로 비교한 것으로 보이고, Operator learning for wavefront reconstruction(abstract 미공개, 제목 기준)은 파면 복원 문제 자체를 신경망 연산자 학습으로 푸는 방법론적 시도로 읽힙니다. 네 편을 합치면, 홀로그래피·QPI 커뮤니티가 세포를 라벨 없이 더 선명하게 찍는 질문에 머무르지 않고, 그 빛을 이용해 세포를 돌리고 대량으로 자동 분할하고 복원 자체를 데이터 기반 연산자로 학습시키는 쪽으로 확장하고 있다는 뜻입니다.</td>
-  <td>Medium<br><small>서로 다른 저널 4편 중 홀로그래피 세포 조작(Light Sci &amp; Appl)·QPI 분할(PLOS Comp Bio) 2편은 abstract에 구체 메커니즘이 있어 신뢰도가 높지만, 나머지 2편은 abstract가 없어 제목 기준입니다.</small></td>
-  <td>Holographic light patterns 논문의 '국소 가열 패턴으로 세포 회전축 제어' 메커니즘을 랩의 홀로그래픽 광트랩/SLM 설비로 1주 내 재현 가능성 검토하고, mCAS의 위상-경계 기반 분할 파이프라인을 랩 QPI 데이터셋에 적용해 기존 분할 방법 대비 처리 속도/정확도를 비교한다.</td>
+  <td>오늘 Meta-Optics/Diffractive 버킷에 19편이 잡혔는데 다시 열어보면 여전히 다수가 레이더 산란·안테나 편파 변환·전자전 스텔스·THz 바이오센서 같은 통신/레이더 응용이라 계산광학 이미징과는 거리가 멉니다. IRFPA 논문은 적외선 영상센서에서 양자효율·암전류·공간균일도가 전부 흡수층 두께라는 같은 변수에 묶여 있던 문제를, 흡수층을 두껍게 만들지 않고 메타표면으로 광생성 자체를 제어하는 방식으로 풀어 140K에서 양자효율 66.01%(기존 대비 +46.3%)와 흑체 응답 불균일도 0.79%(기존 2.46%)를 동시에 달성했습니다. Full-Field PS-CMI는 메타표면이 변조한 빛의 세기·위상·편광을 한 번에 측정하는 방법이 부족했던 공백을 45도 편광 성분 하나만 추가로 찍어 메웠고, PbSe CQD MWIR 광검출기는 얇은 양자점 흡수층의 한계를 금속 메타표면 공동구조로 보완해 편광비 2.07의 편광 구분형 적외선 검출기를 만들었습니다. 세 편을 합치면, 메타표면이 통신 쪽으로 계속 번지는 것과 별개로 적외선 이미징 센서에서는 흡수층 두께·화질·편광이라는 물리적 제약을 메타표면으로 우회하는 흐름이 꾸준히 이어지고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>어제 journal-only 발행 때 확인한 이미징 전용 5편 중 대표 3편의 DOI가 오늘 재수집에서도 그대로 확인됐으며, 서로 다른 저널 3편이 '흡수층 제약 우회'라는 같은 설계 목표를 공유합니다.</small></td>
+  <td>Full-Field PS-CMI의 '45도 편광 성분 추가로 상대위상 모호성 제거' 트릭을 랩의 메타표면 위상판 캐릭터라이제이션 설비에 1주 내 재현한다.</td>
 </tr>
 <tr>
-  <td><strong>OCT·단층촬영이 안과 임상을 넘어 반도체 품질검사·전신 장기 아틀라스 연구로 병렬 확산</strong></td>
+  <td><strong>Physics-informed 복원이 CT와 라만 분광에서 같은 데이터부족·고잡음 문제를 공략 (저널, 어제와 동일 신호 지속)</strong></td>
   <td>
-    <a href="https://doi.org/10.3390/photonics13121134" target=_blank>Evaluation of IGBT Bonding Wire Profiles with DL Object Detection-Assisted OCT</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1093/bjr/tqag279" target=_blank>Hierarchical Phase-Contrast Tomography Imaging (HiP-CT)</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.3390/photonics13121132" target=_blank>Influences of Tissue Optical Properties on Diffuse Correlation Tomography Blood Flow Imaging</a> <span class="pill">JNL</span>
+    <a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed hybrid algorithms for x-ray tomography</a> <span class="pill b">JNL</span><br>
+    <a href="https://doi.org/10.1007/s10278-026-02573-z" target=_blank>GeoResProx: Proximal Unrolling for Limited-Angle CT</a> <span class="pill b">JNL</span>
   </td>
-  <td>세 편 모두 OCT/단층촬영이라는 같은 기술군이 안과 임상 바깥의 전혀 다른 세 현장에서 쓰이는 모습을 보여줍니다. IGBT 본딩와이어 논문은 전력 반도체 모듈 고장의 가장 큰 원인인 본딩와이어 노화를 스펙트럼 영역 OCT(SD-OCT)로 추적하면서, SD-OCT 특유의 거울상 허상(Hermitian 대칭 때문에 실제 축방향 측정 범위가 반으로 줄어드는 문제)을 딥러닝 객체 탐지로 자동 구분해, 단 120장의 학습 영상만으로 진짜·허상 특징 검출률 97.41%/98.81%를 달성하고 측정 가능 범위를 절반에서 확장했습니다 — 안과용으로 큰 OCT 기술을 전력전자 품질검사 현장에 그대로 옮겨온 사례입니다. HiP-CT(계층적 위상대비 단층촬영)는 사람 장기 전체를 파괴하지 않고 여러 배율로 들여다보는 기법으로, Human Organ Atlas Hub 프로젝트 안에서 대장 장신경계 지도, 활로 4징 환자의 심근·방실전도 구조 분석, 유방암 유관 구조 특성화라는 완전히 다른 세 연구에 쓰였습니다 — 장기 하나를 통째로 다중 스케일로 스캔한다는 발상 자체가 기존 OCT/CT의 국소 관심영역 패러다임과 다릅니다. Diffuse Correlation Tomography(DCT) 논문은 혈류를 비침습적으로 영상화하는 데 꼭 필요한 조직 광학 특성을 잘못 추정하면 복원된 혈류 영상이 어떻게 왜곡되는지를 정량 모델로 보여, 산란계수를 1% 과소추정하면 혈류지수가 1.61% 과대추정되고 흡수계수를 1% 과소추정하면 0.35% 과소추정된다는 구체적 수치를 냈습니다. 세 편을 합치면, OCT/단층촬영 기술이 안과 질환을 찍는 원래 자리를 벗어나 산업 품질검사·전신 장기 연구·조직 혈류 모니터링이라는 서로 다른 현장으로 계속 흩어지고 있고, 각 현장마다 그 기술의 물리적 한계를 새로 맞닥뜨리고 있다는 뜻입니다.</td>
-  <td>Medium<br><small>서로 다른 저널 3편이 OCT/단층촬영을 안과 바깥 현장에 적용했다는 공통점이 있고 모두 abstract에 구체 수치가 있지만, 세 현장(반도체·장기아틀라스·혈류)이 서로 참조하거나 벤치마크를 공유하지는 않아 '하나의 흐름'이라기보다 '같은 도구의 병렬 확산'에 가깝습니다.</small></td>
-  <td>IGBT 본딩와이어 논문의 '거울상 허상-실제 구조 자동 구분 딥러닝' 아이디어를 랩의 SD-OCT 기반 영상 파이프라인에 적용해 허상 억제 성능을 1주 내 비교하고, DCT 논문의 광학특성 오차-혈류 영상 왜곡 정량 모델을 랩이 보유한 확산광학 혈류 측정 설비 보정에 참고한다.</td>
+  <td>라돈 변환(CT가 찍는 투영과 실제 단면을 잇는 수학적 변환)이라는 물리 모델을 신경망에 직접 넣고 국소 잡음 추정에 따라 정규화 가중치를 계속 바꾸는 적응형 튜닝 구조가, 진단 방사선량을 최대 80%까지 줄이면서도 구조적 충실도를 유지했다고 보고됐습니다(X-ray tomography 논문). GeoResProx는 투영 각도가 제한된 CT에서 기하학적 구조와 투영 잔차를 함께 반영하는 deep unfolding 구조를 제안했습니다(abstract 미공개, 제목 기준). 데이터가 부족하거나 잡음이 심할 때 물리 법칙을 신경망에 직접 박아 넣는다는 설계가 CT라는 영상 재구성 문제를 넘어 분광 신호 처리까지 퍼지고 있다는 어제의 관찰이 오늘도 유효합니다.</td>
+  <td>Medium<br><small>어제 확인한 저널 3편 중 수치가 확인된 2편의 DOI가 오늘 재수집에서도 그대로 확인됐습니다.</small></td>
+  <td>Physics-informed hybrid X-ray tomography의 '라돈 변환 신경망 내장 + 적응형 파라미터 튜닝' 구조를 랩의 희소뷰 광학 단층촬영(OCT/OPT) 복원에 1주 내 이식해 비교한다.</td>
 </tr>
 </tbody>
 </table>
+<p><small>⚠️ <strong>3D/Scene gate 메모</strong>: Tomography/3D Imaging 버킷이 오늘 70편(≥10편 기준 충족)으로, 위 1번 클러스터를 geometry/feed-forward-3D-reconstruction 대표 행으로 상단에 명시적으로 포함했습니다. 같은 버킷을 다시 훑어보면 VGGT/3DGS/SfM 계열 방법론 논문이 약 30편으로 실질 신호 비중이 크고(어제의 "희소뷰 기하 정렬" 축과는 다른 "feed-forward 신뢰성" 축), 나머지(~35편)는 순수 임상 CT/PET/OCT 증례·행정 보고(안과 수술 경과, PET/CT 병변 감별, 척추 변이 분석 등)이거나 "tomography" 키워드 우연 일치(전기비저항 탐사, 지질 조사 등)입니다.</small></p>
+
 <h2>🔬 도메인 Watch Lens</h2>
 <div class=skim>
-<ul>
-<li>Fourier Ptychography/Microscopy: 0편. 최근 며칠째 이 핵심 ROI를 겨냥한 저널 논문이 전혀 수집되지 않고 있습니다.</li>
-<li>Lensless/Coded Imaging: 0편. Fourier Ptychography와 함께 오늘도 완전히 비었습니다.</li>
-<li>Light-Field/Novel Sensors: 3편 중 β-Ga2O3 고온 뉴로모픽 시냅스(423K에서 패턴 인식 정확도 97%)가 눈에 띄는 단일 신호이고, 광시야 라이트필드 영상 무기준 화질평가 논문(abstract 없음)은 참고용입니다. 나머지 1편(EEG+VR 보행 연구)은 키워드 오탐으로 무관합니다. 2편뿐이라 독립 클러스터로 묶기엔 이르지만, 다음 주 저널 수집에서 네트워크형 광학 센서 신호가 반복되는지 지켜볼 가치가 있습니다.</li>
-<li>Meta-Optics/Diffractive: 21편 중 16편이 레이더/안테나/THz 통신 응용이라 클러스터2에서 별도로 솎아냈습니다. 랩이 메타표면 관련 저널 수집을 설계할 때 통신 키워드(antenna, radar, stealth, THz)를 필터링하는 2차 분류를 고려할 만합니다.</li>
-</ul>
+  <ul>
+    <li>Fourier Ptychography/Microscopy: 오늘 1편이 잡혔지만 SynSAR(합성개구레이더 시뮬레이터)로 "aperture synthesis" 키워드 오탐이고 Fourier ptychography/computational microscopy와는 무관합니다. 실질 신호는 사실상 0편으로, 최근 며칠째 이어지는 이 ROI의 구조적 공백이 계속됩니다.</li>
+    <li>Lensless/Coded Imaging: 오늘 0편입니다. 다만 인접 Reconstruction/Inverse Problems 버킷에서 CASSI-GS(스냅샷 초분광 압축센싱을 Gaussian Splatting으로 복원, 밀도 제어를 merge-only로 바꾸고 Hessian 정규화로 얼룩 아티팩트를 억제)가 1편 나와, 단발이지만 "압축센싱+explicit 표현"이라는 결합이 다음 주 반복되는지 지켜볼 가치가 있습니다.</li>
+    <li>Light-Field/Novel Sensors: 8편 중 event 카메라 신호가 3편(SSM 기반 저전력 검출, event-RGB 무동기화 캘리브레이션, IMU 융합 6자유도 재위치추정)인데, 이는 어제(11/26 전후) 이미 클러스터로 다룬 "event 카메라 응용 확산" 흐름과 겹치는 대표 논문이 없어 새 클러스터로 올리기보다 계속 관찰 대상으로만 둡니다.</li>
+    <li>Meta-Optics/Diffractive: 19편 중 이미징 직결 신호는 위 클러스터4의 3편 수준으로, 어제와 비슷한 비율(통신/레이더 응용이 다수)이 이어지고 있습니다.</li>
+  </ul>
 </div>
+
 <h2>📐 arXiv(방법) vs 저널(응용) 대비</h2>
-<p>오늘도 arXiv가 발행되지 않아 이 대비 자체를 할 수 없는 날입니다. 참고로 오늘 저널 내부에서는 "physics-informed"(물리 기반)라는 표현이 클러스터3의 CT 재구성과 라만 분광 분류 양쪽에서 반복적으로 등장했는데, CT 쪽에서는 '라돈 변환이라는 영상 생성 물리를 신경망에 내장한다'는 의미로, 라만 쪽에서는 '분자 진동 피크 위치라는 신호 처리 물리를 attention 구조에 반영한다'는 의미로 쓰여, 같은 설계 철학이 영상 재구성과 1차원 신호 분류라는 서로 다른 문제에 평행하게 적용되고 있다는 점이 흥미로웠습니다. arXiv가 다시 올라오면 그다음 날부터는 방법론 쪽 키워드와의 대비를 재개합니다.</p>
+<p>오늘은 이 대비가 "신뢰성 검증"이라는 한 단어로 수렴하는 날이었습니다. arXiv 쪽 방법론 키워드는 논문 제목에 쓰인 "leakage-audited"(데이터 누수를 찾아 확인한다는 뜻), "post-hoc predictive uncertainty"(사후 예측 불확실성), "where to look"(어디를 봐야 하는가)처럼 기존 방법이 "맞는 답을 내는가"를 넘어 "그 답을 믿을 근거가 있는가"를 따지는 데 집중했습니다. 저널 쪽 응용 키워드도 같은 결인데, "evaluating virtual"(가상 결과를 검증한다), "association with measured proteins"(실측 단백질과 대조한다)처럼 디지털 병리 저널 논문들이 가상 염색 모델의 신뢰도를 깐깐하게 따지고 있었습니다. 흥미로운 지점은 arXiv의 ChromaNest가 병리 영상 분류 벤치마크의 "데이터 누수"를 문제 삼았고, 저널의 Evaluating Virtual mIF가 가상 염색의 "조직 처리 방식별 신뢰도 격차"를 문제 삼았는데, 둘 다 "모델이 벤치마크에서 잘한다고 보고된 것과 실제로 믿을 수 있는 것 사이의 간극"을 서로 다른 각도(데이터 분할 vs 생물학적 검증)에서 겨냥하고 있다는 점입니다. 즉 디지털 병리 연구 전체가 arXiv·저널 양쪽에서 독립적으로 같은 "검증 전환"을 겪고 있습니다.</p>
+
 <h2>💡 오늘의 인사이트</h2>
 
 <div class=ins>
-  <h3>1. 디지털 병리가 "새 변환 모델 만들기"에서 "그 모델·염색 자체가 믿을 만한지 검증하기"로 내려감</h3>
-  <p>Evaluating Virtual mIF는 가상 다중면역형광 모델의 특이도가 FFPE(S=0.093, p&lt;0.001)와 냉동 조직(S=0.001, p=0.27)에서 완전히 달라짐을 보였고, Digistain은 적외선 분광 기반 정량 지표로 DCIS 등급 판정 AUC 0.911을 냈으며, Colour Normalisation은 염색 정규화 4종 비교(Reinhard 91%)에서도 과적합 한계를 스스로 인정했습니다.</p>
+  <h3>1. VGGT 계열 feed-forward 3D 복원이 "SfM만큼 정확한가"에서 "입력이 나쁠 때·시퀀스가 길 때·결과를 못 믿을 수도 있을 때 무엇이 달라지는가"로 이동</h3>
+  <p>Rethinking 3DGS는 비전 파운데이션 모델이 입력을 먼저 복구해주면 기존 3DGS 전용 보정 장치의 이득이 394개 비교 중 338개(86%)에서 줄어든다는 것을 보였고, Keystone은 초기 카메라 자세의 정확도보다 반복적 정제가 최종 정확도를 더 좌우한다는 것을 보여 고전 SfM과 거의 같은 정확도에 도달했습니다.</p>
   <p class=conf-note>Confidence: High</p>
 </div>
 
 <div class=ins>
-  <h3>2. 메타표면 버킷(21편) 대부분이 통신·레이더 안테나이고, 이미징 전용 응용은 5편뿐</h3>
-  <p>IRFPA 메타표면이 140K에서 양자효율 66.01%(+46.3%)·흑체 불균일도 0.79%를 달성했고, Full-Field PS-CMI는 45도 편광 추가만으로 메타표면 변조광의 완전한 편광 상태를 측정하는 길을 열었으며, PbSe CQD MWIR 검출기와 콘택트렌즈 메타표면이 각각 편광 선택성과 착용형 광학이라는 새 이미징 응용을 보였습니다.</p>
+  <h3>2. 디지털 병리 MIL이 "분류 정확도"에서 "attention이 실제로 병변을 보고 판단했는가"로 내려감</h3>
+  <p>ChromaNest는 공개 병리 벤치마크의 무작위 분할에서 테스트셋에 근접 중복 타일이 35.9~100% 섞여 있다는 것을 발견해 재분할 후에도 외부 코호트 96.84%를 유지했고, One Prior Every Encoder(Scout)는 저데이터 MIL 성능을 좌우하는 게 분류기가 아니라 "어디를 볼지 고르는 능력"이라는 걸 병변 주석으로 확인했습니다.</p>
+  <p class=conf-note>Confidence: High</p>
+</div>
+
+<div class=ins>
+  <h3>3. 디지털 병리가 "새 변환 모델 만들기"에서 "그 모델·염색 자체가 믿을 만한지 검증하기"로 내려감 (저널, 어제 신호 지속)</h3>
+  <p>Evaluating Virtual mIF는 가상 다중면역형광 모델의 특이도가 FFPE(S=0.093)와 냉동 조직(S=0.001)에서 완전히 달라짐을 보였고, Digistain은 적외선 분광 기반 정량 지표로 DCIS 등급 판정 AUC 0.911을 냈습니다. 오늘 arXiv의 MIL 신뢰성 클러스터와 같은 방향입니다.</p>
   <p class=conf-note>Confidence: Medium</p>
 </div>
 
 <div class=ins>
-  <h3>3. Physics-informed 복원이 CT와 라만 분광에서 같은 데이터부족·고잡음 문제를 공략</h3>
-  <p>라돈 변환을 신경망에 직접 내장한 X-ray tomography 복원이 진단 방사선량을 최대 80% 줄였고, GeoResProx(limited-angle CT)와 RPA-Net(라만 분광 피부암 분류)이 같은 physics-informed 설계를 영상·1차원 신호 양쪽에 독립적으로 적용했습니다.</p>
+  <h3>4. 메타표면 버킷 대부분이 통신·레이더 응용이고, 이미징 전용 신호는 여전히 소수 (저널, 어제 신호 지속)</h3>
+  <p>IRFPA 메타표면이 140K에서 양자효율 66.01%(+46.3%)를 달성했고, Full-Field PS-CMI는 45도 편광 추가만으로 메타표면 변조광의 완전한 편광 상태를 측정하는 길을 열었습니다.</p>
   <p class=conf-note>Confidence: Medium</p>
 </div>
 
 <div class=ins>
-  <h3>4. 홀로그래피·QPI가 세포를 찍는 도구에서 돌리고 분할하는 도구로 확장</h3>
-  <p>Light: Science &amp; Applications에 실린 홀로그램 광패턴 논문이 비접촉으로 단일세포의 회전축을 제어하는 데 성공했고, mCAS는 QPI 미생물 영상을 위상 경계 기반으로 자동 분할하는 경량 파이프라인을 제시했습니다.</p>
-  <p class=conf-note>Confidence: Medium</p>
-</div>
-
-<div class=ins>
-  <h3>5. OCT·단층촬영이 안과 임상을 넘어 반도체 품질검사·전신 장기 아틀라스로 병렬 확산</h3>
-  <p>IGBT 본딩와이어 OCT가 학습 영상 120장만으로 진짜/거울상 특징 검출률 97.41%/98.81%를 달성했고, HiP-CT가 대장·심장·유방 세 장기를 통째로 다중 스케일 스캔했으며, DCT 연구는 조직 광학특성 오차가 혈류 영상에 미치는 영향을 정량화했습니다.</p>
+  <h3>5. Physics-informed 복원이 CT와 라만 분광에서 같은 데이터부족·고잡음 문제를 공략 (저널, 어제 신호 지속)</h3>
+  <p>라돈 변환을 신경망에 직접 내장한 X-ray tomography 복원이 진단 방사선량을 최대 80% 줄였고, GeoResProx가 limited-angle CT에서 같은 physics-informed 설계를 적용했습니다.</p>
   <p class=conf-note>Confidence: Medium</p>
 </div>
 
 <h2>🔬 추천 연구주제</h2>
 
 <div class=dd>
-  <h3>A. Evaluating Virtual mIF의 FFPE-vs-frozen 특이도 격차 검증 설계를 랩 가상 염색 파이프라인에 적용</h3>
-  <p>이 논문은 같은 가상 다중면역형광 모델이 조직 처리 방식(FFPE vs 냉동)에 따라 질량분석 단백체 대비 특이도가 완전히 달라진다는 걸(S=0.093 vs S=0.001) 보였는데, 랩이 보유한 가상 염색/라벨-프리 이미징 결과도 같은 방식으로 조직 전처리별 신뢰도 격차가 숨어 있는지 검증할 가치가 있습니다.</p>
+  <h3>A. Rethinking 3DGS의 "입력 복구 후 보정 장치 재검증" 설계를 랩 3DGS/NeRF 파이프라인에 적용</h3>
+  <p>이 논문은 비전 파운데이션 모델로 카메라 자세·노출·깊이를 먼저 복구한 뒤에는 기존 3DGS 전용 보정 장치(깊이 안내, 카메라 재조정 등)의 이득이 394개 비교 중 338개(86%)에서 줄어들고 일부는 오히려 해가 된다는 것을 보였는데, 랩이 쓰는 3DGS/NeRF 파이프라인도 같은 방식으로 "지금 쓰는 보정 장치가 여전히 필요한지" 재검증할 가치가 있습니다.</p>
   <p><strong>실행 1주차:</strong></p>
   <ul>
-    <li>대상 논문: Evaluating Virtual Multiplex Immunofluorescence from H&amp;E in Ovarian Cancer (DOI 10.3390/biology15232208)</li>
-    <li>공통 benchmark: 랩이 보유한 가상 염색/라벨-프리 이미징 결과 중 조직 전처리 방식이 기록된 held-out 세트</li>
-    <li>비교축: FFPE vs 냉동(또는 등가 전처리 조건)별 예측-실측 상관/특이도</li>
-    <li>실패해도 남는 결과: 격차가 없더라도, 조직 전처리별 검증 프로토콜 자체는 다음 가상 염색 모델 평가에 재사용 가능하다.</li>
+    <li>대상 논문: Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models (arXiv 2611.38785) — 코드 공개 여부 본문 확인 필요</li>
+    <li>공통 benchmark: 랩 보유 3DGS/NeRF held-out 장면(카메라 자세 기지/미지 조건 모두 포함)</li>
+    <li>비교축: 파운데이션 모델로 입력 복구 전/후, 기존 보정 장치 유/무에 따른 PSNR 변화</li>
+    <li>실패해도 남는 결과: 이득이 없더라도, "입력 복구 후 보정 장치 재검증" 체크리스트 자체는 다음 3DGS 파이프라인 설계에 재사용 가능하다.</li>
   </ul>
 </div>
 
 <div class=dd>
-  <h3>B. Physics-informed hybrid X-ray tomography의 라돈 변환 내장 구조를 랩 희소뷰 광학 단층촬영에 이식</h3>
+  <h3>B. Keystone의 "초기화보다 반복적 정제" 구조를 랩의 feed-forward 3D 복원 실험에 적용</h3>
+  <p>이 논문은 feed-forward 모델이 낸 다소 부정확한 초기 카메라 자세로 시작해도, 복잡한 하이브리드 파이프라인 없이 반복적인 삼각측량+번들 조정만으로 고전 SfM과 거의 같은 정확도에 도달한다는 것을 보였는데, 랩이 feed-forward 3D 복원(VGGT 계열)을 실험에 쓸 때도 같은 "단순 정제" 전략이 복잡한 하이브리드 설계만큼 효과적인지 검증할 가치가 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문: Keystone: Proper Refinement Matters More Than Accurate SfM Initialization (arXiv 2611.39121, 코드 공개)</li>
+    <li>공통 benchmark: 랩 보유 멀티뷰 데이터셋 또는 표준 SfM 벤치마크(렌즈 왜곡·긴 영상 조건 포함)</li>
+    <li>비교축: feed-forward 초기화 + 단순 정제 vs 복잡한 하이브리드 파이프라인의 카메라 자세 정확도</li>
+    <li>실패해도 남는 결과: 이득이 없더라도, 반복적 정제 코드 자체는 다음 SfM/feed-forward 비교 실험에 재사용 가능하다.</li>
+  </ul>
+</div>
+
+<div class=dd>
+  <h3>C. ChromaNest의 "perceptual-hash 근접중복 제거 분할(SSIP)"을 랩 병리/라벨-프리 이미징 벤치마크 분할에 적용</h3>
+  <p>이 논문은 공개 병리 벤치마크를 다시 쪼개본 결과 무작위 테스트셋에 근접 중복 타일이 35.9~100% 섞여 있었다는 걸 발견했는데, 랩이 보유한 병리/라벨-프리 이미징 벤치마크도 같은 방식으로 재분할하면 기존에 보고된 성능이 얼마나 데이터 누수에 기대고 있었는지 드러날 가능성이 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문: ChromaNest (arXiv 2611.38606, 코드 공개)</li>
+    <li>공통 benchmark: 랩 보유 병리/라벨-프리 이미징 held-out 데이터셋</li>
+    <li>비교축: 무작위 분할 vs perceptual-hash 근접중복 제거 분할(SSIP) 간 성능 격차</li>
+    <li>실패해도 남는 결과: 격차가 작더라도, SSIP 분할 스크립트 자체는 다음 벤치마크 설계에 재사용 가능하다.</li>
+  </ul>
+</div>
+
+<div class=dd>
+  <h3>D. Physics-informed hybrid X-ray tomography의 라돈 변환 내장 구조를 랩 희소뷰 광학 단층촬영에 이식</h3>
   <p>이 논문은 라돈 변환이라는 물리 모델을 신경망에 직접 내장하고 국소 잡음에 따라 정규화를 적응적으로 조정해 진단 방사선량을 최대 80%까지 줄였다고 보고했는데, 랩의 희소뷰 OCT/OPT 복원 파이프라인도 같은 구조로 저선량·희소뷰 조건에서 인공물을 줄일 수 있는지 검증할 가치가 있습니다.</p>
   <p><strong>실행 1주차:</strong></p>
   <ul>
@@ -229,42 +260,26 @@ html[data-theme=light] body{background-color:#fff}
   </ul>
 </div>
 
-<div class=dd>
-  <h3>C. Full-Field PS-CMI의 "45도 편광 추가" 트릭을 랩 메타표면 캐릭터라이제이션 설비에 적용</h3>
-  <p>이 논문은 메타표면이 변조한 빛의 세기·위상·편광을 한 번에 측정하는 공백을, 45도 편광 성분 하나만 추가로 찍어 상대위상 모호성을 없애는 방식으로 메웠는데, 랩이 설계한 메타표면 위상판도 같은 방법으로 완전한 편광 상태까지 검증할 수 있는지 재현해볼 가치가 있습니다.</p>
-  <p><strong>실행 1주차:</strong></p>
-  <ul>
-    <li>대상 논문: Full-Field Metasurface Characterization with Polarization Sensitive Coherent Modulation Imaging (DOI 10.1088/2040-8986/aec7e7)</li>
-    <li>공통 benchmark: 랩이 보유한 메타표면 위상판/메타렌즈 시제품</li>
-    <li>비교축: 기존 특성화 방법 대비 상대위상 모호성 해소 여부·완전 편광 상태 재구성 정확도</li>
-    <li>실패해도 남는 결과: 이득이 없더라도, 45도 편광 성분 추가 설계는 랩의 다른 코히어런트 이미징 캐릭터라이제이션 설비에도 재사용 가능하다.</li>
-  </ul>
-</div>
-
 <h2>📊 오늘의 버킷 현황</h2>
-<p><small>막대 너비: Deep Learning Methods(37편, catch-all)를 제외한 버킷 중 최댓값인 Tomography/3D Imaging(29편)을 100%로 정규화. Deep Learning Methods는 catch-all이라 100% 고정(라벨엔 실제 편수 표시). 0편 버킷(Fourier Ptychography/Microscopy, Lensless/Coded Imaging)도 0% 막대로 표시합니다.</small></p>
+<p><small>막대 너비: Deep Learning Methods(349편, catch-all)를 제외한 버킷 중 최댓값인 Tomography/3D Imaging(70편)을 100%로 정규화. Deep Learning Methods는 catch-all이라 100% 고정(라벨엔 실제 편수 표시). 0편 버킷(Lensless/Coded Imaging)도 0% 막대로 표시합니다.</small></p>
 
-<div class=bucket-bar><span class=nm>Fourier Ptychography/Microscopy</span><span class=bar><span class=fill style="width:0%"></span></span><span class=n>0편</span></div>
+<div class=bucket-bar><span class=nm>Fourier Ptychography/Microscopy</span><span class=bar><span class=fill style="width:1.4%"></span></span><span class=n>1편</span></div>
 <div class=bucket-bar><span class=nm>Lensless/Coded Imaging</span><span class=bar><span class=fill style="width:0%"></span></span><span class=n>0편</span></div>
-<div class=bucket-bar><span class=nm>Phase Imaging/Holography</span><span class=bar><span class=fill style="width:58.6%"></span></span><span class=n>17편</span></div>
-<div class=bucket-bar><span class=nm>Meta-Optics/Diffractive</span><span class=bar><span class=fill style="width:72.4%"></span></span><span class=n>21편</span></div>
-<div class=bucket-bar><span class=nm>Light-Field/Novel Sensors</span><span class=bar><span class=fill style="width:10.3%"></span></span><span class=n>3편</span></div>
-<div class=bucket-bar><span class=nm>Tomography/3D Imaging</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>29편</span></div>
-<div class=bucket-bar><span class=nm>Virtual Staining/Pathology</span><span class=bar><span class=fill style="width:75.9%"></span></span><span class=n>22편</span></div>
-<div class=bucket-bar><span class=nm>Reconstruction/Inverse Problems</span><span class=bar><span class=fill style="width:17.2%"></span></span><span class=n>5편</span></div>
-<div class=bucket-bar><span class=nm>Deep Learning Methods (catch-all)</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>37편</span></div>
+<div class=bucket-bar><span class=nm>Phase Imaging/Holography</span><span class=bar><span class=fill style="width:30%"></span></span><span class=n>21편</span></div>
+<div class=bucket-bar><span class=nm>Meta-Optics/Diffractive</span><span class=bar><span class=fill style="width:27.1%"></span></span><span class=n>19편</span></div>
+<div class=bucket-bar><span class=nm>Light-Field/Novel Sensors</span><span class=bar><span class=fill style="width:11.4%"></span></span><span class=n>8편</span></div>
+<div class=bucket-bar><span class=nm>Tomography/3D Imaging</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>70편</span></div>
+<div class=bucket-bar><span class=nm>Virtual Staining/Pathology</span><span class=bar><span class=fill style="width:92.9%"></span></span><span class=n>65편</span></div>
+<div class=bucket-bar><span class=nm>Reconstruction/Inverse Problems</span><span class=bar><span class=fill style="width:80%"></span></span><span class=n>56편</span></div>
+<div class=bucket-bar><span class=nm>Deep Learning Methods (catch-all)</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>349편</span></div>
 
-<p><small>⚠️ 참고: Tomography/3D Imaging(29편)은 막대가 가장 길지만 상당수가 순수 안과/방사선과 임상 증례(안과 수술 후 경과, PET/CT 병변 감별, 척추 변이 분석 등)이거나 "tomography" 단어만 겹치는 논문이고, 실질 신호는 IGBT 본딩와이어 OCT·HiP-CT·DCT 혈류 영상 3편 정도입니다. Virtual Staining/Pathology(22편)도 치아 미백, 식물 염료, VR 교육 등 "staining"/"virtual" 단어만 겹치는 무관 논문이 다수라 실질 신호는 클러스터1의 5편과 Panoramic photoacoustic mapping(아래 버킷별 주요 논문 참고) 정도입니다. 반대로 Meta-Optics/Diffractive(21편)는 노이즈가 더 많아(16/21이 통신 응용) 막대 길이 대비 실질 신호 비율이 오늘 가장 낮은 버킷입니다.</small></p>
+<p><small>⚠️ 참고: Tomography/3D Imaging(70편)은 막대가 가장 길지만, 실질 신호는 VGGT/3DGS feed-forward 신뢰성 클러스터(약 30편)이고 나머지(~35편)는 순수 임상 CT/PET/OCT 증례·행정 보고이거나 "tomography" 단어만 겹치는 지질탐사/전기비저항 논문입니다. Virtual Staining/Pathology(65편)도 65편 중 다수가 "label-free"·"world"(World Model) 등 키워드만 겹치는 일반 ML/로봇 논문이고, 실질 신호는 위 클러스터2의 MIL 신뢰성 4편 정도입니다. Fourier Ptychography/Microscopy(1편)는 SynSAR(레이더 시뮬레이터)로 "aperture synthesis" 키워드 오탐이라 사실상 0편입니다.</small></p>
 
 <h2>🗂 버킷별 주요 논문</h2>
 
 <div class=roi-item>
   <strong><a href="https://doi.org/10.1038/s41377-026-02501-4" target=_blank>Holographic light patterns steer single-cell rotation via interfacial flows</a></strong> [JNL]<br>
   왜 주요: Phase Imaging/Holography의 오늘 must-read 후보. Light: Science &amp; Applications 게재, 홀로그램 광패턴으로 단일세포 회전을 비접촉 제어.
-</div>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.1371/journal.pcbi.1013738" target=_blank>Microbial cell-adaptive segmentation in quantitative phase imaging (mCAS)</a></strong> [JNL]<br>
-  왜 주요: QPI 고처리량 단일세포 생물학에 필요했던 모듈화·경량 분할 파이프라인 공백을 메움.
 </div>
 <div class=roi-item>
   <strong><a href="https://doi.org/10.1186/s43074-026-00295-7" target=_blank>Metasurface-controlled photogeneration for InAs/InAsSb infrared focal plane arrays</a></strong> [JNL]<br>
@@ -275,212 +290,247 @@ html[data-theme=light] body{background-color:#fff}
   왜 주요: 메타표면 변조광의 완전한 편광 상태를 45도 편광 성분 추가만으로 측정하는 인프라형 캐릭터라이제이션 방법.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1002/nap2.70389" target=_blank>Metasurface-Enabled See-Through Contact Lenses</a></strong> [JNL]<br>
-  왜 주요: 메타표면을 콘택트렌즈 형태로 구현해 홀로그램 이미지 투사를 실증, 착용형 광학이라는 새 응용 프레임.
+  <strong><a href="https://arxiv.org/abs/2611.38034" target=_blank>Compact SSM Hidden States for Accurate and Efficient Event-Based Vision</a></strong> [CV]<br>
+  왜 주요: Light-Field/Novel Sensors의 오늘 must-read. 상태공간모델 은닉 상태로 패킷 처리와 이벤트별 처리의 장점을 결합, Gen1/N-Caltech101/DSEC에서 20배 적은 연산으로 정확도 개선.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1002/adom.72135" target=_blank>High-Temperature β-Ga2O3 Selective Artificial Synapses for Vision and Neuromorphic Communication</a></strong> [JNL]<br>
-  왜 주요: Light-Field/Novel Sensors의 오늘 유일한 실질 신호. 423K 고온에서도 파장-선택적 시각 인식 정확도 97% 유지.
+  <strong><a href="https://arxiv.org/abs/2611.38785" target=_blank>Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models</a></strong> [CV]<br>
+  왜 주요: Tomography/3D Imaging의 오늘 must-read. 비전 파운데이션 모델이 입력을 복구해주면 기존 3DGS 보정 장치의 이득이 394개 비교 중 338개(86%)에서 줄어듦을 입증.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/photonics13121134" target=_blank>Evaluation of IGBT Bonding Wire Profiles with DL Object Detection-Assisted OCT</a></strong> [JNL]<br>
-  왜 주요: Tomography/3D Imaging의 오늘 must-read. 안과용 SD-OCT 기술을 전력반도체 품질검사에 적용, 학습 영상 120장으로 검출률 97%대.
+  <strong><a href="https://arxiv.org/abs/2611.39121" target=_blank>Keystone: Proper Refinement Matters More Than Accurate SfM Initialization</a></strong> [CV]<br>
+  왜 주요: 초기 카메라 자세의 정확도보다 반복적 정제가 최종 정확도를 더 좌우한다는 것을 보여 고전 SfM과 거의 같은 정확도 달성, 코드 공개.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1093/bjr/tqag279" target=_blank>Hierarchical Phase-Contrast Tomography Imaging (HiP-CT)</a></strong> [JNL]<br>
-  왜 주요: 장기 전체를 파괴하지 않고 다중 스케일로 스캔하는 새 영상 기법, 대장·심장·유방 세 연구에 동시 적용.
+  <strong><a href="https://arxiv.org/abs/2611.38606" target=_blank>ChromaNest: Leakage-Audited H&amp;E Histopathology Classification</a></strong> [CV]<br>
+  왜 주요: Virtual Staining/Pathology의 오늘 must-read. 공개 병리 벤치마크의 근접중복 데이터 누수(35.9~100%)를 발견하고 재분할 후에도 외부 코호트 96.84% 유지.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/photonics13121132" target=_blank>Influences of Tissue Optical Properties on Diffuse Correlation Tomography Blood Flow Imaging</a></strong> [JNL]<br>
-  왜 주요: 조직 광학특성 오차가 혈류 영상 왜곡에 미치는 영향을 정량 모델+팬텀 실험으로 검증.
+  <strong><a href="https://arxiv.org/abs/2611.39859" target=_blank>One Prior, Every Encoder: Distilling Where to Look into Histopathology MIL</a></strong> [CV]<br>
+  왜 주요: 저데이터 MIL 성능을 좌우하는 게 분류기가 아니라 "어디를 볼지 고르는 능력"임을 병변 주석으로 확인, 8개 벤치마크·15개 인코더에서 검증.
 </div>
 <div class=roi-item>
   <strong><a href="https://doi.org/10.3390/biology15232208" target=_blank>Evaluating Virtual Multiplex Immunofluorescence from H&amp;E in Ovarian Cancer</a></strong> [JNL]<br>
-  왜 주요: Virtual Staining/Pathology의 오늘 must-read. 가상 다중면역형광 모델의 FFPE-frozen 신뢰도 격차를 단백체 대조로 입증.
-</div>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.1186/s13000-026-01881-w" target=_blank>Digistain: spectroscopic imaging biomarker for DCIS grading</a></strong> [JNL]<br>
-  왜 주요: 염색 자체를 적외선 분광으로 대체해 DCIS 핵등급 판정을 정량화(AUC 0.911).
-</div>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.1038/s41377-026-02492-2" target=_blank>Panoramic photoacoustic mapping: seeing the big picture without external trackers</a></strong> [JNL]<br>
-  왜 주요: Virtual Staining/Pathology 버킷에 키워드 오탐으로 분류됐지만 Light: Science &amp; Applications 게재. 혈관 자체의 기하·세기 패턴으로 프로브 움직임을 추정해 외부 트래커 없이 실시간 3D 파노라마 광음향 혈관조영을 구현.
+  왜 주요: 가상 다중면역형광 모델의 FFPE-frozen 신뢰도 격차를 단백체 대조로 입증.
 </div>
 <div class=roi-item>
   <strong><a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed hybrid algorithms for limited-data and high-noise x-ray tomography</a></strong> [JNL]<br>
   왜 주요: Reconstruction/Inverse Problems의 오늘 must-read. 라돈 변환 신경망 내장으로 진단 방사선량 최대 80% 감소.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1007/s10278-026-02573-z" target=_blank>GeoResProx: Proximal Unrolling for Limited-Angle CT Reconstruction</a></strong> [JNL]<br>
-  왜 주요: 기하 구조+투영 잔차를 함께 반영하는 deep unfolding으로 limited-angle CT 복원 시도(abstract 없음, 제목 기준).
+  <strong><a href="https://arxiv.org/abs/2611.40615" target=_blank>CASSI-GS: Explicit Gaussian Splatting for Unsupervised Spectral Snapshot Compressive Imaging</a></strong> [CV]<br>
+  왜 주요: 스냅샷 초분광 압축센싱을 explicit Gaussian Splatting 표현으로 복원, 밀도 제어를 merge-only로 바꾸고 Hessian 고유값비 정규화로 얼룩 아티팩트 억제.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.22266/ijies2026.1130.03" target=_blank>Fourier Positioned-INR MobileNetV1 Fusion Framework for Maternal-fetal Plane Classification</a></strong> [OAX]<br>
-  왜 주요: Deep Learning Methods catch-all 중 오늘 유일하게 선정(과대표 방지를 위해 1편으로 제한). Fourier 인코딩 좌표 기반 암시적 신경 표현(INR)과 경량 CNN을 결합해 저해상도 태아 초음파 평면 분류를 시도.
+  <strong><a href="https://doi.org/10.3390/photonics13121134" target=_blank>Evaluation of IGBT Bonding Wire Profiles with DL Object Detection-Assisted OCT</a></strong> [JNL]<br>
+  왜 주요: 안과용 SD-OCT 기술을 전력반도체 품질검사에 적용, 학습 영상 120장으로 검출률 97%대.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1186/s12859-026-06742-3" target=_blank>A novel approach for integrating Mamba and diffusion in 3D medical imaging (MedMamba3D)</a></strong> [JNL]<br>
+  왜 주요: Deep Learning Methods catch-all의 오늘 대표 신호. Mamba+U-Net+확산+불확실성 융합으로 transformer 대비 PSNR 개선(catch-all 과대표 방지를 위해 1편으로 제한).
 </div>
 
 <h2>📈 벤치마크 SOTA 추이</h2>
 <table>
 <thead><tr><th>Benchmark</th><th>Metric</th><th>Result</th><th>Paper</th></tr></thead>
 <tbody>
-<tr><td>Metasurface-controlled photogeneration, InAs/InAsSb 적외선 FPA (140K)</td><td>양자효율(QE) 개선율 / 흑체 응답 불균일도</td><td>QE 66.01%(기존 대비 +46.3%), 불균일도 0.79%(기존 2.46%)</td><td><a href="https://doi.org/10.1186/s43074-026-00295-7" target=_blank>Metasurface IRFPA</a></td></tr>
-<tr><td>IGBT Bonding Wire Profiles, 딥러닝 객체 탐지 보조 SD-OCT</td><td>진짜/거울상 와이어 특징 검출률 (학습 영상 120장)</td><td>진짜 97.41%, 거울상 98.81%</td><td><a href="https://doi.org/10.3390/photonics13121134" target=_blank>IGBT Bonding Wire OCT</a></td></tr>
-<tr><td>Physics-informed hybrid 재구성, 제한된 데이터·고잡음 X-ray tomography</td><td>진단 방사선량 감소율</td><td>구조적 충실도 유지하며 최대 80% 감소</td><td><a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed X-ray Tomography</a></td></tr>
-<tr><td>Digistain Index, DCIS 핵등급 판정 보조 바이오마커 (23개 검체)</td><td>ROC AUC (고 vs 저등급 / 고 vs 중 / 중 vs 저)</td><td>0.911 / 0.753 / 0.756, 등급 연관성 p=0.020</td><td><a href="https://doi.org/10.1186/s13000-026-01881-w" target=_blank>Digistain</a></td></tr>
-<tr><td>Evaluating Virtual mIF, 난소암 2개 코호트(158명+119명)</td><td>단백체 대비 특이도 (FFPE vs frozen) / 백금반응 AUROC</td><td>S=0.093(FFPE) vs S=0.001(frozen); AUROC 0.410·0.460(둘 다 &lt;0.5)</td><td><a href="https://doi.org/10.3390/biology15232208" target=_blank>Virtual mIF Evaluation</a></td></tr>
-<tr><td>Colour Normalisation 4종 비교, 폐암 WSI 분류 (5,000 패치)</td><td>CNN 분류 정확도</td><td>Reinhard 91%, Macenko/Vahadane 88%, Histogram Matching 84%(과적합 확인)</td><td><a href="https://doi.org/10.7860/jcdr/2026/85023.24731" target=_blank>Colour Normalisation WSI</a></td></tr>
-<tr><td>High-Temperature β-Ga2O3 Selective Artificial Synapse</td><td>423K 패턴 인식 정확도</td><td>97% 유지</td><td><a href="https://doi.org/10.1002/adom.72135" target=_blank>β-Ga2O3 Synapse</a></td></tr>
+<tr><td>Rethinking 3DGS, 입력 복구 전/후 보정 장치 이득 비교(394개 짝지은 비교)</td><td>보정 장치 이득이 줄어든 비율</td><td>338/394(86%)에서 task-specific 보정 장치의 PSNR 이득이 줄어듦, 카메라 자세 미지·저노출 조건에서는 평균적으로 오히려 손해</td><td><a href="https://arxiv.org/abs/2611.38785" target=_blank>Rethinking 3DGS</a></td></tr>
+<tr><td>VGGT-Long++, 장시퀀스 3D 복원(KITTI/Oxford Spires/VBR)</td><td>평균 궤적 오차(ATE RMSE)</td><td>KITTI 10.55m · Oxford Spires 1.41m · VBR 3.59m, 추가 오프라인 학습 없이 달성</td><td><a href="https://arxiv.org/abs/2611.41137" target=_blank>VGGT-Long++</a></td></tr>
+<tr><td>Foresight, 동적 3DGS 사후 오차 지역화(5개 설정, 서로 다른 백본)</td><td>AUSE(오차 지역화) 개선율 / PSNR 평균절대오차</td><td>정적 장면용 최선의 post-hoc 방법 대비 AUSE 11~35% 낮음, 뷰 평균 PSNR 추정 MAE 0.61~2.03dB</td><td><a href="https://arxiv.org/abs/2611.41353" target=_blank>Foresight</a></td></tr>
+<tr><td>ChromaNest, 병리 벤치마크 재분할(6개 공개 데이터셋, 150,581 영상)</td><td>근접중복(데이터 누수) 비율 / 재분할 후 정확도</td><td>무작위 분할 시 근접중복 35.9%(oral cancer)~100%(lymphoma); SSIP 재분할 후 외부 코호트 96.84%, 염색 ±30% 흔들림에서도 기존 대비 34~38% 덜 저하</td><td><a href="https://arxiv.org/abs/2611.38606" target=_blank>ChromaNest</a></td></tr>
+<tr><td>Metasurface-controlled photogeneration, InAs/InAsSb 적외선 FPA (140K)</td><td>양자효율(QE) 개선율 / 흑체 응답 불균일도</td><td>140K에서 QE 66.01%(기존 SiNx 반사방지막 대비 +46.3%), 흑체 응답 불균일도 0.79%(기존 2.46%)</td><td><a href="https://doi.org/10.1186/s43074-026-00295-7" target=_blank>Metasurface IRFPA</a></td></tr>
+<tr><td>Physics-informed hybrid 재구성, 제한된 데이터·고잡음 X-ray tomography</td><td>진단 방사선량 감소율</td><td>구조적 충실도를 유지하며 진단 방사선량 최대 80% 감소</td><td><a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed X-ray Tomography</a></td></tr>
 </tbody>
 </table>
+
+<h2>🔀 크로스오버 페어</h2>
+<p>오늘 arXiv의 ChromaNest("병리 벤치마크의 데이터 누수를 감사한다")와 저널의 Evaluating Virtual mIF("가상 염색 모델의 조직별 신뢰도 격차를 단백체로 검증한다")는 서로 다른 문제(벤치마크 설계 vs 생물학적 타당성)를 겨냥하지만, 둘 다 "모델이 보고된 숫자만큼 실제로 믿을 만한가"라는 같은 질문을 디지털 병리라는 같은 도메인에서 독립적으로 던졌습니다. 두 논문을 나란히 읽으면, 랩이 병리/라벨-프리 이미징 결과를 검증할 때 "데이터 분할이 깨끗한가"(ChromaNest 식)와 "생물학적으로 말이 되는가"(Evaluating Virtual mIF 식) 두 축을 분리해서 QA 체크리스트에 넣어볼 수 있습니다.</p>
 
 <h2>🌟 오늘의 must-read</h2>
 
 <div class=dd>
-  <h3>[TIER A] Evaluating Virtual Multiplex Immunofluorescence from H&amp;E in Ovarian Cancer</h3>
-  <div class=tag>[경고신호] [위험보류]</div>
-  <p><strong>왜 A급인가:</strong> 오늘 클러스터1(디지털 병리의 검증 전환)의 대표 논문이자, 오늘 전체 수집분 중 가장 엄격한 독립 검증 설계(질량분석 단백체 대조 + tile-level ground truth)를 갖춘 논문입니다. 긍정적 결과만 보고하지 않고 명확한 실패 조건(frozen 섹션에서의 특이도 상실, 백금반응 예측에서 AUROC&lt;0.5)까지 투명하게 드러냈다는 점에서 드문 정직한 벤치마크 논문입니다.</p>
-  <p><strong>핵심:</strong> 가상 다중면역형광(vmIF)은 H&amp;E 염색 영상만 보고 여러 단백질 마커의 공간 패턴을 예측하는 딥러닝 기술로, 실제 다중염색 없이도 면역세포 침윤 같은 정보를 얻을 수 있다는 기대를 받아왔습니다. 이 논문은 GigaTIME, GigaTIME-Flash, HEX라는 세 가상 모델을 질량분석 단백체 데이터가 있는 두 난소암 코호트(PTRC-HGSOC 158명, TCGA-OV 119명)와 same-section 다중면역형광(Orion)이 있는 41개 대장 절편에서 평가했습니다. 환자 단위로는 GigaTIME의 특이도가 FFPE PTRC 조직에서는 검출됐지만(S=0.093, p&lt;0.001) 냉동 TCGA 절편에서는 검출되지 않았고(S=0.001, p=0.27), HEX는 기질(stroma) 마커와 더 강하게 상관했지만 기질 음성대조 결과 이는 대부분 기질의 양 자체를 반영한 것으로 드러났습니다. 타일 단위에서는 Pan-CK가 모든 모델에서 실제 염색과 잘 맞았지만(ρ=0.69–0.78), GigaTIME의 여러 면역 채널은 주로 세포밀도를 따라갔고 CD8은 모든 모델에서 잘 풀리지 않았습니다. 가장 중요한 결과는 임상 활용의 핵심인 백금 항암제 반응 예측에서, 어떤 가상 단백질 모델이나 UNI+vmIF 조합도 UNI 단독보다 일관되게 낫지 않았고, 기관을 걸러낸(center-held-out) AUROC가 GigaTIME 0.410, UNI 단독 0.460으로 둘 다 0.5 미만이었다는 점입니다.</p>
-  <p><strong>약점:</strong> 평가 대상이 난소암·대장 조직 중심이라 다른 암종·염색 프로토콜에서도 같은 패턴(FFPE-frozen 격차, 채널별 신뢰도 차이)이 재현될지는 추가 검증이 필요하며, 세 모델 모두 상용/연구용 블랙박스에 가까워 실패 원인을 아키텍처 수준에서 완전히 설명하지는 못합니다.</p>
-  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 보유한 가상 염색/라벨-프리 이미징 결과를 평가할 때, 생성된 영상이 그럴듯해 보이는지보다 조직 전처리 방식·하류 과제(다운스트림 task)별로 신뢰도가 따로 검증됐는지를 먼저 확인하는 QA 단계를 파이프라인에 추가할 가치가 있습니다.</p>
+  <h3>[TIER A] Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models</h3>
+  <div class=tag>[해부분석] [평가축]</div>
+  <p><strong>왜 A급인가:</strong> 오늘의 핵심 thesis인 "feed-forward 3D 복원이 입력이 좋아지는 시대에도 여전히 믿을 만한가"를 가장 직접적으로 파헤치는 논문이자, "보정 장치를 더 쌓는 게 항상 좋은가"라는 업계 통념을 394개의 체계적 비교로 뒤집은 드문 해부분석 논문입니다.</p>
+  <p><strong>핵심:</strong> 3D Gaussian Splatting(3DGS)은 희소뷰, 카메라 자세 미지, 영상 손상 같은 열화된 입력에서 성능이 떨어지는 문제를 오래 겪어왔고, 그동안 많은 후속 연구들이 깊이 안내, 카메라 재조정, 신뢰할 수 없는 영역을 다루는 전용 메커니즘을 하나씩 추가해왔습니다. 이 논문은 최근 비전 파운데이션 모델들이 3DGS 학습 전에 누락되거나 신뢰할 수 없는 정보(카메라 자세, 노출, 깊이 등)의 상당 부분을 미리 복구할 수 있게 됐다는 점에 주목해, "그렇다면 저 전용 보정 장치들이 여전히 필요한가"를 묻습니다. 방법은 간단합니다 — 사전학습된 비전 모델로 입력을 먼저 개선한 뒤, 표준 3DGS와 task-specific 방법을 원본 입력과 개선된 입력 양쪽에서 비교합니다. 결과는 놀랍습니다. task-specific 방법이 표준 3DGS보다 나은 PSNR 이득의 폭이 394개의 짝지은 비교 중 338개(86%)에서 줄어들었고, 카메라 자세가 알려지지 않았거나 노출이 나쁜 상황에서는 개선된 입력에서 그 이득이 평균적으로 마이너스로 돌아섰습니다. 통제된 실험을 통해 저자들은 그 이유를 추적했는데, 입력이 좋아질수록 3DGS 학습 과정 자체에서 생기는 오차가 발목을 잡기 시작한다는 것입니다 — 초기 렌더링 오차가 이미 정확한 카메라나 복구된 영상을 다시 흔드는 업데이트를 유발할 수 있고, 입력 복구 후에도 남는 이득 중 일부는 부유하는 가우시안(floating Gaussians)이나 뷰마다 색이 달라지는 문제 같은 3DGS 자체의 고질적인 피팅 문제에서 비롯된다는 것입니다.</p>
+  <p><strong>약점:</strong> abstract 기준으로는 어떤 비전 파운데이션 모델(들)을 입력 복구에 썼는지, 그 모델 자체의 실패가 전체 결론에 얼마나 영향을 주는지는 본문 확인이 필요하고, "338/394"라는 비율이 어떤 종류의 열화(자세/노출/손상)별로 어떻게 갈리는지도 세부 분해가 필요합니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 3DGS나 NeRF 파이프라인에 열화 입력 대응용 보정 장치를 이미 여러 개 쌓아뒀다면, 최신 파운데이션 모델로 입력을 먼저 복구한 뒤 그 보정 장치들을 하나씩 껐을 때 성능이 실제로 떨어지는지 재검증해볼 가치가 있습니다 — 일부는 이미 불필요해졌거나 오히려 해가 되고 있을 수 있습니다.</p>
 </div>
 
 <div class=dd>
-  <h3>[TIER A] Metasurface-controlled photogeneration for high-uniformity small-pixel InAs/InAsSb infrared focal plane arrays</h3>
-  <div class=tag>[방법전환]</div>
-  <p><strong>왜 A급인가:</strong> 오늘 클러스터2(메타표면 이미징 신호 솎아내기)의 대표 논문이자, 적외선 영상센서 설계의 오래된 물리적 트레이드오프(양자효율 vs 암전류 vs 공간균일도가 모두 흡수층 두께 하나에 묶여 있는 문제)를 메타표면이라는 추가 자유도로 직접 공략한 논문입니다. 8가지 설계를 동일 공정·동일 FPA에서 비교한 구조-성능 대조 실험이라 다른 저널 논문보다 수치의 신뢰도가 높습니다.</p>
-  <p><strong>핵심:</strong> 적외선 focal plane array(IRFPA)는 양자효율을 높이려면 흡수층을 두껍게 해야 하지만, 그러면 암전류가 늘고 픽셀 간 반응 균일도가 떨어지는 문제가 있습니다. 이 논문은 흡수층 두께를 늘리지 않고도, InAs/InAsSb nBn IRFPA 위에 후공정 호환 메타표면을 집적해 적외선 필드를 흡수층 안에 가두는 방식으로 광생성(photogeneration) 자체를 제어했습니다. 8가지 메타표면 형상을 동일한 1024×768 FPA(10μm 픽셀 피치)에 제작해 같은 공정·같은 테스트 조건에서 직접 비교했고, 수치 시뮬레이션과 광학 측정 모두 최적화된 메타표면이 적외선 필드를 재분배해 흡수층 내 빛가둠(light trapping)을 강화한다는 걸 확인했습니다. 그 결과 140K에서 양자효율 66.01%를 달성해 기존 SiNx 반사방지막 대비 46.3% 향상됐고, 흑체 응답 불균일도는 메타표면 제작 전 2.46%에서 0.79%로 줄었으며, 140~160K 구간 이미징 테스트에서도 이 광학적 개선이 실제 어레이 수준 영상 성능으로 이어짐을 확인했습니다.</p>
-  <p><strong>약점:</strong> 140~160K라는 저온 냉각 조건에서의 결과라, 상온이나 TEC(열전냉각) 수준의 중간 온도에서도 같은 개선폭이 유지되는지는 본문 확인이 필요하고, 8가지 형상 중 최적 설계(MS3로 추정)가 다른 픽셀 피치·다른 III-V 소재 조합에도 일반화되는지는 후속 검증이 필요합니다.</p>
-  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 메타표면을 "영상을 직접 복원하는 요소"로만 쓰는 데서 나아가, "센서 내부의 물리적 트레이드오프(양자효율-암전류-균일도)를 흡수층 두께 증가 없이 우회하는 요소"로 재프레이밍해, 랩이 접근 가능한 적외선 또는 가시광 센서 시뮬레이션에서 같은 구조-성능 비교 실험을 설계해볼 가치가 있습니다.</p>
+  <h3>[TIER A] ChromaNest: Stain-Conditioned Nested Graph Attention with Optical-Density Edge Priors for Leakage-Audited H&amp;E Histopathology Classification</h3>
+  <div class=tag>[경고신호] [평가축]</div>
+  <p><strong>왜 A급인가:</strong> 오늘 디지털 병리 MIL 신뢰성 클러스터의 대표 논문이자, "거의 만점"에 가까운 병리 분류 정확도 보고 상당수가 데이터 누수 때문일 수 있다는 것을 구체적인 비율(최대 100%)로 드러낸 보기 드문 정직한 벤치마크 감사 논문입니다.</p>
+  <p><strong>핵심:</strong> 헤마톡실린-에오신(H&amp;E) 염색 타일을 분류하는 딥러닝 모델들은 공개 벤치마크에서 거의 만점에 가까운 정확도를 보고하는 경우가 많은데, 이 논문은 그 벤치마크들이 테스트셋을 나눌 때 근접 중복 타일(거의 똑같은 이미지)이 학습셋에도 섞여 들어가도록 분할돼 있는 경우가 흔하다는 점을 지적합니다. 실제로 무작위 타일 분할을 썼을 때 LC25000은 86.9%, lymphoma는 100%, 구강암 데이터셋은 35.9%의 테스트 영상이 근접 중복이었습니다. ChromaNest는 이 문제에 두 가지로 대응합니다. 첫째, 염색 화학을 "성가신 잡음"으로 취급하던 기존 방식과 달리, 헤마톡실린-에오신 광학밀도를 분리해 윈도우 어텐션(784개 패치 노드 사이의 관계를 보는 메커니즘)에 학습 가능한 엣지 페널티로 직접 넣고, 염색 조건에 따라 노드를 16개 구획으로 부드럽게 배정한 뒤 그 맥락을 다시 모든 노드에 돌려주는 중첩 그래프 트랜스포머 구조(530만 파라미터)를 씁니다. 둘째, 평가 자체를 환자 단위 교차검증, 소스 이미지 단위 그룹핑, 환자 분리 외부 코호트, 그리고 지각적 해시로 근접 중복을 미리 묶어서 나누는 Source-Separated Image Partitioning(SSIP)으로 다시 설계합니다. 그 결과 BreakHis 환자 단위 교차검증에서 91.84%, 외부 50환자 CRC-VAL-HE-7K 코호트에서는 적응 없이 96.84%를 기록했고, 염색 조건을 ±30% 흔들어도 Swin-Tiny·ConvNeXt-Tiny보다 매크로 F1이 34~38% 덜 떨어졌습니다.</p>
+  <p><strong>약점:</strong> abstract 기준으로는 530만 파라미터 모델이 대형 슬라이드 파운데이션 모델 대비 절대 성능에서 어느 정도 경쟁력이 있는지는 불명확하고, 지각적 해시 기반 근접 중복 탐지가 염색이 크게 다른 같은 조직 영역까지는 놓칠 가능성도 본문 확인이 필요합니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 병리/라벨-프리 이미징 모델을 공개 벤치마크나 자체 데이터셋으로 평가할 때, 무작위 분할을 그대로 믿기보다 지각적 해시로 근접 중복을 먼저 찾아 제거한 뒤 재평가하는 단계를 QA 파이프라인에 넣으면 기존에 보고하던 성능 중 과대평가된 부분을 걸러낼 수 있습니다.</p>
 </div>
 
 <h2>⚠️ 리스크·한계 필터</h2>
 
 <div class=risk>
   <p><strong>[오늘 리포트 자체의 구조적 한계]</strong></p>
-  <p>[Dataset risk] 오늘도 arXiv가 발행되지 않아 journal-only로 발행했습니다. 전체 스캔 481건 대비 선택 134건(27.9%)이라는 배정 비율은 평소 저널 범위 안이지만, 그중 상당수(특히 Tomography/3D Imaging 29편, Meta-Optics/Diffractive 21편)는 계산 영상 방법론이 아니라 순수 임상 증례이거나 통신/레이더 응용, 키워드만 겹치는 무관 논문입니다.</p>
-  <p>[Metric risk] Crossref 메타데이터에 abstract가 등록되지 않은 논문이 많아(오늘 클러스터 대표 논문 17편 중 abstract로 수치가 확인되는 건 11편 정도), 나머지는 제목·저널 맥락 기준이라 abstract 기반 판단보다 불확실성이 큽니다.</p>
-  <p>[Claim risk] 오늘의 must-read 두 편은 각각 단일 기관/단일 공정 결과라, 다른 코호트·다른 공정 조건에서도 같은 수치가 재현될지는 독립 검증이 필요합니다.</p>
+  <p>[Dataset risk] Fourier Ptychography/Microscopy는 오늘 1편이 잡혔지만 SynSAR(레이더 시뮬레이터)로 키워드 오탐이라 사실상 0편이고, Lensless/Coded Imaging도 0편입니다. 두 핵심 계산광학 ROI가 arXiv 복구 이후에도 여전히 비어 있는 패턴이 이어지고 있어, 다음 주 이후에도 이 공백이 지속되는지 계속 지켜볼 필요가 있습니다.</p>
+  <p>[Metric risk] Meta-Optics/Diffractive(19편) 상당수와 일부 Phase Imaging/Holography 저널 항목은 Crossref에 abstract가 등록되지 않아 제목만으로 판단했고, abstract 기반 판단보다 불확실성이 큽니다.</p>
+  <p>[Claim risk] Virtual Staining/Pathology(65편) 버킷은 "label-free"·"world"(World Model) 단어만 겹치는 무관 논문이 다수라, 65편이라는 편수만으로 "병리 영상 연구가 활발하다"고 읽으면 안 됩니다. 실질 신호는 위 클러스터2의 MIL 신뢰성 4편 정도입니다.</p>
 </div>
 
 <div class=risk>
   <p><strong>[개별 논문 리스크]</strong></p>
-  <p>[Claim risk] Evaluating Virtual mIF는 스스로 "vmIF 채널은 개별적으로 검증돼야 한다"고 명시했을 만큼, 가상 염색 모델의 신뢰도가 조직·과제별로 크게 흔들린다는 점이 논문 자체의 핵심 메시지입니다 — 과도하게 일반화해서 인용하지 않도록 주의가 필요합니다.</p>
-  <p>[Baseline risk] Colour Normalisation 논문은 Reinhard 91%라는 최고 정확도를 보고하면서도 "학습-검증 성능 격차가 커서 과적합과 제한된 일반화"를 스스로 인정했습니다 — 수치만 인용하고 이 한계를 빼면 과장된 인용이 됩니다.</p>
-  <p>[Dataset risk] RPA-Net은 라만 분광 54개 스펙트럼의 탐색적 2차 분석이라 표본이 매우 작고, Digistain 파일럿도 23개 검체로 저자 스스로 "더 큰 코호트에서 검증 필요"라고 명시했습니다.</p>
-  <p>[Deployment risk] IGBT 본딩와이어 OCT는 학습 영상 120장이라는 적은 데이터로 높은 검출률을 냈지만, 다른 전력모듈 설계·다른 본딩와이어 재질에서도 같은 성능이 유지될지는 본문·후속 연구 확인이 필요합니다.</p>
+  <p>[Baseline risk] Rethinking 3DGS는 "338/394(86%)"라는 수치의 비교 대상(어떤 task-specific 방법들을 모았는지)이 abstract에 구체적으로 나오지 않아, 본문에서 비교군 구성을 확인해야 합니다.</p>
+  <p>[Claim risk] ChromaNest는 530만 파라미터의 비교적 작은 모델이라, 대형 슬라이드 파운데이션 모델과의 절대 성능 비교는 abstract 기준으로 확인되지 않습니다.</p>
+  <p>[Dataset risk] One Prior, Every Encoder(Scout)는 "병변 주석을 오라클로 쓴다"는 가정이 실제 임상 배포 환경에서도 성립하는지(라벨이 없는 경우의 성능 저하 폭)는 본문 확인이 필요합니다.</p>
+  <p>[Deployment risk] 메타표면 IRFPA·PbSe CQD 논문은 모두 저온(140~160K) 실험실 결과라, 상온이나 TEC 수준 중간 온도에서도 같은 개선폭이 유지되는지는 후속 검증이 필요합니다.</p>
 </div>
 
 <h2>🧊 Skim-only 후보</h2>
 <div class=skim>
 <ul>
-<li>Meta-Optics/Diffractive 21편 중 16편 — 안테나 편파 변환, 레이더 산란 저감, 전자전 스텔스, THz 농약/바이오센서, 무선전력 전송처럼 통신·레이더 응용 논문들로, 계산광학 이미징과는 결이 다릅니다.</li>
-<li>Phase Imaging/Holography 17편 중 "Holographic Optics Fundamentals", "Astronomical Interferometry", "Optical Seismic Interferometry", "Interferometric Visibility in Optics", "Diffraction Grating Interferometry", "Interference Lithography Optics" 6편 — 같은 저자군/저널(IJRASET)이 "원리-응용" 포맷으로 반복 출판하는 개론형 리뷰로 보이며, 원저 연구 신호로 보기 어렵습니다.</li>
-<li>Tomography/3D Imaging 29편 중 다수 — 안과 수술 후 경과 관찰, PET/CT 병변 감별, 척추 변이 분석, 코멘트/답신 논문 등 CT/PET를 "사용"하지만 영상 재구성 방법론에는 기여하지 않는 순수 임상·행정 응용입니다.</li>
-<li>Deep Learning Methods 37편 중 다수 — 목화/옥수수 잎 질병 탐지, 배터리 SOC 추정, 공정 스케줄링 트랜스포머처럼 범용 분류/제어 응용은 계산 영상 복원과 결이 달라 메모만 남깁니다.</li>
+<li>Tomography/3D Imaging 70편 중 다수 — 안과 수술 후 경과 관찰, PET/CT 병변 감별, 척추 변이 분석, 전기비저항 탐사 등 CT/PET/지질탐사를 "사용"하지만 영상 재구성 방법론에는 기여하지 않는 순수 임상·행정 응용(~35편)입니다.</li>
+<li>Virtual Staining/Pathology 65편 중 다수 — 로봇 정책학습, LLM 에이전트, 통신 신호 처리 등 "label-free"·"world"(World Model) 단어만 겹치는 무관 논문입니다.</li>
+<li>Reconstruction/Inverse Problems 56편 중 다수 — RL 에이전트, 통신 채널 추정, 시계열 이상탐지 등 "reconstruction"/"inverse" 단어만 겹치는 일반 ML/통신 논문입니다.</li>
+<li>Meta-Optics/Diffractive 19편 중 다수 — 레이더 산란 저감, THz 바이오센서, 무선전력 전송 등 이미징이 아니라 레이더·무선통신 응용의 메타표면 논문입니다.</li>
+<li>Deep Learning Methods 349편 중 다수 — LLM/에이전트, 로봇 정책학습, 시계열 예측, 일반 CV 분류/검출 등 전산 광학 이미징과 직접 관련 없는 응용입니다.</li>
 </ul>
 </div>
 
 <h2>📄 부록 — 전체 ROI 논문 압축 목록</h2>
-<p><small>오늘 134건 전체를 개별 bullet로 쓰는 대신, 클러스터 지도의 대표 논문과 버킷별 주요 논문 중심으로 압축했습니다. 하위 롱테일(통신 응용·순수 임상/행정 응용·개론형 리뷰)은 Watch Lens·Skim-only 섹션에서 버킷/카운트만 표시하고 개별 bullet은 생략합니다.</small></p>
+<p><small>오늘 589건 전체를 개별 bullet로 쓰는 대신, 클러스터 지도의 대표 논문과 버킷별 주요 논문 중심으로 압축했습니다. 하위 롱테일(키워드 오탐·순수 임상/범용 응용)은 Watch Lens·Skim-only 섹션에서 버킷/카운트만 표시하고 개별 bullet은 생략합니다.</small></p>
 
-<h3>디지털 병리의 검증 전환 (5편)</h3>
+<h3>VGGT 계열 feed-forward 3D 복원 신뢰성 (4편)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/biology15232208" target=_blank>Evaluating Virtual Multiplex Immunofluorescence from H&amp;E in Ovarian Cancer</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://arxiv.org/abs/2611.38785" target=_blank>Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models</a></strong> <span class=pill>CV</span><br>
+  문제: 비전 파운데이션 모델이 입력을 복구해주는 시대에도 3DGS 전용 보정 장치가 여전히 필요한가 / 방법: 394개 짝지은 비교 실험으로 원본/복구 입력에서 표준 3DGS vs task-specific 방법 대조 / 의미: 86%에서 보정 장치 이득이 줄어듦, 일부는 오히려 손해 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2611.39121" target=_blank>Keystone: Proper Refinement Matters More Than Accurate SfM Initialization</a></strong> <span class=pill>CV</span><br>
+  문제: feed-forward 모델의 부정확한 카메라 자세로도 고전 SfM만큼 정확해질 수 있는가 / 방법: 반복적 삼각측량+번들 조정으로 초기 자세 정제 / 의미: 복잡한 하이브리드 파이프라인 없이 SfM과 동급 정확도 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2611.41137" target=_blank>VGGT-Long++: Globally Consistent Long-Sequence 3D Reconstruction</a></strong> <span class=pill>CV</span><br>
+  문제: 긴 영상을 조각내 복원할 때 조각 사이 기하가 어긋남 / 방법: 장거리 스케일 그래프 최적화+깊이·아핀 정렬+카메라 유도 온라인 적응 / 의미: KITTI/Oxford Spires/VBR에서 SOTA 궤적 정확도 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2611.41353" target=_blank>Foresight: Post-hoc Predictive Uncertainty for Dynamic Gaussian Splatting</a></strong> <span class=pill>CV</span><br>
+  문제: 새 시점·새 시간 렌더링이 틀렸는지 정답 없이 알 수 있는가 / 방법: 학습 뷰 오차에 레버리지를 곱해 사후 픽셀별 분산 추정 / 의미: 정적 장면용 방법 대비 AUSE 11~35% 개선 / 우선순위: Read
+</div>
+
+<h3>디지털 병리 MIL 신뢰성 검증 (4편)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2611.38606" target=_blank>ChromaNest: Leakage-Audited H&amp;E Histopathology Classification</a></strong> <span class=pill>CV</span><br>
+  문제: 공개 병리 벤치마크의 무작위 분할이 근접 중복 데이터 누수를 숨김 / 방법: 염색 광학밀도 기반 그래프 어텐션+SSIP(지각 해시 기반 재분할) / 의미: 외부 코호트 96.84%, 염색 변동에도 강건 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2611.39859" target=_blank>One Prior, Every Encoder: Distilling Where to Look into Histopathology MIL</a></strong> <span class=pill>CV</span><br>
+  문제: 저데이터 MIL 성능의 병목이 분류기인지 근거 선택인지 불명확 / 방법: PE-agnostic attention prior를 지식증류로 전이(Scout) / 의미: 8개 벤치마크·15개 인코더에서 성능 향상 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2611.40601" target=_blank>PEAR-MIL: Prototype Evidence Aggregation and Retrieval MIL</a></strong> <span class=pill>CV</span><br>
+  문제: attention 하나로 요약하면 보완적 근거를 놓침 / 방법: 클래스/배경 프로토타입으로 근거 토큰 검색+융합 / 의미: Camelyon16/17·TCGA-NSCLC에서 최고 AUC / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2611.38715" target=_blank>PathGeneLink: Morphology-Grounded Evaluation of Virtual Molecular Predictions</a></strong> <span class=pill>CV</span><br>
+  문제: 유전자 발현 예측 평가가 상관계수만 보고 형태학적 타당성은 검증 안 함 / 방법: 임상의 검토 거친 유전자-형태 연관 지식베이스 / 의미: 333개 가정 중 256개 임상의 승인, 88.9% 일치 / 우선순위: Read
+</div>
+
+<h3>디지털 병리의 검증 전환 (저널, 5편)</h3>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.3390/biology15232208" target=_blank>Evaluating Virtual Multiplex Immunofluorescence from H&amp;E in Ovarian Cancer</a></strong> <span class=pill b>JNL</span><br>
   문제: 가상 다중면역형광 모델의 정확도·예측력이 독립적으로 검증된 적이 없음 / 방법: 질량분석 단백체+same-section 다중면역형광 대조 / 의미: FFPE-frozen 신뢰도 격차와 과제별(백금반응) 한계를 숫자로 드러냄 / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1186/s13000-026-01881-w" target=_blank>Digistain: spectroscopic imaging biomarker for DCIS grading</a></strong> <span class=pill>JNL</span><br>
-  문제: DCIS 등급 판정이 병리의사 간 관찰자 편차에 좌우됨 / 방법: 적외선 분광 기반 핵-세포질 비율 정량 지표(Digistain Index) / 의미: 23개 검체 파일럿에서 AUC 0.911(고-저등급) / 우선순위: Read
+  <strong><a href="https://doi.org/10.1186/s13000-026-01881-w" target=_blank>Digistain: spectroscopic imaging biomarker for DCIS grading</a></strong> <span class=pill b>JNL</span><br>
+  문제: DCIS 등급 판정이 병리의사 간 관찰자 편차에 좌우됨 / 방법: 적외선 분광 기반 핵-세포질 비율 정량 지표 / 의미: 23개 검체 파일럿에서 AUC 0.911(고-저등급) / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.7860/jcdr/2026/85023.24731" target=_blank>Comparative Analysis of Colour Normalisation Techniques for Lung Carcinoma WSI</a></strong> <span class=pill>JNL</span><br>
-  문제: H&amp;E 염색 편차가 CNN 기반 자동 진단 성능을 흔듦 / 방법: Histogram Matching·Reinhard·Macenko·Vahadane 4종 비교(5,000 패치) / 의미: Reinhard 91% 최고 정확도이나 전 방법 과적합 확인 / 우선순위: Read
+  <strong><a href="https://doi.org/10.7860/jcdr/2026/85023.24731" target=_blank>Comparative Analysis of Colour Normalisation Techniques for Lung Carcinoma WSI</a></strong> <span class=pill b>JNL</span><br>
+  문제: H&amp;E 염색 편차가 CNN 기반 자동 진단 성능을 흔듦 / 방법: Reinhard·Macenko·Vahadane·Histogram Matching 4종 비교 / 의미: Reinhard 91% 최고 정확도이나 전 방법 과적합 확인 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.12928/telkomnika.v24i6.28022" target=_blank>HieroBact: hierarchical bacterial classification from Gram-stained images</a></strong> <span class=pill>OAX</span><br>
-  문제: 그람염색 영상 분류가 flat label이라 임상 의사결정 위계(그람반응-형태-종)를 반영 못함 / 방법: 계층적 멀티태스크 학습+계층 조건부 손실(HC-Loss) / 의미: 임상적으로 일관된 계층 분류 체계 제시 / 우선순위: Read
+  <strong><a href="https://doi.org/10.12928/telkomnika.v24i6.28022" target=_blank>HieroBact: hierarchical bacterial classification from Gram-stained images</a></strong> <span class=pill b>OAX</span><br>
+  문제: 그람염색 영상 분류가 flat label이라 임상 의사결정 위계를 반영 못함 / 방법: 계층적 멀티태스크 학습+계층 조건부 손실 / 의미: 임상적으로 일관된 계층 분류 체계 제시 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/mps9060176" target=_blank>Multifactorial Evaluation of Histological Deparaffinization</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.3390/mps9060176" target=_blank>Multifactorial Evaluation of Histological Deparaffinization</a></strong> <span class=pill b>JNL</span><br>
   문제: 자일렌 대체 시약의 성능이 조건(온도·시간)에 따라 달라짐 / 방법: 5가지 시약×2온도×2시간 20조건 체계적 비교 / 의미: H&amp;E 염색 전처리 QC 표준화 근거 제공 / 우선순위: Read
 </div>
 
-<h3>메타표면 이미징 신호 (5편, 통신 응용 16편은 Skim-only)</h3>
+<h3>메타표면 이미징 신호 (저널, 5편, 통신 응용은 Skim-only)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1186/s43074-026-00295-7" target=_blank>Metasurface-controlled photogeneration for InAs/InAsSb IRFPA</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1186/s43074-026-00295-7" target=_blank>Metasurface-controlled photogeneration for InAs/InAsSb IRFPA</a></strong> <span class=pill b>JNL</span><br>
   문제: IRFPA의 양자효율·암전류·공간균일도가 흡수층 두께 하나에 묶여 트레이드오프됨 / 방법: 후공정 호환 메타표면으로 흡수층 내 광생성 제어(8형상 비교) / 의미: 140K QE 66.01%(+46.3%), 불균일도 0.79% / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1088/2040-8986/aec7e7" target=_blank>Full-Field Metasurface Characterization with PS-CMI</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1088/2040-8986/aec7e7" target=_blank>Full-Field Metasurface Characterization with PS-CMI</a></strong> <span class=pill b>JNL</span><br>
   문제: 메타표면 변조광의 편광까지 포함한 완전한 특성화 방법이 부족 / 방법: 45도 편광 성분 추가로 상대위상 모호성 제거 / 의미: USAF 타겟·메타렌즈에서 완전 편광 상태 재구성 검증 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1021/acsami.6c17797" target=_blank>Polarization-Sensitive PbSe CQD MWIR Photodetector</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1021/acsami.6c17797" target=_blank>Polarization-Sensitive PbSe CQD MWIR Photodetector</a></strong> <span class=pill b>JNL</span><br>
   문제: 양자점 흡수층이 얇아 편광 선택성과 흡수율이 모두 제한됨 / 방법: 매립형 T자 Ti 메타표면 공동구조 결합 / 의미: 2.5μm에서 편광비 2.07, 편광 분해 적외선 스캔 이미징 실증 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1002/nap2.70389" target=_blank>Metasurface-Enabled See-Through Contact Lenses</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1002/nap2.70389" target=_blank>Metasurface-Enabled See-Through Contact Lenses</a></strong> <span class=pill b>JNL</span><br>
   문제: 메타표면을 투명·유연·착용 호환 조건을 동시에 만족하는 콘택트렌즈에 올리기 어려움 / 방법: 초박막 유연 폴리머 메타표면을 곡면 안과용 기판에 통합 / 의미: 콘택트렌즈 형태에서 홀로그램 이미지 투사 실증 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1016/j.isprsjprs.2026.11.031" target=_blank>Frequency-decoupled invertible deep unfolding hyperspectral reconstruction with snapshot SWIR metasurface</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1016/j.isprsjprs.2026.11.031" target=_blank>Frequency-decoupled invertible deep unfolding hyperspectral reconstruction with snapshot SWIR metasurface</a></strong> <span class=pill b>JNL</span><br>
   문제: 스냅샷 초분광 복원이 주파수 대역 간 간섭으로 화질이 떨어짐(abstract 없음, 제목 기준) / 방법: 주파수 분리형 가역 deep unfolding / 의미: 메타표면 기반 SWIR 초분광 복원에 deep unfolding 적용 / 우선순위: Read
 </div>
 
-<h3>Physics-informed 복원의 CT-분광 확산 (3편)</h3>
+<h3>Physics-informed 복원의 CT-분광 확산 (저널, 3편)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed hybrid algorithms for limited-data and high-noise x-ray tomography</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed hybrid algorithms for limited-data and high-noise x-ray tomography</a></strong> <span class=pill b>JNL</span><br>
   문제: 결정론적 복원과 제약 없는 딥러닝 둘 다 초저선량·희소뷰에서 불안정·인공물 발생 / 방법: 라돈 변환 신경망 내장+적응형 정규화 튜닝 닫힌 루프 / 의미: 구조적 충실도 유지하며 방사선량 최대 80% 감소 / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1007/s10278-026-02573-z" target=_blank>GeoResProx: Proximal Unrolling for Limited-Angle CT</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1007/s10278-026-02573-z" target=_blank>GeoResProx: Proximal Unrolling for Limited-Angle CT</a></strong> <span class=pill b>JNL</span><br>
   문제: 제한각 CT 복원이 기하 왜곡에 취약(abstract 없음, 제목 기준) / 방법: 기하-투영잔차 조건부 근접 연산 unrolling / 의미: limited-angle CT deep unfolding 계열 신규 구조 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1007/s10278-026-02565-z" target=_blank>RPA-Net: Physics-Informed Peak-Attention Network for Raman Spectroscopy Skin Cancer</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1007/s10278-026-02565-z" target=_blank>RPA-Net: Physics-Informed Peak-Attention Network for Raman Spectroscopy Skin Cancer</a></strong> <span class=pill b>JNL</span><br>
   문제: 라만 분광 분류가 스펙트럼 전체를 동등하게 취급해 핵심 피크 정보를 놓치기 쉬움(abstract 없음, 제목 기준) / 방법: 물리 기반 피크 주의집중 네트워크 / 의미: 54개 스펙트럼 탐색적 2차 분석(표본 매우 작음) / 우선순위: Skim-only
 </div>
 
-<h3>홀로그래피·QPI의 조작·분할 도구화 (4편)</h3>
+<h3>홀로그래피·QPI의 조작·분할 도구화 (저널, 4편)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1038/s41377-026-02501-4" target=_blank>Holographic light patterns steer single-cell rotation</a></strong> <span class=pill>JNL</span><br>
-  문제: 세포 방향(orientation)이 단일세포 측정에 편향을 줄 수 있으나 비접촉 제어 수단이 부족 / 방법: 홀로그램 광패턴+플라즈모닉 열-삼투 흐름 / 의미: 패턴 변경만으로 세포 회전축 전환 / 우선순위: Must-read
+  <strong><a href="https://doi.org/10.1038/s41377-026-02501-4" target=_blank>Holographic light patterns steer single-cell rotation</a></strong> <span class=pill b>JNL</span><br>
+  문제: 세포 방향이 단일세포 측정에 편향을 줄 수 있으나 비접촉 제어 수단이 부족 / 방법: 홀로그램 광패턴+플라즈모닉 열-삼투 흐름 / 의미: 패턴 변경만으로 세포 회전축 전환 / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1371/journal.pcbi.1013738" target=_blank>Microbial cell-adaptive segmentation in QPI (mCAS)</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1371/journal.pcbi.1013738" target=_blank>Microbial cell-adaptive segmentation in QPI (mCAS)</a></strong> <span class=pill b>JNL</span><br>
   문제: QPI 미생물 영상에 모듈화·정확·경량 분할 방법이 없음 / 방법: 위상 경계 신호 기반 객체 중심 파이프라인 / 의미: 고처리량 단일세포 QPI 생물학 인프라 제공 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1364/ao.620207" target=_blank>Biophysical/biomechanical RBC characterization via lateral shearing DHM</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1364/ao.620207" target=_blank>Biophysical/biomechanical RBC characterization via lateral shearing DHM</a></strong> <span class=pill b>JNL</span><br>
   문제: 적혈구 생체역학 차이를 라벨 없이 정량 비교할 수단이 제한적(abstract 없음, 제목 기준) / 방법: 레터럴 시어링 디지털 홀로그래피 현미경 / 의미: 건강-겸상적혈구 생체역학 비교 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1016/j.optlastec.2026.117120" target=_blank>Operator learning for wavefront reconstruction problems</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1016/j.optlastec.2026.117120" target=_blank>Operator learning for wavefront reconstruction problems</a></strong> <span class=pill b>JNL</span><br>
   문제: 파면 복원이 반복 계산에 의존해 느림(abstract 없음, 제목 기준) / 방법: 신경망 연산자 학습 / 의미: 파면 복원의 데이터 기반 가속 가능성 / 우선순위: Read
 </div>
 
-<h3>OCT·단층촬영의 비안과 병렬 확산 (3편)</h3>
+<h3>OCT·단층촬영의 비안과 병렬 확산 (저널, 3편)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/photonics13121134" target=_blank>Evaluation of IGBT Bonding Wire Profiles with DL-Assisted OCT</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.3390/photonics13121134" target=_blank>Evaluation of IGBT Bonding Wire Profiles with DL-Assisted OCT</a></strong> <span class=pill b>JNL</span><br>
   문제: SD-OCT의 거울상 허상이 실측 가능 축방향 범위를 절반으로 줄임 / 방법: 딥러닝 객체 탐지로 진짜/허상 자동 구분 / 의미: 학습 영상 120장으로 검출률 97.41%/98.81% / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1093/bjr/tqag279" target=_blank>Hierarchical Phase-Contrast Tomography Imaging (HiP-CT)</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.1093/bjr/tqag279" target=_blank>Hierarchical Phase-Contrast Tomography Imaging (HiP-CT)</a></strong> <span class=pill b>JNL</span><br>
   문제: 기존 영상 기법은 장기 전체를 다중 스케일로 비파괴 관찰하기 어려움 / 방법: 방사광(ESRF) 기반 계층적 위상대비 단층촬영 / 의미: 대장·심장·유방 3개 연구에 동시 적용되는 새 생체의학 영상 모달리티 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/photonics13121132" target=_blank>Influences of Tissue Optical Properties on DCT Blood Flow Imaging</a></strong> <span class=pill>JNL</span><br>
+  <strong><a href="https://doi.org/10.3390/photonics13121132" target=_blank>Influences of Tissue Optical Properties on DCT Blood Flow Imaging</a></strong> <span class=pill b>JNL</span><br>
   문제: 조직 광학특성 오추정이 혈류영상 왜곡에 미치는 영향이 정량화되지 않음 / 방법: 정량 수학모델+시뮬레이션·팬텀 실험 / 의미: 산란계수 1% 과소추정→혈류지수 1.61% 과대추정 등 구체 수치 제시 / 우선순위: Read
 </div>
 
-<h3>Watch 그룹 보충 논문 (2편)</h3>
+<h3>기타 주목 논문 (2편)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1002/adom.72135" target=_blank>High-Temperature β-Ga2O3 Selective Artificial Synapses</a></strong> <span class=pill>JNL</span><br>
-  문제: 고온 환경에서 신뢰성 있게 작동하는 뉴로모픽 하드웨어가 부족 / 방법: 파장-선택적 β-Ga2O3 광학 시냅스(pyro-phototronic 변조) / 의미: 423K에서도 패턴 인식 정확도 97% 유지 / 우선순위: Read
+  <strong><a href="https://arxiv.org/abs/2611.40615" target=_blank>CASSI-GS: Explicit Gaussian Splatting for Unsupervised Spectral Snapshot Compressive Imaging</a></strong> <span class=pill>CV</span><br>
+  문제: 스냅샷 초분광 복원의 암묵적(implicit) 딥러닝 prior는 해석이 어려움 / 방법: explicit Gaussian Splatting 표현+merge-only 밀도 제어+Hessian 정규화 / 의미: 시뮬레이션·실측 데이터에서 unsupervised 방법 대비 줄무늬·메시형 아티팩트 감소 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.22266/ijies2026.1130.03" target=_blank>Fourier Positioned-INR MobileNetV1 Fusion Framework</a></strong> <span class=pill>OAX</span><br>
-  문제: 저해상도·낮은 품질의 산모-태아 초음파 평면 분류가 어려움 / 방법: Fourier 인코딩 좌표 INR + 경량 CNN 융합 / 의미: catch-all 버킷에서 Fourier+INR 결합이라는 드문 조합 / 우선순위: Skim-only
+  <strong><a href="https://doi.org/10.1186/s12859-026-06742-3" target=_blank>A novel approach for integrating Mamba and diffusion in 3D medical imaging (MedMamba3D)</a></strong> <span class=pill b>JNL</span><br>
+  문제: 3D 의료영상 복원에서 CNN·transformer·확산모델 각각의 한계 / 방법: Mamba+3D U-Net+확산+불확실성 융합 하이브리드 / 의미: transformer 대비 PSNR +3.7dB, 90% 결측 강건 / 우선순위: Must-read
 </div>
 
 <h2>🔗 참고 링크</h2>
@@ -494,7 +544,7 @@ html[data-theme=light] body{background-color:#fff}
 </ul>
 
 <footer>
-이미징/계산광학 랩 자동 브리핑. arXiv(cs.LG·cs.CV·cs.AI·eess.IV·eess.SP) + Crossref/OpenAlex 저널 수집 기반. 오늘은 arXiv listing이 어제(11/30) 배치에 머물러 있어 저널(Crossref/OpenAlex)만으로 발행하는 journal-only 잠정본입니다.
+이미징/계산광학 랩 자동 브리핑. arXiv(cs.LG·cs.CV·cs.AI·eess.IV·eess.SP) + Crossref/OpenAlex 저널 수집 기반. 이 daily는 journal-only로 먼저 발행됐다가 arXiv /new listing 복구로 arXiv+저널 완성본으로 업그레이드됐습니다.
 </footer>
 
 <a class=home href="../index.html">← 홈</a>

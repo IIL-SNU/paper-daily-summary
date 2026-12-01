@@ -2,6 +2,46 @@
  "date": "2026-12-01",
  "results": [
   {
+   "benchmark": "Rethinking 3DGS, 입력 복구 전/후 task-specific 보정 장치 이득 비교 (394개 짝지은 비교)",
+   "metric": "보정 장치 PSNR 이득이 줄어든 비율",
+   "value": 86,
+   "value_str": "394개 짝지은 비교 중 338개(86%)에서 task-specific 보정 장치의 PSNR 이득이 줄어듦, 카메라 자세 미지·저노출 조건에서는 평균적으로 오히려 손해",
+   "paper": "https://arxiv.org/abs/2611.38785",
+   "paper_title": "Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models"
+  },
+  {
+   "benchmark": "VGGT-Long++, 장시퀀스 3D 복원 (KITTI/Oxford Spires/VBR, 비칼리브레이션 단안 RGB)",
+   "metric": "평균 궤적 오차(ATE RMSE, m)",
+   "value": 10.55,
+   "value_str": "KITTI 10.55m · Oxford Spires 1.41m · VBR 3.59m, 추가 오프라인 학습 없이 달성",
+   "paper": "https://arxiv.org/abs/2611.41137",
+   "paper_title": "VGGT-Long++: Optimize Scale, Align Geometry, and Adapt Online for Globally Consistent Long-Sequence 3D Reconstruction"
+  },
+  {
+   "benchmark": "Foresight, 동적 3DGS 사후 오차 지역화 (5개 설정, 서로 다른 백본)",
+   "metric": "AUSE 개선율 / PSNR 추정 평균절대오차(MAE, dB)",
+   "value": 35,
+   "value_str": "정적 장면용 최선의 post-hoc 방법 대비 AUSE 11~35% 낮음, 뷰 평균 PSNR 추정 MAE 0.61~2.03dB",
+   "paper": "https://arxiv.org/abs/2611.41353",
+   "paper_title": "Foresight: Post-hoc Predictive Uncertainty for Dynamic Gaussian Splatting at Novel Views and Times"
+  },
+  {
+   "benchmark": "ChromaNest, 병리 벤치마크 재분할 (6개 공개 데이터셋, 150,581 영상)",
+   "metric": "근접중복(데이터 누수) 비율 / 재분할 후 외부 코호트 정확도",
+   "value": 96.84,
+   "value_str": "무작위 분할 시 근접중복 LC25000 86.9% · lymphoma 100% · 구강암 35.9%; SSIP 재분할 후 외부 50환자 CRC-VAL-HE-7K 코호트 96.84%(적응 없이), 염색 ±30% 흔들림에도 Swin-Tiny/ConvNeXt-Tiny 대비 매크로 F1 34~38% 덜 저하",
+   "paper": "https://arxiv.org/abs/2611.38606",
+   "paper_title": "ChromaNest: Stain-Conditioned Nested Graph Attention with Optical-Density Edge Priors for Leakage-Audited H&E Histopathology Classification"
+  },
+  {
+   "benchmark": "One Prior, Every Encoder (Scout), histopathology MIL 근거 선택 전이 (8개 벤치마크, 15개 패치 인코더)",
+   "metric": "scratch 학습 대비 개선폭(포인트)",
+   "value": 3.1,
+   "value_str": "학습에 쓰인 패치 인코더(PE)에서 3.1포인트, 처음 보는 PE에서 2.9포인트 개선(추가 다운스트림 학습 없이)",
+   "paper": "https://arxiv.org/abs/2611.39859",
+   "paper_title": "One Prior, Every Encoder: Distilling Where to Look into Histopathology MIL"
+  },
+  {
    "benchmark": "Metasurface-controlled photogeneration, InAs/InAsSb 적외선 focal plane array (140K, 1024x768, 10um pitch)",
    "metric": "양자효율(QE) 개선율 / 흑체 응답 불균일도",
    "value": 46.3,
@@ -40,22 +80,6 @@
    "value_str": "GigaTIME 특이도 S=0.093(FFPE, p<0.001) vs S=0.001(frozen, p=0.27); 백금반응 예측 AUROC 0.410(GigaTIME)·0.460(UNI 단독), 둘 다 0.5 미만",
    "paper": "https://doi.org/10.3390/biology15232208",
    "paper_title": "Evaluating Virtual Multiplex Immunofluorescence from H&E in Ovarian Cancer"
-  },
-  {
-   "benchmark": "Colour Normalisation 4종 비교, 폐암 WSI 분류 (5,000 패치)",
-   "metric": "CNN 분류 정확도 (Reinhard/Macenko/Vahadane/Histogram Matching)",
-   "value": 91,
-   "value_str": "Reinhard 91%, Macenko·Vahadane 88%, Histogram Matching 84% (단, 전 방법에서 학습-검증 성능 격차로 과적합 확인)",
-   "paper": "https://doi.org/10.7860/jcdr/2026/85023.24731",
-   "paper_title": "Comparative Analysis of Colour Normalisation Techniques for Lung Carcinoma Classification using Whole Slide Images"
-  },
-  {
-   "benchmark": "High-Temperature β-Ga2O3 Selective Artificial Synapse, 고온 뉴로모픽 시각 인식",
-   "metric": "423K에서 패턴 인식 정확도",
-   "value": 97,
-   "value_str": "423K(약 150°C)에서도 파장-선택적 시각 인식·패턴 인식 정확도 97% 유지",
-   "paper": "https://doi.org/10.1002/adom.72135",
-   "paper_title": "High-Temperature β-Ga2O3 Selective Artificial Synapses for Vision and Neuromorphic Communication"
   }
  ]
 }

@@ -1,43 +1,43 @@
 {
  "date": "2026-12-01",
  "source_listing_date": "2026-12-01",
- "source_mode": "journal-only",
- "note": "2026-12-01(화) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Monday, 30 November 2026\"을 가리켜(post_date=2026-12-01 > listing_date=2026-11-30) arXiv 섹션은 발행하지 않는다. Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했다. Crossref 쿼리 9개 중 3개(Fourier ptychography/lensless imaging/metasurface optics)는 1차 시도에서 성공(126건)했고 나머지 6개(computational microscopy/quantitative phase imaging/computer-generated holography/light field microscopy/optical diffraction tomography/virtual staining)는 HTTP 429 rate-limit에 걸려 5초 간격으로 개별 재시도해 각 60건씩 모두 복구했다(병합 전 486건, 중복 제거 후 429건). OpenAlex enrich 패스는 14/429편에 인용수·개념을 보강했고(모두 인용 0, 최신 등록분이라 아직 인용되지 않음), OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 52편을 추가 확보했다. 병합·중복 제거 후 classify.py가 481건을 스캔해 134건(27.9%)을 9개 ROI 버킷에 배정했다. Calendar Audit 결과 지난 평일(11/23~11/27, 11/30)은 모두 완성본(source_mode=new)으로 존재해 누락 복구는 불필요했다. 오늘의 핵심은 (1) 디지털 병리가 새 가상 염색 모델을 만드는 것보다 그 모델·염색 자체의 신뢰도를 검증하는 쪽으로 내려간 신호(5편, 가상 다중면역형광 모델이 FFPE와 냉동 조직에서 특이도가 완전히 달라짐), (2) 메타표면 버킷(21편) 대부분이 통신/레이더 안테나이고 이미징 전용 응용은 5편뿐이라는 신호(적외선 센서 양자효율 +46.3%p 개선 포함), (3) physics-informed 복원이 CT와 라만 분광이라는 다른 신호에서 같은 데이터부족·고잡음 문제를 공략하는 신호(3편, X-ray tomography 방사선량 최대 80% 감소), (4) 홀로그래피/QPI가 세포를 찍는 도구에서 돌리고 분할하는 도구로 확장되는 신호(4편, Light: Science & Applications 게재), (5) OCT/단층촬영이 안과를 넘어 반도체 품질검사·전신 장기 아틀라스로 병렬 확산되는 신호(3편, IGBT 본딩와이어 검출률 97%대)다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy·Lensless/Coded Imaging은 오늘도 둘 다 0편이다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-01 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정이다.",
+ "source_mode": "new",
+ "note": "2026-12-01(화) daily 실행. Date Source Contract 재점검 결과 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 5개 카테고리 전부 /new listing이 \"Tuesday, 1 December 2026\"으로 갱신되어 post_date와 정확히 일치함을 확인했다 — 어제(11/30) 오후 journal-only로 먼저 발행했던 이 날짜(2026-12-01)를 arXiv 복구로 arXiv+저널 완성본으로 덮어써 업그레이드한다. 오늘 수집된 arXiv ID의 약 99%가 \"2611.\"(11월) prefix를 달고 있는데, 이는 월말 공지 주기에서 흔히 나타나는 현상(실제 제출은 11월에 이뤄졌지만 공지가 12월 1일로 넘어간 경우)이며 5개 카테고리 전부 같은 비율로 일관되게 확인돼 parser 오류가 아니라 정상적인 arXiv 공지 주기 경계 현상으로 판단한다. arXiv new+cross 1,801편(cs.LG 555·cs.CV 576·cs.AI 600·eess.IV 16·eess.SP 54, replacements 제외)을 수집했고, 저널은 Crossref --days 1(랩 키워드 9개 쿼리)로 435건을 모았으며 OpenAlex enrich가 12/435편에 인용수·개념을 보강하고 OpenAlex works 보충 수집으로 52편을 추가 확보했다. 병합·중복 제거 후 classify.py가 1,893건을 스캔해 589건(31.1%, 과거 29~33% 범위 안)을 9개 ROI 버킷에 배정했다. 버킷 분포는 Fourier Ptychography/Microscopy 1(Lensless/Coded Imaging 0), Phase Imaging/Holography 21, Meta-Optics/Diffractive 19, Light-Field/Novel Sensors 8, Tomography/3D Imaging 70, Virtual Staining/Pathology 65, Reconstruction/Inverse Problems 56, Deep Learning Methods(catch-all) 349이다. 알려진 false positive: Fourier Ptychography/Microscopy의 유일한 1편(SynSAR)은 합성개구레이더(SAR) 시뮬레이터로 \"aperture synthesis\" 키워드에만 우연히 걸렸을 뿐 Fourier ptychography/computational microscopy와는 무관하며, 이 버킷은 Lensless/Coded Imaging과 마찬가지로 사실상 0편으로 취급한다. 어제 journal-only로 발행했던 다섯 개 저널 클러스터(디지털 병리 검증 전환, 메타표면 버킷 속 통신 응용 솎아내기, physics-informed CT/분광 복원, 홀로그래피의 조작 도구화, OCT의 비안과 병렬 확산)의 대표 DOI를 오늘 재수집한 journal_new.json(435건)에서 모두 재확인했으며, 전부 생존해 있어 그대로 유지하되 Editorial Uniqueness Gate 기준(2026-11-30 대비)으로는 문제없다. 오늘 새로 추가한 arXiv 기반 클러스터는 두 개다 — (1) Tomography/3D Imaging 버킷(70편, release gate 기준 10편 이상 충족) 안에서 VGGT 계열 feed-forward 3D 복원(카메라 자세·장면 기하를 한 번의 순전파로 추정하는 방식)의 신뢰성을 캐묻는 논문 4편(Rethinking 3DGS, Keystone, VGGT-Long++, Foresight)을 geometry/3D-reconstruction 대표 클러스터로 상단에 명시적으로 포함했고, (2) Virtual Staining/Pathology 버킷 안에서 MIL(다중 인스턴스 학습) 모델의 attention이 실제로 병변을 보는지 검증하는 논문 4편(ChromaNest, One Prior Every Encoder, PEAR-MIL, PathGeneLink)을 새 클러스터로 묶었다. 두 클러스터 모두 어제(2026-11-30)의 클러스터 제목과 정확히 일치하는 것이 하나도 없어 Editorial Uniqueness Gate를 통과한다.",
  "arxiv_gate": {
   "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
-  "listing_date_observed": "2026-11-30",
+  "listing_date_observed": "2026-12-01",
   "post_date": "2026-12-01",
-  "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 5개 카테고리 전부 /new listing이 Monday 2026-11-30을 가리켜 post_date보다 하루 뒤처져 있음을 확인."
+  "action": "5개 카테고리 전부 /new listing이 Tuesday 2026-12-01을 가리켜 post_date와 정확히 일치. journal-only로 먼저 발행됐던 이 날짜를 arXiv+저널 완성본(source_mode=new)으로 업그레이드."
  },
  "daily_new_counts": {
   "by_cat": {
-   "cs.LG": 0,
-   "cs.CV": 0,
-   "cs.AI": 0,
-   "eess.IV": 0,
-   "eess.SP": 0
+   "cs.LG": 555,
+   "cs.CV": 576,
+   "cs.AI": 600,
+   "eess.IV": 16,
+   "eess.SP": 54
   },
   "scope": "new+cross; replacements excluded",
-  "journal_count": 481
+  "journal_count": 435
  },
  "totals": {
-  "total_scanned": 481,
-  "selected": 134
+  "total_scanned": 1893,
+  "selected": 589
  },
  "classified": {
-  "total_scanned": 481,
-  "selected": 134,
+  "total_scanned": 1893,
+  "selected": 589,
   "by_bucket": {
-   "Fourier Ptychography/Microscopy": 0,
+   "Fourier Ptychography/Microscopy": 1,
    "Lensless/Coded Imaging": 0,
-   "Phase Imaging/Holography": 17,
-   "Meta-Optics/Diffractive": 21,
-   "Light-Field/Novel Sensors": 3,
-   "Tomography/3D Imaging": 29,
-   "Virtual Staining/Pathology": 22,
-   "Reconstruction/Inverse Problems": 5,
-   "Deep Learning Methods": 37
+   "Phase Imaging/Holography": 21,
+   "Meta-Optics/Diffractive": 19,
+   "Light-Field/Novel Sensors": 8,
+   "Tomography/3D Imaging": 70,
+   "Virtual Staining/Pathology": 65,
+   "Reconstruction/Inverse Problems": 56,
+   "Deep Learning Methods": 349
   }
  },
- "daily_thesis": "오늘도 arXiv가 지난 월요일(11/30) 배치에 머물러 있어 저널 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 버킷(Fourier Ptychography·Lensless)은 둘 다 0편으로 비어 있지만, 그 바깥에서는 디지털 병리의 검증 전환, 메타표면 버킷 속 이미징 신호 솎아내기, physics-informed 복원의 CT-분광 확산, 홀로그래피의 조작 도구화, OCT의 비안과 병렬 확산이라는 다섯 흐름이 뚜렷합니다."
+ "daily_thesis": "오늘은 journal-only로 먼저 나갔던 2026-12-01이 arXiv /new listing 복구로 완성본으로 업그레이드된 날입니다. arXiv 쪽에서는 VGGT 계열 feed-forward 3D 복원 연구가 '고전 SfM만큼 정확한가'에서 '입력이 나쁠 때·시퀀스가 길 때·결과를 못 믿을 수도 있을 때 무엇이 달라지는가'로, 디지털 병리 MIL 연구가 '분류 정확도'에서 'attention이 실제로 병변을 보고 판단했는가'로 각각 내려간 두 신뢰성 클러스터가 뚜렷했고, 저널 쪽은 어제 확인된 다섯 흐름(병리 검증 전환, 메타표면 이미징 신호 솎아내기, physics-informed CT/분광 복원, 홀로그래피 조작 도구화, OCT 비안과 확산)이 오늘 재수집에서도 그대로 재확인됐습니다. Fourier Ptychography/Microscopy는 1편이 잡혔지만 SAR 시뮬레이터 키워드 오탐이라 사실상 0편이고, Lensless/Coded Imaging도 0편으로 계산광학 핵심 ROI 공백이 이어집니다."
 }
