@@ -1,43 +1,77 @@
 {
  "date": "2026-12-02",
- "source_mode": "journal-only",
+ "source_mode": "pastweek-date-section",
  "clusters": [
   {
-   "cluster": "홀로그래피/구조광 변조 인프라가 '더 잘 찍기'보다 픽셀 구조·기생 반사·편광이라는 물리적 잡음원을 하나씩 솎아냄",
+   "cluster": "Feed-forward 3D 복원이 \"정확도 경쟁\"에서 \"오염된 입력에서도 버티는가·스스로 불확실성을 아는가\"로 세분화",
    "papers": [
+    {
+     "title": "Degrade3D: Benchmarking Corruption Robustness for Feed-forward 3D Reconstruction Models",
+     "arxiv": "https://arxiv.org/abs/2612.02105",
+     "importance_tags": ["[평가축]", "[인프라]"]
+    },
+    {
+     "title": "USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.01170",
+     "importance_tags": ["[평가축]", "[방법전환]"]
+    },
+    {
+     "title": "TracksTo4DGS: Feed-Forward 4D Gaussian Splatting from Dense Tracks",
+     "arxiv": "https://arxiv.org/abs/2612.00210",
+     "importance_tags": ["[방법전환]", "[스케일업]"]
+    },
+    {
+     "title": "PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes",
+     "arxiv": "https://arxiv.org/abs/2612.01495",
+     "importance_tags": ["[방법전환]", "[데이터전환]"]
+    },
+    {
+     "title": "Redraft, Don't Resample: When Test-Time Compute Scales in Generative 3D Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.01457",
+     "importance_tags": ["[방법전환]", "[해부분석]"]
+    }
+   ],
+   "why": "어제(12/1)는 Rethinking 3DGS, Keystone, VGGT-Long++, Foresight 네 편이 '고전 Structure-from-Motion(SfM)만큼 정확한 카메라 자세를 낼 수 있는가'라는 질문에서 '입력이 나쁘거나 영상이 길어질 때도 믿을 수 있는가'로 넘어간 날이었습니다. 오늘 arXiv에서는 그 신뢰성 질문이 다섯 개의 구체적인 하위 질문으로 쪼개져 나왔는데, 공통점은 '예전에는 정답과 얼마나 가까운 숫자가 나오느냐만 봤다면, 이제는 그 숫자를 믿어도 되는 조건 자체를 재는 도구를 만든다'는 점입니다. Degrade3D는 안개·블러·압축 같은 실제 촬영 환경의 열화를 물리 기반 레이트레이싱으로 정밀하게 재현해 feed-forward 3D 복원 모델들에 입혀본 결과, 열화가 심해질수록 모델이 내놓는 신뢰도 점수 자체가 오차를 더 안 믿을 만하게 반영한다는 것, 그리고 화질을 먼저 복원(전처리)하면 오히려 3D 성능이 나빠지는 경우가 많다는 반직관적 결과를 보였습니다. USGLoc은 위치추정 결과에 '얼마나 확신하는지'를 함께 내도록 만들어, 애매한 장면에서는 여러 후보 자세를 내고 확신이 높은 질의에서는 7Scenes 기준 0.30cm라는 정밀도를 냈습니다. TracksTo4DGS는 외부 모델이 이미 구해준 믿을 만한 궤적에 렌더링에 필요한 나머지 속성만 새로 학습시켜, 보지 못한 길이의 영상에도 그대로 일반화되는 구조를 보였습니다. PhysMap은 겉모습만으로 추정한 밀도·탄성계수 같은 물리량에 '불확실성 정도'를 같이 들고 다니다가, 로봇이 실제로 눌러보는 관측이 들어오면 그 불확실성을 줄이는 방식으로 밀도 오차를 절반 이하로 낮췄습니다. Redraft는 생성형 3D 복원이 그럴듯해 보이지만 실제로는 다리 하나가 없거나 평평한 판이 하나 더 생기는 식의 구조적 오류를 만든다는 문제에, 단순히 여러 번 다시 생성해 고르는 대신 언어모델이 틀린 부분만 짚어 고치고 다시 검토하는 방식을 써서 F-score를 60.8에서 73.0으로 끌어올렸습니다. 다섯 편을 합치면, feed-forward 3D 복원 연구가 '맞는 답을 내는가'에서 '이 답을 어디까지 믿어도 되는지를 스스로 알고, 모를 때는 다시 고치거나 더 재는 쪽으로' 무게중심이 옮겨가고 있다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저자군 5편이 corruption 벤치마크, 위치추정 불확실성, 외부 trajectory 재활용, 온라인 물리량 추정, test-time 편집이라는 서로 다른 각도에서 '신뢰성 측정'이라는 같은 축을 독립적으로 세웠고, 전부 ScanNet++/Replica/7Scenes/SAGE 등 표준 벤치마크 수치로 검증됩니다.",
+   "lab_action": "Degrade3D의 물리 기반 레이트레이싱 열화 파이프라인을 랩이 쓰는 feed-forward 3D 복원(VGGT 계열) 평가에 이식해, 랩 보유 장면에서 안개/블러/압축 조건별 신뢰도 점수의 실제 오차 상관을 1주 내 재현 검증한다."
+  },
+  {
+   "cluster": "홀로그래피·구조광 인프라가 복원 알고리즘보다 변조기·조명 자체의 물리적 결함을 겨냥",
+   "papers": [
+    {
+     "title": "Pixelated optical modulation in phase space",
+     "doi": "https://doi.org/10.1007/s00340-026-08754-6",
+     "importance_tags": ["[해부분석]", "[인프라]"]
+    },
     {
      "title": "Multi-wavelength speckle-illumination digital holography for parasitic-reflection suppression and extended-range surface-height measurement",
      "doi": "https://doi.org/10.1007/s00340-026-08746-6",
      "importance_tags": ["[방법전환]"]
     },
     {
-     "title": "Pixelated optical modulation in phase space",
-     "doi": "https://doi.org/10.1007/s00340-026-08754-6",
-     "importance_tags": ["[해부분석]"]
-    },
-    {
-     "title": "Depth-resolved polarization-consistent holographic reconstruction via learning-assisted object-wise autofocus",
-     "doi": "https://doi.org/10.1016/j.optlaseng.2026.110308",
-     "importance_tags": ["[방법전환]"]
-    },
-    {
      "title": "Micro/nano 3D-printed dielectric metasurface for polarization-insensitive complex-amplitude holography",
      "doi": "https://doi.org/10.1364/prj.612499",
-     "importance_tags": ["[인프라]", "[방법전환]"]
+     "importance_tags": ["[방법전환]", "[인프라]"]
+    },
+    {
+     "title": "Lightweight 3D network enables fast and high-fidelity fluorescence self-interference holographic microscopy",
+     "doi": "https://doi.org/10.1016/j.optlastec.2026.117229",
+     "importance_tags": ["[스케일업]", "[실사용전환]"]
     }
    ],
-   "why": "디지털 홀로그래피와 컴퓨터 생성 홀로그래피(CGH, 빛의 위상·진폭을 계산으로 설계해 원하는 패턴을 만드는 기법)는 그동안 '얼마나 선명하게 복원하느냐'를 주로 다퉜는데, 오늘 저널에서는 그 복원을 방해하는 물리적 잡음원을 하나씩 짚어 없애는 논문들이 동시에 나왔습니다. Multi-wavelength speckle 논문은 코히어런트 홀로그래피가 거울처럼 반사하는 표면에서 겪는 '기생 반사'(원하는 깊이가 아닌 다른 면에서 섞여 들어오는 반사광) 문제를, 여러 파장에서 독립적인 스페클(speckle, 거친 표면에 레이저를 쏘았을 때 생기는 얼룩덜룩한 간섭무늬) 패턴을 코히어런트하게 평균 내는 방식으로 풀었습니다. 조명 수치구경 0.08에서 100번 평균을 내면 평면파 조명 대비 진폭 잡음과 위상 잡음이 각각 약 5배, 6배 줄었고, 커버글라스 너머로 본 동전에서는 높이 잡음이 63.8μm에서 5.1μm로 줄면서도 주요 지형지물은 그대로 보였으며, 20.5mm 범위에 떨어진 세 개의 게이지 블록 표면을 기계적 초점 이동 없이 재초점해 공칭값과 2μm 이내로 일치시켰습니다. Pixelated optical modulation 논문은 CGH·구조광 생성에 널리 쓰이는 공간광변조기(SLM)가 이상적인 대역제한 모델로는 설명되지 않는다는 공백을, 픽셀 구경과 격자 구조가 빛의 공간-주파수 분포를 어떻게 바꾸는지 phase-space(위상공간) 틀로 정량화해 메웠습니다. 나머지 두 편은 abstract가 공개되지 않아 제목 기준인데, 깊이 분해 홀로그래피 재구성 논문은 학습 기반 객체별 자동초점을 결합한 것으로 보이고, 3D 프린팅 메타표면 홀로그래피는 메타표면으로 편광에 무관한 복소진폭(세기+위상) 홀로그램을 만들려는 시도로 읽힙니다. 네 편을 합치면, 홀로그래피·구조광 커뮤니티가 '더 좋은 알고리즘으로 더 선명하게'보다 '기생 반사, 픽셀 구조, 편광 의존성처럼 측정 자체를 흔드는 물리적 원인을 하나씩 제거하기'로 관심을 옮기고 있다는 뜻입니다.",
+   "why": "컴퓨터 생성 홀로그래피(CGH)와 디지털 홀로그래피 연구는 그동안 주로 '복원 알고리즘을 어떻게 더 똑똑하게 만드느냐'를 다퉜는데, 오늘 저널 수집분 네 편은 알고리즘이 아니라 빛을 만들고 찍는 장치 자체가 가진 물리적 결함을 짚습니다. Pixelated optical modulation 논문은 공간광변조기(SLM)를 이상적인 연속 파면 소자로 가정하는 기존 이론이, 실제로는 각 픽셀이 유한한 크기와 격자 구조를 가지기 때문에 생기는 고차 회절과 거리에 따른 왜곡을 설명하지 못한다는 공백을 위상공간(phase-space, 빛의 위치와 진행 방향을 함께 표현하는 수학적 틀) 이론으로 메웠습니다. Multi-wavelength speckle 논문은 코히어런트 홀로그래피가 거울 같은 표면에서 원치 않는 반사가 섞여 들어오는 '기생 반사' 문제를, 여러 파장의 독립적인 스페클 패턴을 평균 내는 방식으로 풀어 커버글라스 너머 동전의 높이 측정 잡음을 63.8마이크로미터에서 5.1마이크로미터로 줄였습니다. 3D 프린팅 메타표면 홀로그래피 논문은 기존 홀로그램 소자가 빛의 편광 방향에 따라 품질이 달라지던 한계를, 메타표면의 나노구조 설계로 편광에 무관하게 만들어 해결했습니다. Lightweight 3D network 논문은 형광 자기간섭 홀로그래피 복원에 드는 계산 시간을 가벼운 신경망으로 줄여 실시간에 가깝게 만들었습니다. 네 편을 합치면, 홀로그래피 커뮤니티의 관심이 '더 좋은 복원 알고리즘'에서 '애초에 측정을 흔드는 물리적 원인(픽셀 구조, 기생 반사, 편광 의존성, 계산 지연)을 하나씩 없애기'로 내려가고 있다는 뜻입니다.",
    "confidence": "Medium",
-   "confidence_note": "서로 다른 저널 4편 중 2편(Applied Physics B 소속 Multi-wavelength speckle·Pixelated optical modulation)은 abstract에 구체 수치·메커니즘이 있어 신뢰도가 높지만, 나머지 2편은 abstract가 없어 제목 기준이라 '학습-보조 자동초점'·'3D 프린팅 메타표면 홀로그래피'의 세부 구조는 본문 확인이 필요합니다.",
-   "lab_action": "Multi-wavelength speckle 논문의 '다파장 스페클 코히어런트 평균' 기법을 랩의 디지털 홀로그래피 현미경(DHM) 설비에 1주 내 재현해, 기생 반사가 있는 커버글라스/다층 시료에서 위상 잡음 감소 배율을 정량 비교하고, Pixelated optical modulation의 phase-space 분석 틀을 랩이 쓰는 SLM 기반 CGH 설계 검증에 적용해 거리별 고차 회절 오차를 사전 예측할 수 있는지 확인한다."
+   "confidence_note": "서로 다른 저널 4편(Applied Physics B 2편, Photonics Research 1편, Optics & Laser Technology 1편)이 '측정을 흔드는 물리적 원인 제거'라는 같은 목표를 공유하며, 그중 3편은 abstract에 구체 수치나 메커니즘이 있어 신뢰도가 높습니다.",
+   "lab_action": "Pixelated optical modulation의 위상공간 분석 틀을 랩의 SLM 기반 CGH 설계 검증에 적용해 기존 이상적 모델 대비 고차 회절 오차가 실제로 얼마나 되는지 1주 내 정량 비교하고, Multi-wavelength speckle의 다파장 코히어런트 평균 기법을 랩 DHM 설비의 다층 시료 측정에 재현한다."
   },
   {
-   "cluster": "메타표면 버킷에 어제 없던 음향(소음 저감) 응용이 새로 끼어들고, 광학 이미징 전용 신호는 더 희석됨",
+   "cluster": "메타표면 버킷이 이미징에서 음향 소음저감·AR 시선추적·압력센서로 계속 번져 이미징 전용 신호가 더 희석됨",
    "papers": [
     {
-     "title": "Programming topology for intelligent integrated sensing and communication",
-     "doi": "https://doi.org/10.1038/s41377-026-02538-5",
-     "importance_tags": ["[방법전환]", "[스케일업]"]
+     "title": "Metasurface accelerated neural networks for gaze estimation in AR and VR",
+     "doi": "https://doi.org/10.1038/s41467-026-80377-z",
+     "importance_tags": ["[스케일업]", "[실사용전환]"]
     },
     {
      "title": "Compact acoustic metasurfaces with complex impedances for reducing low-frequency tonal noise generated by rotating point forces",
@@ -45,33 +79,33 @@
      "importance_tags": ["[방법전환]"]
     },
     {
-     "title": "Broadband sound absorption using tunable acoustic metasurface with asymmetric adjustable apertures",
-     "doi": "https://doi.org/10.3397/in_2026_0673",
+     "title": "Diffusing broadband acoustic source radiation with suppressed power variation through an inversely designed metasurface",
+     "doi": "https://doi.org/10.1103/ctmd-kwzk",
      "importance_tags": ["[방법전환]"]
     },
     {
-     "title": "Optimization of noise mitigation performance of metasurface acoustic liner in grazing flow using genetic algorithm",
-     "doi": "https://doi.org/10.3397/in_2026_0682",
-     "importance_tags": ["[실사용전환]"]
-    },
-    {
-     "title": "Flexible VO2-Based Metasurface Absorber with Switchable Absorption for Conformal Stealth",
-     "doi": "https://doi.org/10.1021/acsaelm.6c02066",
-     "importance_tags": ["[실사용전환]"]
+     "title": "High-Sensitivity Dual-Resonant Polarization-Independent and Angularly Stable Metasurface-Based Pressure Sensor",
+     "doi": "https://doi.org/10.1109/jsen.2026.3755116",
+     "importance_tags": ["[방법전환]"]
     }
    ],
-   "why": "어제 메타표면 버킷(21편)은 대부분 통신·레이더 안테나였고 이미징 전용 응용이 5편 남아 있었는데, 오늘 버킷(15편, 중복 제외 14편)을 다시 열어보면 아예 새로운 축이 끼어듭니다 — 음향 메타표면(소리를 다루는 서브파장 구조) 3편이 한 학회(INTER-NOISE and NOISE-CON) 세션에서 동시에 나왔습니다. Compact acoustic metasurface 논문은 덕트 안에서 회전하는 힘(팬·로터 같은 회전체가 만드는 소음원)이 내는 저주파 톤 소음을, 서브파장 헬름홀츠 공진기의 임피던스를 복소수 값으로 정밀 조정해 음향 에너지를 벽 근처에 가두는 방식으로 줄였습니다. Broadband sound absorption 논문은 조절 가능한 조리개를 가진 헬름홀츠 공진기로 400~540Hz 범위에서 거의 완전한 흡음을, 390~485Hz 대역에서는 90% 넘는 흡음률을 실험으로 확인했습니다. Grazing flow 논문은 다섯 개의 캐비티-판 유닛을 유전 알고리즘으로 최적화해, 바람이 흐르는 조건에서도 200~1500Hz 범위 전송손실을 기존 14.5~17.1dB에서 약 20dB로 17~38% 끌어올렸고, 유동을 고려하지 않고 최적화한 라이너는 실제 유동이 생기면 오히려 성능이 마이너스로 떨어진다는 점도 보였습니다. 한편 광학 메타표면 쪽에서는 Programming topology 논문이 FPGA로 구동되는 위상학적 메타표면를 자명/비자명 위상 사이에서 전환해 사람 위치추정과 방향성 무선통신을 한 플랫폼에서 구현했고(이미징이 아니라 센싱+통신), VO2 스텔스 흡수체는 가변 흡수(18~60GHz 대역 90% 이상 흡수)로 전자전 스텔스를 겨냥했습니다. 다섯 편을 합치면, 메타표면이라는 물리 플랫폼 자체는 계속 확장되고 있지만 그 확장이 음향·통신·스텔스로 흩어질수록 랩이 직접 쓸 수 있는 계산 이미징 전용 신호는 상대적으로 더 희석되고 있다는 뜻입니다.",
+   "why": "어제(12/1)의 메타표면 클러스터는 '19편 중 다수가 통신·레이더라 이미징 신호를 솎아내야 한다'는 관찰이었다면, 오늘은 그 버킷(15편)이 또 다른 방향으로 넓어지는 모습입니다. 어제는 아직 없었던 음향(소리를 다루는 서브파장 구조) 메타표면이 두 편이나 더 들어왔는데, 하나는 회전체가 내는 저주파 소음을 서브파장 헬름홀츠 공진기의 임피던스를 복소수 값으로 정밀 조정해 줄이는 설계였고, 다른 하나는 역설계로 음향 방사 패턴을 고르게 퍼뜨려 특정 방향으로 소리가 몰리는 걸 막는 설계였습니다. 여기에 압력 센서용 메타표면까지 더해지면서, '메타표면'이라는 물리 플랫폼 자체는 계속 새 응용으로 뻗어가지만 그 확장이 음향·촉각 센싱으로 흩어질수록 랩이 참고할 이미징 전용 신호는 상대적으로 더 희석되고 있습니다. 반면 Gaze estimation 논문은 이미징과 맞닿은 응용인데, AR/VR 기기에서 눈동자 위치를 추적하는 신경망 연산의 일부를 메타표면이 빛을 모으고 걸러내는 단계에서 미리 처리하게 만들어, 센서에 도달하기 전에 이미 연산의 일부가 끝나 있게 하는 접근입니다. 즉 메타표면이 '이미지를 찍는 소자'를 넘어 '연산을 광학적으로 미리 수행하는 소자'로 쓰이는 흐름이 음향·촉각 확산 속에서도 꾸준히 이어지고 있다는 뜻입니다.",
    "confidence": "Medium",
-   "confidence_note": "같은 학회(INTER-NOISE and NOISE-CON)에서 음향 메타표면 3편이 abstract와 구체 수치(흡음률, 전송손실 dB)를 갖추고 동시에 등장해 '음향으로의 확산' 자체는 근거가 탄탄하지만, 이 확산이 다음 저널 수집에서도 반복될지는 1회 관찰이라 추가 확인이 필요합니다.",
-   "lab_action": "Broadband sound absorption·Grazing flow 두 논문의 '헬름홀츠 공진기 임피던스 정밀 조정' 설계 원리가 랩의 광학 메타표면(메타렌즈/위상판) 단위셀 설계에도 그대로 적용되는 수학적 틀(임피던스 매칭)인지 1주 내 문헌 비교하고, 다음 주 저널 수집 쿼리에 antenna/radar/stealth/THz 외에 acoustic/noise 필터도 추가해 메타표면 버킷의 이미징-비이미징 비율을 정량 추적한다."
+   "confidence_note": "음향 메타표면 2편은 서로 다른 저널(INTER-NOISE 학회, Physical Review Applied)에서 구체 수치(임피던스 설계, 방사 패턴 균일도)를 갖춰 근거는 탄탄하지만, 이 확산이 다음 주 수집에서도 반복되는지는 이틀 연속 관찰이라 추가 확인이 필요합니다.",
+   "lab_action": "Gaze estimation 메타표면 논문의 '광학 단에서 연산 일부를 미리 수행' 설계가 랩의 메타표면 기반 계산 이미징(예: 깊이 추정, 분류) 파이프라인에도 적용 가능한지 1주 내 문헌 비교하고, 다음 저널 수집 쿼리에 acoustic/tactile 필터를 추가해 메타표면 버킷의 이미징 대 비이미징 비율을 정량 추적한다."
   },
   {
-   "cluster": "Physics-informed 역문제 복원이 CT/분광을 넘어 탄성파 영상·비파괴검사·입자크기 역산·항공엔진 열화상으로 번짐",
+   "cluster": "Physics-informed 역문제 복원이 영상 재구성을 넘어 탄성파 탐사·비파괴검사·광산란·열화상 진단으로 확장",
    "papers": [
     {
      "title": "Fourier finite-difference deconvolution imaging with dip-adaptive cross-diagonal diffusion",
      "doi": "https://doi.org/10.1190/geo-2025-0633",
      "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Physics-informed virtual sensing for transient temperature field reconstruction in aero-engine fuel systems under data scarcity",
+     "doi": "https://doi.org/10.1088/1361-6501/aec8a3",
+     "importance_tags": ["[방법전환]", "[실사용전환]"]
     },
     {
      "title": "A frequency-domain physics-informed Fourier neural operator for guided wave modeling in multi-plate welded structures",
@@ -82,20 +116,15 @@
      "title": "Composite-weighting constrained regularization for recovering multimodal particle size distribution in multiangle dynamic light scattering based on Mie Scattering Theory",
      "doi": "https://doi.org/10.1016/j.optcom.2026.134060",
      "importance_tags": ["[방법전환]"]
-    },
-    {
-     "title": "Physics-informed virtual sensing for transient temperature field reconstruction in aero-engine fuel systems under data scarcity",
-     "doi": "https://doi.org/10.1088/1361-6501/aec8a3",
-     "importance_tags": ["[방법전환]", "[실사용전환]"]
     }
    ],
-   "why": "어제는 physics-informed(물리 기반) 복원이 CT와 라만 분광이라는 두 영상/신호에서 데이터부족·고잡음을 공략했는데, 오늘은 완전히 다른 네 가지 물리 신호에서 같은 설계 철학이 반복됩니다. Fourier finite-difference 논문은 지하 구조를 영상화하는 탄성파 탐사(prestack depth migration)에서, 점확산함수(PSF)를 속도 섭동과 FFD 전파로 근사하고 역거리가중 보간으로 완성한 뒤 경사적응형 교차대각 확산 연산자로 파수영역 다중차원 디콘볼루션까지 이어 붙여, 기존 FFD 대비 영상 해상도와 깊은 구조의 진폭 신뢰도를 끌어올렸습니다(특히 급경사·강한 횡방향 속도변화 구간에서). 항공엔진 연료계 물리기반 가상 센싱 논문이 가장 구체적인데, 표면에 붙인 센서 3개만으로 과도 온도장을 복원해야 하는 데이터부족 상황에서, 측정 이력과 맞는 축소 계산영역을 찾는 '유효영역 보정'으로 학습 목적함수를 3.40% 줄이고, 새 측정 블록이 들어올 때 이전에 학습한 열구조를 유지한 채 갱신하는 '순차적 warm-start'로 미래 구간 예측 오차를 32.1% 줄였으며, 기하 인식 배치와 거리별 신뢰도를 반영한 '자기일관 관측 증강(SC-OA)'으로 전체 센서 복원 오차를 32.3% 줄였습니다(단, 저자들은 이 보강이 공유된 수치 기준과의 일치도만 높일 뿐 실제 물리적 정합성을 보장하진 않는다고 스스로 경고합니다). 나머지 두 편은 abstract가 없어 제목 기준이지만, 유도파 FNO 논문은 용접된 다중 판 구조의 비파괴검사를, DLS 정규화 논문은 다각도 동적광산란으로 입자크기 분포를 복원하는 문제를 각각 physics-informed/제약 조건 틀로 다루는 것으로 보입니다. 네 편을 합치면, 데이터가 부족하거나 측정 지점이 제한될 때 물리 모델을 복원 파이프라인에 직접 박아 넣는다는 설계가 영상 재구성이라는 좁은 틀을 넘어 탄성파 탐사, 구조 비파괴검사, 광산란 역산, 열전달 센싱까지 공통 언어로 번지고 있다는 뜻입니다.",
+   "why": "어제(12/1)는 physics-informed(물리 모델을 신경망/최적화에 직접 박아 넣는) 복원이 CT와 라만 분광 두 신호에 머물렀는데, 오늘은 같은 설계 철학이 완전히 다른 네 가지 물리 신호로 넓어졌습니다. Fourier finite-difference 논문은 지하 구조를 영상화하는 탄성파 탐사에서, 점확산함수(PSF, 한 점이 측정 장치를 거치며 퍼지는 패턴)를 속도 변화와 파동 전파 물리로 근사한 뒤 디콘볼루션까지 이어 붙여, 기존 방법이 약했던 급경사·강한 속도변화 구간에서 영상 해상도를 끌어올렸습니다. 항공엔진 연료계 가상 센싱 논문이 가장 구체적인데, 표면 센서 3개만으로 내부 과도 온도장 전체를 복원해야 하는 극단적인 데이터부족 상황에서 '유효영역 보정', '순차적 warm-start', '자기일관 관측 증강'이라는 세 가지 물리 기반 보정을 겹쳐 써서 복원 오차를 최대 32.3% 줄였습니다(다만 저자들은 이 보정이 수치가 서로 맞아떨어지게는 하지만 실제 물리 법칙을 완전히 만족시키는 건 아니라고 스스로 경고합니다). 유도파 신경망 연산자 논문은 용접된 다중 판 구조에서 균열을 찾는 비파괴검사에, 주파수 영역의 파동 전파 물리를 신경망에 내장해 풀었고, 동적광산란 입자크기 복원 논문은 빛이 입자에 부딪혀 흩어지는 물리(Mie 산란 이론)를 정규화 항에 직접 반영해 여러 크기가 섞인 입자 분포를 복원했습니다. 네 편을 합치면, '데이터가 부족하거나 측정이 간접적일 때 물리 법칙을 모델 안에 직접 심어 넣는다'는 설계가 영상 재구성이라는 좁은 틀을 넘어 탐사·검사·센싱이라는 전혀 다른 공학 문제에서 공통 언어가 되고 있다는 뜻입니다.",
    "confidence": "Medium",
-   "confidence_note": "서로 다른 저널 4편이 physics-informed/정규화 기반 역문제 복원이라는 같은 설계를 공유하고 그중 2편(Geophysics 탄성파 논문, Measurement Science and Technology 항공엔진 논문)은 abstract에 구체 수치가 있지만, 나머지 2편은 abstract가 없어 제목/저널 맥락 기준입니다.",
-   "lab_action": "Physics-informed virtual sensing 논문의 '유효영역 보정 + 순차적 warm-start + 자기일관 관측 증강' 3단 구조를 랩의 희소 센서·희소뷰 복원 파이프라인(OCT/OPT 등)에 1주 내 이식해, 데이터가 부족한 조건에서 같은 비율의 오차 감소가 재현되는지 비교하고, 저자들이 지적한 '수치 일치 vs 물리적 정합성' 괴리를 독립 측정 지점으로 검증하는 절차를 랩 QA 체크리스트에 추가한다."
+   "confidence_note": "서로 다른 저널 4편이 physics-informed 역문제 복원이라는 같은 설계 철학을 공유하며, 그중 2편(Geophysics, Measurement Science and Technology)은 abstract에 구체 수치가 있지만 나머지 2편은 abstract 미공개라 제목·저널 맥락 기준입니다.",
+   "lab_action": "Physics-informed virtual sensing의 '유효영역 보정 + 순차적 warm-start + 자기일관 관측 증강' 3단 구조를 랩의 희소뷰 OCT/OPT 복원 파이프라인에 1주 내 이식하고, 저자들이 지적한 '수치 일치 vs 물리적 정합성' 괴리를 독립 측정 지점으로 검증하는 절차를 QA 체크리스트에 추가한다."
   },
   {
-   "cluster": "라벨 없이 투명 시료를 보는 대비기법 두 편이 독립적으로 등장",
+   "cluster": "라벨 없이 투명·미세 구조를 보는 대비기법이 서로 다른 커뮤니티에서 독립적으로 등장",
    "papers": [
     {
      "title": "Differential Central Mask Illumination (DCMI): A Non-Interferometric, Tunable Phase-Gradient Contrast Method for Transmitted-Light Microscopy",
@@ -108,35 +137,40 @@
      "importance_tags": ["[방법전환]"]
     }
    ],
-   "why": "두 편 모두 염색이나 형광표지 없이 투명하거나 약하게 흡수하는 시료를 보려는 시도지만, 접근 방식은 다릅니다. DCMI는 편광판-복굴절 쐐기-중심 가림막-검광판으로 이뤄진 간단한 조명측 필터 스택만으로, 간섭계를 쓰는 미분간섭대비(DIC)와 비슷한 방향성 있는 입체감을 만듭니다. 규조류·결정·염색 식물조직·모발·전분 입자 등에서 테스트했고, Zeiss DIC와 완전히 같지는 않지만 비슷한 종류의 투명 시료에서 유용한 구조 대비를 준다는 걸 FFT 분석으로 확인했습니다 — 핵심은 '빔을 쪼개 다시 합치는' 프리즘 기반 간섭 없이도 위상-구배 정보를 저비용으로 볼 수 있다는 점입니다. 3D-OWFM 논문은 굴절률 차이를 광경로차(OPD) 신호로 시각화하는 3차원 광파장 현미경으로, 살아있는 각질형성세포(HaCaT) 안에서 산화구리 입자의 거동을 형광표지 없이 추적했습니다. 입자 농도와 OPD 신호 세기가 비례한다는 걸 세포가 없는 조건에서 정량 확인했고, 깊이분해 영상으로 세포 내 입자 위치를 확인했으며, 시간경과 영상으로 공포(vacuole) 형성과 소포체 모양 배출이 세포사멸 직전에 일어나는 과정을 실시간으로 라벨 없이 관찰했습니다. 두 편을 합치면, 서로 다른 커뮤니티(현미경 대비기법 커뮤니티와 생체광학 커뮤니티)가 독립적으로 '염색 없이 투명한 것을 본다'는 같은 목표를 향해 움직이고 있다는 신호입니다.",
+   "why": "두 편 모두 염색이나 형광표지 없이 투명하거나 약하게 빛을 흡수하는 시료를 보려는 시도지만, 서로 다른 커뮤니티(현미경 대비기법 설계·생체광학)에서 독립적으로 나왔다는 점이 흥미롭습니다. DCMI는 편광판·복굴절 쐐기·중심 가림막·검광판으로 이뤄진 간단한 조명측 필터 스택만으로, 빛을 쪼개 다시 합치는 간섭계 없이도 미분간섭대비(DIC, 시료의 미세한 굴절률 변화를 입체감 있는 명암으로 보여주는 기존 현미경 기법)와 비슷한 방향성 있는 입체감을 만들어, 규조류·결정·염색 식물조직 같은 다양한 투명 시료에서 구조 대비를 확인했습니다. 3D-OWFM 논문은 굴절률 차이를 광경로차 신호로 시각화하는 3차원 광파장 현미경으로, 살아있는 각질형성세포 안에서 산화구리 입자의 거동을 형광표지 없이 추적해 입자 농도와 신호 세기가 비례한다는 걸 확인하고, 세포사멸 직전에 일어나는 공포 형성 과정을 실시간으로 관찰했습니다. 두 편을 합치면, '염색 없이 투명한 것을 정량적으로 본다'는 같은 목표를 향해 서로 다른 광학 원리(조명측 편광 필터 vs 광파장 간섭)로 접근하는 흐름이 계속 관찰되고 있다는 뜻입니다.",
    "confidence": "Low",
-   "confidence_note": "두 편뿐이고 서로 다른 시료(무생물 결정·조직 vs 살아있는 세포)·다른 광학 원리(조명측 편광 필터 vs 광파장 간섭)라 같은 '클러스터'로 묶기엔 이르며, benchmark나 후속 인용으로 아직 검증되지 않은 신호입니다.",
-   "lab_action": "3D-OWFM의 'OPD 신호-입자농도 선형 비례' 검증 설계를 랩의 라벨-프리 이미징 파이프라인 정량 검증 단계에 참고하고, DCMI의 저비용 조명측 필터 스택이 랩이 보유한 투명 시료(콜로이드·하이드로겔 등)에서도 유사한 방향성 대비를 주는지 1주 내 재현 테스트한다."
+   "confidence_note": "두 편뿐이고 서로 다른 시료(무생물 결정·조직 vs 살아있는 세포)·다른 광학 원리라 같은 클러스터로 묶기엔 이르며, 벤치마크나 후속 인용으로 아직 검증되지 않은 신호입니다.",
+   "lab_action": "DCMI의 저비용 조명측 필터 스택이 랩이 보유한 투명 시료(콜로이드·하이드로겔)에서도 유사한 방향성 대비를 주는지 1주 내 재현 테스트하고, 3D-OWFM의 'OPD 신호-입자농도 선형 비례' 검증 설계를 랩의 라벨-프리 이미징 정량 검증 단계에 참고한다."
   }
  ],
  "research_topics": [
   {
-   "title": "다파장 스페클 코히어런트 평균으로 랩 DHM 설비의 기생 반사·높이 잡음 줄이기",
-   "claim": "Multi-wavelength speckle-illumination 논문의 기법을 랩 디지털 홀로그래피 현미경에 적용하면, 다층·반사성 시료에서 위상 잡음을 수 배 줄이고 기계적 초점 이동 없이 더 넓은 깊이 범위를 재초점할 수 있다.",
+   "title": "Degrade3D의 물리 기반 열화 벤치마크를 랩 feed-forward 3D 복원 평가에 이식",
+   "claim": "이 논문은 안개·블러·압축 같은 실제 촬영 환경의 열화를 물리 기반 레이트레이싱으로 재현해 feed-forward 3D 복원 모델의 신뢰도 점수가 열화가 심해질수록 실제 오차를 얼마나 잘 반영하는지(또는 못 하는지)를 보였는데, 랩이 쓰는 VGGT 계열 파이프라인도 같은 틀로 재검증할 가치가 있습니다.",
    "supporting_papers": [
-    {"title": "Multi-wavelength speckle-illumination digital holography for parasitic-reflection suppression and extended-range surface-height measurement", "arxiv": "https://doi.org/10.1007/s00340-026-08746-6"}
+    {"title": "Degrade3D: Benchmarking Corruption Robustness for Feed-forward 3D Reconstruction Models", "arxiv": "https://arxiv.org/abs/2612.02105"}
    ]
   },
   {
-   "title": "항공엔진 가상 센싱의 3단 보정 구조를 희소뷰 광학 복원에 이식",
-   "claim": "유효영역 보정+순차적 warm-start+자기일관 관측 증강 구조가 랩의 희소 센서·희소뷰 복원 파이프라인에서도 비슷한 폭의 오차 감소를 내는지 검증할 수 있다.",
+   "title": "Redraft의 '다시 생성 대신 틀린 부분만 편집' 전략을 랩의 생성형 3D 복원 실험에 적용",
+   "claim": "이 논문은 여러 번 다시 생성해 그럴듯한 것을 고르는 대신, 언어모델이 틀린 구조만 짚어 편집하고 다시 검토하는 방식으로 구조적 오류를 크게 줄였는데, 랩이 생성형 3D 복원을 쓸 때도 같은 '편집 중심' 전략이 '재생성 중심' 전략보다 효율적인지 검증할 가치가 있습니다.",
    "supporting_papers": [
-    {"title": "Physics-informed virtual sensing for transient temperature field reconstruction in aero-engine fuel systems under data scarcity", "arxiv": "https://doi.org/10.1088/1361-6501/aec8a3"}
+    {"title": "Redraft, Don't Resample: When Test-Time Compute Scales in Generative 3D Reconstruction", "arxiv": "https://arxiv.org/abs/2612.01457"}
    ]
   },
   {
-   "title": "메타표면 저널 수집 쿼리에 음향/통신 필터를 추가해 이미징 신호 희석률 추적",
-   "claim": "메타표면 버킷의 이미징 대 비이미징(통신·음향·스텔스) 비율을 매일 정량 기록하면, 랩이 참고할 만한 신호가 실제로 줄고 있는지 아니면 일시적 관찰 편향인지 2주 안에 구분할 수 있다.",
+   "title": "Pixelated optical modulation의 위상공간 분석 틀을 랩 SLM 기반 CGH 설계 검증에 적용",
+   "claim": "이 논문은 공간광변조기의 픽셀 구조가 만드는 고차 회절과 거리별 왜곡을 위상공간 이론으로 정량화했는데, 랩의 SLM 기반 컴퓨터 생성 홀로그래피 설계도 같은 틀로 이상적 모델 대비 실제 오차가 얼마나 되는지 확인할 가치가 있습니다.",
    "supporting_papers": [
-    {"title": "Broadband sound absorption using tunable acoustic metasurface with asymmetric adjustable apertures", "arxiv": "https://doi.org/10.3397/in_2026_0673"},
-    {"title": "Programming topology for intelligent integrated sensing and communication", "arxiv": "https://doi.org/10.1038/s41377-026-02538-5"}
+    {"title": "Pixelated optical modulation in phase space", "doi": "https://doi.org/10.1007/s00340-026-08754-6"}
+   ]
+  },
+  {
+   "title": "Physics-informed virtual sensing의 3단 보정 구조를 랩 희소뷰 복원 파이프라인에 이식",
+   "claim": "이 논문은 유효영역 보정·순차적 warm-start·자기일관 관측 증강이라는 3단 구조로 센서 3개만으로 복원 오차를 최대 32.3% 줄였는데, 랩의 희소 센서·희소뷰 OCT/OPT 복원 파이프라인도 같은 구조로 데이터부족 조건에서 이득을 보는지 검증할 가치가 있습니다.",
+   "supporting_papers": [
+    {"title": "Physics-informed virtual sensing for transient temperature field reconstruction in aero-engine fuel systems under data scarcity", "doi": "https://doi.org/10.1088/1361-6501/aec8a3"}
    ]
   }
- ],
- "phylogeny_tags": []
+ ]
 }

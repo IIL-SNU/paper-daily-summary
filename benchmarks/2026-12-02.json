@@ -2,6 +2,46 @@
  "date": "2026-12-02",
  "results": [
   {
+   "benchmark": "7Scenes 시각 위치추정 (가장 확신 높은 질의)",
+   "metric": "위치 오차",
+   "value": 0.30,
+   "value_str": "0.30cm (PnP covariance 기반 scene-coordinate baseline 0.46cm 대비 개선)",
+   "paper": "https://arxiv.org/abs/2612.01170",
+   "paper_title": "USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting"
+  },
+  {
+   "benchmark": "SAGE 객체 100개, generator call 16회, 5cm full-surface F-score",
+   "metric": "F-score",
+   "value": 73.0,
+   "value_str": "60.8 -> 73.0 (Redraft+gpt-6-astra, VLM 없는 최강 baseline 대비 +5.6점)",
+   "paper": "https://arxiv.org/abs/2612.01457",
+   "paper_title": "Redraft, Don't Resample: When Test-Time Compute Scales in Generative 3D Reconstruction"
+  },
+  {
+   "benchmark": "Replica/ScanNet 물리 파라미터(밀도·강성) 온라인 추정",
+   "metric": "오차 감소율 / 소요시간",
+   "value": 50.0,
+   "value_str": "밀도 오차 절반 이하, 강성 오차 20% 이상 감소. 장면당 2초 미만(기존 26초~70분)",
+   "paper": "https://arxiv.org/abs/2612.01495",
+   "paper_title": "PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes"
+  },
+  {
+   "benchmark": "여섯 개 실내외 실사/합성 데이터셋, 4K novel-view synthesis",
+   "metric": "복원 소요 시간",
+   "value": 2.0,
+   "value_str": "4K 이미지 10장 미만으로 약 2초 만에 4K 렌더링용 3D Gaussian 장면 복원, feed-forward·per-scene 최적화 baseline 모두 능가",
+   "paper": "https://arxiv.org/abs/2612.01299",
+   "paper_title": "4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution"
+  },
+  {
+   "benchmark": "여섯 개 egocentric/handheld/object-centric 벤치마크, 단안 동적 장면 렌더링",
+   "metric": "PSNR 개선폭",
+   "value": 3.1,
+   "value_str": "최강 baseline 대비 평균 PSNR +3.1dB",
+   "paper": "https://arxiv.org/abs/2612.00210",
+   "paper_title": "TracksTo4DGS: Feed-Forward 4D Gaussian Splatting from Dense Tracks"
+  },
+  {
    "benchmark": "Multi-wavelength speckle-illumination digital holography, 커버글라스 너머 동전 표면 측정",
    "metric": "공간 높이 잡음 (평면파 조명 대비)",
    "value": 5.1,
