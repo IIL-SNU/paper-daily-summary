@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-02",
+ "source_listing_date": "2026-12-02",
+ "source_mode": "journal-only",
+ "note": "2026-12-02(수) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Tuesday, 1 December 2026\"을 가리켜(post_date=2026-12-02 > listing_date=2026-12-01) arXiv 섹션은 발행하지 않는다. Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했다. Crossref 쿼리 9개 중 4개(Fourier ptychography/lensless imaging/computational microscopy/light field microscopy)는 1차 시도에서 성공(179건)했고 나머지 5개(quantitative phase imaging/computer-generated holography/metasurface optics/optical diffraction tomography/virtual staining)는 HTTP 429 rate-limit에 걸려 8초 후 재시도해 293건을 모두 복구했다(병합 전 472건, 중복 제거 후 431건). OpenAlex enrich 패스는 6/431편에 인용수·개념을 보강했고, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 51편을 추가 확보했다. 병합·중복 제거 후 classify.py가 482건을 스캔해 122건(25.3%)을 9개 ROI 버킷에 배정했다. Calendar Audit 결과 지난 평일(11/23~11/27, 11/30, 12/01)은 모두 완성본(source_mode=new)으로 존재해 누락 복구는 불필요했다. 오늘 수집분 중 3건(Metasurface IRFPA photogeneration DOI 10.1186/s43074-026-00295-7, Colour Normalisation WSI DOI 10.7860/jcdr/2026/85023.24731, HieroBact DOI 10.12928/telkomnika.v24i6.28022)은 어제(12/01) daily의 대표 논문·must-read와 DOI가 완전히 같아 Crossref --days 1 수집 구간이 하루 겹치면서 재수집된 것으로 확인되어, 오늘의 클러스터·인사이트·버킷별 주요 논문에서 모두 제외했다(어제 이미 다룬 내용의 중복 재포장 방지). 오늘의 핵심은 (1) 홀로그래피/구조광 변조 인프라가 '더 잘 찍기'보다 픽셀 구조·기생 반사·편광이라는 물리적 잡음원을 하나씩 솎아내는 신호(4편, 기생반사 억제로 높이 잡음 63.8→5.1um), (2) 메타표면 버킷(15편, 중복 제외 14편)에 어제 없던 음향(소음 저감) 응용 3편이 새로 끼어들며 광학 이미징 전용 신호가 더 희석되는 신호, (3) physics-informed 역문제 복원이 CT/분광을 넘어 탄성파 영상·유도파 비파괴검사·입자크기 역산·항공엔진 열화상이라는 전혀 다른 신호로 번지는 신호(4편, 항공엔진 열화상 복원 오차 32.3% 감소), (4) 라벨 없이 투명 시료를 보는 대비기법 두 편이 독립적으로 등장하는 신호다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy는 11/30부터 사흘 연속 0편이고 Lensless/Coded Imaging도 이틀 연속 0편이며, 어제 3편이던 Light-Field/Novel Sensors도 오늘은 0편으로 비었다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-02 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정이다.",
+ "arxiv_gate": {
+  "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
+  "listing_date_observed": "2026-12-01",
+  "post_date": "2026-12-02",
+  "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 5개 카테고리 전부 /new listing이 Tuesday 2026-12-01을 가리켜 post_date보다 하루 뒤처져 있음을 확인."
+ },
+ "daily_new_counts": {
+  "by_cat": {
+   "cs.LG": 0,
+   "cs.CV": 0,
+   "cs.AI": 0,
+   "eess.IV": 0,
+   "eess.SP": 0
+  },
+  "scope": "new+cross; replacements excluded",
+  "journal_count": 431
+ },
+ "totals": {
+  "total_scanned": 482,
+  "selected": 122
+ },
+ "classified": {
+  "total_scanned": 482,
+  "selected": 122,
+  "by_bucket": {
+   "Fourier Ptychography/Microscopy": 0,
+   "Lensless/Coded Imaging": 0,
+   "Phase Imaging/Holography": 7,
+   "Meta-Optics/Diffractive": 15,
+   "Light-Field/Novel Sensors": 0,
+   "Tomography/3D Imaging": 33,
+   "Virtual Staining/Pathology": 17,
+   "Reconstruction/Inverse Problems": 6,
+   "Deep Learning Methods": 44
+  }
+ },
+ "daily_thesis": "오늘도 arXiv가 어제(12/1) 배치에 머물러 있어 저널 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 버킷(Fourier Ptychography는 사흘째, Lensless는 이틀째 0편)은 계속 비어 있지만, 그 바깥에서는 홀로그래피 인프라의 물리적 잡음원 제거, 메타표면 버킷에 음향 응용이 끼어드는 희석, physics-informed 복원의 탄성파·비파괴검사·열화상 확산, 라벨-프리 대비기법의 독립 등장이라는 네 흐름이 보입니다."
+}
