@@ -1,7 +1,34 @@
 {
  "date": "2026-12-03",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
+  {
+   "cluster": "Feed-forward 3D 복원이 한 번의 단일 패스 안에서 밀도화·어텐션·인코더-디코더 역할을 명시적으로 쪼개는 구조로 이동",
+   "papers": [
+    {"title": "CalibGS: Calibrated Selective Geometric Completion for 3D Gaussian Splatting", "url": "https://arxiv.org/abs/2612.03163", "importance_tags": ["[방법전환]", "[평가축]"]},
+    {"title": "PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction", "url": "https://arxiv.org/abs/2612.03790", "importance_tags": ["[방법전환]", "[해부분석]"]},
+    {"title": "U-MVP: Encode Locally, Decode Globally for Feed-Forward 3D Gaussian Splatting", "url": "https://arxiv.org/abs/2612.04098", "importance_tags": ["[해부분석]", "[방법전환]"]},
+    {"title": "LoopT3: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction", "url": "https://arxiv.org/abs/2612.03196", "importance_tags": ["[방법전환]", "[스케일업]"]},
+    {"title": "STLoD-GS: Spatio-Temporal Level-of-Detail 4D Gaussian Splatting via On-Demand Test-Time Densification", "url": "https://arxiv.org/abs/2612.03230", "importance_tags": ["[방법전환]"]},
+    {"title": "EcoLGS: Economical Language Gaussian Splatting for 3D Semantic Understanding", "url": "https://arxiv.org/abs/2612.03828", "importance_tags": ["[방법전환]", "[실사용전환]"]}
+   ],
+   "why": "그동안 feed-forward 3D 복원(카메라 자세·깊이·장면 구조를 한 번의 순전파로 한꺼번에 추정하는 방식)은 '같은 입력에서 더 정확한 숫자를 내는가'를 경쟁했는데, 오늘 arXiv에서는 여섯 편이 동시에 '그 한 번의 순전파 안에서 서로 다른 역할을 하는 단계를 명시적으로 쪼개 전담시킨다'는 같은 설계 철학을 보였습니다. CalibGS는 빈 공간에 새 Gaussian을 무작정 추가하던 기존 densification을, 저위험(그대로 추가)·중간위험(평면 제약 추가)·고위험(기각) 세 가지 행동으로 나눠 교정된 확률로 판단하게 만들어 sparse-view DTU에서 Chamfer distance를 31.4%, 깊이 비일관성을 36.6% 줄였습니다. PVGT는 기존 방법들이 패치 단위로만 교차 뷰 정보를 주고받던 것을, 패치 안의 픽셀 단위 단서를 별도 채널로 분리해 전달하게 바꿔 평균 pose AUC@3도를 46.5에서 51.5로, 깊이 오차를 0.063에서 0.037로 낮췄습니다. U-MVP는 여러 겹의 레이어 중 앞쪽은 뷰별 세부 특징 추출, 뒤쪽은 뷰 간 기하 추론이라는 역할 분담이 실제로 학습 과정에서 자연히 일어난다는 관찰에서 출발해, 이 분담을 아예 인코더-디코더 구조로 명시적으로 설계했습니다. LoopT3는 한 번에 Gaussian을 예측하고 끝내던 feed-forward 방식에 '자신의 렌더링과 입력의 차이를 다시 같은 네트워크에 먹여 반복 교정한다'는 피드백 루프를 추가해, 선형시간 방법 중 처음으로 64개 입력 뷰 기준 최적화 기반 방법의 PSNR을 넘어섰습니다. STLoD-GS는 공간 해상도와 시간 해상도를 가르는 두 축을 각각 암시적 앵커(공간)·명시적 Gaussian(시간)이라는 서로 다른 표현으로 나눠 맡겨, 추가 저장 공간 없이도 확대·슬로모션이 가능하게 했습니다. EcoLGS는 RGB 표현과 언어 의미 표현을 한 번에 압축하는 대신 중요도 샘플링→RGB 정제→의미 특징 이식이라는 세 단계로 나눠, 10분의 1 예산으로도 성능을 유지했습니다. 여섯 편을 합치면, feed-forward 3D 복원의 다음 경쟁 무대는 '한 번에 더 잘 맞히는 모델'이 아니라 '내부에서 어떤 하위 결정을 어느 단계가 전담해야 하는지를 구조적으로 명시하는 모델'로 옮겨가고 있다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저자군 6편이 densification, patch-vs-pixel attention, encoder-decoder 역할분담, test-time 피드백, 공간-시간 LoD 분리, RGB-의미 단계분리라는 서로 다른 하위 구조에서 '역할별 분리'라는 같은 설계 원칙을 독립적으로 채택했고, 전부 표준 벤치마크(DTU, DL3DV-140, Tanks&Temples 등) 수치로 뒷받침됩니다.",
+   "lab_action": "PVGT의 패치-픽셀 분리 어텐션과 CalibGS의 3단 densification 교정을 랩이 쓰는 feed-forward 3DGS 파이프라인에 이식해, 랩 보유 sparse-view 장면에서 Chamfer distance·depth AbsRel을 같은 조건으로 1주 내 ablation한다."
+  },
+  {
+   "cluster": "이벤트 카메라가 '빠른 움직임에 강하다'는 센서 장점을 넘어 지각·추적·미래 예측의 1차 입력으로 쓰이기 시작",
+   "papers": [
+    {"title": "EventBridgeVLM: Always-On Events, On-Demand RGB for Efficient Video-Language Understanding", "url": "https://arxiv.org/abs/2612.03156", "importance_tags": ["[실사용전환]", "[방법전환]"]},
+    {"title": "EDMTracker: Event-based Dense 3D Tracking of Any Point with Global State-space Mixing", "url": "https://arxiv.org/abs/2612.03628", "importance_tags": ["[방법전환]", "[표준후보]"]},
+    {"title": "EventWorld: Forecasting Future Geometry from Events Alone", "url": "https://arxiv.org/abs/2612.03691", "importance_tags": ["[문제정의]", "[방법전환]"]}
+   ],
+   "why": "이벤트 카메라(각 픽셀이 밝기 변화가 생길 때만 비동기적으로 신호를 내보내는, 마이크로초 단위로 빠르고 다이내믹 레인지가 넓은 센서)는 지금까지 주로 'RGB가 흔들리거나 어두울 때를 보완하는 보조 센서'로 다뤄졌는데, 오늘 세 편은 이벤트 스트림을 보조가 아니라 과제 자체의 주된 입력으로 삼았습니다. EventBridgeVLM은 상시 켜둔 저전력 이벤트 카메라로 변화량을 추적하다가 변화가 쌓였을 때만 RGB를 새로 찍도록 해, 2FPS RGB 기준선과 비슷한 정확도(53.7% vs 54.2%)를 단 0.3FPS·토큰 24%만으로 냈습니다. 즉 '언제 카메라를 켤지'까지 이벤트가 결정하게 만든 것입니다. EDMTracker는 기존 이벤트 기반 추적이 2D 희소 점 추적에 머물렀던 한계를, 어텐션 대신 Mamba 스타일 상태공간 모델로 바꿔 조밀한 3D 점 추적까지 확장해 프레임 기반 대비 평균 Jaccard를 10%, 기존 이벤트 기반 대비 4.5% 높였습니다. EventWorld는 미래 장면의 기하 구조를 예측하는 데 보통 쓰는 RGB 비디오 대신, 이벤트만으로 이를 해내는 첫 시도로 기하 예측에 필요한 건 외형이 아니라 '구조와 움직임'이고 이벤트는 장면의 경계에서 발생하므로 이 둘을 동시에 담고 있다는 통찰로 RGB 기반 최고 모델 대비 깊이 오차를 19.1%, 실제 저조도 전이 시 50.4% 줄였습니다. 세 편을 합치면, 이벤트 카메라의 역할이 'RGB를 보조하는 열화 대응 센서'에서 '지각·추적·예측이라는 핵심 과제를 이벤트 단독으로 수행하는 1차 센서'로 넘어가고 있다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 과제(효율적 VLM 캡처 트리거, 3D 점 추적, 미래 기하 예측)를 다루는 3편이 전부 '이벤트를 보조가 아닌 주 입력으로 쓴다'는 같은 설계 전환을 독립적으로 보였고, 셋 다 표준 벤치마크(6개 video QA, 여러 추적 벤치마크, RGB 기반 world model 대비)에서 구체적인 수치로 검증됩니다.",
+   "lab_action": "EventWorld의 '구조·움직임만으로 기하 예측' 설계를 랩의 이벤트/저조도 이미징 파이프라인에 적용해, RGB 단독 대비 저조도·고속 조건에서 깊이 추정 오차가 실제로 줄어드는지 1주 내 재현 검증한다."
+  },
   {
    "cluster": "메타표면 한 장이 여러 이미징 기능을 동시에 떠맡는 소자 설계가 이미징 서브버킷에서 3편 동시 등장",
    "papers": [
@@ -56,8 +83,13 @@
    "lab_action": "랩이 이미징용으로 쓰는 메타아톰 단위셀 라이브러리가 헬름홀츠 공명기형 음향 메타표면 설계에도 그대로 재사용 가능한지(파장 스케일만 광학→음향으로 바꿔) 1주 내 소규모 시뮬레이션으로 확인하고, FPGA 기반 토폴로지 전환 아이디어를 랩의 재구성형 메타표면 제어 보드에 이식할 수 있는지 검토한다."
   },
   {
-   "cluster": "주파수 대역을 나눠서 따로 처리하는 복원 설계가 저조도 영상·저선량 CT·간섭무늬 위상추출 세 가지 서로 다른 복원 문제에서 반복",
+   "cluster": "주파수 대역을 나눠서 따로 처리하는 복원 설계가 저조도 영상·저선량 CT·간섭무늬 위상추출·latent diffusion VAE 네 가지 서로 다른 복원 문제에서 반복",
    "papers": [
+    {
+     "title": "Frequency-Steered VAEs: Restoring Fine Details in Low-Resolution Latents",
+     "url": "https://arxiv.org/abs/2612.02680",
+     "importance_tags": ["[해부분석]", "[방법전환]"]
+    },
     {
      "title": "CESFNet: Coarse Exposure Spatial-Frequency Network for Low-Light Image Enhancement",
      "url": "https://doi.org/10.3390/jimaging12120606",
@@ -74,14 +106,19 @@
      "importance_tags": ["[방법전환]", "[실사용전환]"]
     }
    ],
-   "why": "이미지를 복원할 때 잡음과 진짜 구조(에지, 디테일)가 둘 다 고주파 대역에 섞여 있다는 건 오래된 문제인데, 오늘 저널에서는 완전히 다른 세 가지 복원 과제가 '주파수 대역을 먼저 나누고 그 각각을 다르게 처리한다'는 같은 설계를 독립적으로 채택했습니다. 저조도 영상 개선 논문(CESFNet)은 노출 부족·색 왜곡·디테일 손실·잡음 증폭이 뒤섞인 저조도 영상을, 레티넥스 이론(사람 눈이 밝기를 상대적으로 인식한다는 모델)에 기반한 노출 보정과 웨이블릿 분해(영상을 저주파 윤곽과 고주파 디테일로 나누는 수학적 도구)를 결합해, 저주파는 전체 구조 보정에만 쓰고 고주파는 디테일과 잡음을 함께 가진 채로 별도 처리했습니다. 저선량 CT 잡음 제거 논문(NPG-FDCNet)은 저선량 CT에서 잡음이 고주파 대역에 몰리지만 중요한 해부학적 경계선도 같은 고주파 대역에 있다는 바로 그 딜레마를, 고주파 잡음 사전 정보를 동적 게이트 신호로 써서 저주파 구조 특징 추출을 단계적으로 조절하는 3단계 주파수 분리 모듈로 풀었습니다. 1프레임 위상추출 논문은 간섭무늬 영상에서 위상 정보를 뽑아낼 때 기존에는 기준면을 기울여 신호를 주파수 영역에서 분리해야 했는데, PulseUNet이라는 신경망이 이 분리 과정 자체를 학습해 256×256 영상 기준 처리 시간을 약 11초에서 0.6초로 줄이면서도 평균 위상 오차를 0.94 라디안(피크-투-밸리), 0.26 라디안(제곱평균제곱근) 수준으로 유지했습니다. 세 편을 합치면, '잡음과 신호가 같은 주파수 대역에 섞여 있다'는 문제를 신경망 구조 설계 단계에서부터 주파수 대역별로 분리해 다루는 접근이, 사진·CT·간섭계라는 서로 완전히 다른 촬영 방식에서 동시에 재발견되고 있다는 뜻입니다.",
+   "why": "이미지를 복원할 때 잡음과 진짜 구조(에지, 디테일)가 둘 다 고주파 대역에 섞여 있다는 건 오래된 문제인데, 오늘은 오전 저널 수집에서 이미 확인된 세 가지 복원 과제에 arXiv 논문 한 편이 더해지며 이 설계가 생성모델 내부로까지 번진 것이 보였습니다. 저조도 영상 개선 논문(CESFNet)은 레티넥스 기반 노출 보정과 웨이블릿 분해(영상을 저주파 윤곽과 고주파 디테일로 나누는 수학적 도구)를 결합해 저주파는 전체 구조 보정에, 고주파는 디테일·잡음 처리에 따로 썼습니다. 저선량 CT 잡음 제거 논문(NPG-FDCNet)은 잡음과 해부학적 경계선이 같은 고주파 대역에 있다는 딜레마를, 고주파 잡음 사전 정보로 저주파 구조 추출을 조절하는 3단계 주파수 분리 모듈로 풀었습니다. 1프레임 위상추출 논문(PulseUNet)은 간섭무늬에서 기준면을 기울여 주파수 영역을 분리하던 수작업을 신경망 학습으로 대체해 처리 시간을 11초에서 0.6초로 줄였습니다. 오늘 새로 합류한 arXiv 논문(FS-VAE)은 완전히 다른 층위에서 같은 문제를 발견했는데, latent diffusion 모델이 쓰는 VAE가 영상을 압축할 때 저해상도로 갈수록 얼굴 디테일이나 글자처럼 고주파 정보를 유독 많이 잃어버린다는 것을 해석가능성 분석으로 직접 보이고, 고해상도 VAE가 저해상도 VAE를 주파수 대역별 steerable-pyramid 목적함수로 가르치는 방식으로 이 손실을 복구했습니다. 네 편을 합치면, '잡음과 신호가 같은 주파수 대역에 섞여 있다'는 문제를 신경망 구조 설계 단계에서부터 분리해 다루는 접근이, 사진·CT·간섭계라는 촬영 단계를 넘어 생성모델의 압축 단계 자체에서도 재발견되고 있다는 뜻입니다.",
    "confidence": "Medium",
-   "confidence_note": "세 편 모두 abstract에 구체적인 설계 모듈과 일부 수치(처리시간 11s→0.6s, 위상오차 0.94/0.26 rad)가 있어 신뢰도가 있지만, 서로 다른 응용(사진/CT/간섭계)이라 벤치마크를 공유하지는 않아 '같은 레시피'로 직접 비교하기는 아직 이릅니다.",
-   "lab_action": "PulseUNet의 '기준면 기울임 없이 주파수 분리를 신경망이 대신 학습' 아이디어를 랩의 디지털 홀로그래피 위상추출 파이프라인에 적용해, 기존 수동 스펙트럼 필터링 대비 처리 시간과 위상 오차를 같은 조건에서 비교한다."
+   "confidence_note": "네 편 모두 abstract에 구체적인 설계 모듈과 일부 수치(처리시간 11s→0.6s, 위상오차 0.94/0.26 rad)가 있어 신뢰도가 있지만, 서로 다른 응용(사진/CT/간섭계/생성모델 압축)이라 벤치마크를 공유하지는 않아 '같은 레시피'로 직접 비교하기는 아직 이릅니다.",
+   "lab_action": "PulseUNet의 '기준면 기울임 없이 주파수 분리를 신경망이 대신 학습' 아이디어를 랩의 디지털 홀로그래피 위상추출 파이프라인에 적용해 기존 수동 스펙트럼 필터링 대비 처리 시간과 위상 오차를 비교하고, FS-VAE의 band-wise steerable-pyramid 교사-학생 구조가 랩이 쓰는 복원용 latent 압축 단계에도 고주파 디테일 손실을 줄여주는지 1주 내 점검한다."
   },
   {
-   "cluster": "AI 생성 이미지 판별이 독자적인 연구 주제로 떠올라, 오늘 하루에만 서로 다른 세 그룹이 각자 다른 각도에서 접근",
+   "cluster": "AI 생성 이미지 판별이 독자적인 연구 주제로 떠올라, 오늘 하루에만 서로 다른 네 그룹이 각자 다른 각도에서 접근",
    "papers": [
+    {
+     "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+     "url": "https://arxiv.org/abs/2612.03220",
+     "importance_tags": ["[방법전환]", "[실사용전환]"]
+    },
     {
      "title": "Visual Identification of AI-Generated Disaster Images for Fake News Verification",
      "url": "https://doi.org/10.47880/inf2901-19",
@@ -98,10 +135,10 @@
      "importance_tags": ["[방법전환]"]
     }
    ],
-   "why": "생성모델이 그려낸 가짜 이미지를 가려내는 문제는 더 이상 생성모델 논문의 부록 실험이 아니라, 오늘 Deep Learning Methods 버킷(catch-all) 안에서만 서로 다른 세 그룹이 독립적으로 다룬 별도 연구 주제로 자리 잡은 모습이 보였습니다. 재난 이미지 판별 논문은 소셜미디어에 퍼지는 재난 관련 허위정보를 겨냥해, CLIP(이미지와 텍스트를 같은 공간에 놓고 비교하도록 학습된 모델)이 뽑아낸 시각 특징에 로지스틱 회귀만 붙이는 가벼운 방식으로도 약 98%의 정확도를 얻었고, 적은 샘플만으로도 진짜/가짜 이미지가 특징 공간에서 뚜렷하게 갈라지는 것을 시각적으로 확인했습니다. 소셜미디어 열화 환경 논문은 '깨끗한 벤치마크에서는 잘 맞지만 실제로 소셜미디어에 올라오면서 재압축·크기변환·흐림 처리를 거친 이미지에서도 똑같이 잘 맞는가'라는, 기존 판별기 연구가 놓치던 질문을 정면으로 다뤄 62만 장 넘는 데이터로 훈련하고 12만 장 넘는 데이터로 이런 열화 조건까지 포함해 테스트했으며, Grad-CAM(모델이 어디를 보고 판단했는지 시각화하는 기법)으로 판단 근거까지 확인했습니다. CIFAKE 데이터셋 논문은 비전 트랜스포머 하나만으로도 진짜/가짜 이미지 분류에서 92.81%의 정확도를 얻어, 비교적 단순한 구조로도 이 문제에 실용적으로 접근할 수 있음을 보였습니다. 세 편을 합치면, 생성모델이 쏟아내는 이미지가 늘어나면서 '그 이미지가 가짜인지 가려내는 일' 자체가 저널 수준에서 독립적으로 다뤄지는 응용 주제가 됐다는 뜻이고, 특히 '깨끗한 벤치마크'와 '실제 유통 환경(소셜미디어 압축 등)'을 구분해서 평가해야 한다는 문제의식이 생겨나고 있다는 뜻입니다.",
-   "confidence": "Medium",
-   "confidence_note": "서로 다른 저널 3편이 겹치는 방법(CNN/ViT 기반 판별) 없이 각자 독립적으로 이 주제를 다뤄 신호는 뚜렷하지만, 세 편 모두 소규모 저널(Information, Knowledge and Decision Systems with Applications, Jurnal RESTIKOM)이라 아직 톱티어 커뮤니티로 확산됐다고 보기는 이릅니다.",
-   "lab_action": "소셜미디어 열화 조건 논문이 쓴 '재압축·크기변환·블러를 포함한 degradation 테스트셋' 설계를 랩이 다루는 이미징 생성/복원 결과물의 진위 판별 테스트에도 적용해, 랩 파이프라인 출력물이 동일 조건에서 식별 가능한지 1주 내 점검한다."
+   "why": "생성모델이 그려낸 가짜 이미지를 가려내는 문제는 더 이상 생성모델 논문의 부록 실험이 아니라, 오전 저널 수집에서 이미 서로 다른 세 그룹이 독립적으로 다룬 별도 연구 주제로 자리 잡은 모습이 보였는데, 오늘 arXiv 업그레이드에서 완전히 다른 기술적 각도를 쓰는 네 번째 그룹(FastDIRE)까지 합류했습니다. 재난 이미지 판별 논문은 소셜미디어에 퍼지는 재난 관련 허위정보를 겨냥해, CLIP(이미지와 텍스트를 같은 공간에 놓고 비교하도록 학습된 모델)이 뽑아낸 시각 특징에 로지스틱 회귀만 붙이는 가벼운 방식으로도 약 98%의 정확도를 얻었습니다. 소셜미디어 열화 환경 논문은 '깨끗한 벤치마크에서는 잘 맞지만 실제로 소셜미디어에 올라오면서 재압축·크기변환·흐림 처리를 거친 이미지에서도 똑같이 잘 맞는가'라는 질문을 62만 장 넘는 데이터로 훈련하고 12만 장 넘는 데이터로 테스트했습니다. CIFAKE 데이터셋 논문은 비전 트랜스포머 하나만으로도 92.81%의 정확도를 얻었습니다. 이 세 편이 전부 '진짜/가짜를 분류하는 CNN/ViT 분류기'라는 같은 종류의 접근이었다면, arXiv의 FastDIRE는 완전히 다른 원리를 씁니다 — 이미지를 분류기에 넣어 라벨을 매기는 대신, 그 이미지를 diffusion 모델로 다시 복원해봤을 때 원본과 복원본의 차이(reconstruction error)가 진짜/가짜를 가른다는 기존 DIRE 아이디어를, 최종 복원 단계 하나만 보지 않고 중간 노이즈 단계들의 오차까지 함께 모아 U-Net 평가 횟수를 40회에서 3회로 줄이면서도 정확도는 거의 그대로 유지했습니다. 네 편을 합치면, 'AI 생성 이미지를 가려내는 문제'가 분류기 기반 접근과 생성모델 자체의 복원 오차를 역이용하는 접근이라는 서로 다른 두 원리로 동시에 발전하고 있고, 두 원리 모두 '깨끗한 벤치마크'를 넘어 '실제 배포 가능한 속도·열화 조건'을 묻기 시작했다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "분류기 기반 저널 3편과 복원오차 기반 arXiv 1편이 서로 다른 원리로 같은 문제를 독립적으로 다뤘고, 네 편 모두 구체적인 정량 수치(98% 정확도, 62만 장 학습·12만 장 테스트, 92.81% 정확도, U-Net 평가 40→3회)로 뒷받침됩니다. 다만 저널 3편은 아직 소규모 저널(Information, Knowledge and Decision Systems with Applications, Jurnal RESTIKOM)이라 톱티어 확산 여부는 추가 확인이 필요합니다.",
+   "lab_action": "FastDIRE의 '중간 노이즈 단계 reconstruction error' 설계와 소셜미디어 열화 조건 논문의 degradation 테스트셋을 함께 적용해, 랩이 만드는 이미징 생성/복원 결과물이 동일 조건에서 식별 가능한지, 그리고 그 판별이 몇 단계 reconstruction error만으로 충분한지 1주 내 점검한다."
   },
   {
    "cluster": "디지털 홀로그래피가 '복원 품질'보다 '복원 파이프라인에서 사람 손을 걷어내는 자동화'를 겨냥 (관찰 중)",
@@ -124,6 +161,21 @@
   }
  ],
  "research_topics": [
+  {
+   "title": "PVGT의 패치-픽셀 분리 어텐션과 CalibGS의 3단 densification 교정을 랩 feed-forward 3DGS 파이프라인에 이식",
+   "claim": "이 두 논문은 각각 '패치 단위 교차뷰 어텐션에 픽셀 단위 채널을 별도로 더하는 구조'와 '밀도화를 저위험/중간위험/고위험 3단 행동으로 나누는 교정된 확률 판단'으로 feed-forward 3D 복원의 세부 정확도를 끌어올렸는데, 랩이 쓰는 VGGT 계열 파이프라인에도 같은 역할분리 설계를 1주 내 이식해 pose AUC·depth AbsRel·Chamfer distance를 같은 조건으로 비교할 가치가 있습니다.",
+   "supporting_papers": [
+    {"title": "PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction", "url": "https://arxiv.org/abs/2612.03790"},
+    {"title": "CalibGS: Calibrated Selective Geometric Completion for 3D Gaussian Splatting", "url": "https://arxiv.org/abs/2612.03163"}
+   ]
+  },
+  {
+   "title": "EventWorld의 '구조·움직임만으로 기하 예측' 설계를 랩 이벤트/저조도 이미징 파이프라인에 적용",
+   "claim": "이 논문은 이벤트가 장면의 경계(구조)와 움직임을 동시에 담고 있어 외형 정보 없이도 미래 기하를 예측할 수 있다는 통찰로 RGB 기반 모델 대비 깊이 오차를 19.1%, 저조도 전이 시 50.4% 줄였는데, 랩의 이벤트 기반 또는 저조도 이미징 실험에서도 같은 설계가 고속·저조도 조건에서 깊이 추정 안정성을 높이는지 1주 내 검증할 가치가 있습니다.",
+   "supporting_papers": [
+    {"title": "EventWorld: Forecasting Future Geometry from Events Alone", "url": "https://arxiv.org/abs/2612.03691"}
+   ]
+  },
   {
    "title": "PSF 엔지니어링 메타표면의 '촬영+공간미분 동시 수행' 구조를 랩 메타아톰 설계에 재현",
    "claim": "이 논문은 스핀 다중화된 단일 메타표면 한 장으로 고해상도 촬영과 임의 차수의 공간 미분(엣지 검출)을 추가 광학계 없이 동시에 전환하며 수행했는데, 랩이 가진 메타아톰 위상 설계·FDTD 시뮬레이터로 같은 '촬영하며 연산하는' 구조를 1주 내 소규모로 재현해, 기존 분리형 설계 대비 해상도·엣지 검출 대비(contrast)를 같은 조건에서 비교할 가치가 있습니다.",

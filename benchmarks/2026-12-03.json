@@ -48,6 +48,54 @@
    "value_str": "400-540Hz 탄성 조절 대역에서 근완전 흡음 실증(임피던스관 측정), 개별 셀 독립 제어 조합 시 약 1옥타브 대역에서 90% 이상 흡음률 달성",
    "paper": "https://doi.org/10.3397/in_2026_0673",
    "paper_title": "Broadband sound absorption using tunable acoustic metasurface with asymmetric adjustable apertures"
+  },
+  {
+   "benchmark": "CalibGS, sparse-view DTU 3D Gaussian Splatting 기하 복원",
+   "metric": "PSNR / Chamfer distance / 깊이 비일관성 감소율",
+   "value": 31.4,
+   "value_str": "0.20M Gaussian 동일 예산에서 24.18dB PSNR·0.694mm Chamfer, GaussianPro 대비 Chamfer distance 31.4%·깊이 비일관성 36.6% 감소, candidate-damage 위험 예측기 AUROC 0.836/ECE 0.024",
+   "paper": "https://arxiv.org/abs/2612.03163",
+   "paper_title": "CalibGS: Calibrated Selective Geometric Completion for 3D Gaussian Splatting"
+  },
+  {
+   "benchmark": "PVGT, 6개 벤치마크 feed-forward 3D 복원(pose/depth)",
+   "metric": "pose AUC@3° / depth AbsRel",
+   "value": 51.5,
+   "value_str": "VGGT-Ω 대비 평균 pose AUC@3° 46.5→51.5, 평균 depth AbsRel 0.063→0.037(추가 파라미터 0.8%뿐), DA3 모델 전이 시에도 pose AUC@3° 45.9→48.8",
+   "paper": "https://arxiv.org/abs/2612.03790",
+   "paper_title": "PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction"
+  },
+  {
+   "benchmark": "LoopT3, DL3DV-140/Tanks&Temples feed-forward 4D Gaussian Splatting",
+   "metric": "PSNR 개선폭 / 속도",
+   "value": 1.25,
+   "value_str": "16~64 입력 뷰에서 이전 SOTA 선형시간 방법 대비 최대 PSNR +1.25dB, 최적화 기반 방법 대비 30배 이상 빠르면서도 64뷰 기준 PSNR 역전(선형시간 방법 최초)",
+   "paper": "https://arxiv.org/abs/2612.03196",
+   "paper_title": "LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction"
+  },
+  {
+   "benchmark": "EventWorld, 이벤트 기반 미래 기하 예측",
+   "metric": "평균 깊이 오차 감소율(RGB 대비)",
+   "value": 19.1,
+   "value_str": "RGB 기반 최고 성능 모델 대비 평균 깊이 오차 19.1% 감소, fine-tuning 없이 실제 저조도 장면에 전이 시 50.4% 감소",
+   "paper": "https://arxiv.org/abs/2612.03691",
+   "paper_title": "EventWorld: Forecasting Future Geometry from Events Alone"
+  },
+  {
+   "benchmark": "EDMTracker, 이벤트 기반 조밀 3D 포인트 트래킹",
+   "metric": "평균 Jaccard 개선폭",
+   "value": 10,
+   "value_str": "프레임 기반 baseline 대비 평균 Jaccard +10%, 이벤트 기반 대응 방법 대비 +4.5%, fine-tuning 없이 여러 벤치마크에 일반화",
+   "paper": "https://arxiv.org/abs/2612.03628",
+   "paper_title": "EDMTracker: Event-based Dense 3D Tracking of Any Point with Global State-space Mixing"
+  },
+  {
+   "benchmark": "FastDIRE, diffusion 생성 이미지 판별 가속화",
+   "metric": "U-Net 평가 횟수 / 판별 정확도",
+   "value": 3,
+   "value_str": "원본 DIRE 대비 U-Net 평가 횟수를 40회에서 3회로 줄이면서도 거의 동일한 판별 정확도 유지, cross-generator/cross-dataset/이미지 열화 조건에서도 DIRE와 동등하거나 소폭 우위",
+   "paper": "https://arxiv.org/abs/2612.03220",
+   "paper_title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors"
   }
  ]
 }
