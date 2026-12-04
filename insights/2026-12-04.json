@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-04",
+ "source_mode": "journal-only",
+ "clusters": [
+  {
+   "cluster": "메타표면이 수동 광학소자에서 자기적응·편광제어·적외선센싱을 겸하는 능동 소자로 확장",
+   "papers": [
+    {
+     "title": "Physical Intelligence Metasurface for Self-Adaptive Scattering Modulation Between High Traceability and Low Observability",
+     "doi": "https://doi.org/10.1002/advs.79143",
+     "importance_tags": ["[방법전환]", "[실사용전환]"]
+    },
+    {
+     "title": "Inverse-Designed Metasurface for Polarization-Controlled Optical Skyrmions",
+     "doi": "https://doi.org/10.1002/adom.72064",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "An All-van der Waals Nonlocal Metasurface-Integrated Photodetector for Multidimensional Mid-Infrared Sensing",
+     "doi": "https://doi.org/10.1002/adfm.80006",
+     "importance_tags": ["[인프라]", "[방법전환]"]
+    },
+    {
+     "title": "Tunable Graphene/ZnO/Au/ZnSe/Ag Hybrid THz Metasurface Biosensor for Label-Free Cancer Cell Detection with 1D CNN-Assisted Prediction",
+     "doi": "https://doi.org/10.1007/s11220-026-00934-0",
+     "importance_tags": ["[실사용전환]"]
+    }
+   ],
+   "why": "메타표면은 원래 '하나의 광학 기능을 얇은 한 장짜리 구조로 대체한다'는 수동 소자였는데, 오늘 저널 네 편을 합쳐 보면 그 구조 자체가 외부 센서·제어 회로 없이 스스로 반응하는 능동 소자로 넘어가는 신호가 뚜렷합니다. Physical Intelligence Metasurface 논문은 비선형 수신부와 손실성 복사부를 한 구조에 통합해, 입사 전력이 직접 임피던스 상태를 바꾸게 만들었습니다. 그 결과 외부 센싱-제어 루프 없이도 낮은 전력에서는 산란을 키우고(2.45GHz에서 7-8dB 레이더 단면적 증가) 높은 전력에서는 오히려 흡수를 늘려 산란을 줄이는(2.0-4.0GHz 대역 대부분에서 약 10dB 감소) 자동 전환을 수 나노초 만에 해냈습니다. Inverse-Designed Metasurface for Optical Skyrmions 논문은 반대로 완전히 수동인 단일 실리콘 구조 하나가, 입력 편광에 따라 서로 다른 부호의 광학 스커미온(편광 텍스처의 위상학적 패턴)을 만들어내도록 역설계했습니다 — 즉 소자 안에 이미 '편광에 따라 다른 기능을 수행하는' 조건부 동작이 새겨져 있는 셈입니다. All-van der Waals 광검출기 논문은 비국소(nonlocal) 메타표면과 반도체 이종접합을 합쳐, 외부 전원 없이(자가발전) 스펙트럼과 카이랄성(편광 방향성) 정보를 동시에 전류 신호로 바로 읽어내는 적외선 센서를 만들었고, THz 바이오센서 논문은 메타표면 반응을 1D CNN으로 바로 해석해 암세포를 라벨 없이 구분하는 데까지 나아갔습니다. 네 편을 합치면, 메타표면 설계의 초점이 '어떤 광학 기능 하나를 잘 구현하는 것'에서 '센싱·연산·적응형 반응까지 소자 자체에 내장하는 것'으로 옮겨가고 있다는 뜻이고, 이는 랩이 메타아톰을 '고정된 필터'가 아니라 '조건부로 반응하는 소자'로 다시 설계해야 할 수도 있다는 신호입니다. (어제 daily의 메타표면 다기능 클러스터에 있던 PSF-엔지니어링 메타표면 논문도 같은 흐름의 일부지만, DOI가 완전히 같은 재수집분이라 오늘 클러스터에서는 제외했습니다.)",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저널(Advanced Science, Advanced Optical Materials, Advanced Functional Materials, Sensing and Imaging) 4편이 서로 다른 연구그룹에서 abstract에 구체 수치(RCS dB, 응답도, 민감도)를 갖추고 독립적으로 '메타표면+내장 지능/반응'이라는 같은 방향을 보여줍니다.",
+   "lab_action": "Physical Intelligence Metasurface의 '비선형 수신부+손실성 복사부' 임피던스 설계를 랩 메타아톰 FDTD 시뮬레이터로 1주 내 재현하고, 외부 센싱-제어 루프 없이 입사광 세기만으로 반사율/투과율이 전환되는 단위셀을 설계해 자기적응형 가변 필터로 쓸 수 있는지 ablation한다. 동시에 Inverse-Designed Skyrmion 메타표면의 편광-조건부 역설계 방법론을 랩이 보유한 편광 다중화 이미징 광학계에도 적용할 수 있는지 1차 검토한다."
+  },
+  {
+   "cluster": "저선량 CT·투과벽 영상·구조광 현미경·수중 영상이라는 서로 다른 네 문제에서 딥러닝이 공통 재구성 엔진으로 자리잡음",
+   "papers": [
+    {
+     "title": "MDAT-Net: A Multi-domain Dynamic Attention Transformer Network for Low-Dose CT Denoising",
+     "doi": "https://doi.org/10.1007/s10278-026-02590-y",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "A Deep Learning-Based Framework for Microwave Through-the-Wall Imaging",
+     "doi": "https://doi.org/10.3390/s26237658",
+     "importance_tags": ["[방법전환]", "[평가축]"]
+    },
+    {
+     "title": "Learning Transferable Self-Supervised Priors for Super-Resolution Reconstruction in Structured Illumination Microscopy",
+     "doi": "https://doi.org/10.1364/prj.618351",
+     "importance_tags": ["[방법전환]", "[데이터전환]"]
+    },
+    {
+     "title": "PPLN: A Polarization Prompt Learning Network with Dual Transposed Attention for Underwater Image Restoration",
+     "doi": "https://doi.org/10.1016/j.optcom.2026.134050",
+     "importance_tags": ["[방법전환]"]
+    }
+   ],
+   "why": "이 네 편은 서로 아무 관계가 없어 보이는 영상 문제(저선량 CT, 벽 뒤 마이크로파 영상, 구조광 조명 현미경의 초해상도, 수중 영상 복원)를 다루지만, 공통점은 '그 분야의 전통적인 물리기반 solver를 데이터 기반 신경망이 대체하거나 보완하기 시작했다'는 것입니다. 마이크로파 투과벽 영상 논문이 가장 선명한 예인데, 전파 전달 모델링이 어려운 복잡매질 환경에서 기존 물리기반 역산(Back Projection) 대신 변분 오토인코더(VAE) 두 개를 latent 공간에서 정렬하는 방식을 썼습니다 — 먼저 정답 이미지로 이미지-VAE를 학습해 잠재 표현을 만든 뒤, 산란 파라미터로 또 다른 인코더를 학습시켜 같은 잠재 공간에 맞추고, 디코더로 이미지를 복원합니다. SNR 20dB에서 PSNR 16-25dB, SSIM 0.85-0.93을 얻었고, 저자들은 이를 물리기반 Back Projection과 나란히 비교해 '대안이 될 수 있다'고 결론 내렸습니다. MDAT-Net은 저선량 CT 디노이징에, 서로 다른 영상 영역(domain)을 오가며 반응하는 동적 어텐션 트랜스포머를 적용했고, 구조광 현미경 논문은 반대 방향에서 접근합니다 — 정답 라벨 없이 self-supervised로 학습한 prior가 다른 구조광 현미경 설정에도 전이(transfer)될 수 있는지를 봅니다. 수중 영상 복원 논문(PPLN)은 편광 정보를 프롬프트로 주입하는 학습 네트워크로 색 왜곡과 산란을 함께 보정합니다. 네 편을 합치면, '어떤 물리 과정을 모델링하기 어려울 때 신경망으로 끝까지 학습시켜 버린다'는 접근이 영상 재구성이라는 공통 언어 아래 완전히 다른 네 하드웨어 영역에서 동시에 반복되고 있다는 뜻이고, 이는 랩이 어떤 복원 문제를 만나든 '먼저 물리모델을 세울지, 먼저 데이터로 학습시킬지'를 매번 다시 저울질해야 한다는 뜻이기도 합니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저널(Journal of Imaging Informatics in Medicine, Sensors, Photonics Research, Optics Communications) 4편이 CT·마이크로파·구조광현미경·수중광학이라는 서로 다른 하드웨어 커뮤니티에서 독립적으로 'DL이 물리기반 solver를 대체/보완'하는 같은 설계 철학을 보여주지만, 그중 2편(MDAT-Net, 구조광 현미경)은 Crossref에 abstract가 등록되지 않아 제목·저널 맥락 기준입니다.",
+   "lab_action": "마이크로파 투과벽 영상의 'VAE latent 정렬' 구조를 랩의 산란매질 lensless/투과영상 복원 벤치마크에 이식해, 같은 held-out 세트에서 물리기반 역산 대비 PSNR/SSIM 이득을 비교하고, 구조광 현미경 논문의 'self-supervised prior 전이' 아이디어를 랩의 SIM/점확산함수 현미경 파이프라인에 적용해 새 광학계마다 재학습 없이 prior를 재사용할 수 있는지 1주 내 검증한다."
+  },
+  {
+   "cluster": "Light: Science & Applications 한 호에 굴절률 센서·이중빗 분광·SERS 액체생검, 정밀 광자 계측 하드웨어 3편이 동시 등장",
+   "papers": [
+    {
+     "title": "Refractive index measurement with unprecedented sensitivity",
+     "doi": "https://doi.org/10.1038/s41377-026-02588-9",
+     "importance_tags": ["[스케일업]"]
+    },
+    {
+     "title": "Visible dual-comb spectroscopy across more than 100 THz with lithium niobate nanophotonic waveguides",
+     "doi": "https://doi.org/10.1038/s41377-026-02517-w",
+     "importance_tags": ["[인프라]", "[스케일업]"]
+    },
+    {
+     "title": "Stripping down surface-enhanced Raman liquid biopsy for accessible multiple myeloma screening",
+     "doi": "https://doi.org/10.1038/s41377-026-02582-1",
+     "importance_tags": ["[실사용전환]"]
+    }
+   ],
+   "why": "세 편 모두 Light: Science & Applications(관련 자매지 Light: Advanced Manufacturing 포함) 같은 호에 실렸고, 서로 다른 세부분야(홀로그래픽 굴절률 센싱, 주파수빗 분광, 라만 분광 기반 액체생검)지만 공통된 방향이 있습니다 — '정밀 측정을 더 간단하고 접근하기 쉬운 하드웨어로 옮기는 것'입니다. 굴절률 측정 논문은 최적화된 은-금 이중층을 쓴 표면 플라즈몬 공명(SPR) 홀로그래픽 현미경으로 2.58x10^-7 RIU라는 기록적인 민감도를 보고했는데, 이는 물리·화학·정밀 제조 전반에 응용될 수 있는 기초 계측 신호입니다. 이중빗 분광 논문은 반대로 '복잡했던 것을 간단하게' 만드는 쪽인데, 기존 가시광 이중빗 분광기가 대역폭·실험 단순성·측정 속도 사이에서 타협해야 했던 것을, 얇은필름 리튬나이오베이트 나노광자 도파로로 근적외선 Er:fiber 빗살을 자외선-가시광으로 변환해 약 120THz 동시 대역폭·100MHz 분해능을 달성하면서도 장치는 오히려 소형화했습니다. SERS 액체생검 논문은 복잡한 나노구조 기판과 고가 장비가 필요하던 혈청 SERS 분석을 은코팅 알루미늄 호일과 휴대용 785nm 분광기만으로 재현해, 다발골수종 환자-대조군을 평균 96% 정확도로 구분했습니다. 세 편을 합치면, 이번 호의 편집 방향 자체가 '민감도의 한계를 더 밀어붙이는 연구'와 '그 정밀 측정을 더 저렴하고 단순한 하드웨어로 접근 가능하게 만드는 연구'를 나란히 배치했다는 신호로 읽히고, 이는 랩이 정밀 계측 아이디어를 연구할 때도 '최고 성능'과 '현장 적용 가능성'을 같이 설계해야 한다는 판단으로 이어집니다.",
+   "confidence": "Medium",
+   "confidence_note": "같은 저널(계열지 포함) 한 호에 3편이 동시에 실렸고 abstract에 구체 수치가 모두 있어 신뢰도는 있지만, 세 세부분야(홀로그래픽 센싱·주파수빗 분광·SERS 생검)가 서로 직접 연결된 연구 흐름이라기보다 '같은 호의 우연한 배치'일 수 있어 다음 저널 수집에서도 비슷한 편집 방향이 반복되는지 추가 확인이 필요합니다.",
+   "lab_action": "SPR 홀로그래픽 굴절률 센서의 Ag-Au 이중층 설계를 랩의 QPI(정량위상영상) 센서 응용 후보로 1주 내 문헌 비교하고, SERS 액체생검 논문의 '저가 하드웨어 + 실사용 정확도' 트레이드오프 설계를 랩이 구상 중인 분광 기반 현장 진단 파이프라인의 성능-비용 비교표에 참고 항목으로 추가한다."
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "마이크로파 투과벽 영상의 VAE latent 정렬 구조를 랩 산란매질 복원 벤치마크에 이식",
+   "claim": "이미지-VAE와 센서-인코더를 같은 잠재공간에 정렬하는 2단 구조가, 전파 전달 모델링이 어려운 마이크로파 환경뿐 아니라 랩이 다루는 산란매질 lensless/투과영상 복원에서도 물리기반 역산 대비 이득을 낼 수 있다.",
+   "supporting_papers": [
+    {"title": "A Deep Learning-Based Framework for Microwave Through-the-Wall Imaging", "arxiv": "https://doi.org/10.3390/s26237658"}
+   ]
+  },
+  {
+   "title": "메타표면의 물리적 지능(physical intelligence) 설계 원리를 랩 메타아톰에 개념검증",
+   "claim": "외부 센싱-제어 루프 없이 비선형 임피던스만으로 산란 상태를 전환하는 구조를, 랩의 광학 메타표면 단위셀에 적용하면 입사광 세기에 따라 스스로 반사/투과를 바꾸는 자기적응형 가변 소자를 만들 수 있다.",
+   "supporting_papers": [
+    {"title": "Physical Intelligence Metasurface for Self-Adaptive Scattering Modulation Between High Traceability and Low Observability", "arxiv": "https://doi.org/10.1002/advs.79143"},
+    {"title": "Inverse-Designed Metasurface for Polarization-Controlled Optical Skyrmions", "arxiv": "https://doi.org/10.1002/adom.72064"}
+   ]
+  },
+  {
+   "title": "SPR 홀로그래픽 굴절률 센서의 Ag-Au 이중층 설계를 랩 QPI 응용에 재현",
+   "claim": "최적화된 은-금 이중층 SPR 홀로그래픽 현미경 설계를 재현하면, 랩의 정량위상영상(QPI) 파이프라인에서도 미세한 굴절률 변화에 대한 민감도를 끌어올릴 수 있다.",
+   "supporting_papers": [
+    {"title": "Refractive index measurement with unprecedented sensitivity", "arxiv": "https://doi.org/10.1038/s41377-026-02588-9"}
+   ]
+  }
+ ],
+ "phylogeny_tags": []
+}

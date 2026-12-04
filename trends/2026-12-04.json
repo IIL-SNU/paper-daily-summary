@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-04",
+ "source_listing_date": "2026-12-04",
+ "source_mode": "journal-only",
+ "note": "2026-12-04(금) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Thursday, 3 December 2026\"을 가리켜(post_date=2026-12-04 > listing_date=2026-12-03) arXiv 섹션은 발행하지 않는다. Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했다. Crossref 쿼리 9개는 이번에는 rate-limit 없이 1차 시도에서 모두 성공해 414건을 모았다. OpenAlex enrich 패스는 30/414편에 인용수·개념을 보강했고, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 9편을 추가 확보했다. 병합·중복 제거 후 classify.py가 422건을 스캔해 98건(23.2%)을 9개 ROI 버킷에 배정했다. Calendar Audit 결과 지난 평일(12/1 new, 12/2 pastweek-date-section 업그레이드 완료, 12/3 new)은 모두 완성본으로 존재해 누락 복구는 불필요했다. 오늘 수집분 중 2건(Computing while imaging with a PSF-engineered metasurface DOI 10.1038/s41377-026-02502-3, Classification of Real and AI-Generated Images using Vision Transformers on CIFAKE DOI 10.52005/5f5aka49)은 어제(12/3) daily의 클러스터 대표 논문과 DOI가 완전히 같아 Crossref --days 1 수집 구간이 하루 겹치면서 재수집된 것으로 확인되어, 오늘의 클러스터·인사이트·버킷별 주요 논문·must-read에서 모두 제외했다(어제 이미 다룬 내용의 중복 재포장 방지). 오늘의 핵심은 (1) 메타표면이 수동 광학소자에서 자기적응 산란·편광 제어·적외선 센싱 같은 다기능 능동 소자로 확장되는 신호(4편, 서로 다른 저널), (2) 저선량 CT 디노이징·마이크로파 투과벽 영상·구조광 현미경 초해상도·수중 영상 복원이라는 전혀 다른 네 영상 문제에서 딥러닝이 공통 재구성 엔진으로 자리잡는 신호(4편), (3) Light: Science & Applications 한 호에 굴절률 센서·이중빗 분광·SERS 액체생검이라는 정밀 광자 계측 하드웨어 3편이 동시에 실린 신호다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy(1편, 재료과학 multislice 논문으로 키워드 우연 일치)와 Lensless/Coded Imaging(3편 중 2편 중복/정정 공지, 1편은 연소공학 분무 진단으로 키워드 우연 일치)은 사실상 신규 실질 신호가 없었다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-04 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정이다.",
+ "arxiv_gate": {
+  "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
+  "listing_date_observed": "2026-12-03",
+  "post_date": "2026-12-04",
+  "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 5개 카테고리 전부 /new listing이 Thursday 2026-12-03을 가리켜 post_date보다 하루 뒤처져 있음을 확인."
+ },
+ "daily_new_counts": {
+  "by_cat": {
+   "cs.LG": 0,
+   "cs.CV": 0,
+   "cs.AI": 0,
+   "eess.IV": 0,
+   "eess.SP": 0
+  },
+  "scope": "new+cross; replacements excluded",
+  "journal_count": 423
+ },
+ "totals": {
+  "total_scanned": 422,
+  "selected": 98
+ },
+ "classified": {
+  "total_scanned": 422,
+  "selected": 98,
+  "by_bucket": {
+   "Fourier Ptychography/Microscopy": 1,
+   "Lensless/Coded Imaging": 3,
+   "Phase Imaging/Holography": 7,
+   "Meta-Optics/Diffractive": 12,
+   "Light-Field/Novel Sensors": 1,
+   "Tomography/3D Imaging": 31,
+   "Virtual Staining/Pathology": 16,
+   "Reconstruction/Inverse Problems": 5,
+   "Deep Learning Methods": 22
+  }
+ },
+ "daily_thesis": "오늘은 arXiv가 어제(12/3) 배치에 머물러 있어 저널 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 버킷(Fourier Ptychography·Lensless)은 사실상 비어 있지만, 그 바깥에서는 메타표면이 수동 소자에서 자기적응·센싱까지 겸하는 능동 소자로 확장되는 흐름, 서로 다른 네 영상 문제에서 딥러닝이 공통 재구성 엔진으로 자리잡는 흐름, Light: Science & Applications 한 호에 정밀 광자 계측 하드웨어가 집중 등장하는 흐름이라는 세 갈래가 보입니다."
+}
