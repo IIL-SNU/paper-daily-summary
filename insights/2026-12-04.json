@@ -1,7 +1,79 @@
 {
  "date": "2026-12-04",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
+  {
+   "cluster": "feed-forward 3D Gaussian 재구성이 속도 경쟁에서 증거 배분·메모리 진단·오류 검출 같은 신뢰도 문제로 이동",
+   "papers": [
+    {
+     "title": "EGSplat: Multiview Evidence-Guided Optimization for Sparse-View 3D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.05541",
+     "importance_tags": ["[방법전환]", "[평가축]"]
+    },
+    {
+     "title": "CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.05662",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Memory Matters: A Diagnostic Memory Benchmark for Online 3D Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.04706",
+     "importance_tags": ["[평가축]", "[인프라]"]
+    },
+    {
+     "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
+     "arxiv": "https://arxiv.org/abs/2612.06255",
+     "importance_tags": ["[방법전환]", "[해부분석]"]
+    }
+   ],
+   "why": "그동안 3D Gaussian Splatting 논문들은 주로 '더 빠르게, 더 또렷하게 장면을 복원한다'를 두고 경쟁해 왔습니다. 오늘 arXiv 네 편을 같이 읽으면, 경쟁 축이 '복원 품질 수치' 자체보다 '그 복원을 얼마나 믿을 수 있는가'로 넘어가는 모습이 뚜렷합니다. EGSplat은 sparse-view(시점이 적은) 3DGS에서 생기는 floaters·billboard 같은 깨진 구조물을 '증거 배분 문제'로 다시 정의합니다 — 기존 3DGS는 시점이 적어 한 primitive(기본 형상 조각)가 충분히 관측되지 않아도 다른 primitive와 똑같은 규칙으로 업데이트하는데, EGSplat은 각 조각이 실제로 몇 개의 시점에서 얼마나 확실히 관측됐는지를 점수로 매겨 그 신뢰도만큼만 움직이게 합니다. CoReSplat도 비슷하게 '어느 영역을 더 많은 연산 자원(query)으로 커버할지'를 각도 간격과 기하학적 관계로 재분배합니다. Memory Matters(Memo3R)는 한 걸음 더 나아가 '장시간 관측에서 메모리가 정보를 얼마나 잘 유지·적응·방어하는지'를 따로 진단하는 벤치마크를 만들었는데, 압축된 메모리는 장면 변화에는 더 잘 적응하지만 장기 기억력과 오염 저항성은 오히려 떨어진다는 트레이드오프를 처음으로 수치로 보여줬습니다. CR-GS SLAM은 텍스처가 없거나 기하학적으로 애매한(degenerate) 환경에서 카메라 위치 추적이 깨지는 문제를, '각 측정값이 실제로 얼마나 신뢰할 만한 제약인지'를 별도로 추정해 보정하는 방식으로 풀어 OpenLORIS 복도 환경에서 기존 방법 대비 오차를 최대 69% 줄였습니다. 네 편을 합치면, feed-forward 3D 재구성이라는 분야 전체가 '한 번에 장면을 복원할 수 있다'는 단계를 지나 '그 복원이 어디서 흔들리고 왜 흔들리는지를 알고 다룰 수 있다'는 단계로 넘어가고 있다는 뜻이고, 이는 랩이 3D 복원 파이프라인을 평가할 때도 PSNR/SSIM 한 줄 수치보다 신뢰도·메모리·오류 진단 축을 같이 봐야 한다는 판단으로 이어집니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 연구팀의 arXiv 논문 4편이 서로 다른 하위 문제(sparse-view 최적화, query 배분, 메모리 진단 벤치마크, SLAM 정보 융합)에서 독립적으로 '신뢰도/증거' 축을 공통 언어로 삼고 있고, 모두 공개 벤치마크(Tanks and Temples, DL3DV-10K, Mip-NeRF 360, TUM RGB-D, OpenLORIS)에서 정량 비교를 제시합니다.",
+   "lab_action": "랩이 쓰는 feed-forward 3DGS 파이프라인에 EGSplat의 Angular Support Score(시점당 관측 신뢰도 점수)를 이식해 sparse-view 조건에서 floater 발생률과 PSNR/SSIM/LPIPS를 같은 테스트셋(Tanks and Temples 또는 랩 자체 캡처)으로 비교하고, Memo3R 프로토콜을 랩의 online reconstruction 모듈에 적용해 장기 기억 유지·적응성·오염 저항성을 분리 측정하는 진단표를 1주 내 만든다."
+  },
+  {
+   "cluster": "interactive world model이 데모 품질에서 실시간 서빙·장시간 벤치마크·물리적 신뢰도라는 실서비스 문제로 이동",
+   "papers": [
+    {
+     "title": "Reflex: Serving Interactive World Models in Real Time",
+     "arxiv": "https://arxiv.org/abs/2612.05223",
+     "importance_tags": ["[인프라]", "[실사용전환]"]
+    },
+    {
+     "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+     "arxiv": "https://arxiv.org/abs/2612.05396",
+     "importance_tags": ["[평가축]", "[인프라]"]
+    },
+    {
+     "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+     "arxiv": "https://arxiv.org/abs/2612.05986",
+     "importance_tags": ["[스케일업]", "[평가축]"]
+    }
+   ],
+   "why": "interactive world model(사용자의 조작에 실시간으로 반응해 영상을 계속 생성하는 모델)은 지금까지 '짧은 데모 영상이 얼마나 그럴듯한가'로 주로 평가됐습니다. 오늘 arXiv 세 편을 합치면 관심이 '실제로 서비스할 수 있는가'로 옮겨간 게 보입니다. Reflex는 world model을 실시간으로 서빙하려면 사용자가 접속할 때마다 빠르게 세션을 띄우면서도, 미리 만들어 둔 영상 버퍼가 사용자의 조작이 바뀌는 순간 쓸모없어지는 문제를 동시에 풀어야 한다는 점을 지적하고, GPU를 탄력적으로 재배치하는 서빙 시스템으로 이 둘을 같이 해결합니다. WBench-Long은 기존 벤치마크가 대부분 수 분짜리 상호작용만 평가한다는 맹점을 짚고, 1분부터 1시간까지 840개의 1인칭 탐색 세션으로 17개 공개 모델을 평가했는데, 짧은 세션에서는 보이지 않던 세 가지 실패 유형(긴 시간 동안 위치 정보를 잃어버리거나, 명령을 따르지 못하거나, 장면이 무너지는 현상)을 찾아냈습니다. ABot-World-0.5는 아예 '다음 프론티어는 영상의 사실성이 아니라, 모든 행동이 장면 상태를 바꾸고 그 결과가 다음 상태에 그대로 이어지는 인과 사슬이 끊기지 않는 것'이라고 선언하며, 학습 데이터를 15만에서 120만 샘플로 늘렸을 때 중력처럼 기존에는 거의 실패하던 물리 현상이 안정적으로 재현되는 것을 보였습니다. 세 편을 합치면, interactive world model 커뮤니티가 '그럴듯한 영상 한 조각'을 만드는 단계를 지나 '길게, 실시간으로, 물리적으로 일관되게' 돌아가는 시스템을 만드는 단계로 넘어가고 있다는 뜻이고, 이는 랩이 world model을 평가할 때도 장시간 세션과 실시간 지연시간을 같이 봐야 한다는 판단으로 이어집니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 연구팀의 arXiv 논문 3편이 각각 서빙 인프라, 장시간 평가 벤치마크, 물리적 신뢰도 스케일링이라는 다른 축에서 독립적으로 '실서비스화'라는 같은 방향을 가리키고, WBench-Long은 17개 공개 모델을 직접 비교해 신호가 단발이 아님을 보여줍니다.",
+   "lab_action": "랩이 보유한 world model 데모(있다면)에 WBench-Long의 장시간 세션·역방향 액션 스크립트 프로토콜을 1주 내 적용해 10분 이상 상호작용에서의 위치 드리프트·명령 추종 실패율을 측정하고, Reflex의 세션 스케줄링/버퍼 무효화 아이디어가 랩의 실시간 렌더링 파이프라인(있다면)에도 적용 가능한지 지연시간 프로파일링으로 1차 검토한다."
+  },
+  {
+   "cluster": "구조광·위상 기반 3D 센싱에서 정확도보다 오류 검출·인증이 핵심 과제로 부상",
+   "papers": [
+    {
+     "title": "GeXCo: Geometry-Aware World Model Conditioning for Biplanar X-ray-to-CT Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.05724",
+     "importance_tags": ["[방법전환]", "[해부분석]"]
+    },
+    {
+     "title": "Don't Roll the DiCE: Diffusion Certificates for Error Detection in Single-Shot Fringe Projection Profilometry",
+     "arxiv": "https://arxiv.org/abs/2612.05368",
+     "importance_tags": ["[평가축]", "[경고신호]"]
+    }
+   ],
+   "why": "이 둘은 겉보기엔 다른 문제(흉부 X-ray 두 장으로 3D CT를 복원하는 문제 vs 단일 영상 프린지 투영으로 3D 형상을 재는 문제)이지만, 둘 다 '계산영상 3D 센싱에서 수치 하나로는 충분히 믿을 수 없다'는 같은 결론에 도달합니다. GeXCo는 흉부 X-ray 두 장(정면·측면)만으로 3D CT를 복원하는 문제가 근본적으로 정보가 부족한(ill-posed) 문제라서, 기존 방법들은 복셀 단위 정확도만 맞추려다 보니 해부학적으로 뭉개진 평균적인 볼륨을 만들어낸다는 점을 짚었습니다. 이 논문은 같은 환자를 다른 각도에서 찍은 것처럼 표현을 변환하도록 미리 학습된 world model을 조건부 인코더로 써서, 기존 최강 경쟁 모델과 거의 같은 PSNR(0.5dB 이내)을 유지하면서도 해부학적 사실성 지표(Frechet Radiomic Distance 16%, 분할 Dice 12.5%, mAP 8% 개선)에서는 뚜렷하게 앞섰고, 두 가지 설계 요소(world model 사전학습과 기하학 인식 융합)가 서로 다른 방식으로 기여한다는 것을 ablation으로 확인했습니다. 즉 '화소 단위로 맞았다'와 '해부학적으로 말이 되는 구조다'가 다른 질문이라는 걸 숫자로 보여준 셈입니다. DiCE는 더 직접적으로 '신뢰 마스크 자체가 믿을 만한가'를 묻습니다. 단일영상 프린지 투영 3D 스캐너가 내놓는 '이 픽셀은 믿을 수 있다'는 라벨 중 7.4%가 실제로는 5mm 이상 틀렸고, 그중 3/4는 기존 신뢰도 검사(이웃 픽셀 일관성)로는 잡아낼 수 없는 오류였습니다. 저자들은 정답이 있는 데이터로 학습한 분류기가 지금 당장은 가장 정확하지만(AUROC 0.98), 라벨 없이 '정답 깊이와 프린지 영상의 관계'만 학습한 diffusion 모델(DiCE)이 오류의 심각도를 가장 잘 줄 세우고, 다른 탐지기가 예상하지 못한 새로운 오류 유형까지 잡아내며, 스캐너가 바뀌어도(다른 환경으로 일반화해도) 성능이 크게 떨어지지 않는다는 것을 보였습니다. 두 편을 합치면, 3D 센싱이라는 분야에서 '복원했다'와 '복원이 맞다고 믿을 수 있다'를 분리해서 다뤄야 한다는 흐름이 서로 다른 두 센싱 방식에서 동시에 나타난 셈이고, 이는 랩의 계산영상 복원 파이프라인에도 복원 결과와 별도로 오류/신뢰도 추정 모듈을 따로 설계해야 한다는 판단으로 이어집니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 연구팀의 arXiv 논문 2편이 독립적으로 '정확도와 신뢰도의 분리'라는 같은 결론에 도달했지만, 아직 2편뿐이라 더 넓은 3D 센싱 하위분야(라이다, ToF 등)로 신호가 확산되는지는 추가 확인이 필요합니다.",
+   "lab_action": "GeXCo의 world model 조건부 인코더 설계를 랩의 저가/희소 뷰 3D 복원 설비(있다면)에 1주 내 개념검증하고, DiCE의 '라벨 없이 정답 깊이-입력 관계만 학습한 diffusion 모델로 오류를 검출'하는 방식을 랩이 쓰는 구조광/위상 3D 센싱 파이프라인에 적용해 기존 신뢰 마스크가 놓치는 오류 유형이 있는지 랩 보유 스캔 데이터로 비교한다."
+  },
   {
    "cluster": "메타표면이 수동 광학소자에서 자기적응·편광제어·적외선센싱을 겸하는 능동 소자로 확장",
    "papers": [
@@ -26,10 +98,10 @@
      "importance_tags": ["[실사용전환]"]
     }
    ],
-   "why": "메타표면은 원래 '하나의 광학 기능을 얇은 한 장짜리 구조로 대체한다'는 수동 소자였는데, 오늘 저널 네 편을 합쳐 보면 그 구조 자체가 외부 센서·제어 회로 없이 스스로 반응하는 능동 소자로 넘어가는 신호가 뚜렷합니다. Physical Intelligence Metasurface 논문은 비선형 수신부와 손실성 복사부를 한 구조에 통합해, 입사 전력이 직접 임피던스 상태를 바꾸게 만들었습니다. 그 결과 외부 센싱-제어 루프 없이도 낮은 전력에서는 산란을 키우고(2.45GHz에서 7-8dB 레이더 단면적 증가) 높은 전력에서는 오히려 흡수를 늘려 산란을 줄이는(2.0-4.0GHz 대역 대부분에서 약 10dB 감소) 자동 전환을 수 나노초 만에 해냈습니다. Inverse-Designed Metasurface for Optical Skyrmions 논문은 반대로 완전히 수동인 단일 실리콘 구조 하나가, 입력 편광에 따라 서로 다른 부호의 광학 스커미온(편광 텍스처의 위상학적 패턴)을 만들어내도록 역설계했습니다 — 즉 소자 안에 이미 '편광에 따라 다른 기능을 수행하는' 조건부 동작이 새겨져 있는 셈입니다. All-van der Waals 광검출기 논문은 비국소(nonlocal) 메타표면과 반도체 이종접합을 합쳐, 외부 전원 없이(자가발전) 스펙트럼과 카이랄성(편광 방향성) 정보를 동시에 전류 신호로 바로 읽어내는 적외선 센서를 만들었고, THz 바이오센서 논문은 메타표면 반응을 1D CNN으로 바로 해석해 암세포를 라벨 없이 구분하는 데까지 나아갔습니다. 네 편을 합치면, 메타표면 설계의 초점이 '어떤 광학 기능 하나를 잘 구현하는 것'에서 '센싱·연산·적응형 반응까지 소자 자체에 내장하는 것'으로 옮겨가고 있다는 뜻이고, 이는 랩이 메타아톰을 '고정된 필터'가 아니라 '조건부로 반응하는 소자'로 다시 설계해야 할 수도 있다는 신호입니다. (어제 daily의 메타표면 다기능 클러스터에 있던 PSF-엔지니어링 메타표면 논문도 같은 흐름의 일부지만, DOI가 완전히 같은 재수집분이라 오늘 클러스터에서는 제외했습니다.)",
+   "why": "메타표면은 원래 '하나의 광학 기능을 얇은 한 장짜리 구조로 대체한다'는 수동 소자였는데, 오늘도 저널 네 편을 합쳐 보면 그 구조 자체가 외부 센서·제어 회로 없이 스스로 반응하는 능동 소자로 넘어가는 신호가 이어지고 있습니다(이 네 편은 오전 journal-only 수집분과 동일합니다 — arXiv 갱신을 기다리는 동안 저널 신호 자체는 바뀌지 않았습니다). Physical Intelligence Metasurface 논문은 비선형 수신부와 손실성 복사부를 한 구조에 통합해, 입사 전력이 직접 임피던스 상태를 바꾸게 만들었습니다. 그 결과 외부 센싱-제어 루프 없이도 낮은 전력에서는 산란을 키우고(2.45GHz에서 7-8dB 레이더 단면적 증가) 높은 전력에서는 오히려 흡수를 늘려 산란을 줄이는(2.0-4.0GHz 대역 대부분에서 약 10dB 감소) 자동 전환을 수 나노초 만에 해냈습니다. Inverse-Designed Metasurface for Optical Skyrmions 논문은 반대로 완전히 수동인 단일 실리콘 구조 하나가, 입력 편광에 따라 서로 다른 부호의 광학 스커미온(편광 텍스처의 위상학적 패턴)을 만들어내도록 역설계했습니다. All-van der Waals 광검출기 논문은 비국소 메타표면과 반도체 이종접합을 합쳐, 외부 전원 없이 스펙트럼과 카이랄성 정보를 동시에 전류 신호로 바로 읽어내는 적외선 센서를 만들었고, THz 바이오센서 논문은 메타표면 반응을 1D CNN으로 바로 해석해 암세포를 라벨 없이 구분하는 데까지 나아갔습니다. 네 편을 합치면, 메타표면 설계의 초점이 '어떤 광학 기능 하나를 잘 구현하는 것'에서 '센싱·연산·적응형 반응까지 소자 자체에 내장하는 것'으로 옮겨가고 있다는 뜻이고, 이는 랩이 메타아톰을 '고정된 필터'가 아니라 '조건부로 반응하는 소자'로 다시 설계해야 할 수도 있다는 신호입니다.",
    "confidence": "High",
-   "confidence_note": "서로 다른 저널(Advanced Science, Advanced Optical Materials, Advanced Functional Materials, Sensing and Imaging) 4편이 서로 다른 연구그룹에서 abstract에 구체 수치(RCS dB, 응답도, 민감도)를 갖추고 독립적으로 '메타표면+내장 지능/반응'이라는 같은 방향을 보여줍니다.",
-   "lab_action": "Physical Intelligence Metasurface의 '비선형 수신부+손실성 복사부' 임피던스 설계를 랩 메타아톰 FDTD 시뮬레이터로 1주 내 재현하고, 외부 센싱-제어 루프 없이 입사광 세기만으로 반사율/투과율이 전환되는 단위셀을 설계해 자기적응형 가변 필터로 쓸 수 있는지 ablation한다. 동시에 Inverse-Designed Skyrmion 메타표면의 편광-조건부 역설계 방법론을 랩이 보유한 편광 다중화 이미징 광학계에도 적용할 수 있는지 1차 검토한다."
+   "confidence_note": "서로 다른 저널(Advanced Science, Advanced Optical Materials, Advanced Functional Materials, Sensing and Imaging) 4편이 서로 다른 연구그룹에서 abstract에 구체 수치(RCS dB, 응답도, 민감도)를 갖추고 독립적으로 같은 방향을 보여주며, 오전 journal-only 수집과 오늘 재수집에서 동일한 DOI로 재확인돼 일회성 신호가 아님을 뒷받침합니다.",
+   "lab_action": "Physical Intelligence Metasurface의 '비선형 수신부+손실성 복사부' 임피던스 설계를 랩 메타아톰 FDTD 시뮬레이터로 1주 내 재현하고, 외부 센싱-제어 루프 없이 입사광 세기만으로 반사율/투과율이 전환되는 단위셀을 설계해 자기적응형 가변 필터로 쓸 수 있는지 ablation한다."
   },
   {
    "cluster": "저선량 CT·투과벽 영상·구조광 현미경·수중 영상이라는 서로 다른 네 문제에서 딥러닝이 공통 재구성 엔진으로 자리잡음",
@@ -55,37 +127,37 @@
      "importance_tags": ["[방법전환]"]
     }
    ],
-   "why": "이 네 편은 서로 아무 관계가 없어 보이는 영상 문제(저선량 CT, 벽 뒤 마이크로파 영상, 구조광 조명 현미경의 초해상도, 수중 영상 복원)를 다루지만, 공통점은 '그 분야의 전통적인 물리기반 solver를 데이터 기반 신경망이 대체하거나 보완하기 시작했다'는 것입니다. 마이크로파 투과벽 영상 논문이 가장 선명한 예인데, 전파 전달 모델링이 어려운 복잡매질 환경에서 기존 물리기반 역산(Back Projection) 대신 변분 오토인코더(VAE) 두 개를 latent 공간에서 정렬하는 방식을 썼습니다 — 먼저 정답 이미지로 이미지-VAE를 학습해 잠재 표현을 만든 뒤, 산란 파라미터로 또 다른 인코더를 학습시켜 같은 잠재 공간에 맞추고, 디코더로 이미지를 복원합니다. SNR 20dB에서 PSNR 16-25dB, SSIM 0.85-0.93을 얻었고, 저자들은 이를 물리기반 Back Projection과 나란히 비교해 '대안이 될 수 있다'고 결론 내렸습니다. MDAT-Net은 저선량 CT 디노이징에, 서로 다른 영상 영역(domain)을 오가며 반응하는 동적 어텐션 트랜스포머를 적용했고, 구조광 현미경 논문은 반대 방향에서 접근합니다 — 정답 라벨 없이 self-supervised로 학습한 prior가 다른 구조광 현미경 설정에도 전이(transfer)될 수 있는지를 봅니다. 수중 영상 복원 논문(PPLN)은 편광 정보를 프롬프트로 주입하는 학습 네트워크로 색 왜곡과 산란을 함께 보정합니다. 네 편을 합치면, '어떤 물리 과정을 모델링하기 어려울 때 신경망으로 끝까지 학습시켜 버린다'는 접근이 영상 재구성이라는 공통 언어 아래 완전히 다른 네 하드웨어 영역에서 동시에 반복되고 있다는 뜻이고, 이는 랩이 어떤 복원 문제를 만나든 '먼저 물리모델을 세울지, 먼저 데이터로 학습시킬지'를 매번 다시 저울질해야 한다는 뜻이기도 합니다.",
+   "why": "이 네 편은 서로 아무 관계가 없어 보이는 영상 문제(저선량 CT, 벽 뒤 마이크로파 영상, 구조광 조명 현미경의 초해상도, 수중 영상 복원)를 다루지만, 공통점은 '그 분야의 전통적인 물리기반 solver를 데이터 기반 신경망이 대체하거나 보완하기 시작했다'는 것입니다(오전 journal-only 수집분과 동일한 네 편으로, 오늘 재수집에서도 같은 신호가 이어졌습니다). 마이크로파 투과벽 영상 논문이 가장 선명한 예인데, 전파 전달 모델링이 어려운 복잡매질 환경에서 기존 물리기반 역산(Back Projection) 대신 변분 오토인코더(VAE) 두 개를 latent 공간에서 정렬하는 방식을 썼습니다 — 먼저 정답 이미지로 이미지-VAE를 학습해 잠재 표현을 만든 뒤, 산란 파라미터로 또 다른 인코더를 학습시켜 같은 잠재 공간에 맞추고, 디코더로 이미지를 복원합니다. SNR 20dB에서 PSNR 16-25dB, SSIM 0.85-0.93을 얻었고, 물리기반 Back Projection과 나란히 비교해 대안이 될 수 있다고 결론 내렸습니다. MDAT-Net은 저선량 CT 디노이징에, 서로 다른 영상 영역(domain)을 오가며 반응하는 동적 어텐션 트랜스포머를 적용했고, 구조광 현미경 논문은 정답 라벨 없이 self-supervised로 학습한 prior가 다른 구조광 현미경 설정에도 전이(transfer)될 수 있는지를 봅니다. 수중 영상 복원 논문(PPLN)은 편광 정보를 프롬프트로 주입하는 학습 네트워크로 색 왜곡과 산란을 함께 보정합니다. 네 편을 합치면, '어떤 물리 과정을 모델링하기 어려울 때 신경망으로 끝까지 학습시켜 버린다'는 접근이 영상 재구성이라는 공통 언어 아래 완전히 다른 네 하드웨어 영역에서 동시에 반복되고 있다는 뜻이고, 이는 랩이 어떤 복원 문제를 만나든 '먼저 물리모델을 세울지, 먼저 데이터로 학습시킬지'를 매번 다시 저울질해야 한다는 뜻이기도 합니다.",
    "confidence": "High",
-   "confidence_note": "서로 다른 저널(Journal of Imaging Informatics in Medicine, Sensors, Photonics Research, Optics Communications) 4편이 CT·마이크로파·구조광현미경·수중광학이라는 서로 다른 하드웨어 커뮤니티에서 독립적으로 'DL이 물리기반 solver를 대체/보완'하는 같은 설계 철학을 보여주지만, 그중 2편(MDAT-Net, 구조광 현미경)은 Crossref에 abstract가 등록되지 않아 제목·저널 맥락 기준입니다.",
+   "confidence_note": "서로 다른 저널(Journal of Imaging Informatics in Medicine, Sensors, Photonics Research, Optics Communications) 4편이 CT·마이크로파·구조광현미경·수중광학이라는 서로 다른 하드웨어 커뮤니티에서 독립적으로 같은 설계 철학을 보여주며, 오전과 오늘 양쪽 수집에서 동일하게 재확인됐습니다. 그중 2편(MDAT-Net, 구조광 현미경)은 Crossref에 abstract가 등록되지 않아 제목·저널 맥락 기준입니다.",
    "lab_action": "마이크로파 투과벽 영상의 'VAE latent 정렬' 구조를 랩의 산란매질 lensless/투과영상 복원 벤치마크에 이식해, 같은 held-out 세트에서 물리기반 역산 대비 PSNR/SSIM 이득을 비교하고, 구조광 현미경 논문의 'self-supervised prior 전이' 아이디어를 랩의 SIM/점확산함수 현미경 파이프라인에 적용해 새 광학계마다 재학습 없이 prior를 재사용할 수 있는지 1주 내 검증한다."
-  },
-  {
-   "cluster": "Light: Science & Applications 한 호에 굴절률 센서·이중빗 분광·SERS 액체생검, 정밀 광자 계측 하드웨어 3편이 동시 등장",
-   "papers": [
-    {
-     "title": "Refractive index measurement with unprecedented sensitivity",
-     "doi": "https://doi.org/10.1038/s41377-026-02588-9",
-     "importance_tags": ["[스케일업]"]
-    },
-    {
-     "title": "Visible dual-comb spectroscopy across more than 100 THz with lithium niobate nanophotonic waveguides",
-     "doi": "https://doi.org/10.1038/s41377-026-02517-w",
-     "importance_tags": ["[인프라]", "[스케일업]"]
-    },
-    {
-     "title": "Stripping down surface-enhanced Raman liquid biopsy for accessible multiple myeloma screening",
-     "doi": "https://doi.org/10.1038/s41377-026-02582-1",
-     "importance_tags": ["[실사용전환]"]
-    }
-   ],
-   "why": "세 편 모두 Light: Science & Applications(관련 자매지 Light: Advanced Manufacturing 포함) 같은 호에 실렸고, 서로 다른 세부분야(홀로그래픽 굴절률 센싱, 주파수빗 분광, 라만 분광 기반 액체생검)지만 공통된 방향이 있습니다 — '정밀 측정을 더 간단하고 접근하기 쉬운 하드웨어로 옮기는 것'입니다. 굴절률 측정 논문은 최적화된 은-금 이중층을 쓴 표면 플라즈몬 공명(SPR) 홀로그래픽 현미경으로 2.58x10^-7 RIU라는 기록적인 민감도를 보고했는데, 이는 물리·화학·정밀 제조 전반에 응용될 수 있는 기초 계측 신호입니다. 이중빗 분광 논문은 반대로 '복잡했던 것을 간단하게' 만드는 쪽인데, 기존 가시광 이중빗 분광기가 대역폭·실험 단순성·측정 속도 사이에서 타협해야 했던 것을, 얇은필름 리튬나이오베이트 나노광자 도파로로 근적외선 Er:fiber 빗살을 자외선-가시광으로 변환해 약 120THz 동시 대역폭·100MHz 분해능을 달성하면서도 장치는 오히려 소형화했습니다. SERS 액체생검 논문은 복잡한 나노구조 기판과 고가 장비가 필요하던 혈청 SERS 분석을 은코팅 알루미늄 호일과 휴대용 785nm 분광기만으로 재현해, 다발골수종 환자-대조군을 평균 96% 정확도로 구분했습니다. 세 편을 합치면, 이번 호의 편집 방향 자체가 '민감도의 한계를 더 밀어붙이는 연구'와 '그 정밀 측정을 더 저렴하고 단순한 하드웨어로 접근 가능하게 만드는 연구'를 나란히 배치했다는 신호로 읽히고, 이는 랩이 정밀 계측 아이디어를 연구할 때도 '최고 성능'과 '현장 적용 가능성'을 같이 설계해야 한다는 판단으로 이어집니다.",
-   "confidence": "Medium",
-   "confidence_note": "같은 저널(계열지 포함) 한 호에 3편이 동시에 실렸고 abstract에 구체 수치가 모두 있어 신뢰도는 있지만, 세 세부분야(홀로그래픽 센싱·주파수빗 분광·SERS 생검)가 서로 직접 연결된 연구 흐름이라기보다 '같은 호의 우연한 배치'일 수 있어 다음 저널 수집에서도 비슷한 편집 방향이 반복되는지 추가 확인이 필요합니다.",
-   "lab_action": "SPR 홀로그래픽 굴절률 센서의 Ag-Au 이중층 설계를 랩의 QPI(정량위상영상) 센서 응용 후보로 1주 내 문헌 비교하고, SERS 액체생검 논문의 '저가 하드웨어 + 실사용 정확도' 트레이드오프 설계를 랩이 구상 중인 분광 기반 현장 진단 파이프라인의 성능-비용 비교표에 참고 항목으로 추가한다."
   }
  ],
  "research_topics": [
+  {
+   "title": "EGSplat의 Angular Support Score를 랩 feed-forward 3DGS 파이프라인에 이식",
+   "claim": "시점별 관측 신뢰도를 명시적으로 점수화해 primitive 업데이트 폭을 조절하면, sparse-view 조건에서 랩이 겪는 floater/billboard 아티팩트를 줄이고 신뢰도가 낮은 영역을 사전에 식별할 수 있다.",
+   "supporting_papers": [
+    {"title": "EGSplat: Multiview Evidence-Guided Optimization for Sparse-View 3D Gaussian Splatting", "arxiv": "https://arxiv.org/abs/2612.05541"},
+    {"title": "Memory Matters: A Diagnostic Memory Benchmark for Online 3D Reconstruction", "arxiv": "https://arxiv.org/abs/2612.04706"}
+   ]
+  },
+  {
+   "title": "DiCE 스타일 label-free diffusion 오류 인증을 랩의 구조광 3D 센싱 파이프라인에 적용",
+   "claim": "정답 깊이-입력 관계만으로 학습한 diffusion 모델이, 랩이 쓰는 프린지/구조광 3D 스캐너의 기존 신뢰 마스크가 놓치는 오류 유형을 추가로 검출하고 스캐너가 바뀌어도 일반화될 수 있다.",
+   "supporting_papers": [
+    {"title": "Don't Roll the DiCE: Diffusion Certificates for Error Detection in Single-Shot Fringe Projection Profilometry", "arxiv": "https://arxiv.org/abs/2612.05368"},
+    {"title": "GeXCo: Geometry-Aware World Model Conditioning for Biplanar X-ray-to-CT Reconstruction", "arxiv": "https://arxiv.org/abs/2612.05724"}
+   ]
+  },
+  {
+   "title": "WBench-Long 프로토콜로 랩 world model/실시간 렌더링 데모의 장시간 안정성 측정",
+   "claim": "1분이 아니라 10분~1시간 단위 상호작용 세션으로 평가하면, 랩이 보유한 interactive 렌더링·world model 데모에서도 짧은 세션에서는 보이지 않던 위치 드리프트나 명령 추종 실패가 드러날 수 있다.",
+   "supporting_papers": [
+    {"title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour", "arxiv": "https://arxiv.org/abs/2612.05396"},
+    {"title": "Reflex: Serving Interactive World Models in Real Time", "arxiv": "https://arxiv.org/abs/2612.05223"}
+   ]
+  },
   {
    "title": "마이크로파 투과벽 영상의 VAE latent 정렬 구조를 랩 산란매질 복원 벤치마크에 이식",
    "claim": "이미지-VAE와 센서-인코더를 같은 잠재공간에 정렬하는 2단 구조가, 전파 전달 모델링이 어려운 마이크로파 환경뿐 아니라 랩이 다루는 산란매질 lensless/투과영상 복원에서도 물리기반 역산 대비 이득을 낼 수 있다.",
@@ -99,13 +171,6 @@
    "supporting_papers": [
     {"title": "Physical Intelligence Metasurface for Self-Adaptive Scattering Modulation Between High Traceability and Low Observability", "arxiv": "https://doi.org/10.1002/advs.79143"},
     {"title": "Inverse-Designed Metasurface for Polarization-Controlled Optical Skyrmions", "arxiv": "https://doi.org/10.1002/adom.72064"}
-   ]
-  },
-  {
-   "title": "SPR 홀로그래픽 굴절률 센서의 Ag-Au 이중층 설계를 랩 QPI 응용에 재현",
-   "claim": "최적화된 은-금 이중층 SPR 홀로그래픽 현미경 설계를 재현하면, 랩의 정량위상영상(QPI) 파이프라인에서도 미세한 굴절률 변화에 대한 민감도를 끌어올릴 수 있다.",
-   "supporting_papers": [
-    {"title": "Refractive index measurement with unprecedented sensitivity", "arxiv": "https://doi.org/10.1038/s41377-026-02588-9"}
    ]
   }
  ],

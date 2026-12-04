@@ -1,43 +1,43 @@
 {
  "date": "2026-12-04",
  "source_listing_date": "2026-12-04",
- "source_mode": "journal-only",
- "note": "2026-12-04(금) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Thursday, 3 December 2026\"을 가리켜(post_date=2026-12-04 > listing_date=2026-12-03) arXiv 섹션은 발행하지 않는다. Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했다. Crossref 쿼리 9개는 이번에는 rate-limit 없이 1차 시도에서 모두 성공해 414건을 모았다. OpenAlex enrich 패스는 30/414편에 인용수·개념을 보강했고, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 9편을 추가 확보했다. 병합·중복 제거 후 classify.py가 422건을 스캔해 98건(23.2%)을 9개 ROI 버킷에 배정했다. Calendar Audit 결과 지난 평일(12/1 new, 12/2 pastweek-date-section 업그레이드 완료, 12/3 new)은 모두 완성본으로 존재해 누락 복구는 불필요했다. 오늘 수집분 중 2건(Computing while imaging with a PSF-engineered metasurface DOI 10.1038/s41377-026-02502-3, Classification of Real and AI-Generated Images using Vision Transformers on CIFAKE DOI 10.52005/5f5aka49)은 어제(12/3) daily의 클러스터 대표 논문과 DOI가 완전히 같아 Crossref --days 1 수집 구간이 하루 겹치면서 재수집된 것으로 확인되어, 오늘의 클러스터·인사이트·버킷별 주요 논문·must-read에서 모두 제외했다(어제 이미 다룬 내용의 중복 재포장 방지). 오늘의 핵심은 (1) 메타표면이 수동 광학소자에서 자기적응 산란·편광 제어·적외선 센싱 같은 다기능 능동 소자로 확장되는 신호(4편, 서로 다른 저널), (2) 저선량 CT 디노이징·마이크로파 투과벽 영상·구조광 현미경 초해상도·수중 영상 복원이라는 전혀 다른 네 영상 문제에서 딥러닝이 공통 재구성 엔진으로 자리잡는 신호(4편), (3) Light: Science & Applications 한 호에 굴절률 센서·이중빗 분광·SERS 액체생검이라는 정밀 광자 계측 하드웨어 3편이 동시에 실린 신호다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy(1편, 재료과학 multislice 논문으로 키워드 우연 일치)와 Lensless/Coded Imaging(3편 중 2편 중복/정정 공지, 1편은 연소공학 분무 진단으로 키워드 우연 일치)은 사실상 신규 실질 신호가 없었다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-04 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정이다.",
+ "source_mode": "new",
+ "note": "2026-12-04(금) daily 실행. 오전에는 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 5개 카테고리 전부 /new listing이 'Thursday, 3 December 2026'에 머물러 있어 journal-only(422건 스캔, 98건 선정)로 먼저 발행했다. 오후 Date Source Contract를 재확인한 결과 5개 카테고리 전부 /new listing이 'Friday, 4 December 2026'로 갱신된 것을 확인해(post_date==listing_date), 규칙 [2.1]에 따라 /pastweek backfill이 아니라 /new를 다시 받아 arXiv+저널 완성본으로 업그레이드한다(source_mode=new). arXiv 5개 카테고리에서 cs.LG 226편(new 114·cross 112)·cs.CV 292편(new 247·cross 45)·cs.AI 285편(new 113·cross 172)·eess.IV 15편(new 13·cross 2)·eess.SP 29편(new 20·cross 9)을 수집했다(new+cross 합계 847편, replacements 제외, arxiv_id YYMM prefix 2612로 listing_date와 일치 확인). 저널은 오전과 동일한 Crossref 쿼리 9개·--days 1로 재수집한 결과 417편으로 거의 동일했고(오전 414편 대비 수집 시점 차이로 소폭 변동), OpenAlex enrich가 27/417편에 인용수·개념을 보강했으며 OpenAlex works 보충 수집으로 9편을 동일하게 추가 확보해, 오전 journal-only 수집분을 그대로 재확인·재사용했다(메타표면 능동화 클러스터 4편 중 대부분이 오전과 DOI 일치, 어제(12/3) daily와 DOI가 같은 CIFAKE ViT 논문 1건은 동일하게 재수집되어 오늘도 제외). arXiv(847편)와 저널(Crossref+OpenAlex enrich 417편 + OpenAlex works 보충 9편, 합계 426편)을 병합·중복 제거한 뒤 classify.py가 1,106건을 스캔해 324건(29.3%)을 9개 ROI 버킷에 배정했다. 버킷 분포는 Fourier Ptychography/Microscopy 1, Lensless/Coded Imaging 3, Phase Imaging/Holography 8, Meta-Optics/Diffractive 13, Light-Field/Novel Sensors 2, Tomography/3D Imaging 53, Virtual Staining/Pathology 31, Reconstruction/Inverse Problems 27, Deep Learning Methods(catch-all) 186이다. 오늘의 핵심은 (1) feed-forward 3D Gaussian 재구성계열이 '속도/품질 경쟁'에서 '증거 배분·메모리 진단·오류 검출 같은 신뢰도 문제'로 이동한 신호(5편: EGSplat, CoReSplat, Memo3R, CR-GS SLAM, ML-2DGS), (2) interactive world model이 '데모 품질'에서 '실제 서비스 인프라(서빙, 장시간 벤치마크, 물리적 신뢰도)'로 이동한 신호(3편: Reflex, WBench-Long, ABot-World-0.5), (3) 구조광/위상 3D 센싱에서 정확도보다 오류 검출·인증이 중요해진 신호(2편: GeXCo, DiCE), (4) 메타표면이 수동 소자에서 능동·지능형 소자로 확장되는 저널 신호가 계속 유지(4편, 오전과 동일), (5) 저선량 CT·투과벽 영상·구조광 현미경·수중 영상이라는 네 문제에서 딥러닝이 공통 재구성 엔진으로 자리잡는 저널 신호도 계속 유지(4편, 오전과 동일)된 점이다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy(1편, 재료과학 multislice 전자현미경 논문으로 키워드 우연 일치)와 Lensless/Coded Imaging(3편 중 정정 공지 1편·연소공학 분무진단 1편·어제와 DOI 중복 1편)은 오늘도 실질 신호가 거의 없었다.",
  "arxiv_gate": {
   "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
-  "listing_date_observed": "2026-12-03",
+  "listing_date_observed": "2026-12-04",
   "post_date": "2026-12-04",
-  "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 5개 카테고리 전부 /new listing이 Thursday 2026-12-03을 가리켜 post_date보다 하루 뒤처져 있음을 확인."
+  "action": "오전 journal-only 발행 이후 Date Source Contract를 재확인한 결과 5개 카테고리 전부 /new listing이 'Friday, 4 December 2026'(post_date와 일치)로 갱신됨을 확인. /pastweek backfill이 아니라 /new를 다시 받아 arXiv+저널 완성본으로 업그레이드했다(source_mode=new, abstract 포함 정상 수집)."
  },
  "daily_new_counts": {
   "by_cat": {
-   "cs.LG": 0,
-   "cs.CV": 0,
-   "cs.AI": 0,
-   "eess.IV": 0,
-   "eess.SP": 0
+   "cs.LG": 226,
+   "cs.CV": 292,
+   "cs.AI": 285,
+   "eess.IV": 15,
+   "eess.SP": 29
   },
   "scope": "new+cross; replacements excluded",
-  "journal_count": 423
+  "journal_count": 426
  },
  "totals": {
-  "total_scanned": 422,
-  "selected": 98
+  "total_scanned": 1106,
+  "selected": 324
  },
  "classified": {
-  "total_scanned": 422,
-  "selected": 98,
+  "total_scanned": 1106,
+  "selected": 324,
   "by_bucket": {
    "Fourier Ptychography/Microscopy": 1,
    "Lensless/Coded Imaging": 3,
-   "Phase Imaging/Holography": 7,
-   "Meta-Optics/Diffractive": 12,
-   "Light-Field/Novel Sensors": 1,
-   "Tomography/3D Imaging": 31,
-   "Virtual Staining/Pathology": 16,
-   "Reconstruction/Inverse Problems": 5,
-   "Deep Learning Methods": 22
+   "Phase Imaging/Holography": 8,
+   "Meta-Optics/Diffractive": 13,
+   "Light-Field/Novel Sensors": 2,
+   "Tomography/3D Imaging": 53,
+   "Virtual Staining/Pathology": 31,
+   "Reconstruction/Inverse Problems": 27,
+   "Deep Learning Methods": 186
   }
  },
- "daily_thesis": "오늘은 arXiv가 어제(12/3) 배치에 머물러 있어 저널 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 버킷(Fourier Ptychography·Lensless)은 사실상 비어 있지만, 그 바깥에서는 메타표면이 수동 소자에서 자기적응·센싱까지 겸하는 능동 소자로 확장되는 흐름, 서로 다른 네 영상 문제에서 딥러닝이 공통 재구성 엔진으로 자리잡는 흐름, Light: Science & Applications 한 호에 정밀 광자 계측 하드웨어가 집중 등장하는 흐름이라는 세 갈래가 보입니다."
+ "daily_thesis": "오늘은 오전 journal-only로 먼저 나갔던 2026-12-04가 arXiv /new listing 갱신으로 arXiv+저널 완성본(source_mode=new)으로 업그레이드된 날입니다. arXiv 쪽은 feed-forward 3D Gaussian 재구성계열과 interactive world model 둘 다 '더 잘 만든다'를 넘어 '얼마나 믿을 수 있는지와 실제로 돌리는지'를 묻는 쪽으로 이동했고, 구조광 3D 센싱에서도 오류 검출과 인증이 핵심 과제로 떠올랐습니다. 저널 쪽은 오전에 이미 확인된 메타표면 능동화와 딥러닝 공통 재구성 엔진화 신호가 그대로 이어졌습니다."
 }

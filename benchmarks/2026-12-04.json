@@ -32,6 +32,30 @@
    "value_str": "13x13 Y자형 안테나 배열 시뮬레이션 데이터에서 PSNR 약 16-25dB, SSIM 0.85-0.93(SNR 5dB까지는 점진적 열화)",
    "paper": "https://doi.org/10.3390/s26237658",
    "paper_title": "A Deep Learning-Based Framework for Microwave Through-the-Wall Imaging"
+  },
+  {
+   "benchmark": "GeXCo, biplanar X-ray-to-CT 재구성 (CT-RATE)",
+   "metric": "Frechet Radiomic Distance / 해부학 분할 Dice / mAP (최강 경쟁 모델 대비 개선율)",
+   "value": 16,
+   "value_str": "CT-RATE에서 Frechet Radiomic Distance 16%, 해부학 분할 Dice 12.5%, mAP 8% 개선, volumetric PSNR은 최강 경쟁 모델 대비 0.5dB 이내 유지, LIDC-IDRI/RadChestCT out-of-distribution에서도 일관된 개선",
+   "paper": "https://arxiv.org/abs/2612.05724",
+   "paper_title": "GeXCo: Geometry-Aware World Model Conditioning for Biplanar X-ray-to-CT Reconstruction"
+  },
+  {
+   "benchmark": "DiCE, 단일영상 프린지 투영 프로파일로메트리 오류 검출",
+   "metric": "AUROC (오류 검출) / conformal risk 커버리지 비율",
+   "value": 0.96,
+   "value_str": "지도학습 오류 예측기가 AUROC 0.98로 가장 정확했지만, 라벨 없이 학습한 DiCE는 오류 심각도 순위를 가장 잘 매기고 다른 탐지기가 놓친 오류 유형도 잡아내며, calibration object가 바뀌어도 conformal risk 목표를 충족(앙상블 대비 1.6배 커버리지), 두 번째 스캐너에서는 최선의 label-free 예측기 대비 3배 많은 오류 픽셀을 검출",
+   "paper": "https://arxiv.org/abs/2612.05368",
+   "paper_title": "Don't Roll the DiCE: Diffusion Certificates for Error Detection in Single-Shot Fringe Projection Profilometry"
+  },
+  {
+   "benchmark": "CR-GS SLAM, RGB-D Gaussian Splatting SLAM (OpenLORIS corridors)",
+   "metric": "ATE RMSE 감소율 / ANEES 개선",
+   "value": 69,
+   "value_str": "OpenLORIS 복도 환경에서 GS-ICP SLAM 대비 ATE RMSE 최대 69% 감소, Spectral GS-SLAM 대비 21% 감소, ANEES(정규화 추정오차제곱) 약 2.3배 개선, 노트북 GPU에서 27FPS로 동작",
+   "paper": "https://arxiv.org/abs/2612.06255",
+   "paper_title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes"
   }
  ]
 }
