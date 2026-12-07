@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang=ko>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Weekly Retrospective — 2026-W49</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:1rem 1.5rem;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.7;color:#1a1a1a;font-size:15px;word-break:keep-all}
+h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+h2{font-size:1.1rem;margin-top:2rem;color:#2a2a6e;padding-bottom:.3rem;border-bottom:1px solid #e0e0f0}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #ccc;padding:.5rem .8rem;vertical-align:top}
+th{background:#f0f0f8;font-size:.85rem}
+td{font-size:.88rem}
+blockquote{border-left:4px solid #2a2a6e;padding:.5rem 1rem;margin:1rem 0;background:#f8f8ff}
+.theme-card{border:1px solid #e0e0ff;border-radius:8px;padding:1rem;margin:.8rem 0;background:#f8f8ff}
+.theme-card h3{margin:0 0 .5rem;font-size:1rem;color:#2a2a6e}
+a{color:#2a2a6e}
+.home{display:inline-block;padding:.4rem .9rem;background:#f3f4f6;border:1px solid #d1d5db;border-radius:6px;font-size:.875rem;color:#374151;text-decoration:none;margin:.5rem 0}
+.home:hover{background:#e9ecef}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:8px;background:#fef3c7;color:#854d0e;border:1px solid #fde68a;margin-left:4px}
+.hot-cold{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.hot-box{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:.9rem 1.1rem}
+.cold-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:.9rem 1.1rem}
+.hot-box h3{margin:0 0 .5rem;color:#7f1d1d;font-size:.95rem}
+.cold-box h3{margin:0 0 .5rem;color:#1e3a8a;font-size:.95rem}
+.hot-box ul,.cold-box ul{margin:.4rem 0;padding-left:1.2rem;font-size:.88rem}
+.dd{background:#fefce8;border:1px solid #fde047;border-radius:10px;padding:1.1rem 1.3rem;margin:1rem 0}
+.dd h3{margin:0 0 .5rem;color:#713f12;font-size:1rem}
+.action-card{border:1px solid #d1fae5;border-radius:8px;padding:.9rem 1.1rem;margin:.8rem 0;background:#f0fdf4}
+.action-card h3{margin:0 0 .4rem;font-size:.95rem;color:#14532d}
+.pred-card{border:1px solid #e0e7ff;border-radius:8px;padding:.9rem 1.1rem;margin:.8rem 0;background:#eef2ff}
+.pred-card h3{margin:0 0 .4rem;font-size:.95rem;color:#3730a3}
+.pred-card .cond{font-size:.82rem;color:#4338ca;margin:.3rem 0}
+.meta{font-size:.85rem;color:#475569;background:#f6f8fa;border-left:3px solid #7c3aed;border-radius:4px;padding:.6rem 1rem;margin:.8rem 0}
+ul.plain{padding-left:1.3rem}
+ul.plain li{margin:.3rem 0;font-size:.9rem}
+.review-hit{color:#166534;font-weight:700}
+.review-partial{color:#92400e;font-weight:700}
+.review-miss{color:#7f1d1d;font-weight:700}
+.review-pending{color:#475569;font-weight:700}
+
+</style>
+<style id=dark-theme>
+html[data-theme=dark] body{background:#0d1117;color:#c9d1d9}
+html[data-theme=dark] .container{background:#161b22;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] h4{color:#e6edf3}
+html[data-theme=dark] a{color:#58a6ff}
+html[data-theme=dark] hr{border-color:#30363d}
+html[data-theme=dark] .lead,html[data-theme=dark] .cats,html[data-theme=dark] .sub,html[data-theme=dark] .footer,html[data-theme=dark] .conf-note,html[data-theme=dark] small,html[data-theme=dark] .entry .d,html[data-theme=dark] .entry .s,html[data-theme=dark] .br .nm,html[data-theme=dark] .bucket-bar .nm{color:#8b949e}
+html[data-theme=dark] .entry,html[data-theme=dark] .entry .t{color:#e6edf3}
+/* neutral light surfaces -> dark slate */
+html[data-theme=dark] .meta,html[data-theme=dark] .home,html[data-theme=dark] .skim,html[data-theme=dark] .roi-item,html[data-theme=dark] .tc,html[data-theme=dark] blockquote,html[data-theme=dark] .thesis,html[data-theme=dark] th,html[data-theme=dark] table.cl th,html[data-theme=dark] .entry,html[data-theme=dark] pre,html[data-theme=dark] code{background:#1c2330;border-color:#30363d;color:#c9d1d9}
+html[data-theme=dark] .home:hover,html[data-theme=dark] .entry:hover{background:#222b3a;border-color:#3d4759}
+html[data-theme=dark] table,html[data-theme=dark] th,html[data-theme=dark] td{border-color:#30363d}
+html[data-theme=dark] .br .bar,html[data-theme=dark] .bucket-bar .bar{background:#21304a}
+/* semantic tinted boxes -> dark tint + readable accent text */
+html[data-theme=dark] .ins,html[data-theme=dark] .action-card{background:#13241b;border-color:#1f3b2a}
+html[data-theme=dark] .hot,html[data-theme=dark] .hot-box{background:#291719;border-color:#4a2327}
+html[data-theme=dark] .cold,html[data-theme=dark] .cold-box,html[data-theme=dark] .pred-card{background:#15212f;border-color:#243a52}
+html[data-theme=dark] .dd,html[data-theme=dark] .theme-card{background:#272110;border-color:#473c14}
+html[data-theme=dark] .risk{background:#271d10;border-color:#473414}
+html[data-theme=dark] .pill{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .tag{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .pill.a{background:#291719;color:#fca5a5;border-color:#4a2327}
+html[data-theme=dark] .pill.b{background:#15212f;color:#93c5fd;border-color:#243a52}
+html[data-theme=dark] .entry.wk{background:#272110;border-color:#5c4d1a}
+/* floating toggle button */
+#themeToggle{position:fixed;top:14px;right:14px;z-index:99;width:38px;height:38px;border-radius:50%;border:1px solid #d0d7de;background:#fff;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s}
+#themeToggle:hover{transform:scale(1.08)}
+html[data-theme=dark] #themeToggle{background:#21262d;border-color:#30363d;color:#e6edf3}
+@media print{#themeToggle{display:none}}
+html[data-theme=light] body{background-color:#fff}
+</style>
+<script>(function(){try{var k='theme',s=localStorage.getItem(k);if(!s)s=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+</head>
+<body>
+
+<a class=home href="../index.html">← 홈</a>
+
+<h1>Imaging Intelligence Weekly Retrospective — 2026-12-07 (Week 49)</h1>
+<div class=meta>
+  <div>발행: 2026-12-07 (월) &nbsp;|&nbsp; 검토 기간: 2026-11-30 ~ 12-04 (Mon–Fri)</div>
+  <div>지난주 arXiv 신규/교차 약 5,824편 (cs.LG 1,743 · cs.CV 1,901 · cs.AI 1,893 · eess.IV 88 · eess.SP 199, new+cross) + 저널 약 2,207편 &nbsp;|&nbsp; 5일치 daily briefing 기반(월~금 모두 arXiv+저널 완전판)</div>
+</div>
+
+<h2>🗓 Executive Summary</h2>
+<ul class=plain>
+  <li>지난주는 feed-forward 3D 복원이 "정확하게 그리는가"가 아니라 "왜, 어디서 흔들리는지 스스로 아는가"를 매일 다른 각도(입력 강건성 → 역할분리 → 증거배분)로 되묻기 시작한 한 주로 기억하면 됩니다.</li>
+  <li>월·화요일에는 추수감사절 연휴로 밀렸던 arXiv 공지가 한꺼번에 풀리며 평소의 최대 2.4배까지 치솟았고, 그 안에서 목요일 하루는 이벤트 카메라와 AI 생성 이미지 판별이라는 두 흐름이 동시에 터진 "반짝 집중의 날"이었습니다.</li>
+  <li>랩 핵심 ROI(계산광학 코어)는 양적으로는 여전히 메말라 있었지만, PulseUNet이 지난주 weekly의 예측을 그대로 확인시키며 홀로그래피에서 처음으로 "반복계산 → 실시간" 전환 신호를 냈습니다.</li>
+</ul>
+
+<blockquote>
+<strong>Weekly Thesis.</strong> 지난주는 feed-forward 3D 복원(Gaussian splatting/VGGT 계열)이 월요일 "왜곡되거나 부족한 입력에서도 기하를 믿을 수 있는가"라는 질문에서 출발해, 목요일에는 "그 복원 과정 안의 어느 단계가 어떤 하위 결정을 전담해야 하는가"로, 금요일에는 "그 결과를 뒷받침하는 증거를 어떻게 배분하고 오류를 어떻게 검출하는가"로 날마다 결을 바꾼 한 주였습니다. 지난주 초반(월·화)에는 arXiv 백로그 캐치업으로 공지량이 평소의 1.5~2.4배까지 치솟았고, 그 뒤를 이어 목요일 하루에만 집중적으로 등장한 이벤트 카메라의 1차 입력화와 AI 생성 이미지 판별 네 그룹화는 금요일 전혀 재현되지 않으며 "하루짜리 섬광"이었음이 드러났습니다. 랩 핵심 ROI인 Fourier Ptychography·Lensless는 닷새 내내 양적 공백이 그대로였지만, 목요일 PulseUNet이 위상추출 처리시간을 11초에서 0.6초로 줄이며 지난주 weekly가 예측했던 "반복계산 → 실시간" 전환이 홀로그래피로 번지는 첫 사례를 보였습니다.
+</blockquote>
+
+<h2>🔭 주간 동향</h2>
+<p>지난주 가장 뚜렷하게 이어진 흐름은 feed-forward 3D 복원(카메라 여러 장을 한 번의 순전파로 자세·깊이·장면 구조까지 추정하는 Gaussian splatting/VGGT 계열)이 매일 다른 질문을 던진 것이었습니다. 월요일(11/30)에는 CalibGS가 희소뷰 콘빔 CT에서 스캐너 기하 정렬 오차를 자가보정해 "입력 자체가 어긋나 있어도 기하를 믿을 수 있는가"를 물었고, 화요일(12/1)에는 Rethinking 3DGS가 394개 짝지은 비교 중 86%에서 task-specific 보정 장치의 이득이 줄어든다는 것을 수치로 보이며 그 신뢰 의심을 "얼마나"로 구체화했습니다. 수요일(12/2)에는 Degrade3D·USGLoc·TracksTo4DGS·PhysMap·Redraft 다섯 편이 그 신뢰 의심을 "오염된 입력에서도 버티는가"와 "스스로 불확실성을 아는가"라는 다섯 개의 구체적인 하위 질문으로 쪼갰고, 목요일(12/3)에는 질문이 다시 바뀌어 PVGT·CalibGS(DTU 버전) 등 여섯 편이 "한 번의 순전파 안에서 밀도화·어텐션·인코더-디코더 역할을 명시적으로 나눠 전담시킬 수 있는가"를 물었습니다. 금요일(12/4)에는 EGSplat·GeXCo·CR-GS SLAM이 "그 결과가 어디서, 왜 흔들리는지를 증거 단위로 추적하고 오류를 검출할 수 있는가"로 다시 넘어갔습니다. 같은 기술이 "더 정확한 숫자"를 넘어 "어떤 조건에서 왜 틀리는지 스스로 설명하는 도구"로 닷새 만에 바뀐 셈입니다. 한편 메타표면은 콜로이드 양자점 이미지센서 공동설계(월, EQE 82%)나 비선형 반응까지 겸하는 Physical Intelligence Metasurface(금)처럼 "한 장이 여러 기능을 수행"하는 쪽으로 닷새 내내 계속 번졌습니다.</p>
+<p>반대로 목요일(12/3) 하루에 유독 몰렸던 두 흐름은 금요일 전혀 재현되지 않았습니다. 이벤트 카메라는 EventBridgeVLM·EDMTracker·EventWorld 세 편이 "RGB를 보조하는 열화 대응 센서"를 넘어 지각·추적·미래 예측의 1차 입력으로 쓰이는 모습을 보였고, AI 생성 이미지 판별은 저널 3그룹(재난이미지 판별, 소셜미디어 열화 대응 CNN, CIFAKE ViT)에 arXiv FastDIRE가 네 번째 그룹으로 합류하며 독자 연구주제로 떠올랐지만, 금요일 daily는 "어제 다뤘던 이벤트 카메라 1차 입력화와 AI 생성 이미지 판별 테마는 오늘 arXiv 수집분에서는 재현되지 않았다"고 명시했습니다. 랩 핵심 ROI인 Fourier Ptychography·Lensless/Coded Imaging은 닷새 합산으로도 각각 3편·8편에 그쳐(그나마 대부분 키워드 우연 일치이거나 다른 클러스터와 중복) 구조적 공백이 그대로였고, 월·화 이틀 동안 보였던 가상 염색(virtual staining)의 "다른 모달리티와의 정합" 흐름도 수~금에는 클러스터 표에 오를 만한 신호 없이 조용해졌습니다.</p>
+<p>다음 주 관찰 포인트는 세 가지입니다. 첫째, 목요일 하루 반짝했던 이벤트 카메라 1차 입력화와 AI 생성 이미지 판별이 다음 주에 재현되는지, 아니면 정말 하루짜리 섬광으로 끝나는지입니다. 둘째, feed-forward 3D 복원이 다음 주에도 "신뢰도/증거/오류검출" 질문에 머무는지, 아니면 다시 "정확도/속도" 경쟁으로 돌아가는지입니다. 셋째, 목요일 PulseUNet이 보여준 "반복계산 → 실시간" 전환이 렌즈리스·Fourier ptychography 같은 남은 핵심 ROI로 더 번지는지입니다.</p>
+
+<h2>⚖️ Hot vs Cold</h2>
+<div class=hot-cold>
+  <div class=hot-box>
+    <h3>⬆ 가속 클러스터</h3>
+    <ul>
+<li><strong>Feed-forward 3D 복원이 "정확하게 그리는가"에서 "왜·어디서 흔들리는지 스스로 아는가"로 닷새 내내 진화</strong><br>월요일 CalibGS가 "입력이 어긋나도 기하를 믿을 수 있는가"를 물은 뒤, 목요일 PVGT·CalibGS(DTU)가 "한 번의 순전파 안에서 역할을 어떻게 나눌지"로, 금요일 EGSplat·GeXCo가 "그 결과를 어떤 증거로 검증할지"로 질문이 바뀌었습니다. 정확도 경쟁에서 "왜 믿을 수 있는지 스스로 설명하는 도구"로 넘어가는 닷새짜리 진화입니다.</li>
+<li><strong>Thanksgiving 백로그 캐치업이 지난주 weekly 예측대로 월·화요일 공지량 폭증으로 적중</strong><br>11/26(목)부터 멈췄던 arXiv listing이 복구되며, 월요일(1,286편, 지난주 평균 758편의 1.7배)과 화요일(1,801편, 2.4배)에 큰 하루치 묶음이 나타났습니다. 수~금요일은 다시 평소 범위(825~1,065편)로 가라앉아, 캐치업이 이틀 만에 해소됐다는 것도 함께 확인됩니다.</li>
+<li><strong>목요일 하루에 집중된 두 섬광 — 이벤트 카메라 1차 입력화와 AI 생성 이미지 판별 네 그룹화</strong><br>목요일 하루에 서로 다른 두 커뮤니티(생성 이미지 판별, 센서 비전)에서 각각 네 그룹·세 과제가 동시에 새 축으로 수렴했는데, 둘 다 금요일에는 전혀 이어지지 않았습니다. 지속되는 추세인지 우연한 하루짜리 집중인지는 다음 주 확인이 필요합니다.</li>
+    </ul>
+  </div>
+  <div class=cold-box>
+    <h3>⬇ 감속 클러스터</h3>
+    <ul>
+<li><strong>계산광학 핵심 ROI(Fourier Ptychography·Lensless)는 닷새 합산으로도 각각 3편·8편뿐 — 구조적 공백 지속</strong><br>FP+Lensless 버킷의 닷새 합산 실질 신호는 3편(대부분 X선 ptychography나 메타표면과 중복)과 8편(대부분 키워드 우연 일치)에 그쳤습니다. 5주 넘게 이어진 이 공백 중 목요일 PulseUNet(홀로그래피 버킷)만이 유일하게 질적 전환 신호를 냈습니다.</li>
+<li><strong>Virtual staining/digital pathology 모달리티 정합 흐름이 월·화 이틀 후 조용해짐</strong><br>월요일 공간전사체·MRI 정합, 화요일 WSI 신뢰성 검증까지 이틀간 이어지던 흐름이 수요일부터는 클러스터 표에 오를 만한 신호 없이 조용해졌습니다. feed-forward 3D 복원과 메타표면이라는 다른 두 흐름에 자리를 내준 모양새입니다.</li>
+<li><strong>메타표면 이미징 신호 희석 지속 — 음향·통신 확산이 더 심해짐</strong><br>목·금요일에 나온 메타표면 논문 다수가 음향 소음 저감(헬름홀츠 공진기 임피던스 조정)이나 통신·레이더(재구성형 홀로그래피 암호화) 쪽이었습니다. 메타표면 하드웨어 자체는 계속 발전하지만, 그 발전이 랩이 원하는 이미징 응용으로 돌아오는 비중은 점점 줄어들고 있습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>🧩 주간 클러스터 표</h2>
+<table>
+<thead><tr>
+  <th>Cluster</th>
+  <th>대표 논문</th>
+  <th>왜 중요?</th>
+  <th>Confidence</th>
+  <th>Lab action</th>
+</tr></thead>
+<tbody>
+<tr>
+  <td><strong>Feed-forward 3D 복원이 "정확하게 그리는가"에서 "왜·어디서 흔들리는지 스스로 아는가"로 매일 다른 결로 진화</strong></td>
+  <td><a href="https://arxiv.org/abs/2611.35796" target=_blank>CalibGS: Self-Calibrating Gaussian Splatting for Sparse-View CBCT under Geometric Misalignment</a><br><a href="https://arxiv.org/abs/2612.03790" target=_blank>PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction</a><br><a href="https://arxiv.org/abs/2612.03163" target=_blank>CalibGS: Calibrated Selective Geometric Completion for 3D Gaussian Splatting (DTU)</a><br><a href="https://arxiv.org/abs/2612.05541" target=_blank>EGSplat: Multiview Evidence-Guided Optimization for Sparse-View 3D Gaussian Splatting</a><br><a href="https://arxiv.org/abs/2612.05724" target=_blank>GeXCo: Geometry-Aware World Model Conditioning for Biplanar X-ray-to-CT Reconstruction</a></td>
+  <td>Feed-forward 3D 복원(카메라 여러 장을 한 번의 순전파로 자세·깊이·장면 구조까지 한꺼번에 추정하는 방식)은 지난주 내내 가장 많은 논문이 몰린 주제였는데, 그 안에서 묻는 질문 자체가 날마다 결을 바꿨습니다. 월요일에는 "입력 자체가 어긋나 있거나 부족해도 기하를 믿을 수 있는가"(CalibGS, 희소뷰 CBCT 정렬오차 보정)였고, 목요일에는 "한 번의 순전파 안에서 밀도화·어텐션·인코더-디코더 같은 서로 다른 역할을 명시적으로 나눠 전담시킬 수 있는가"(PVGT, CalibGS의 3단 densification)로 넘어갔으며, 금요일에는 "복원 결과가 어디서, 왜 흔들리는지를 증거 단위로 추적하고 오류를 검출할 수 있는가"(EGSplat의 증거배분, GeXCo의 해부학적 분할 정확도)로 다시 바뀌었습니다. 즉 같은 기술이 "더 정확한 숫자"를 넘어 "어떤 조건에서 왜 틀리는지"를 스스로 설명하는 도구로 바뀌고 있다는 뜻입니다.</td>
+  <td>High<br><small>닷새 내내 서로 다른 응용(CT, novel-view synthesis, X-ray-to-CT, SLAM) 10편 이상이 '정확도 → 신뢰도/역할분담/증거' 축으로 수렴, 구체 수치(PSNR·Chamfer distance·AUROC·Dice) 다수 동반</small></td>
+  <td>CalibGS의 candidate-damage 위험 예측기(AUROC 0.836)와 EGSplat의 증거배분 스코어를 랩 sparse-view 광학 단층 복원 파이프라인에 이식해, 희소뷰 조건에서 신뢰도 점수와 실제 복원 오차의 상관관계(캘리브레이션 곡선)를 1주 내 측정한다</td>
+</tr>
+<tr>
+  <td><strong>이벤트 카메라가 보조 센서에서 지각·추적·예측의 1차 입력으로 — 목요일 하루 집중</strong></td>
+  <td><a href="https://arxiv.org/abs/2611.36861" target=_blank>UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors</a><br><a href="https://arxiv.org/abs/2612.03156" target=_blank>EventBridgeVLM: Always-On Events, On-Demand RGB for Efficient Video-Language Understanding</a><br><a href="https://arxiv.org/abs/2612.03628" target=_blank>EDMTracker: Event-based Dense 3D Tracking of Any Point with Global State-space Mixing</a><br><a href="https://arxiv.org/abs/2612.03691" target=_blank>EventWorld: Forecasting Future Geometry from Events Alone</a></td>
+  <td>이벤트 카메라(각 픽셀이 밝기 변화가 생길 때만 마이크로초 단위로 비동기 신호를 보내는 센서)는 그동안 주로 "RGB가 흔들리거나 어두울 때를 보완하는 보조 센서"로 다뤄졌는데, 목요일 세 편은 이 센서를 보조가 아니라 과제 자체의 주된 입력으로 삼았습니다. EventBridgeVLM은 저전력 이벤트 카메라로 변화량을 추적하다가 변화가 쌓였을 때만 RGB를 새로 찍어 2FPS RGB로도 끊김 없는 지각을 유지했고, EventWorld는 이벤트 신호만으로 미래 기하를 예측해 RGB 기반 최고 모델보다 깊이 오차를 19.1% 줄였습니다. 다만 이 흐름은 금요일 수집분에서는 재현되지 않아, 아직은 "하루짜리 집중 폭발"에 가깝습니다.</td>
+  <td>Medium<br><small>목요일 하루에 서로 다른 세 과제(지각, 트래킹, 미래 예측)가 동시에 '이벤트를 1차 입력으로' 삼았지만 금요일 재현이 없어, 지속되는 추세인지 하루짜리 우연인지는 다음 주 확인이 필요</small></td>
+  <td>EventBridgeVLM의 저전력 상시 이벤트 트리거+RGB 재촬영 구조와 EDMTracker의 조밀 포인트 트래킹을 랩의 저조도·고속 영상 복원 벤치마크에 1주 내 이식해, RGB 단독 대비 지연시간·정확도 트레이드오프를 비교한다</td>
+</tr>
+<tr>
+  <td><strong>메타표면이 수동 단일기능 소자에서 능동 다기능 플랫폼으로, 동시에 이미징 밖(음향·통신)으로 계속 확산</strong></td>
+  <td><a href="https://doi.org/10.1117/1.ap.9.1.016010" target=_blank>Monolithic optics-electronics integration of codesigned metasurface with CQD image sensor</a><br><a href="https://doi.org/10.1002/lpor.72290" target=_blank>Cascaded Rotated Metasurface Neural Networks for Reconfigurable Diffractive Computing and Angle-Keyed Holographic Encryption</a><br><a href="https://doi.org/10.3397/in_2026_0773" target=_blank>Compact acoustic metasurfaces with complex impedances for reducing low-frequency tonal noise</a><br><a href="https://doi.org/10.1002/advs.79143" target=_blank>Physical Intelligence Metasurface for Self-Adaptive Scattering Modulation</a></td>
+  <td>메타표면(빛의 파장보다 작은 나노구조를 평면에 배열해 전자기파의 위상·진폭·편광을 원하는 대로 바꾸는 인공 소재)은 원래 한 장치가 렌즈나 빔 조향 같은 한 가지 역할만 맡는 수동 소자에 가까웠는데, 지난주는 닷새 내내 두 방향으로 동시에 번졌습니다. 하나는 "한 장이 여러 기능을 동시에 수행"하는 쪽으로, 콜로이드 양자점 이미지센서 위에 메타표면을 직접 공정으로 올려 붙인 소자(월, EQE 82%)나 비선형 수신·능동 반응까지 겸하는 Physical Intelligence Metasurface(금)가 그 예입니다. 다른 하나는 이미징을 벗어나 저주파 소음 저감용 음향 라이너, 통신·레이더용 재구성형 소자로 계속 번지는 쪽인데, 이쪽은 랩이 원하는 이미징 응용과는 점점 멀어지고 있습니다. 즉 메타표면 하드웨어 자체는 계속 발전하지만, 그 발전이 이미징 응용으로 돌아오는 비중은 오히려 줄어드는 모습입니다.</td>
+  <td>High<br><small>닷새 내내 서로 다른 응용(이미지센서, 심장 MRI, 광컴퓨팅+암호화, 적외선 FPA, 음향 라이너) 8편 이상이 '다기능화+비이미징 확산' 두 축으로 꾸준히 등장, 구체 수치(EQE 82%, SNR 2배, 음향 전송손실 20dB) 다수 동반</small></td>
+  <td>CR-MNN의 재구성형 회절 광컴퓨팅 설계와 메타표면-CQD 이미지센서 공동설계(MOEI)를 랩 메타아톰 플랫폼에 적용 가능한지 검토하고, 이미징용 파라미터(파장대역, 위상분해능)와 통신/음향용 파라미터가 갈라지는 지점을 1주 내 정리한다</td>
+</tr>
+<tr>
+  <td><strong>AI 생성 이미지 판별이 독자 연구주제로 — 저널 3그룹 + arXiv FastDIRE까지 목요일 하루 정점</strong></td>
+  <td><a href="https://doi.org/10.47880/inf2901-19" target=_blank>Visual Identification of AI-Generated Disaster Images for Fake News Verification</a><br><a href="https://doi.org/10.59543/t49p2b80" target=_blank>AI-Generated Image Detection with Transfer-Learned CNNs under Social Media-Like Image Degradation</a><br><a href="https://doi.org/10.52005/5f5aka49" target=_blank>Classification of Real and AI-Generated Images using Vision Transformers on the CIFAKE Dataset</a><br><a href="https://arxiv.org/abs/2612.03220" target=_blank>FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors</a></td>
+  <td>생성모델이 그려낸 가짜 이미지를 가려내는 문제는 그동안 생성모델 논문의 부록 실험 정도로만 다뤄졌는데, 목요일에는 완전히 독립된 연구주제로 자리 잡은 모습이 보였습니다. 서로 다른 네 그룹이 각자 다른 원리로 접근했습니다 — 재난 이미지 허위정보 판별(CLIP+로지스틱회귀, 정확도 약 98%), 소셜미디어 열화 조건 대응 CNN(ResNet-50), CIFAKE 데이터셋 Vision Transformer(정확도 92.81%), 그리고 FastDIRE는 생성모델의 복원 오차를 역이용해 U-Net 평가 횟수를 40회에서 3회로 줄이면서도 같은 정확도를 유지했습니다. 분류기로 가려내는 접근과 생성모델 자체의 복원 오차를 역이용하는 접근이 같은 날 동시에 등장했다는 점에서, 이 문제가 하나의 정답 기법으로 수렴하기 전 여러 원리가 경쟁하는 초기 단계에 들어섰다는 뜻입니다.</td>
+  <td>Medium<br><small>목요일 하루에 서로 다른 네 그룹·네 원리가 동시 등장했지만 금요일 재현이 없어, 독립 연구주제로 굳어지는 중인지 하루짜리 수렴인지는 다음 주 확인 필요</small></td>
+  <td>FastDIRE의 reconstruction-error 기반 판별(3회 평가로 40회 수준 정확도 유지)을 랩이 다루는 생성형 복원 결과물 검증 파이프라인에 1주 내 적용해, 분류기 기반 판별과의 민감도 차이를 비교한다</td>
+</tr>
+<tr>
+  <td><strong>Physics-informed 복원이 CT·라만분광에서 광음향·지진파·항공엔진 열화상까지 사흘 연속 확산</strong></td>
+  <td><a href="https://doi.org/10.1142/s1793545826500367" target=_blank>Efficient Bayesian Approximation-Error Modeling of Detector-Position Uncertainty in Photoacoustic Tomography</a><br><a href="https://doi.org/10.65322/j.srd.05192026.15" target=_blank>Physics-informed hybrid algorithms for limited-data and high-noise x-ray tomography</a><br><a href="https://doi.org/10.1190/geo-2025-0633" target=_blank>Fourier finite-difference deconvolution imaging with dip-adaptive cross-diagonal diffusion</a><br><a href="https://doi.org/10.1088/1361-6501/aec8a3" target=_blank>Physics-informed virtual sensing for transient temperature field reconstruction in aero-engine fuel systems</a></td>
+  <td>물리 법칙을 신경망·최적화 안에 직접 박아 넣는 physics-informed 복원은 원래 CT나 라만 분광처럼 데이터가 부족하거나 잡음이 심한 소수의 영상 문제에 머물렀는데, 지난주는 그 설계 철학이 완전히 다른 물리 신호로 번지는 모습을 보였습니다. 월요일 광음향 단층촬영은 검출기 위치의 불확실성을 베이지안 근사오차 모델링으로 흡수해 오프라인 연산 시간을 64시간에서 2.76시간으로 줄였고, 화요일 X-ray tomography는 라돈 변환을 신경망에 내장해 진단 방사선량을 최대 80% 줄였으며, 수요일에는 같은 철학이 지진파 탐사(점확산함수를 속도·파동 물리로 근사)와 항공엔진 연료계 온도장 복원까지 번졌습니다. 즉 "물리 모델을 모른 척하고 데이터로만 푼다"는 접근에서, "물리 모델을 알고 있으니 신경망이 그 모델의 오차만 보정하면 된다"는 접근으로 여러 분야가 동시에 수렴하고 있다는 뜻입니다.</td>
+  <td>High<br><small>월·화·수 사흘 연속 서로 다른 물리 신호(광음향, X-ray CT, 지진파, 항공엔진 열화상) 4편 이상이 같은 설계 철학으로 수렴, 구체 수치(방사선량 80% 감소, 연산시간 95% 단축) 다수 동반</small></td>
+  <td>Fourier finite-difference 지진파 탐사의 PSF 근사+디콘볼루션 결합 구조를 랩의 희소뷰 단층 복원에 1주 내 이식해, 순수 신경망 복원 대비 아티팩트 감소 효과를 비교한다</td>
+</tr>
+</tbody>
+</table>
+
+<h2>📐 arXiv vs 저널 키워드</h2>
+<table>
+<thead><tr><th>채널</th><th>지난주 주요 키워드</th></tr></thead>
+<tbody>
+<tr><td><strong>공통</strong></td><td>"reconstruction" — arXiv의 feed-forward 3D 복원(CalibGS, PVGT, EGSplat)과 저널의 물리 신호 보정(광음향, X-ray CT, 지진파)이 "반복계산/최적화를 신경망이 대체하거나 보정한다"는 같은 설계 원칙을 다른 영역에서 반복합니다.</td></tr>
+<tr><td><strong>arXiv 전용</strong></td><td>feed-forward 3D 복원의 신뢰도축 진화(CalibGS, Rethinking 3DGS, Degrade3D, PVGT, EGSplat), event 카메라 1차 입력화(EventBridgeVLM, EDMTracker, EventWorld), AI 생성 이미지 판별 reconstruction-error 기반(FastDIRE), Thanksgiving 백로그 캐치업</td></tr>
+<tr><td><strong>저널 전용</strong></td><td>메타표면의 다기능화+비이미징 확산(Monolithic optics-electronics integration, CR-MNN, Physical Intelligence Metasurface, acoustic liner), AI 생성 이미지 판별 분류기 기반 3그룹(재난이미지, 소셜미디어 CNN, CIFAKE ViT), physics-informed 복원 확산(광음향, X-ray CT, 지진파, 항공엔진), PulseUNet의 홀로그래피 실시간 전환</td></tr>
+<tr><td><strong>같은 단어, 다른 맥락</strong></td><td>"real-time" — feed-forward 3D 복원 클러스터의 "실시간"은 지연시간·프레임레이트 문제이고, PulseUNet의 "실시간"은 반복계산을 제거해 처리시간 자체를 줄이는 문제라 서로 다른 맥락입니다. "metasurface" — 다기능화(이미징용)와 음향·통신 확산(비이미징용)은 같은 단어지만 랩 ROI 관점에서는 완전히 다른 신호입니다.</td></tr>
+</tbody>
+</table>
+
+<h2>🔥 주간 Top 5</h2>
+<ol>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.05541">EGSplat: Multiview Evidence-Guided Optimization for Sparse-View 3D Gaussian Splatting</a></strong>
+  <span class=tag>[해부분석]</span><br>
+  floaters·billboard 같은 깨진 구조물을 '증거 배분 문제'로 다시 정의해, 금요일 흐름(신뢰도를 수치가 아니라 증거 단위로 추적)을 가장 구체적으로 보여줍니다. 닷새 동안 이어진 feed-forward 3D 복원 신뢰도 축 진화의 마지막 단계를 대표합니다.
+</li>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.03790">PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction</a></strong>
+  <span class=tag>[방법전환]</span><br>
+  pose AUC@3° 46.5→51.5, depth AbsRel 0.063→0.037을 추가 파라미터 0.8%만으로 달성해, 목요일 '한 번의 순전파 안에서 역할을 명시적으로 분리한다'는 구조 설계 축을 가장 설득력 있는 수치로 보여줍니다.
+</li>
+<li>
+  <strong><a href="https://doi.org/10.1093/ijpemst/afjag004">PulseUNet+AWFR: Deep Learning Based Spatial-Shifting and Accelerated Windowed Fourier Ridge Method for One-Frame Phase Extraction</a></strong>
+  <span class=tag>[방법전환]</span><br>
+  1프레임 간섭무늬 위상추출 처리시간을 11초에서 0.6초로 줄여, 지난주 weekly가 예측했던 'PtychoFM 스타일 반복계산→실시간 전환이 홀로그램으로 번지는지'를 처음으로 확인시켜준 랩 핵심 ROI 직결 사례입니다.
+</li>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.03691">EventWorld: Forecasting Future Geometry from Events Alone</a></strong>
+  <span class=tag>[스케일업]</span><br>
+  이벤트 신호만으로 미래 기하를 예측해 RGB 기반 최고 모델 대비 깊이 오차를 19.1%, 저조도에서는 50.4%까지 줄여, 목요일 하루 반짝했던 '이벤트 카메라 1차 입력화' 흐름을 가장 구체적인 숫자로 보여줍니다.
+</li>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.03220">FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors</a></strong>
+  <span class=tag>[평가축]</span><br>
+  diffusion 판별에 쓰던 U-Net 평가 횟수를 40회에서 3회로 줄이면서도 정확도를 유지해, 목요일 AI 생성 이미지 판별이 '분류기로 가려내기'와 '생성모델의 복원 오차를 역이용하기'라는 두 원리로 갈라지는 순간을 대표합니다.
+</li>
+</ol>
+
+<h2>🌟 Weekly Deep-Dive — 지난주의 대표 논문</h2>
+<div class=dd>
+  <h3>PulseUNet+AWFR: Deep Learning Based Spatial-Shifting and Accelerated Windowed Fourier Ridge Method for One-Frame Phase Extraction</h3>
+  <p><em>왜 주간 대표인가</em>: 지난주를 관통한 가장 큰 화제는 feed-forward 3D 복원의 신뢰도 축 진화였지만, 랩 ROI 관점에서 가장 직접적인 사건은 목요일 PulseUNet이었습니다. 지난주(11/23~11/27) weekly가 던진 세 번째 예측 — "PtychoFM이 ptychography에서 보여준 반복계산→실시간 foundation model 전환이 홀로그램·렌즈리스로 번지는가" — 에 대해, 이 논문이 홀로그래피 위상추출에서 같은 전환을 재현하며 가장 구체적인 답을 내놓았기 때문에 주간 대표로 다시 골랐습니다.</p>
+  <p><strong>무엇을 했나</strong>: 오프축 디지털 홀로그래픽 간섭법은 기준광과 물체광을 비스듬히 교차시켜 한 장의 간섭무늬에서 위상 정보를 뽑아내는 기법인데, 이 위상 복원 과정(Windowed Fourier Ridge, WFR)은 보통 반복적인 수치 최적화를 거쳐 256×256 영상 한 장에 11초가 걸립니다. PulseUNet은 이 반복 과정을 딥러닝 모델(공간 이동 예측 + 가속 WFR)로 대체해 같은 복원을 0.6초로 줄였습니다.</p>
+  <p><strong>왜 새로운가</strong>: 예전에는 WFR 처리 속도를 높이려는 연구들이 수치 알고리즘 자체를 최적화하는 데 집중했는데, PulseUNet은 그 반복 과정 전체를 학습된 추론 한 번으로 바꿨습니다. 이는 PtychoFM이 ptychography에서 보여준 "반복계산 → 실시간 foundation model" 전환과 정확히 같은 설계 철학을, 홀로그래피라는 다른 계산광학 핵심 ROI에서 재현한 것입니다.</p>
+  <p><strong>랩 관련성</strong>: 랩의 핵심 ROI인 디지털 홀로그래피·위상영상 파이프라인이 바로 이 반복 WFR 병목을 안고 있습니다. PulseUNet 스타일의 학습된 추론을 랩 데이터셋에 재현하면, 실험실 현장에서 즉시 피드백을 받아가며 조명 조건을 조정하는 실시간 워크플로를 만들 수 있을지 가늠할 수 있습니다.</p>
+  <p><strong>주의</strong>: 0.6초라는 수치는 256×256 해상도·특정 간섭계 구성에서 측정된 것이라 랩이 쓰는 더 큰 해상도나 다른 광학계에서도 같은 가속이 나올지는 본문 확인이 필요합니다[Claim risk]. 또한 평균 위상오차(PV 0.9392 rad, RMS 0.2560 rad)가 기존 반복 WFR 대비 얼마나 나빠졌는지 직접 비교하는 표가 abstract에는 없어, 속도와 정확도의 trade-off는 별도로 확인해야 합니다[Metric risk]. 다음 주 예측 중 하나로, 이 전환이 렌즈리스·Fourier ptychography 같은 남은 핵심 ROI로 더 번지는지 계속 지켜봅니다.</p>
+</div>
+
+<h2>🧭 주간 테마 3개</h2>
+<div class=theme-card>
+  <h3>1. Feed-forward 3D 복원이 "정확하게 그리는가"에서 "왜, 어디서 흔들리는지 스스로 아는가"로</h3>
+  <p>월요일 입력 강건성에서 목요일 역할분담, 금요일 증거배분·오류검출까지 닷새 내내 같은 기술이 질문을 매일 바꿨습니다. 다음 주에는 이 흐름이 더 깊어지는지, 아니면 다시 순수 정확도 경쟁으로 돌아가는지를 지켜봅니다.</p>
+  <p><em>Confidence: High</em></p>
+</div>
+<div class=theme-card>
+  <h3>2. 목요일 하루에 집중된 두 개의 섬광 — 이벤트 카메라 1차 입력화와 AI 생성 이미지 판별 네 그룹화</h3>
+  <p>두 흐름 모두 서로 다른 커뮤니티에서 같은 날 동시에 새 축으로 수렴했지만 금요일에는 전혀 이어지지 않았습니다. 다음 주에 재현되는지가 "지속되는 추세"와 "하루짜리 우연"을 가르는 기준입니다.</p>
+  <p><em>Confidence: Medium</em></p>
+</div>
+<div class=theme-card>
+  <h3>3. 계산광학 핵심 ROI, 양적 공백은 그대로지만 PulseUNet이 처음으로 "반복계산→실시간" 전환을 홀로그래피에서 재현</h3>
+  <p>5주 넘게 이어진 편수 공백은 이번 주도 그대로였지만, 목요일 PulseUNet 한 편이 지난주 weekly의 예측을 그대로 확인시키며 랩 핵심 ROI에 직접 해당하는 전환을 보였습니다. 다음 주에는 이 전환이 렌즈리스·Fourier ptychography로 더 번지는지가 관건입니다.</p>
+  <p><em>Confidence: Medium</em></p>
+</div>
+
+<h2>🪞 지난 예측 채점 (W48 → W49)</h2>
+<div class=pred-card>
+  <h3><span class=review-hit>✅</span> arXiv Thanksgiving 백로그가 이번 주 초 비정상적인 캐치업 급증으로 나타난다</h3>
+  <p>적중 조건이었던 "어느 하루 new+cross 합계가 지난주 일평균(758편)의 1.5배 이상"은 월요일(11/30) 1,286편(1.7배)과 화요일(12/1) 1,801편(2.4배) 모두에서 가볍게 넘겼습니다. 11/26(목)부터 멈췄던 arXiv listing이 복구되며 Thanksgiving 백로그가 그대로 이틀에 걸쳐 쏟아진 모습이 확인돼 명확한 적중입니다.</p>
+</div>
+<div class=pred-card>
+  <h3><span class=review-partial>◐</span> 3DGS "동적·스트리밍 추적" 테마가 다음 주에도 지배적 3D ROI 주제로 이어진다</h3>
+  <p>적중 조건은 "5일 중 3일 이상에서 정적 장면이 아니라 동적·스트리밍·시간축 처리를 다루는 논문이 등장"이었는데, 실제로는 화요일 Foresight(동적 3DGS 사후 오차 지역화) 한 편만 이 조건에 명확히 해당하고 나머지 나흘은 다른 축(입력 강건성, 역할분리, 증거배분)으로 흘렀습니다. 다만 "3DGS가 다시 정적 장면 렌더링 품질 경쟁으로 돌아간다"는 빗나감 조건도 성립하지 않습니다 — feed-forward 3D 복원 자체는 닷새 내내 가장 큰 클러스터로 남아 있었고, 질문이 "동적 추적"이 아니라 "신뢰도·역할분담·증거"라는 다른 방향으로 더 깊어졌기 때문입니다. 그래서 완전한 적중도 완전한 미스도 아닌 부분 적중으로 판단합니다.</p>
+</div>
+<div class=pred-card>
+  <h3><span class=review-hit>✅</span> PtychoFM 스타일 "반복계산 → 실시간 foundation model" 전환이 다른 계산광학 핵심 ROI(홀로그램·렌즈리스)로 확산되는지</h3>
+  <p>적중 조건은 "5일 중 1일 이상에서 홀로그램·렌즈리스·위상복원 버킷에 foundation model/실시간 추론을 표방하는 논문이 등장"이었는데, 목요일(12/3) PulseUNet+AWFR이 1프레임 간섭무늬 위상추출(interferometric phase extraction) 처리시간을 11초에서 0.6초로 줄이며 정확히 이 조건을 충족했습니다. PtychoFM이 ptychography에서 보여준 "반복계산 → 실시간" 전환이 홀로그래피라는 다른 핵심 ROI에서도 재현된 첫 사례로, 명확한 적중입니다.</p>
+</div>
+
+<h2>🔮 다음주 예측</h2>
+<div class=pred-card>
+  <h3>1. 목요일 하루 반짝했던 이벤트 카메라 1차 입력화와 AI 생성 이미지 판별 네 그룹화가 다음 주에도 재현되는가</h3>
+  <p>목요일 하루에만 집중됐던 두 흐름(이벤트 카메라 1차 입력화, AI 생성 이미지 판별 독자 연구주제화)이 금요일 전혀 재현되지 않았는데, 다음 주에 다시 등장하는지 확인합니다.</p>
+  <div class=cond>✅ 적중 조건: 다음 주 5일 중 2일 이상에서 이벤트 카메라가 지각·추적·예측 등 표준 과제의 1차 입력으로 쓰이는 논문이 1편 이상, 또는 AI 생성 이미지 판별이 독립 클러스터로 다시 등장한다</div>
+  <div class=cond>✗ 빗나감 조건: 다음 주 5일 내내 두 흐름 모두 클러스터 표에 오를 만큼 재등장하지 않는다</div>
+</div>
+<div class=pred-card>
+  <h3>2. Feed-forward 3D 복원의 질문 축이 다음 주에도 "신뢰도/역할분담/증거·오류검출"에 머무는가</h3>
+  <p>지난주 닷새 내내 깊어진 feed-forward 3D 복원의 신뢰도 질문이, 다음 주에도 그 방향으로 이어지는지 아니면 다시 순수 정확도·속도 경쟁으로 되돌아가는지 확인합니다.</p>
+  <div class=cond>✅ 적중 조건: 다음 주 5일 중 3일 이상에서 feed-forward 3D 복원/Gaussian splatting 클러스터의 대표 논문이 신뢰도·불확실성·역할분담·오류검출 중 하나를 핵심 기여로 내세운다</div>
+  <div class=cond>✗ 빗나감 조건: 다음 주 5일 중 3일 이상에서 같은 클러스터가 다시 PSNR/속도 등 순수 성능 수치 경쟁으로 돌아간다</div>
+</div>
+<div class=pred-card>
+  <h3>3. PulseUNet의 "반복계산 → 실시간" 전환이 다음 주 렌즈리스·Fourier ptychography로 더 번지는가</h3>
+  <p>목요일 PulseUNet이 홀로그래피에서 재현한 전환이, 비슷한 반복계산 병목을 가진 렌즈리스 이미징이나 Fourier ptychography에서도 나타나는지 확인합니다.</p>
+  <div class=cond>✅ 적중 조건: 다음 주 5일 중 1일 이상에서 렌즈리스 또는 Fourier ptychography 버킷에 foundation-model/실시간 추론을 표방하는 논문이 1편 이상 등장한다</div>
+  <div class=cond>✗ 빗나감 조건: 다음 주 5일 내내 이 두 버킷에서 그런 신호가 전혀 등장하지 않는다</div>
+</div>
+
+<h2>🧪 다음 주 1주 실행안</h2>
+<div class=action-card>
+  <h3>1. CalibGS·PVGT·EGSplat의 신뢰도/역할분담/증거배분 설계를 랩 sparse-view 광학 단층 복원에 이식</h3>
+  <p>candidate-damage 위험 예측기와 증거배분 스코어를 랩 데이터셋에 1주 내 재현해, 희소뷰 조건에서 신뢰도 점수와 실제 복원 오차의 상관관계(캘리브레이션 곡선)를 측정합니다.</p>
+  <p><em>기대 산출물: 신뢰도 점수 vs 실제 복원 오차 캘리브레이션 곡선</em></p>
+</div>
+<div class=action-card>
+  <h3>2. PulseUNet의 학습된 WFR 가속 구조를 랩 디지털 홀로그래피 파이프라인에 재현</h3>
+  <p>공간 이동 예측+가속 WFR 구조를 랩 보유 디지털 홀로그래피 데이터셋에 1주 내 재현해, 기존 반복 WFR 대비 처리시간·위상오차(PV/RMS) trade-off를 비교합니다.</p>
+  <p><em>기대 산출물: 반복 WFR 대비 학습 기반 WFR의 처리시간·위상오차 비교표</em></p>
+</div>
+<div class=action-card>
+  <h3>3. EventBridgeVLM·EDMTracker의 이벤트 1차입력 구조를 랩 저조도·고속 복원 벤치마크에 이식</h3>
+  <p>상시 저전력 이벤트 트리거+온디맨드 RGB 구조와 조밀 포인트 트래킹을 랩의 저조도·고속 영상 복원 벤치마크 1개에 1주 내 적용해, RGB 단독 대비 지연시간·정확도 트레이드오프를 비교합니다.</p>
+  <p><em>기대 산출물: RGB 단독 vs 이벤트+온디맨드 RGB의 지연시간·정확도 비교표</em></p>
+</div>
+
+<h2>🧊 Skim-only / Watch-only 흐름</h2>
+<ul class=plain>
+<li><strong>[Watch-only] Interactive world model 실서비스화 (Reflex·WBench-Long·ABot-World-0.5)</strong> — 금요일 하루만 등장한 완전히 새로운 축이라 아직 독립 클러스터로 올리지 않았지만, feed-forward 3D 복원과 비슷하게 "그럴듯함"에서 "실서비스 가능성"으로 넘어가는 신호라 다음 주 반복 여부를 지켜봅니다.[Confidence Low]</li>
+<li><strong>[Watch-only] Virtual staining/digital pathology 모달리티 정합+신뢰성 검증</strong> — 월·화 이틀 등장 후 수~금 조용해졌습니다. 완전히 꺼진 것인지 이번 주만 쉬어간 것인지 다음 주 확인이 필요합니다.[Confidence Low]</li>
+</ul>
+
+<h2>🎧 주간 오디오</h2>
+<p>TTS 환경 미연결 — 이번 주도 텍스트 리포트만 제공합니다.</p>
+
+<h2>🔗 참고 링크</h2>
+<ul class=plain>
+  <li><a href="../posts/2026-11-30.html">2026-11-30 Daily Briefing (Mon)</a></li>
+  <li><a href="../posts/2026-12-01.html">2026-12-01 Daily Briefing (Tue)</a></li>
+  <li><a href="../posts/2026-12-02.html">2026-12-02 Daily Briefing (Wed)</a></li>
+  <li><a href="../posts/2026-12-03.html">2026-12-03 Daily Briefing (Thu)</a></li>
+  <li><a href="../posts/2026-12-04.html">2026-12-04 Daily Briefing (Fri)</a></li>
+  <li><a href="../posts/2026-11-30-weekly.html">2026-W48 Weekly Retrospective</a></li>
+  <li><a href="../feed.xml">RSS Feed</a></li>
+</ul>
+
+<footer>
+  <p>📚 입력: 2026-11-30~12-04(월~금) daily briefing 5편 기반 회고(모두 source_mode=new) · arXiv new+cross 약 5,824편(cs.LG 1,743·cs.CV 1,901·cs.AI 1,893·eess.IV 88·eess.SP 199) + 저널 약 2,207편</p>
+  <p>🎧 주간 오디오: TTS 환경 미연결 — 이번 주도 텍스트 리포트만 제공합니다.</p>
+  <p>🛠 생성: IIL paper-daily-summary 자동화 파이프라인 (에이전트 직접 작성)</p>
+  <p>📡 <a href="../feed.xml">RSS /feed.xml</a></p>
+</footer>
+
+<a class=home href="../index.html">← 홈</a>
+
+<button id=themeToggle type=button aria-label="다크 모드 전환">🌙</button>
+<script>(function(){var k='theme',r=document.documentElement,b=document.getElementById('themeToggle');function u(){b.textContent=r.dataset.theme==='dark'?'☀️':'🌙';}u();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme);}catch(e){}u();});})();</script>
+</body>
+</html>
