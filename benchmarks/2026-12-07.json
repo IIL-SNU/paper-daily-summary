@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-07",
+ "results": [
+  {
+   "benchmark": "Robust3R, feed-forward 3D 재구성 강건성 벤치마크 (NeuralRGBD)",
+   "metric": "Chamfer distance 열화율 (깊이+카메라 사전정보 동시 오염 시)",
+   "value": 6,
+   "value_str": "깊이·카메라 사전정보가 동시에 심하게 오염된 조건에서 Robust3R은 Chamfer distance 6% 열화에 그친 반면 MapAnything은 326%, Pow3R은 815% 열화. ScanNet 지속 RGB 결손 상황에서도 경쟁 방법 대비 최대 90% 낮은 Chamfer distance",
+   "paper": "https://arxiv.org/abs/2612.06591",
+   "paper_title": "Robust3R: Feed-Forward 3D Reconstruction from Unreliable Multimodal Data"
+  },
+  {
+   "benchmark": "FAR(A Simple World Action Model), LIBERO / RoboTwin 2.0 / 실제 컨베이어 파지",
+   "metric": "성공률 / 지연시간",
+   "value": 98.5,
+   "value_str": "LIBERO 성공률 98.50%, RoboTwin 2.0 93.00%, 실제 컨베이어 파지(6.0cm/s)에서 60% 성공(FastWAM·π0.5는 0%), H100 지연시간 LIBERO 5.70ms·RoboTwin2.0 5.72ms(I/O 제외)",
+   "paper": "https://arxiv.org/abs/2612.07966",
+   "paper_title": "A Simple World Action Model"
+  },
+  {
+   "benchmark": "CycleDrift, 비대응(unpaired) 이미지 변환 (AFHQ/CelebA-HQ)",
+   "metric": "추론 속도 배수 (vs 확산 모델 변환기)",
+   "value": 296,
+   "value_str": "6개 변환 과제에서 state-of-the-art 확산 변환기와 동등한 사실성(지표·사용자 선호도 기준)을 유지하면서 296배 빠른 추론",
+   "paper": "https://arxiv.org/abs/2612.07383",
+   "paper_title": "CycleDrift: One-Step Unpaired Image Translation with Drifting Models"
+  },
+  {
+   "benchmark": "REVE, 명령어 기반 이미지 편집 가속 (GEdit-Bench/GIE-Bench)",
+   "metric": "가속 배수 (vs 비가속 결과 대비 유사도)",
+   "value": 2.73,
+   "value_str": "Step1X-Edit/Boogu-Image-0.1-Edit/LongCat-Image-Edit에서 2.54~2.73배 가속하면서 비교 대상 중 의미 일관성·지각 품질·디테일 충실도·픽셀 단위 유사도에서 최고 성능",
+   "paper": "https://arxiv.org/abs/2612.07412",
+   "paper_title": "REVE: Region-Aware Velocity Extrapolation for Accelerated Image Editing"
+  },
+  {
+   "benchmark": "CanvasDrift, 4K 고해상도 few-step 생성",
+   "metric": "생성 시간 / 디노이징 단계 수",
+   "value": 20,
+   "value_str": "4단계 디노이징·추가 학습 없이 4K 이미지를 약 20초에 생성, 동일 백본 대비 최고 FID·patch FID 및 실제 이미지에 가장 가까운 스펙트럼 기울기",
+   "paper": "https://arxiv.org/abs/2612.06508",
+   "paper_title": "CanvasDrift: Ultra-High-Resolution Generation with Few-Step Diffusion Models via Cross-Scale Self-Verification"
+  },
+  {
+   "benchmark": "DOLA, latent action 표현 학습 (manipulation 3종 벤치마크 linear probe)",
+   "metric": "파라미터 비율 (vs 최강 베이스라인) / probing 오차",
+   "value": 7,
+   "value_str": "가장 강력한 베이스라인의 7% 미만 파라미터로 3개 조작 벤치마크에서 최저 linear probe 오차, 4개 환경 전반에서 강한 다운스트림 정책 성능, 두 임베디먼트 간 비대응 데이터로 cross-embodiment 전이까지 확인",
+   "paper": "https://arxiv.org/abs/2612.06391",
+   "paper_title": "DOLA: Latent Action Representation Learning from Delta Observations"
+  },
+  {
+   "benchmark": "HSA(Harness Sensitivity Audit), SOP-Bench 11개 모델",
+   "metric": "harness 설정 변경에 따른 작업 성공률(TSR) 변동폭",
+   "value": 24,
+   "value_str": "가짜 도구 30개를 실제 도구 뒤에 나열만 해도 TSR 최대 9%p 하락, 순서를 섞어 넣으면 24%p까지 하락. 빈 결과 재확인 규칙 추가 시 일시적 오류로 잃은 성공의 57~70% 회복",
+   "paper": "https://arxiv.org/abs/2612.06911",
+   "paper_title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks"
+  },
+  {
+   "benchmark": "Nacra, 대규모 agent 평가/RL 환경 제어 계층",
+   "metric": "처리량 / 권한 감사 정확도 / 저장 공간 절감",
+   "value": 344,
+   "value_str": "단일 control-plane 프로세스에서 분당 344건 처리, 2,144건 권한 점검에서 불일치 0건, rollout 저장 공간 5.6배·토큰별 logprob 저장 16.4배 절감, 신규 사용자 첫 통과 시도까지 15.4초",
+   "paper": "https://arxiv.org/abs/2612.06559",
+   "paper_title": "Nacra: Toward Large-Scale, Open-Source Infrastructure for Agent Evaluation and RL Environments"
+  }
+ ]
+}

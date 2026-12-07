@@ -1,36 +1,74 @@
 {
-  "date": "2026-12-07",
-  "source_mode": "weekly-only",
-  "note": "2026-12-07(월) weekly 전용 실행(mode=weekly) — 지난주(11/30~12/4) daily 산출물 5편을 회고. 당일 daily(14:00 KST 정기 실행)는 별도로 실행되며, 그 실행이 이 파일에 daily_new_counts/source_listing_date/classified 등 daily 전용 필드를 추가·병합할 예정이다.",
-  "weekly_retrospective_context": {
-    "iso_week": "2026-49",
-    "week_start": "2026-11-30",
-    "week_end": "2026-12-04",
-    "weekly_new_counts_sum": {
-      "by_cat": {
-        "cs.LG": 1743,
-        "cs.CV": 1901,
-        "cs.AI": 1893,
-        "eess.IV": 88,
-        "eess.SP": 199
-      },
-      "scope": "sum of Mon-Fri 2026-11-30~2026-12-04 daily_new_counts.by_cat (new+cross; replacements excluded; all five days source_mode=new)"
-    },
-    "weekly_totals": {
-      "total_scanned": 6998,
-      "selected": 1959
-    },
-    "weekly_classified_by_bucket": {
-      "Fourier Ptychography/Microscopy": 3,
-      "Lensless/Coded Imaging": 8,
-      "Phase Imaging/Holography": 68,
-      "Meta-Optics/Diffractive": 97,
-      "Light-Field/Novel Sensors": 27,
-      "Tomography/3D Imaging": 289,
-      "Virtual Staining/Pathology": 216,
-      "Reconstruction/Inverse Problems": 168,
-      "Deep Learning Methods": 1083
-    },
-    "weekly_journal_count_sum": 2207
+ "date": "2026-12-07",
+ "source_listing_date": "2026-12-07",
+ "source_mode": "new",
+ "note": "2026-12-07(월) daily 실행. 아침 weekly 전용 실행(mode=weekly, 지난주 11/30~12/4 회고)에 이어, 같은 날 14:00 KST 정기 daily 실행이 당일 arXiv+저널 수집분을 이 파일에 병합했다. Date Source Contract 확인 결과 5개 추적 카테고리(cs.LG/cs.CV/cs.AI/eess.IV/eess.SP) 전부 /new listing이 'Monday, 7 December 2026'으로 post_date와 일치해(post_date==listing_date) 정상 /new daily mode로 진행했다(source_mode=new). arXiv에서 cs.LG 236편(new 128·cross 108)·cs.CV 227편(new 188·cross 39)·cs.AI 219편(new 89·cross 130)·eess.IV 11편(new 7·cross 4)·eess.SP 24편(new 17·cross 7)을 수집했다(new+cross 합계 717편, replacements 없음, arxiv_id YYMM prefix 2612로 listing_date와 일치 확인). 저널은 Crossref 9개 쿼리·--days 1로 323편을 수집하고 OpenAlex enrich가 15/323편에 인용수·개념을 보강했으며, OpenAlex works 보충 수집으로 6편을 추가 확보했다. arXiv·저널을 병합·중복 제거한 뒤 classify.py가 891건을 스캔해 249건(27.9%)을 9개 ROI 버킷에 배정했다. 버킷 분포는 Fourier Ptychography/Microscopy 3, Lensless/Coded Imaging 0, Phase Imaging/Holography 3, Meta-Optics/Diffractive 6, Light-Field/Novel Sensors 3, Tomography/3D Imaging 31, Virtual Staining/Pathology 34, Reconstruction/Inverse Problems 26, Deep Learning Methods(catch-all) 143이다. 오늘 arXiv의 핵심은 (1) feed-forward 3D 재구성이 '속도 경쟁'에서 '다른 백본·다른 센서로도 옮겨 쓸 수 있는 강건한 설계'로 이동한 신호(4편: GSteeR, Robust3R, LiV3R, GraLagGS), (2) world/action 모델이 픽셀·VAE 기반 영상 예측에서 상태 중심·직접 행동 회귀로 표현 자체를 바꾸는 신호(4편: Beyond Pixels, Denoising Predictive Coding, DOLA, A Simple World Action Model/FAR), (3) 3D/장면 복원에 물리 법칙·구조적 제약을 training-free로 주입하는 설계(3편: StructArt, PhyMulti3D, ReGIC), (4) agent 평가 인프라가 '성공률 하나'에서 harness 설정 자체의 신뢰도 점검으로 이동한 신호(4편: HSA, Nacra, Beyond Source Records, CoEvo-RSI), (5) few-step/one-step diffusion이 복원·편집에서 속도를 넘어 품질 보존 설계를 다투는 신호(4편: PLID, REVE, LoCoFlow, CanvasDrift)다. 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy(2편 실질, 1편은 개구리 망막 synchrotron 분석으로 키워드 우연 일치)와 Lensless/Coded Imaging(0편)은 오늘도 실질 신호가 거의 없었다. 저널 abstract는 Crossref 메타데이터에 대부분 등록돼 있지 않아(323편 중 15편만 enrich 성공), 메타표면·FP 저널 논문은 제목/저널 맥락 기준으로만 판단했다.",
+ "arxiv_gate": {
+  "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
+  "listing_date_observed": "2026-12-07",
+  "post_date": "2026-12-07",
+  "action": "5개 카테고리 전부 /new listing이 'Monday, 7 December 2026'(post_date와 일치)이어서 정상 /new daily mode로 수집했다(source_mode=new, abstract 포함 정상 수집)."
+ },
+ "daily_new_counts": {
+  "by_cat": {
+   "cs.LG": 236,
+   "cs.CV": 227,
+   "cs.AI": 219,
+   "eess.IV": 11,
+   "eess.SP": 24
+  },
+  "scope": "new+cross; replacements excluded",
+  "journal_count": 323
+ },
+ "totals": {
+  "total_scanned": 891,
+  "selected": 249
+ },
+ "classified": {
+  "total_scanned": 891,
+  "selected": 249,
+  "by_bucket": {
+   "Fourier Ptychography/Microscopy": 3,
+   "Lensless/Coded Imaging": 0,
+   "Phase Imaging/Holography": 3,
+   "Meta-Optics/Diffractive": 6,
+   "Light-Field/Novel Sensors": 3,
+   "Tomography/3D Imaging": 31,
+   "Virtual Staining/Pathology": 34,
+   "Reconstruction/Inverse Problems": 26,
+   "Deep Learning Methods": 143
   }
+ },
+ "daily_thesis": "오늘은 feed-forward 3D 재구성과 world/action 모델이 서로 다른 결로 '복잡한 전용 설계보다 단순하고 다른 조건에도 옮겨 쓸 수 있는 설계가 더 잘 통한다'는 같은 결론에 도달한 날입니다. GSteeR·LiV3R·Robust3R은 3D 복원기를 백본별로 다시 학습하지 않고도 재사용·전이할 수 있게 만들었고, A Simple World Action Model(FAR)과 Denoising Predictive Coding은 로봇 행동 예측에 미래 상상이나 반복적 디노이징 없이 고정된 시각 특징과 간단한 목적함수만으로 충분하다는 것을 보였습니다. 여기에 agent 평가 자체가 harness 설정 하나만 바꿔도 성공률이 최대 9~24퍼센트포인트까지 흔들린다는 점검 결과가 더해지면서, 오늘 하루는 '모델을 더 키우기'보다 '지금 쓰는 도구가 실제로 신뢰할 만한지 다시 확인하기'로 무게 중심이 쏠린 날입니다.",
+ "weekly_retrospective_context": {
+  "iso_week": "2026-49",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-04",
+  "weekly_new_counts_sum": {
+   "by_cat": {
+    "cs.LG": 1743,
+    "cs.CV": 1901,
+    "cs.AI": 1893,
+    "eess.IV": 88,
+    "eess.SP": 199
+   },
+   "scope": "sum of Mon-Fri 2026-11-30~2026-12-04 daily_new_counts.by_cat (new+cross; replacements excluded; all five days source_mode=new)"
+  },
+  "weekly_totals": {
+   "total_scanned": 6998,
+   "selected": 1959
+  },
+  "weekly_classified_by_bucket": {
+   "Fourier Ptychography/Microscopy": 3,
+   "Lensless/Coded Imaging": 8,
+   "Phase Imaging/Holography": 68,
+   "Meta-Optics/Diffractive": 97,
+   "Light-Field/Novel Sensors": 27,
+   "Tomography/3D Imaging": 289,
+   "Virtual Staining/Pathology": 216,
+   "Reconstruction/Inverse Problems": 168,
+   "Deep Learning Methods": 1083
+  },
+  "weekly_journal_count_sum": 2207
+ }
 }

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang=ko>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Daily Briefing — 2026-12-07</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:1rem 1.5rem;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.75;color:#1a1a1a;font-size:15px;word-break:keep-all}
+h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem;margin-top:1rem}
+h2{font-size:1.1rem;margin-top:2rem;color:#2a2a6e;padding-bottom:.3rem;border-bottom:1px solid #e0e0f0}
+h3{font-size:1rem;margin-top:1.2rem;color:#0d1117}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.87rem}
+th,td{border:1px solid #ccc;padding:.55rem .8rem;vertical-align:top;text-align:left}
+th{background:#f0f0f8;font-size:.83rem;font-weight:600}
+blockquote{border-left:4px solid #2a2a6e;padding:.6rem 1.1rem;margin:1rem 0;background:#f8f8ff;border-radius:0 6px 6px 0;color:#0c0c3a;font-size:.95rem}
+a{color:#2a2a6e}
+a:hover{text-decoration:underline}
+.home{display:inline-block;padding:6px 12px;background:#f3f4f6;color:#374151;border:1px solid #d1d5db;border-radius:7px;font-size:13px;font-weight:500;margin:0 0 14px;text-decoration:none}
+.meta{font-size:13px;color:#3b434d;padding:11px 16px;background:#f6f8fa;border-left:3px solid #7c3aed;border-radius:6px;margin:12px 0 20px}
+.meta div{margin:2px 0}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:9px;background:#fef3c7;color:#854d0e;border:1px solid #fde68a;margin-left:4px}
+.pill.a{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.pill.b{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.ins{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:13px 18px;margin:10px 0}
+.ins h3{margin-top:0;color:#14532d}
+.ins .conf-note{font-size:12.5px;color:#166534;margin-top:4px}
+.dd{background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:18px 24px;margin:14px 0}
+.dd h3{margin-top:0;color:#713f12}
+.tag{font-weight:600;color:#854d0e;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px;margin:12px 0 3px}
+.risk{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:13px 17px;margin:10px 0;font-size:13.5px;color:#7c2d12}
+.risk p{margin:.4rem 0}
+.bucket-bar{font-family:monospace;display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13.5px}
+.bucket-bar .nm{flex:0 0 250px;color:#475569}
+.bucket-bar .bar{flex:1;height:13px;background:#eef2ff;border-radius:3px;overflow:hidden}
+.bucket-bar .fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#7c3aed)}
+.bucket-bar .n{flex:0 0 48px;text-align:right;font-variant-numeric:tabular-nums}
+.skim{background:#f9f9f9;border:1px solid #e5e7eb;border-radius:7px;padding:11px 16px;margin:8px 0;font-size:13.5px;color:#555}
+.roi-item{margin:.7rem 0;font-size:.88rem;padding:.5rem .8rem;border-left:3px solid #c7d2fe;background:#fafbff}
+.roi-item strong{color:#2a2a6e}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid #e5e7eb;color:#666;font-size:12.5px;line-height:1.7}
+hr{border:none;border-top:1px solid #e5e7eb;margin:2rem 0}
+</style>
+<style id=dark-theme>
+html[data-theme=dark] body{background:#0d1117;color:#c9d1d9}
+html[data-theme=dark] .container{background:#161b22;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] h4{color:#e6edf3}
+html[data-theme=dark] a{color:#58a6ff}
+html[data-theme=dark] hr{border-color:#30363d}
+html[data-theme=dark] .lead,html[data-theme=dark] .cats,html[data-theme=dark] .sub,html[data-theme=dark] .footer,html[data-theme=dark] .conf-note,html[data-theme=dark] small,html[data-theme=dark] .entry .d,html[data-theme=dark] .entry .s,html[data-theme=dark] .br .nm,html[data-theme=dark] .bucket-bar .nm{color:#8b949e}
+html[data-theme=dark] .entry,html[data-theme=dark] .entry .t{color:#e6edf3}
+/* neutral light surfaces -> dark slate */
+html[data-theme=dark] .meta,html[data-theme=dark] .home,html[data-theme=dark] .skim,html[data-theme=dark] .roi-item,html[data-theme=dark] .tc,html[data-theme=dark] blockquote,html[data-theme=dark] .thesis,html[data-theme=dark] th,html[data-theme=dark] table.cl th,html[data-theme=dark] .entry,html[data-theme=dark] pre,html[data-theme=dark] code{background:#1c2330;border-color:#30363d;color:#c9d1d9}
+html[data-theme=dark] .home:hover,html[data-theme=dark] .entry:hover{background:#222b3a;border-color:#3d4759}
+html[data-theme=dark] table,html[data-theme=dark] th,html[data-theme=dark] td{border-color:#30363d}
+html[data-theme=dark] .br .bar,html[data-theme=dark] .bucket-bar .bar{background:#21304a}
+/* semantic tinted boxes -> dark tint + readable accent text */
+html[data-theme=dark] .ins,html[data-theme=dark] .action-card{background:#13241b;border-color:#1f3b2a}
+html[data-theme=dark] .hot,html[data-theme=dark] .hot-box{background:#291719;border-color:#4a2327}
+html[data-theme=dark] .cold,html[data-theme=dark] .cold-box,html[data-theme=dark] .pred-card{background:#15212f;border-color:#243a52}
+html[data-theme=dark] .dd,html[data-theme=dark] .theme-card{background:#272110;border-color:#473c14}
+html[data-theme=dark] .risk{background:#271d10;border-color:#473414}
+html[data-theme=dark] .pill{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .tag{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .pill.a{background:#291719;color:#fca5a5;border-color:#4a2327}
+html[data-theme=dark] .pill.b{background:#15212f;color:#93c5fd;border-color:#243a52}
+html[data-theme=dark] .entry.wk{background:#272110;border-color:#5c4d1a}
+/* floating toggle button */
+#themeToggle{position:fixed;top:14px;right:14px;z-index:99;width:38px;height:38px;border-radius:50%;border:1px solid #d0d7de;background:#fff;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s}
+#themeToggle:hover{transform:scale(1.08)}
+html[data-theme=dark] #themeToggle{background:#21262d;border-color:#30363d;color:#e6edf3}
+@media print{#themeToggle{display:none}}
+html[data-theme=light] body{background-color:#fff}
+</style>
+<script>(function(){try{var k='theme',s=localStorage.getItem(k);if(!s)s=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+</head>
+<body>
+<a class=home href="../index.html">← 홈</a>
+<h1>Imaging Intelligence Daily Briefing — 2026-12-07 (월요일)</h1>
+<div class=meta>
+  <div>📅 발행일: 2026-12-07 (월요일) · arXiv+저널 완성본 (source_mode=new)</div>
+  <div>📚 소스: 오늘 아침 10:00 KST 별도 weekly 실행이 지난주(11/30~12/4) 회고를 먼저 발행했고(<a href="2026-12-07-weekly.html">weekly 보기</a>), 이 daily는 오후 14:00 KST 정기 실행입니다. Date Source Contract 확인 결과 5개 추적 카테고리 전부 /new listing이 "Monday, 7 December 2026"으로 post_date와 일치해(post_date==listing_date) 정상 /new daily mode로 발행합니다.</div>
+  <div>🔢 arXiv: cs.LG 236편(new 128·cross 108) · cs.CV 227편(new 188·cross 39) · cs.AI 219편(new 89·cross 130) · eess.IV 11편(new 7·cross 4) · eess.SP 24편(new 17·cross 7) — 합계 717편(new+cross, replacements 제외)</div>
+  <div>🔢 저널: Crossref 9개 쿼리(--days 1) 323편 수집, OpenAlex enrich 15편(abstract 대부분 미등록)·works 보충 6편</div>
+  <div>🔢 병합·중복 제거 후 스캔 891건 → ROI 배정 249건 (27.9%)</div>
+</div>
+
+<h2>📌 오늘의 결론</h2>
+<blockquote>
+오늘은 feed-forward 3D 재구성과 world/action 모델이 서로 다른 결로 "복잡한 전용 설계보다, 단순하고 다른 조건에도 그대로 옮겨 쓸 수 있는 설계가 더 잘 통한다"는 같은 결론에 도달한 날입니다. GSteeR·LiV3R·Robust3R은 3D 복원기를 백본별로 다시 학습하지 않고도 재사용·전이할 수 있게 만들었고, <strong>A Simple World Action Model(FAR)</strong>과 Denoising Predictive Coding은 로봇 행동 예측에 미래를 미리 상상하거나 반복적으로 디노이징하는 과정 없이, 고정된 시각 특징과 간단한 목적함수만으로 충분하다는 것을 보였습니다. 여기에 agent 평가 자체가 harness(agent를 감싸는 실행 환경) 설정 하나만 바꿔도 성공률이 최대 9~24퍼센트포인트까지 흔들린다는 점검 결과(HSA)가 더해지면서, 오늘 하루는 "모델을 더 키우기"보다 "지금 쓰는 도구가 실제로 신뢰할 만한지 다시 확인하기"로 무게 중심이 쏠린 날이라고 볼 수 있습니다.
+</blockquote>
+
+<h2>🔭 주간 동향</h2>
+<p>오늘 2026-12-07(월) 5개 추적 카테고리 전부 /new listing이 "Monday, 7 December 2026"으로 post_date와 일치해 arXiv를 정상 수집했습니다. arXiv 5개 카테고리에서 cs.LG 236편·cs.CV 227편·cs.AI 219편·eess.IV 11편·eess.SP 24편(new+cross 합계 717편)을 수집했고, 저널은 Crossref 9개 쿼리·--days 1 수집으로 323편을 확보했습니다(OpenAlex enrich는 15편에만 인용수·초록을 보강할 수 있었습니다 — 저널 쪽 abstract 결손이 오늘 유난히 커서, 메타표면·Fourier Ptychography 저널 논문 다수는 제목/저널 맥락 기준으로만 판단했습니다). 병합·중복 제거 후 891건을 스캔해 249건(27.9%)이 9개 ROI 버킷에 배정됐습니다. 버킷 분포는 Virtual Staining/Pathology(34편)와 Deep Learning Methods(catch-all, 143편)가 가장 크지만, Virtual Staining 버킷을 다시 훑어보면 실제 병리/의료영상 신호는 SpatialCell-JEPA·공간전사체 예측·TIL 정량화 등 소수이고 나머지는 나이지리아 FDI, TikTok Shop 재구매 의도처럼 "staining"/"virtual" 키워드만 겹친 무관 논문이었습니다. 오늘 가장 뚜렷한 arXiv 신호는 다섯 갈래입니다 — (1) feed-forward 3D 재구성이 "속도 경쟁"에서 "다른 백본·다른 센서로도 옮겨 쓸 수 있는 강건한 설계"로 이동(GSteeR, Robust3R, LiV3R, GraLagGS), (2) world/action 모델이 픽셀·VAE 기반 영상 예측에서 상태 중심·직접 행동 회귀로 표현 자체를 바꾸는 중(Beyond Pixels, Denoising Predictive Coding, DOLA, A Simple World Action Model), (3) 3D/장면 복원에 물리 법칙과 구조적 제약을 training-free로 주입하는 설계(StructArt, PhyMulti3D, ReGIC), (4) agent 평가 인프라가 "성공률 하나"에서 harness 설정 자체의 신뢰도 점검으로 이동(HSA, Nacra, Beyond Source Records, CoEvo-RSI), (5) few-step/one-step diffusion이 복원·편집에서 속도를 넘어 품질 보존 설계를 다투는 중(PLID, REVE, LoCoFlow, CanvasDrift). 계산광학 핵심 ROI 중 Fourier Ptychography/Microscopy(2편 실질, abstract 없이 제목 기준)와 Lensless/Coded Imaging(0편)은 오늘도 실질 신호가 거의 없었습니다.</p>
+
+<h2>🧭 어제와 달라진 점</h2>
+<p>지난 실행일(12/4, 금)은 feed-forward 3D Gaussian 복원과 interactive world model 둘 다 "증거 배분·메모리 진단·오류 검출"과 "실시간 서빙·장시간 벤치마크·물리적 신뢰도"라는 신뢰도 문제로 이동한 날이었고, 오늘 아침 weekly는 지난주(11/30~12/4) 전체를 되짚으며 "그 신뢰도 질문이 월요일부터 금요일까지 날마다 결을 바꿨다"고 정리했습니다. 오늘(12/7, 월)은 feed-forward 3D 복원이라는 같은 연구 영역이 다시 등장했지만, 질문 축이 또 한 번 바뀌었습니다 — 금요일 EGSplat·CR-GS SLAM이 "이 복원 결과를 얼마나 믿을 수 있는지"를 물었다면, 오늘 GSteeR·Robust3R·LiV3R은 "이 복원기를 다른 백본·다른 센서·망가진 입력에도 그대로 옮겨 쓸 수 있는지"를 묻습니다. 완전히 새로 등장한 축은 world/action 모델의 표현 설계 자체에 대한 의문(Beyond Pixels, Denoising Predictive Coding, DOLA, FAR)인데, 금요일에는 world model이 "실시간으로 얼마나 오래 잘 서빙되는지"가 중심이었다면 오늘은 "애초에 영상을 픽셀 단위로 예측하는 게 맞는 설계인지"로 질문이 한 단계 더 들어갔습니다. 또 하나 처음 등장한 신호는 agent 평가 인프라 자체의 신뢰도 점검(HSA, Nacra, Beyond Source Records, CoEvo-RSI)인데, 금요일에는 이런 메타 수준의 평가 신호가 없었습니다. 지난주 weekly가 "목요일 하루짜리 섬광"이라 부른 이벤트 카메라 1차 입력화 신호는 오늘 EVHW·EventGS-SLAM 두 편으로 이번 주 첫날부터 다시 나타났는데, weekly 예측 중 첫 번째("이벤트 카메라 신호가 다음 주에도 재현되는가")를 부분적으로 지지하는 관측치입니다(자세한 판정은 아래 예측 회고 루프 참고).</p>
+
+<h2>🧩 오늘의 클러스터 지도</h2>
+<table>
+<thead>
+<tr><th>Cluster</th><th>대표 논문</th><th>왜 중요?</th><th>Confidence</th><th>Lab action</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Feed-forward 3D 재구성이 속도 경쟁에서 다른 백본·다른 센서로도 옮겨 쓸 수 있는 강건한 설계로 이동</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.07225" target=_blank>GSteeR</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.06591" target=_blank>Robust3R</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.07129" target=_blank>LiV3R</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.06543" target=_blank>GraLagGS</a> <span class="pill b">CV</span>
+  </td>
+  <td>Feed-forward 3D Gaussian Splatting이나 멀티모달 3D 복원 모델들은 지금까지 한 번 학습된 백본 안에서 얼마나 빠르고 정확하게 장면을 복원하느냐를 두고 경쟁해 왔습니다. 오늘 네 편을 같이 보면, 경쟁 축이 "그 백본 하나를 더 잘 만드는 것"에서 "다른 백본에도 그대로 옮겨 쓸 수 있고, 입력이 일부 빠지거나 망가져도 버틸 수 있는 것"으로 넘어가고 있습니다. GSteeR는 추론 결과를 보정하는 refiner를 레이-공간(ray-space) 표현으로 다시 설계해서, 한 번도 본 적 없는 feed-forward 3DGS 백본에도 재학습 없이 그대로 옮겨 쓸 수 있게 만들었습니다. Robust3R은 RGB가 끊기거나 깊이 추정이 흔들려도 버티도록 설계했는데, 깊이·카메라 정보가 함께 심하게 오염된 상황에서 기존 방법은 복원 오차(Chamfer distance)가 326%, 815%까지 치솟는 반면 Robust3R은 6% 수준의 열화만 보였습니다. LiV3R은 카메라와 라이다라는 서로 다른 센서 입력을 같은 모델 하나로 등록(registration)하게 만들어 센서별로 별도 모델을 만들 필요를 줄였습니다. GraLagGS는 시간에 따라 변하는 장면을 외삽할 때, 각 Gaussian 입자를 독립적으로 다루던 기존 방식 대신 가벼운 그래프 구조로 입자 간 관계까지 반영해 물리적으로 일관된 미래 예측을 가능하게 했습니다. 네 편을 합치면, feed-forward 3D 복원이 "한 번 잘 학습된 모델 하나"보다 "다른 조건·다른 백본·다른 센서에도 버티고 옮겨 쓸 수 있는 모델"을 지향하는 쪽으로 가고 있다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 연구팀의 arXiv 논문 4편이 백본 간 전이, 멀티모달 강건성, 센서 간 통합 등록, 물리 일관 외삽이라는 다른 하위 문제에서 독립적으로 "재사용 가능성"을 핵심 설계 목표로 삼았고, 각각 공개 벤치마크(DL3DV/RealEstate10K, 7Scenes 외 5개 데이터셋, R3LIVE)로 수치를 제시합니다.</small></td>
+  <td>랩 feed-forward 3DGS 파이프라인에 GSteeR의 레이-공간 보정 모듈을 적용해 랩이 쓰는 백본에 재학습 없이 전이되는지 1주 내 검증하고, Robust3R의 강건성 벤치마크 설계(모달리티 가용성·사전정보 신뢰도·시퀀스 길이 체계적 변화)를 랩 캡처 데이터에 재현해 Chamfer distance 열화율을 측정한다.</td>
+</tr>
+<tr>
+  <td><strong>World/action 모델이 픽셀·VAE 기반 영상 예측에서 상태 중심·직접 행동 회귀로 표현 자체를 바꾸는 중</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.07837" target=_blank>Beyond Pixels</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.07941" target=_blank>Denoising Predictive Coding</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.06391" target=_blank>DOLA</a> <span class="pill">LG</span><br>
+    <a href="https://arxiv.org/abs/2612.07966" target=_blank>A Simple World Action Model</a> <span class="pill b">CV</span>
+  </td>
+  <td>지금까지 많은 world model은 영상 생성 모델에서 가져온 VAE 인코더를 그대로 써서 미래 프레임을 예측했는데, 이 잠재공간은 애초에 "세계 모델링"을 염두에 두고 설계된 게 아니라서 해석하거나 제어하기 어렵다는 문제가 있었습니다. 오늘 네 편은 이 가정 자체를 다시 묻습니다. Beyond Pixels는 영상과 함께 명시적인 상태 정보를 같이 학습에 넣어서, 전체 클립의 10%만 상태-영상 쌍으로 맞추고 나머지는 영상만 있어도 완전히 맞춘 모델과 거의 같은 오차(gFID 0.4 이내)를 냈고, 모델 스스로 "지금 상태를 얼마나 확신하는지"까지 알게 만들었습니다. Denoising Predictive Coding은 아예 영상 생성 모델을 픽셀이나 고정된 VAE 특징이 아니라 "미래 잠재표현을 얼마나 잘 디노이징하는지" 자체를 학습 신호로 삼는 JEPA(조인트 임베딩 예측 구조) 방식으로 바꿔서, 4,500시간 로봇 데이터만으로 훨씬 적은 파라미터로 기존 vision-language-action/world-action 모델과 맞먹는 성능을 냈습니다. DOLA는 행동을 직접 라벨링하지 않고도 "관측이 어떻게 달라졌는지"만으로 행동 표현을 학습해, 가장 강력한 베이스라인의 7% 미만 파라미터로 더 낮은 probing 오차를 보였습니다. 가장 도발적인 건 A Simple World Action Model(FAR)인데, "미래를 상상하거나 반복적으로 디노이징하는 메커니즘이 정말 필요한가"를 직접 묻고, 고정된 사전학습 시각 특징에 L1 손실 하나로 행동을 바로 회귀하는 것만으로 LIBERO 98.50%, RoboTwin 2.0 93.00%라는 기존 복잡한 world-action 모델과 맞먹는 성능을 5.70ms 지연시간으로 냈습니다. 네 편을 합치면, world/action 모델의 발전 방향이 "더 정교한 생성 메커니즘을 추가하는 것"에서 "어떤 표현이 실제로 행동 예측에 필요한 정보를 담고 있는지 가려내는 것"으로 바뀌고 있다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 연구팀 4편이 상태 명시화, 예측 목적함수 재설계, 비지도 행동 표현, 메커니즘 제거라는 네 가지 다른 접근에서 독립적으로 같은 방향(단순하고 해석 가능한 표현 우선)에 도달했고, 모두 LIBERO/RoboTwin/실제 로봇 등 공개 벤치마크로 수치를 제시합니다.</small></td>
+  <td>DOLA의 delta-observation 방식으로 랩이 보유한 비라벨 로봇/조작 영상에서 latent action을 추출해 보는 1주 개념검증을 하고, FAR의 "frozen encoder + L1 회귀" 레시피를 랩 VLA 베이스라인과 나란히 LIBERO에서 성공률·지연시간 두 축으로 비교한다.</td>
+</tr>
+<tr>
+  <td><strong>3D·장면 복원에 물리 법칙과 구조적 제약을 training-free로 주입하는 설계가 늘어남</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.06891" target=_blank>StructArt</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.06674" target=_blank>PhyMulti3D</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.07983" target=_blank>ReGIC</a> <span class="pill b">CV</span>
+  </td>
+  <td>오늘 세 편은 전혀 다른 문제(움직이는 부품의 관절 구조 추정 vs 레이더/라이다로 깊이 복원 vs 한 장의 사진에서 가려진 물체까지 복원)를 다루지만, 공통적으로 "신경망을 처음부터 다시 학습시키는 대신, 물리 법칙이나 기하학적 제약을 복원 과정에 직접 끼워 넣는다"는 같은 설계를 씁니다. StructArt는 3D Gaussian Splatting이 만드는 조각난 형상 표현과 달리, 실제로는 한 부품 전체가 몇 개 안 되는 파라미터(회전축, 이동 방향)로 움직인다는 물리적 사실을 이용해서 조밀한 Gaussian 복원과 압축된 구조적 움직임 추론을 분리했고, Articulate-100 벤치마크에서 조인트 타입 분류 정확도 98.95%를 냈습니다. PhyMulti3D는 신경망을 전혀 학습시키지 않고, 레이더·라이다의 희소한 거리 측정값을 장면의 의미 구간별로 나눠 평면·등거리 같은 물리적으로 말이 되는 모양을 맞춘 뒤 다듬는 방식만으로 기존 학습 기반 방법 대비 평균절대오차를 최대 54.2% 줄였고, 이 깊이로 영상 생성 모델(GEN3C)을 조건화했더니 단안 깊이를 쓸 때보다 PSNR 22.8%·SSIM 11.7% 개선, FID는 58.8% 감소했습니다. ReGIC는 한 장의 사진만으로 가려진 물체의 보이지 않는 부분까지 복원할 때, 서로 다른 두 사전학습 모델(3D 생성 모델과 단안 기하 추정 모델)이 서로의 결과를 상호 보정하게 만들어 3D-FRONT 데이터셋에서 물리적 안정성 84.48%를 달성했습니다. 세 편을 합치면, 3D/장면 복원에서 "데이터로 전부 학습시키기"보다 "이미 알고 있는 물리·기하 지식을 training-free로 끼워 넣기"가 다시 주목받고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>서로 다른 세 하위 문제(관절 추정, 레이더/라이다 깊이, 비가시 영역 복원)에서 독립적으로 나타난 신호지만, 세 편의 응용 도메인(가구/로봇, 자율주행, 실내 장면)이 서로 달라 더 넓은 공통 추세인지는 다음 주 추가 확인이 필요합니다.</small></td>
+  <td>PhyMulti3D의 segmentation-gated local Gaussian process 방식을 랩의 희소 센서-카메라 융합 깊이 복원 설비(라이다/레이더 보유 시)에 1주 내 이식해 training-free 베이스라인 대비 MAE를 비교하고, ReGIC의 상호 기하 보정(RGG) 아이디어가 랩의 비가시 영역 복원 파이프라인에도 적용 가능한지 held-out 장면으로 1차 검증한다.</td>
+</tr>
+<tr>
+  <td><strong>Agent 평가 인프라가 "성공률 하나"에서 harness 설정 자체의 신뢰도를 점검하는 쪽으로</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.06911" target=_blank>HSA</a> <span class="pill">AI</span><br>
+    <a href="https://arxiv.org/abs/2612.06559" target=_blank>Nacra</a> <span class="pill">LG</span><br>
+    <a href="https://arxiv.org/abs/2612.06827" target=_blank>Beyond Source Records</a> <span class="pill">AI</span><br>
+    <a href="https://arxiv.org/abs/2612.06756" target=_blank>CoEvo-RSI</a> <span class="pill">AI</span>
+  </td>
+  <td>지금까지 LLM 기반 agent는 보통 "한 harness(agent를 감싸는 실행 환경·도구 집합) 아래에서 작업 성공률(TSR)이 몇 퍼센트인가"로만 평가돼 왔습니다. 오늘 네 편을 합치면, 이 "성공률 하나"라는 평가 방식 자체가 얼마나 불안정한지를 하나씩 드러냅니다. HSA(Harness Sensitivity Audit)는 harness 설정값 19가지를 하나씩만 바꿔가며 성공률이 얼마나 흔들리는지 점검했는데, 진짜 도구 목록 뒤에 비슷하게 생긴 가짜 도구 30개를 추가하기만 해도 성공률이 최대 9퍼센트포인트, 순서를 섞어 넣으면 24퍼센트포인트까지 떨어졌고, 반대로 "결과 없음"을 다시 확인하라는 규칙 하나만 추가해도 일시적 오류로 잃었던 성공의 57~70%를 되찾았습니다. 즉 모델 자체를 바꾸지 않고 harness 설정 하나만 바꿔도 같은 agent의 성공률이 완전히 다르게 보일 수 있다는 뜻입니다. Nacra는 이런 평가를 대규모로 돌릴 때 "인프라 장애"와 "모델의 진짜 실패"를 구분하지 못해 보상이 잘못 매겨지는 문제를, 모든 실행 기록을 위변조 불가능한 로그로 남기고 2,144건의 권한 점검에서 단 한 건의 오류도 없이 통과하는 통제 계층으로 풀었습니다. Beyond Source Records는 agent의 메모리에서 원본 기록 하나를 지우거나 바꿨을 때 그 정보가 요약·계획·이전 결과물 속에는 여전히 남아 있는 모순을 600개 시나리오로 측정했고, CoEvo-RSI는 모델과 그 모델을 둘러싼 harness를 번갈아 같이 발전시킬 때 생기는 불일치를 40라운드에 걸쳐 추적했습니다. 네 편을 합치면, agent 연구의 다음 과제가 "더 똑똑한 모델"이 아니라 "그 모델을 평가하고 있는 틀 자체가 공정하고 일관된지"로 옮겨가고 있다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 연구팀 4편이 harness 설정 민감도, 인프라-모델 실패 구분, 메모리 일관성, harness-모델 공동 진화라는 다른 각도에서 독립적으로 "평가 틀 자체의 신뢰도"를 문제 삼았고, HSA는 11개 모델·5개 모델군, Nacra는 2,144건 실측 점검으로 규모 있는 수치를 제시합니다.</small></td>
+  <td>랩이 쓰는 agentic LLM 파이프라인에 HSA의 harness 변경 항목 일부(가짜 도구 추가, 재질의 규칙, 빈 결과 처리)를 적용해 성공률이 얼마나 흔들리는지 1주 내 점검하고, Nacra의 "인프라 장애와 모델 실패 구분" 로깅 원칙을 랩 자동화 파이프라인의 실패 로그 설계에 반영한다.</td>
+</tr>
+<tr>
+  <td><strong>Few-step/one-step diffusion이 복원·편집에서 "빠르다"를 넘어 "품질을 어떻게 지키는가"를 따지는 단계로</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.07246" target=_blank>PLID</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.07412" target=_blank>REVE</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.06871" target=_blank>LoCoFlow</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.06508" target=_blank>CanvasDrift</a> <span class="pill b">CV</span>
+  </td>
+  <td>diffusion 기반 영상 복원·생성은 원래 여러 단계를 거쳐 천천히 디노이징해야 품질이 나온다는 전제가 있었는데, 오늘 네 편은 "한 번 또는 몇 번만 디노이징해도 품질을 지킬 수 있는가"라는 질문에 각자 다른 답을 냅니다. PLID는 모션 블러 복원에서 구조(DINO 기반 가이던스)와 픽셀 단위 잔차 보정을 분리해서, 한 번의 디노이징만으로도 기존 다단계 방법과 비슷하거나 더 나은 화질을 냈습니다. LoCoFlow는 전체 영상을 다 처리하는 대신 블러가 있는 영역만 찾아 거기에만 생성 연산을 집중시키는 one-step 방식으로 고해상도 국소 블러를 복원했고, 기존 화질 지표가 블러 정도를 잘 못 잡는다는 문제도 같이 짚어 새 측정 지표(DEPD)까지 제안했습니다. REVE는 명령어 기반 영상 편집에서 편집할 영역은 속도를 희생해서라도 디테일을 살리고 편집하지 않는 영역은 이전 계산을 재사용해 속도를 아끼는 식으로 영역별로 다른 전략을 써서 2.54~2.73배 빨라지면서도 디테일 손실을 최소화했습니다. CanvasDrift는 4단계 디노이징만으로 4K 고해상도 이미지를 약 20초 만에 생성하면서도, 전체 구도와 세부 디테일이 서로 어긋나는 문제를 "교차 스케일 자기검증"으로 잡아냈습니다. 네 편을 합치면, 몇 단계로 줄인 diffusion 모델에서 "속도"는 이미 확보된 전제이고, 다음 경쟁은 "그 몇 안 되는 단계 안에서 디테일과 구조를 얼마나 잃지 않는가"로 옮겨갔다는 뜻입니다.</td>
+  <td>Medium<br><small>서로 다른 네 팀이 복원·편집·고해상도 생성이라는 다른 과제에서 독립적으로 "few-step 안에서의 품질 보존"을 핵심 문제로 다뤘지만, 평가 벤치마크가 과제마다 달라 하나의 공통 벤치마크로 직접 비교되지는 않습니다.</small></td>
+  <td>랩의 계산영상 복원 파이프라인에 PLID의 "구조 가이던스+픽셀 잔차 분리" 설계를 1주 내 개념검증하고, LoCoFlow의 블러 민감 지표(DEPD)를 랩 화질 평가 기준에 추가해 기존 PSNR/SSIM이 놓치는 블러 잔존량을 따로 측정한다.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>🔬 도메인 Watch Lens</h2>
+<div class=skim>
+<ul>
+<li>Fourier Ptychography/Microscopy: 2편이 실질 신호(디포커스 보정용 Zernike 신경망 pupil 정규화, 다중 스펙트럼 초해상도용 편광 코딩 FPM)지만 둘 다 Crossref에 abstract가 없어 제목 기준이고, 나머지 1편(개구리 망막 synchrotron 분석)은 "ptychographic imaging" 키워드 우연 일치입니다. 지난주 weekly가 예측한 "PulseUNet류 반복계산→실시간 전환이 FP로 번지는가"와는 결이 달라(속도보다 정확도·파장 확장 쪽) 판단을 보류합니다.</li>
+<li>Lensless/Coded Imaging: 오늘 0편으로, 랩 핵심 ROI의 공백이 그대로 이어졌습니다.</li>
+<li>Phase Imaging/Holography: 3편 중 abstract가 있는 건 파장-편광 다중화 메타표면(이중 모드 영상) 1편뿐이고, 나머지 2편(레이저 forward transfer, 콘택트렌즈 홀로그래픽 디스플레이)은 제목 기준이며 계산 위상영상과는 결이 다릅니다.</li>
+<li>Meta-Optics/Diffractive: 6편 중 영상과 직접 관련된 건 Visible-NIR 스냅샷 초분광 메타렌즈(abstract 없음, 제목 기준) 하나뿐이고, 나머지는 무선통신 제어, 오존가스 회절광학, 특집호 서문, 전기변색 리뷰처럼 계산 이미징과 결이 다른 응용이라 표에는 올리지 않았습니다.</li>
+<li>Light-Field/Novel Sensors: 이벤트 카메라 2편(EVHW, EventGS-SLAM)이 재등장했는데, 지난주 weekly가 "목요일 하루짜리 섬광"이라 지적했던 이벤트 카메라 1차 입력화 신호가 이번 주 첫날에도 이어지는지 보는 신호입니다(아래 예측 회고 루프 참고).</li>
+</ul>
+</div>
+
+<h2>📐 arXiv(방법) vs 저널(응용) 대비</h2>
+<p>오늘은 arXiv 쪽에서 신뢰도·전이성 점검 관련 신호가 유난히 많이 모인 날입니다. feed-forward 3D 재구성의 백본 간 전이·강건성, world/action 모델의 표현 재설계, agent harness 점검, few-step diffusion의 품질 보존까지 — 다섯 클러스터 모두 "지금 쓰는 설계가 다른 조건에서도 그대로 통하는가"를 묻습니다. 저널 쪽은 오늘 abstract가 달린 논문이 드물어 결 자체를 판단하기 조심스럽지만, 제목만 보면 메타표면(파장-편광 다중화 영상, 초분광 메타렌즈)과 FP(디포커스 보정, 다중 스펙트럼 확장)처럼 "하나의 광학 소자·방법이 더 많은 조건을 커버하도록 확장"하는 쪽에 무게가 실려 있어, arXiv의 "신뢰도 점검"과 저널의 "적용 범위 확장"이 서로 다른 축에서 움직인 날이라고 볼 수 있습니다.</p>
+
+<h2>💡 오늘의 인사이트</h2>
+
+<div class=ins>
+  <h3>1. Feed-forward 3D 재구성이 백본·센서 간 전이성과 강건성을 핵심 설계 목표로 삼기 시작</h3>
+  <p>GSteeR는 레이-공간 보정 모듈로 한 번도 본 적 없는 feed-forward 3DGS 백본에도 재학습 없이 전이되고, Robust3R은 깊이·카메라 정보가 동시에 오염돼도 Chamfer distance 열화를 6%로 억제했으며(경쟁 방법 326%, 815%), LiV3R은 카메라·라이다 입력을 한 모델로 통합 등록합니다.</p>
+  <p class=conf-note>Confidence: High</p>
+</div>
+
+<div class=ins>
+  <h3>2. World/action 모델이 "미래 상상·반복 디노이징"의 필요성 자체를 되묻는 중</h3>
+  <p>A Simple World Action Model(FAR)은 고정된 시각 특징에 L1 손실 하나로 행동을 바로 회귀해 LIBERO 98.50%·RoboTwin2.0 93.00%를 냈고, Denoising Predictive Coding은 픽셀·VAE 대신 JEPA 방식으로 4,500시간 데이터만으로 기존 모델과 맞먹는 성능을 보였습니다.</p>
+  <p class=conf-note>Confidence: High</p>
+</div>
+
+<div class=ins>
+  <h3>3. 3D/장면 복원에서 물리·구조 제약을 training-free로 주입하는 설계가 재조명</h3>
+  <p>PhyMulti3D는 신경망 학습 없이 레이더·라이다 희소 측정을 물리적으로 말이 되는 모양으로 맞춰 기존 학습 기반 방법보다 MAE를 최대 54.2% 줄였고, StructArt는 관절 타입 분류 정확도 98.95%, ReGIC는 비가시 영역 복원 물리적 안정성 84.48%를 달성했습니다.</p>
+  <p class=conf-note>Confidence: Medium</p>
+</div>
+
+<div class=ins>
+  <h3>4. Agent 평가가 "성공률 하나"의 불안정성을 직접 점검하는 쪽으로</h3>
+  <p>HSA는 harness 설정 하나(가짜 도구 추가·순서 변경)만으로 성공률이 최대 9~24퍼센트포인트 흔들린다는 것을 보였고, Nacra는 2,144건 권한 점검에서 오류 0건을 통과하는 평가 인프라 통제 계층을 제시했습니다.</p>
+  <p class=conf-note>Confidence: High</p>
+</div>
+
+<div class=ins>
+  <h3>5. Few-step diffusion 복원·편집의 경쟁 축이 "속도"에서 "디테일 보존"으로</h3>
+  <p>REVE는 영역별로 다른 가속 전략을 써서 2.54~2.73배 빨라지면서도 디테일 손실을 최소화했고, CanvasDrift는 4단계만으로 4K 이미지를 20초에 생성하면서 교차 스케일 자기검증으로 구도-디테일 불일치를 잡아냈습니다.</p>
+  <p class=conf-note>Confidence: Medium</p>
+</div>
+
+<h2>🔬 추천 연구주제</h2>
+
+<div class=dd>
+  <h3>A. GSteeR/Robust3R 스타일 백본-독립 보정·강건성 모듈을 랩 feed-forward 3D 파이프라인에 이식</h3>
+  <p>이 두 논문은 레이-공간 표현으로 설계한 보정 모듈과 모달리티 결손 대비 강건성 벤치마크를 제시했는데, 랩이 쓰는 feed-forward 3D 복원기도 같은 구조로 재학습 없이 다른 조건에 전이되는지 검증할 가치가 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문/코드: GSteeR (arXiv 2612.07225), Robust3R (arXiv 2612.06591)</li>
+    <li>공통 benchmark: 랩 자체 캡처 데이터셋 또는 DL3DV, 깊이/카메라 프라이어 결손·오염 조건 체계적 변화</li>
+    <li>비교축: 백본 간 zero-shot 전이 시 PSNR/SSIM, 입력 결손 시 Chamfer distance 열화율</li>
+    <li>실패해도 남는 결과: 전이 이득이 재현되지 않더라도, 강건성 벤치마크 설계(모달리티·프라이어·시퀀스 길이 변화) 자체는 랩의 다른 3D 복원 설비 평가에도 재사용 가능하다.</li>
+  </ul>
+</div>
+
+<div class=dd>
+  <h3>B. FAR의 "frozen encoder + L1 회귀" 최소 구성을 랩 VLA 설계의 베이스라인으로 검증</h3>
+  <p>이 논문은 미래 상상·반복 디노이징 없이 고정된 사전학습 시각 특징만으로 기존 복잡한 world-action 모델과 맞먹는 성능을 냈는데, 랩 VLA 파이프라인도 이 최소 구성 대비 추가 메커니즘이 실제로 성능에 기여하는지 ablation으로 확인할 가치가 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문: A Simple World Action Model (arXiv 2612.07966), DOLA (arXiv 2612.06391)</li>
+    <li>공통 benchmark: LIBERO, 랩 보유 매니퓨레이션 데모(있다면)</li>
+    <li>비교축: 성공률, H100/랩 GPU 지연시간, 파라미터 수</li>
+    <li>실패해도 남는 결과: 성능이 못 미치더라도, frozen encoder 베이스라인은 이후 모듈 추가 효과를 측정하는 기준점으로 남는다.</li>
+  </ul>
+</div>
+
+<div class=dd>
+  <h3>C. HSA(Harness Sensitivity Audit) 프로토콜을 랩 agentic LLM 파이프라인에 적용</h3>
+  <p>이 논문은 harness 설정 하나만 바꿔도 agent 성공률이 최대 24퍼센트포인트까지 흔들린다는 것을 보였는데, 랩이 쓰는 자동화 agent 파이프라인(논문 분류, 코드 생성 등)도 같은 점검을 거쳐야 신뢰할 수 있는 성공률을 보고할 수 있습니다.</p>
+  <p><strong>실행 1주차:</strong></p>
+  <ul>
+    <li>대상 논문: What Are We Actually Measuring? HSA (arXiv 2612.06911), Nacra (arXiv 2612.06559)</li>
+    <li>공통 benchmark: 랩이 실제 쓰는 agentic 파이프라인의 대표 작업 10~20개</li>
+    <li>비교축: 가짜 도구 추가/순서 변경/빈 결과 처리 규칙별 성공률 변동폭</li>
+    <li>실패해도 남는 결과: 변동이 미미하더라도, harness 변경 항목별 체크리스트 자체는 다음 agent 파이프라인 변경 시 회귀 테스트로 재사용 가능하다.</li>
+  </ul>
+</div>
+
+<h2>🧭 예측 회고 루프</h2>
+<p>오늘은 월요일이지만 daily 실행이라 전체 예측 채점은 생략합니다(지난주 2026-49 전체 회고와 이번 주 예측은 오늘 10:00 KST 별도 weekly 실행이 이미 수행했습니다 — <a href="2026-12-07-weekly.html">weekly 보기</a> 참고). 다만 weekly가 낸 세 예측 중 오늘(이번 주 1일차) 관측치를 짚어두면: (1) "목요일 하루짜리 섬광이던 이벤트 카메라 1차 입력화와 AI 생성 이미지 판별 네 그룹화가 다음 주에도 재현되는가"는, 이벤트 카메라 쪽은 오늘 EVHW(RGB-Event 고속도로 인지)·EventGS-SLAM(이벤트 기반 Gaussian SLAM) 두 편이 나와 재현 쪽에 ◐(부분 지지) 신호를 보이지만, AI 생성 이미지 판별 쪽은 오디오 딥페이크 탐지 1편·초상권 워터마킹 1편처럼 결이 다른 논문만 있어 "네 그룹화"가 다시 나타났다고 보기는 아직 이릅니다. (2) "feed-forward 3D 복원의 질문 축이 신뢰도/역할분담/증거·오류검출에 머무는가"는, 오늘 질문 축이 또 한 번 "백본·센서 간 전이성·강건성"으로 바뀌어 있어 완전히 같은 축은 아니지만 "복원 품질 수치 자체보다 더 넓은 조건에서의 신뢰성"이라는 큰 틀에서는 이어지고 있어 ◐로 판단합니다. (3) "PulseUNet류 반복계산→실시간 전환이 렌즈리스·Fourier Ptychography로 번지는가"는, 오늘 FP 2편이 abstract 없이 제목 기준이라 "실시간/foundation model" 관련 근거를 확인할 수 없어 ⏳(판단 보류)입니다.</p>
+
+<h2>📊 오늘의 버킷 현황</h2>
+<p><small>막대 너비: Deep Learning Methods(143편, catch-all)를 제외한 버킷 중 최댓값인 Virtual Staining/Pathology(34편)를 100%로 정규화. Deep Learning Methods는 catch-all이라 100% 고정(라벨엔 실제 편수 표시).</small></p>
+
+<div class=bucket-bar><span class=nm>Fourier Ptychography/Microscopy</span><span class=bar><span class=fill style="width:8.8%"></span></span><span class=n>3편</span></div>
+<div class=bucket-bar><span class=nm>Lensless/Coded Imaging</span><span class=bar><span class=fill style="width:0%"></span></span><span class=n>0편</span></div>
+<div class=bucket-bar><span class=nm>Phase Imaging/Holography</span><span class=bar><span class=fill style="width:8.8%"></span></span><span class=n>3편</span></div>
+<div class=bucket-bar><span class=nm>Meta-Optics/Diffractive</span><span class=bar><span class=fill style="width:17.6%"></span></span><span class=n>6편</span></div>
+<div class=bucket-bar><span class=nm>Light-Field/Novel Sensors</span><span class=bar><span class=fill style="width:8.8%"></span></span><span class=n>3편</span></div>
+<div class=bucket-bar><span class=nm>Tomography/3D Imaging</span><span class=bar><span class=fill style="width:91.2%"></span></span><span class=n>31편</span></div>
+<div class=bucket-bar><span class=nm>Virtual Staining/Pathology</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>34편</span></div>
+<div class=bucket-bar><span class=nm>Reconstruction/Inverse Problems</span><span class=bar><span class=fill style="width:76.5%"></span></span><span class=n>26편</span></div>
+<div class=bucket-bar><span class=nm>Deep Learning Methods (catch-all)</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>143편</span></div>
+
+<p><small>⚠️ 참고: Virtual Staining/Pathology(34편)는 막대가 가장 길지만, 실제 병리/의료영상 방법론 신호는 SpatialCell-JEPA·공간전사체 예측·TIL 정량화 등 소수이고 나머지 다수는 나이지리아 FDI, TikTok Shop 재구매 의도, 농산업 재고 최적화처럼 "staining"/"virtual" 단어만 겹친 무관 논문입니다. Tomography/3D Imaging(31편)도 갑상선 PET-CT, Mirizzi 증후군, 당뇨망막병증 OCT 같은 순수 임상 증례가 다수를 차지합니다.</small></p>
+
+<h2>🗂 버킷별 주요 논문</h2>
+
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1016/j.optlastec.2026.117321" target=_blank>Physics-constrained Zernike neural pupil regularization for large-defocus Fourier ptychographic microscopy</a></strong> <span class=pill>JNL</span><br>
+  왜 주요: Fourier Ptychography/Microscopy의 오늘 대표(abstract 없음, 제목 기준). 랩 핵심 ROI 중 유일하게 FP 방법론 자체를 다루는 신호.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1021/acsphotonics.6c02708" target=_blank>Wavelength-Polarization-Multiplexed Metasurface Enabling Dual-Mode Imaging</a></strong> <span class=pill>JNL</span><br>
+  왜 주요: Phase Imaging/Holography의 오늘 대표. 하나의 메타표면 구조로 파장·편광에 따라 다른 영상 모드를 분리.
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1364/oe.621511" target=_blank>Visible–NIR snapshot hyperspectral imaging using an end-to-end optimized metalens</a></strong> <span class=pill>JNL</span><br>
+  왜 주요: Meta-Optics/Diffractive의 오늘 대표(abstract 없음, 제목 기준). 메타렌즈 설계와 복원 알고리즘을 엔드투엔드로 함께 최적화.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06771" target=_blank>EVHW: An RGB-Event Dataset and Benchmark for Roadside Highway Perception</a></strong> <span class=pill>CV</span><br>
+  왜 주요: Light-Field/Novel Sensors의 오늘 대표. 지난주 weekly가 지적한 이벤트 카메라 1차 입력화 신호의 재등장.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06591" target=_blank>Robust3R: Feed-Forward 3D Reconstruction from Unreliable Multimodal Data</a></strong> <span class=pill>CV</span><br>
+  왜 주요: Tomography/3D Imaging의 오늘 must-read. 깊이·카메라 사전정보가 동시 오염돼도 Chamfer distance 열화를 6%로 억제.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07225" target=_blank>GSteeR: Steering Feed-Forward Gaussian Splatting with Ray-Space Gradient Feedback</a></strong> <span class=pill>CV</span><br>
+  왜 주요: Tomography/3D Imaging 보충. 레이-공간 표현으로 미지의 feed-forward 백본에도 재학습 없이 전이.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06501" target=_blank>SpatialCell-JEPA: do pathology foundation-model cell embeddings already encode neighborhood context?</a></strong> <span class=pill>LG</span><br>
+  왜 주요: Virtual Staining/Pathology의 오늘 대표. 병리 foundation model 임베딩이 이웃 세포 맥락을 이미 담고 있는지 probing으로 직접 검증.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07604" target=_blank>Language-driven quantification of tumor-infiltrating lymphocytes in breast cancer whole-slide images</a></strong> <span class=pill>CV</span><br>
+  왜 주요: Virtual Staining/Pathology 보충. 언어 기반 지시만으로 유방암 WSI의 종양침윤림프구를 정량화.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07328" target=_blank>Kalman Posterior Sampling with Diffusion Priors and Simulation-Based Likelihoods</a></strong> <span class=pill>AI</span><br>
+  왜 주요: Reconstruction/Inverse Problems의 오늘 대표. 칼만 필터링과 diffusion prior를 결합해 시뮬레이션 기반 가능도로 역문제를 품.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07966" target=_blank>A Simple World Action Model</a></strong> <span class=pill>CV</span><br>
+  왜 주요: Deep Learning Methods catch-all 중 오늘 선정(과대표 방지 위해 2편으로 제한). 미래 상상·반복 디노이징 없이 frozen feature+L1 회귀만으로 최상위권 성능.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07837" target=_blank>Beyond Pixels: Grounding Video World Models with State-Centric Information</a></strong> <span class=pill>CV</span><br>
+  왜 주요: Deep Learning Methods catch-all 중 오늘 두 번째 선정. 영상만이 아니라 명시적 상태 정보를 함께 학습해 world model의 해석·제어 가능성을 높임.
+</div>
+
+<h2>📈 벤치마크 SOTA 추이</h2>
+<table>
+<thead><tr><th>Benchmark</th><th>Metric</th><th>Result</th><th>Paper</th></tr></thead>
+<tbody>
+<tr><td>Robust3R, feed-forward 3D 재구성 강건성 (NeuralRGBD)</td><td>Chamfer distance 열화율(깊이+카메라 사전정보 동시 오염)</td><td>Robust3R 6% 열화 vs MapAnything 326%, Pow3R 815%; ScanNet 지속 RGB 결손 시에도 경쟁 방법 대비 최대 90% 낮은 Chamfer distance</td><td><a href="https://arxiv.org/abs/2612.06591" target=_blank>Robust3R</a></td></tr>
+<tr><td>A Simple World Action Model(FAR), LIBERO / RoboTwin 2.0 / 실제 컨베이어 파지</td><td>성공률 / 지연시간</td><td>LIBERO 98.50%, RoboTwin 2.0 93.00%, 실제 파지(6.0cm/s) 60%(FastWAM·π0.5 0%), H100 지연시간 5.70~5.72ms</td><td><a href="https://arxiv.org/abs/2612.07966" target=_blank>A Simple World Action Model</a></td></tr>
+<tr><td>CycleDrift, 비대응 이미지 변환 (AFHQ/CelebA-HQ)</td><td>추론 속도 배수</td><td>state-of-the-art 확산 변환기와 동등한 사실성을 유지하며 296배 빠른 추론</td><td><a href="https://arxiv.org/abs/2612.07383" target=_blank>CycleDrift</a></td></tr>
+<tr><td>REVE, 명령어 기반 이미지 편집 가속 (GEdit-Bench/GIE-Bench)</td><td>가속 배수</td><td>2.54~2.73배 가속, 비교 대상 중 의미 일관성·지각 품질·디테일 충실도 최고</td><td><a href="https://arxiv.org/abs/2612.07412" target=_blank>REVE</a></td></tr>
+<tr><td>CanvasDrift, 4K 고해상도 few-step 생성</td><td>생성 시간 / 단계 수</td><td>4단계·추가 학습 없이 4K 이미지를 약 20초에 생성, 최고 FID/patch FID</td><td><a href="https://arxiv.org/abs/2612.06508" target=_blank>CanvasDrift</a></td></tr>
+<tr><td>DOLA, latent action 표현 학습 (manipulation 3종 벤치마크)</td><td>파라미터 비율 / probing 오차</td><td>최강 베이스라인의 7% 미만 파라미터로 최저 linear probe 오차, cross-embodiment 전이 확인</td><td><a href="https://arxiv.org/abs/2612.06391" target=_blank>DOLA</a></td></tr>
+<tr><td>HSA(Harness Sensitivity Audit), SOP-Bench 11개 모델</td><td>harness 설정 변경에 따른 TSR 변동폭</td><td>가짜 도구 30개 나열만으로 TSR 최대 9%p 하락, 순서 셔플 시 24%p 하락; 재확인 규칙 추가 시 일시적 손실의 57~70% 회복</td><td><a href="https://arxiv.org/abs/2612.06911" target=_blank>HSA</a></td></tr>
+<tr><td>Nacra, 대규모 agent 평가/RL 환경 제어 계층</td><td>처리량 / 권한 감사 / 저장 절감</td><td>분당 344건 처리, 2,144건 권한 점검 불일치 0건, rollout 저장 5.6배·logprob 저장 16.4배 절감</td><td><a href="https://arxiv.org/abs/2612.06559" target=_blank>Nacra</a></td></tr>
+</tbody>
+</table>
+
+<h2>🌟 오늘의 must-read</h2>
+
+<div class=dd>
+  <h3>[TIER A] A Simple World Action Model</h3>
+  <div class=tag>[방법전환] [해부분석]</div>
+  <p><strong>왜 A급인가:</strong> 오늘 클러스터2(world/action 모델의 표현 전환)의 가장 도발적인 대표 논문이자, "복잡한 메커니즘이 정말 필요한가"를 직접 검증한 보기 드문 논문입니다. 랩이 VLA/world-action 계열 설계를 검토할 때 "최소 구성이 어디까지 버티는지" 기준점이 됩니다.</p>
+  <p><strong>핵심:</strong> world action model(WAM, 시각 세계 모델링으로 현재 관측에서 행동을 예측하는 모델)은 지금까지 사전학습된 시각 모델을 로봇 정책으로 바꾸기 위해 보통 세 가지 장치 — 다운스트림 시각 파인튜닝, 미래를 미리 상상해보는 모듈, 반복적으로 노이즈를 제거하며 행동을 정제하는 과정 — 을 덧붙여 왔습니다. 이 논문은 "이 세 장치가 정말 다 필요한가"를 직접 묻고, FAR(feature-to-action regression)이라는 레시피로 답합니다. 사전학습된 시각 인코더(7종으로 실험)를 학습 중 전혀 건드리지 않고 고정해 둔 채, 그 위에서 뽑은 특징에서 행동을 L1 손실 하나로 바로 회귀하고, 한 번의 순전파로 행동 묶음 전체를 한 번에 만들어냅니다 — 미래를 상상하는 과정도, 반복적 디노이징도 없습니다. 그런데도 LIBERO에서 98.50%, RoboTwin 2.0에서 93.00% 성공률로 기존의 정교한 world-action model들과 경쟁할 만한 성능을 냈고, 실제 컨베이어 벨트 파지 과제에서는 초속 6cm 속도에서 60% 성공률을 보인 반면 비교 대상(FastWAM, π0.5)은 같은 조건에서 0%였습니다. 알고리즘이 단순한 덕에 하드웨어 가속까지 적용하면 H100 GPU에서 LIBERO 5.70ms, RoboTwin 2.0 5.72ms라는 지연시간(입출력 제외)까지 달성했습니다.</p>
+  <p><strong>약점:</strong> 이 논문이 다루는 설정은 "학습 때 본 과제의 다음 행동 묶음을 예측"하는 것으로, 학습 때 전혀 보지 못한 새로운 과제로의 일반화나 미래 상상 없이 장기 호라이즌 계획까지 버틸 수 있는지는 본문에서 더 확인이 필요합니다. 또한 사전학습 시각 인코더를 고정해 둔다는 전제가, 로봇별로 센서·카메라 구성이 크게 다른 임베디먼트에서도 그대로 유지되는지는 명확하지 않습니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 VLA/world-action 모델을 설계할 때 "얼마나 복잡한 메커니즘이 필요한가"를 먼저 FAR 수준의 최소 구성으로 베이스라인을 잡고, 그 위에 추가하는 모듈(미래 상상, 반복 디노이징 등) 하나하나가 실제로 성공률·지연시간에 기여하는지를 ablation으로 확인하는 절차를 1주 내 도입할 가치가 있습니다.</p>
+</div>
+
+<div class=dd>
+  <h3>[TIER A] Robust3R: Feed-Forward 3D Reconstruction from Unreliable Multimodal Data</h3>
+  <div class=tag>[방법전환] [평가축]</div>
+  <p><strong>왜 A급인가:</strong> 오늘 클러스터1(feed-forward 3D 복원의 전이성·강건성)의 대표 논문이자, "실제 센서 스트림은 늘 일부가 빠지거나 틀린다"는 현실 조건을 벤치마크로 만들어 수치로 보여준 드문 논문입니다. 랩이 다루는 다중 센서 3D 복원 파이프라인의 강건성 검증 기준으로 바로 쓸 수 있습니다.</p>
+  <p><strong>핵심:</strong> feed-forward 3D 복원은 깊이와 카메라 정보를 점점 더 많이 활용하는 쪽으로 발전해 왔지만, 실제 센서 스트림은 관측이 빠지거나, 측정값에 잡음이 섞이거나, 기하 사전정보끼리 서로 어긋나는 일이 흔합니다. Robust3R은 이런 상황에 맞춘 순환(recurrent) feed-forward 모델로, 깊이를 "RGB가 없을 때의 대안 관측 소스"이자 "RGB가 있을 때의 보조 기하 가이드" 두 가지 역할로 모두 쓰게 설계했고, 관측이 계속 바뀌는 과정에서 기하 사전정보 특징을 현재 관측과 누적된 장면 상태에 맞춰 계속 조건화하는 피드백 구조를 넣었습니다. 7Scenes·NeuralRGBD·TUM·ScanNet·Bonn 다섯 데이터셋에 걸쳐 모달리티 가용성, 사전정보 신뢰도, 시퀀스 길이(25~500프레임)를 체계적으로 바꿔가며 강건성 벤치마크를 만들었는데, 깊이와 카메라 사전정보가 동시에 심하게 오염된 조건에서 NeuralRGBD 기준 기존 방법(MapAnything, Pow3R)이 Chamfer distance 326%, 815%까지 치솟는 반면 Robust3R은 6% 열화에 그쳤습니다. ScanNet에서 RGB가 지속적으로 끊기는 상황에서도 경쟁 방법 대비 최대 90% 낮은 Chamfer distance를 보였고, 추정된 기하 사전정보를 그대로 받아들이는 대신 효과적으로 통합해 입력 깊이 추정 오차를 최대 67%까지 줄였습니다. 고정 크기 순환 상태를 쓰기 때문에 장면별 최적화나 전역 정렬 없이도 긴 시퀀스를 그 자리에서(causal) 복원할 수 있습니다.</p>
+  <p><strong>약점:</strong> 강건성 벤치마크의 "오염" 시나리오가 주로 합성적으로 주입된 조건(깊이 드롭아웃, 잡음 주입)으로 구성돼 있어, 실제 센서 고장이나 조명 변화처럼 현실에서 발생하는 복합적인 오염 패턴에서도 같은 정도의 강건성이 유지되는지는 추가 검증이 필요합니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩의 다중 센서(카메라+깊이 혹은 라이다) 3D 복원 설비에 Robust3R의 강건성 벤치마크 설계(모달리티 가용성·사전정보 신뢰도·시퀀스 길이를 체계적으로 변화)를 그대로 이식해, 랩 파이프라인이 입력 결손·오염 상황에서 얼마나 버티는지를 1주 내 정량화한다.</p>
+</div>
+
+<h2>⚠️ 리스크·한계 필터</h2>
+
+<div class=risk>
+  <p><strong>[오늘 리포트 자체의 구조적 한계]</strong></p>
+  <p>[Metric risk] 오늘 저널 323편 중 OpenAlex enrich가 abstract를 보강한 건 15편뿐이라, FP·Phase Imaging·Meta-Optics 저널 대표 논문 다수를 제목/저널 맥락 기준으로만 판단했습니다 — 실제 내용과 다를 수 있습니다.</p>
+  <p>[Dataset risk] 오늘 ROI 선택 비율은 249/891(27.9%)로, Virtual Staining/Pathology(34편)와 Tomography/3D Imaging(31편) 중 상당수가 키워드만 겹치는 무관 논문이거나 순수 임상 응용입니다. classify.py가 키워드 기반이라 버킷-내용 불일치가 있어, 본 리포트는 abstract를 다시 읽어 클러스터를 구성했습니다.</p>
+  <p>[Claim risk] 오늘의 두 must-read(FAR, Robust3R)는 각각 "학습 때 본 과제" 설정과 벤치마크 5종에 국한되므로, "복잡한 메커니즘·전용 모델이 필요 없다"는 결론을 완전히 새로운 과제·임베디먼트·센서 구성으로 일반화하려면 추가 검증이 필요합니다.</p>
+</div>
+
+<div class=risk>
+  <p><strong>[개별 논문 리스크]</strong></p>
+  <p>[Dataset risk] PhyMulti3D의 깊이 복원 수치(MAE 5.42m/3.08m)는 View of Delft 자율주행 50개 장면에 국한되며, 다른 환경(실내, 산업 현장)에서도 같은 개선폭이 재현되는지는 확인되지 않았습니다.</p>
+  <p>[Baseline risk] 오늘 클러스터3(물리 제약 training-free 복원) 세 편은 서로 다른 벤치마크·평가축을 써서, StructArt·PhyMulti3D·ReGIC의 수치를 직접 비교하기는 어렵습니다 — "공통 추세"라는 판단은 방법론적 유사성에 기반한 것이지, 성능 우위를 뜻하지 않습니다.</p>
+  <p>[Deployment risk] HSA가 보고한 "harness 설정 하나로 성공률 9~24%p 변동"은 SOP-Bench 등 특정 벤치마크 환경에 한정되므로, 랩이 실제 쓰는 agent 파이프라인에도 같은 폭의 변동이 나타나는지는 직접 재현해봐야 합니다.</p>
+  <p>[Claim risk] FAR의 "미래 상상·반복 디노이징이 불필요하다"는 주장은 학습 중 본 과제의 다음 행동 예측이라는 특정 설정에 한정되며, 완전히 새로운 과제로의 일반화 주장까지 확장하려면 본문 확인이 필요합니다.</p>
+</div>
+
+<h2>🧊 Skim-only 후보</h2>
+<div class=skim>
+<ul>
+<li>Virtual Staining/Pathology 34편 중 다수 — 나이지리아 FDI, TikTok Shop 재구매 의도, 농산업 재고 최적화처럼 "staining"/"virtual" 키워드만 겹치는 무관 논문이 대부분입니다.</li>
+<li>Tomography/3D Imaging 31편 중 다수 — 갑상선 결절 PET-CT, Mirizzi 증후군, 당뇨망막병증 OCT, 요도 손상 3D-CT 재구성처럼 CT/OCT를 "사용"하지만 영상 재구성 방법론에는 기여하지 않는 순수 임상 응용입니다.</li>
+<li>Deep Learning Methods 143편 중 다수 — 연합학습 신용평가, zeroth-order 최적화 이론, 양자 커널 학습, LLM weight editing처럼 범용 ML 이론·응용은 계산 영상 복원과 결이 달라 메모만 남깁니다.</li>
+<li>Meta-Optics/Diffractive 6편 중 무선통신 제어·오존가스 회절광학·전기변색 리뷰는 계산 이미징과는 다른 응용 분야라 Watch Lens에서만 다룹니다.</li>
+</ul>
+</div>
+
+<h2>📄 부록 — 전체 ROI 논문 압축 목록</h2>
+<p><small>오늘 249건 전체를 개별 bullet로 쓰는 대신, 클러스터 지도의 대표 논문과 버킷별 주요 논문 중심으로 압축했습니다. 하위 롱테일(순수 임상 응용·범용 ML 응용·키워드 오탐)은 도메인 Watch Lens·Skim-only 섹션에서 버킷/카운트만 표시하고 개별 bullet은 생략합니다.</small></p>
+
+<h3>Feed-forward 3D 재구성의 전이성·강건성 설계 (4편)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07225" target=_blank>GSteeR</a></strong> <span class=pill>CV</span><br>
+  문제: feed-forward 3DGS 보정 모듈이 백본별 특징·좌표계에 묶여 다른 백본에 전이되지 않음 / 방법: 레이-공간 표현으로 보정 신호를 좌표계 독립적으로 재설계 / 의미: 재학습 없는 zero-shot 백본 전이로 feed-forward 3D 복원의 재사용성을 높임 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06591" target=_blank>Robust3R</a></strong> <span class=pill>CV</span><br>
+  문제: 실제 센서 스트림은 관측 결손·잡음·사전정보 불일치가 흔한데 기존 feed-forward 복원은 깨끗한 입력을 가정 / 방법: 깊이를 대안 관측/보조 가이드 이중 역할로 쓰는 순환 모델+증거-사전정보 피드백 / 의미: 5개 데이터셋 강건성 벤치마크에서 경쟁 방법 대비 최대 90% 낮은 오차 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07129" target=_blank>LiV3R</a></strong> <span class=pill>CV</span><br>
+  문제: 카메라-라이다 등록에 센서별 전용 모델이 필요 / 방법: MapAnything 기반 feed-forward 트랜스포머를 의사-라이다 사전학습+소량 실제 라이다로 적응 / 의미: 한 모델로 임의의 이미지-포인트클라우드 쌍을 단일 순전파로 등록 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06543" target=_blank>GraLagGS</a></strong> <span class=pill>CV</span><br>
+  문제: 동적 3DGS 외삽이 입자 간 관계를 무시해 물리적으로 비일관적인 예측을 냄 / 방법: 경량 그래프(~100개 제어 노드)로 Lagrangian 동역학을 다루기 쉽게 근사 / 의미: 계산 가능한 규모로 물리 일관 외삽, 시간 역전·반사실 편집까지 지원 / 우선순위: Read
+</div>
+
+<h3>World/action 모델의 표현 전환 (4편)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07837" target=_blank>Beyond Pixels</a></strong> <span class=pill>CV</span><br>
+  문제: 많은 video world model이 세계 모델링을 염두에 두지 않은 VAE 잠재공간을 그대로 상속 / 방법: 명시적 상태 정보를 영상과 함께 이중 스트림으로 학습, 10%만 쌍을 맞춰도 unpaired 데이터 활용 / 의미: 해석·제어 가능한 상태 표현과 불확실성 추정을 동시에 확보 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07941" target=_blank>Denoising Predictive Coding</a></strong> <span class=pill>CV</span><br>
+  문제: 기존 확률적 world model이 픽셀이나 고정 VAE 특징으로 예측해 표현력이 제한됨 / 방법: 디노이징 손실 자체를 예측 코딩 신호로 쓰는 JEPA 구조(DPC) / 의미: 4,500시간 로봇 데이터만으로 더 적은 파라미터로 기존 VLA/WAM과 경쟁 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06391" target=_blank>DOLA</a></strong> <span class=pill>LG</span><br>
+  문제: latent action 학습이 행동 라벨에 의존하거나 시각 변화와 무관한 표현을 학습 / 방법: 연속 관측 임베딩 차이(delta observation)로 행동을 구성 / 의미: 최강 베이스라인의 7% 미만 파라미터로 더 낮은 probing 오차, cross-embodiment 전이 확인 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07966" target=_blank>A Simple World Action Model</a></strong> <span class=pill>CV</span><br>
+  문제: WAM이 미래 상상·반복 디노이징 같은 복잡한 메커니즘을 기본값으로 가정 / 방법: frozen 시각 인코더+L1 행동 회귀만으로 구성한 FAR 레시피 / 의미: LIBERO/RoboTwin에서 복잡한 모델과 맞먹는 성능을 5ms대 지연시간으로 달성 / 우선순위: Must-read
+</div>
+
+<h3>3D/장면 복원의 physics-guided training-free 설계 (3편)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06891" target=_blank>StructArt</a></strong> <span class=pill>CV</span><br>
+  문제: 3DGS의 독립 최적화된 primitive가 관절 부품의 단일 강체 운동을 포착 못함 / 방법: 조밀 Gaussian 복원과 압축 구조적 움직임 추론을 분리, 타입별 단서로 조인트 모델 초기화 / 의미: Articulate-100에서 조인트 타입 분류 정확도 98.95% / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06674" target=_blank>PhyMulti3D</a></strong> <span class=pill>CV</span><br>
+  문제: 레이더/라이다 희소 거리 측정으로 조밀 깊이를 복원하기 어려움(희소성·잡음·다중경로 간섭) / 방법: 신경망 학습 없이 의미 구간별 기하 사전(평면/등거리)+국소 가우시안 프로세스로 정제 / 의미: 학습 기반 방법 대비 MAE 최대 54.2% 개선, 다운스트림 NVS PSNR 22.8%·SSIM 11.7% 개선 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07983" target=_blank>ReGIC</a></strong> <span class=pill>CV</span><br>
+  문제: 한 장의 사진으로 가려진 물체까지 복원할 때 독립 생성된 형상끼리 기하학적으로 어긋남 / 방법: 두 사전학습 모델(3D 생성+단안 기하 추정)의 상호 기하 가이던스, 토큰 라우팅 / 의미: 3D-FRONT에서 물리적 안정성 84.48% 달성 / 우선순위: Read
+</div>
+
+<h3>Agent 평가 인프라의 신뢰도 점검 (4편)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06911" target=_blank>HSA</a></strong> <span class=pill>AI</span><br>
+  문제: agent 평가가 한 harness 아래 성공률 하나로만 보고돼 harness 설정의 영향이 가려짐 / 방법: harness 설정 19가지를 하나씩 바꿔 성공률·행동 4종을 함께 관찰하는 프로토콜 / 의미: 가짜 도구 나열만으로 성공률 9~24%p 변동 확인 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06559" target=_blank>Nacra</a></strong> <span class=pill>LG</span><br>
+  문제: 대규모 agent 평가/RL에서 인프라 장애와 모델 실패가 뒤섞여 보상이 잘못 매겨짐 / 방법: 위변조 불가능 로그+CEL 정책 기반 통제 계층(control plane) / 의미: 2,144건 권한 점검 불일치 0건, 분당 344건 처리 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06827" target=_blank>Beyond Source Records</a></strong> <span class=pill>AI</span><br>
+  문제: agent 메모리에서 원본 기록을 지워도 요약·계획에는 정보가 남아 메모리 제어와 작업 연속성이 충돌 / 방법: 3가지 이력 유형·4가지 연산(삭제/무효화/대체/격리) 600 시나리오 벤치마크 / 의미: 메모리 관리 방식에 따라 위반율·성공률이 모델별로 크게 갈림 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06756" target=_blank>CoEvo-RSI</a></strong> <span class=pill>AI</span><br>
+  문제: 모델과 harness를 함께 진화시키면 둘 사이 불일치가 누적돼 성능이 정체 / 방법: 상대방의 최신 업데이트 효과를 반영해 각 과제의 기여도를 재귀적으로 채점 / 의미: 40라운드 동안 기존 공동진화·RSI 방법보다 꾸준히 개선 / 우선순위: Read
+</div>
+
+<h3>Few-step/one-step diffusion 복원·편집 (6편)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07246" target=_blank>PLID</a></strong> <span class=pill>CV</span><br>
+  문제: one-step 모션 블러 복원이 구조 보존과 픽셀 정확도를 동시에 만족시키기 어려움 / 방법: DINO 기반 구조 가이던스+픽셀 잔차 보정 분리 / 의미: 한 번의 디노이징으로 다단계 방법과 경쟁하는 화질 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07412" target=_blank>REVE</a></strong> <span class=pill>CV</span><br>
+  문제: 명령어 기반 영상 편집이 반복 평가로 느리고, 기존 가속법은 디테일을 훼손 / 방법: 편집/비편집 영역별로 속도 재사용 vs 외삽을 다르게 적용 / 의미: 2.54~2.73배 가속하며 디테일 충실도 최고 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06871" target=_blank>LoCoFlow</a></strong> <span class=pill>CV</span><br>
+  문제: 전체 영상을 다 처리하는 국소 블러 복원은 고해상도에서 비효율적이고, 기존 지표가 블러 정도를 잘 못 잡음 / 방법: 블러 영역에만 생성 연산 집중+새 블러 민감 지표(DEPD) / 의미: 고해상도 국소 블러 복원과 평가 지표를 함께 개선 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06508" target=_blank>CanvasDrift</a></strong> <span class=pill>CV</span><br>
+  문제: few-step 모델의 고해상도 생성이 전체 구도와 국소 디테일 사이에서 충돌 / 방법: 교차 스케일 일관성 드리프트로 검증된 예측만 캔버스에 반영 / 의미: 4단계·무학습으로 4K 이미지를 20초에 생성 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07327" target=_blank>PairFlow</a></strong> <span class=pill>LG</span><br>
+  문제: 영상 복원용 데이터셋 증류는 왜곡-정답 쌍의 공간적 대응을 유지해야 해 분류용 증류보다 어려움 / 방법: 정류된 flow로 왜곡-정답 쌍을 채널 결합해 동시 생성 / 의미: 빗방울 제거·저조도 보정·안개 제거에서 기존 증류/코어셋 방법을 능가 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07383" target=_blank>CycleDrift</a></strong> <span class=pill>CV</span><br>
+  문제: diffusion 모델은 반복 디노이징을 통한 역전파 비용 때문에 cycle consistency를 직접 쓰기 어려움 / 방법: 두 개의 one-step drifting 생성기를 cycle consistency로 결합 / 의미: 확산급 품질을 유지하며 296배 빠른 비대응 영상 변환 / 우선순위: Read
+</div>
+
+<h3>병리/의료영상 foundation model 보강 신호 (2편)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.06501" target=_blank>SpatialCell-JEPA</a></strong> <span class=pill>LG</span><br>
+  문제: 병리 foundation model의 세포 임베딩이 이웃 맥락을 이미 담고 있는지 불분명 / 방법: frozen 임베딩에 대한 probing 실험 / 의미: 추가 학습 없이 기존 foundation model의 공간 맥락 포착 능력을 직접 검증 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.07604" target=_blank>Language-driven TIL quantification</a></strong> <span class=pill>CV</span><br>
+  문제: 종양침윤림프구(TIL) 정량화가 보통 밀집 라벨링을 요구 / 방법: 언어 기반 지시로 WSI에서 TIL을 정량화 / 의미: 라벨링 비용을 줄이면서 병리 workflow에 적용 가능한 설계 / 우선순위: Skim-only
+</div>
+
+<h2>🔗 참고 링크</h2>
+<ul>
+<li><a href="https://arxiv.org/list/cs.LG/new" target=_blank>arXiv cs.LG /new</a></li>
+<li><a href="https://arxiv.org/list/cs.CV/new" target=_blank>arXiv cs.CV /new</a></li>
+<li><a href="https://arxiv.org/list/cs.AI/new" target=_blank>arXiv cs.AI /new</a></li>
+<li><a href="https://arxiv.org/list/eess.IV/new" target=_blank>arXiv eess.IV /new</a></li>
+<li><a href="https://arxiv.org/list/eess.SP/new" target=_blank>arXiv eess.SP /new</a></li>
+<li><a href="../feed.xml" target=_blank>RSS Feed</a></li>
+</ul>
+
+<footer>
+이미징/계산광학 랩 자동 브리핑. arXiv(cs.LG·cs.CV·cs.AI·eess.IV·eess.SP) + Crossref/OpenAlex 저널 수집 기반. 오늘은 아침 weekly 실행에 이어 오후 정기 daily 실행으로 발행했습니다.
+</footer>
+
+<a class=home href="../index.html">← 홈</a>
+
+<button id=themeToggle type=button aria-label="다크 모드 전환">🌙</button>
+<script>(function(){var k='theme',r=document.documentElement,b=document.getElementById('themeToggle');function u(){b.textContent=r.dataset.theme==='dark'?'☀️':'🌙';}u();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme);}catch(e){}u();});})();</script>
+</body>
+</html>

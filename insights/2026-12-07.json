@@ -1,0 +1,168 @@
+{
+ "date": "2026-12-07",
+ "source_mode": "new",
+ "clusters": [
+  {
+   "cluster": "Feed-forward 3D 재구성이 속도 경쟁에서 다른 백본·다른 센서로도 옮겨 쓸 수 있는 강건한 설계로 이동",
+   "papers": [
+    {
+     "title": "GSteeR: Steering Feed-Forward Gaussian Splatting with Ray-Space Gradient Feedback",
+     "arxiv": "https://arxiv.org/abs/2612.07225",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Robust3R: Feed-Forward 3D Reconstruction from Unreliable Multimodal Data",
+     "arxiv": "https://arxiv.org/abs/2612.06591",
+     "importance_tags": ["[평가축]", "[방법전환]"]
+    },
+    {
+     "title": "LiV3R: Unified Feed-Forward Transformer for Universal Registration Across LiDAR and Vision",
+     "arxiv": "https://arxiv.org/abs/2612.07129",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "GraLagGS: Physics-Aware Graph Lagrangian Dynamics for Predictive 3D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.06543",
+     "importance_tags": ["[방법전환]"]
+    }
+   ],
+   "why": "Feed-forward 3D Gaussian Splatting이나 멀티모달 3D 복원 모델들은 지금까지 한 번 학습된 백본 안에서 얼마나 빠르고 정확하게 장면을 복원하느냐를 두고 경쟁해 왔습니다. 오늘 네 편을 같이 보면, 경쟁 축이 '그 백본 하나를 더 잘 만드는 것'에서 '다른 백본에도 그대로 옮겨 쓸 수 있고, 입력이 일부 빠지거나 망가져도 버틸 수 있는 것'으로 넘어가고 있습니다. GSteeR는 추론 결과를 보정하는 refiner를 레이-공간(ray-space) 표현으로 다시 설계해서, 한 번도 본 적 없는 feed-forward 3DGS 백본에도 재학습 없이 그대로 옮겨 쓸 수 있게 만들었습니다. Robust3R은 RGB가 끊기거나 깊이 추정이 흔들려도 버티도록 설계했는데, 깊이·카메라 정보가 함께 심하게 오염된 상황에서 기존 방법은 복원 오차(Chamfer distance)가 326%, 815%까지 치솟는 반면 Robust3R은 6% 수준의 열화만 보였습니다. LiV3R은 카메라와 라이다라는 서로 다른 센서 입력을 같은 모델 하나로 등록(registration)하게 만들어 센서별로 별도 모델을 만들 필요를 줄였습니다. GraLagGS는 시간에 따라 변하는 장면을 외삽(extrapolation)할 때, 각 Gaussian 입자를 독립적으로 다루던 기존 방식 대신 가벼운 그래프 구조로 입자 간 관계까지 반영해 물리적으로 일관된 미래 예측을 가능하게 했습니다. 네 편을 합치면, feed-forward 3D 복원이 '한 번 잘 학습된 모델 하나'보다 '다른 조건·다른 백본·다른 센서에도 버티고 옮겨 쓸 수 있는 모델'을 지향하는 쪽으로 가고 있다는 뜻입니다.",
+   "confidence": "High",
+   "lab_action": "랩 feed-forward 3DGS 파이프라인에 GSteeR의 레이-공간 보정 모듈을 적용해 랩이 쓰는 백본에 재학습 없이 전이되는지 1주 내 검증하고, Robust3R의 강건성 벤치마크 설계(모달리티 가용성·사전정보 신뢰도·시퀀스 길이 체계적 변화)를 랩 캡처 데이터에 재현해 Chamfer distance 열화율을 측정한다."
+  },
+  {
+   "cluster": "World/action 모델이 픽셀·VAE 기반 영상 예측에서 상태 중심·직접 행동 회귀로 표현 자체를 바꾸는 중",
+   "papers": [
+    {
+     "title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
+     "arxiv": "https://arxiv.org/abs/2612.07837",
+     "importance_tags": ["[방법전환]", "[해부분석]"]
+    },
+    {
+     "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+     "arxiv": "https://arxiv.org/abs/2612.07941",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "DOLA: Latent Action Representation Learning from Delta Observations",
+     "arxiv": "https://arxiv.org/abs/2612.06391",
+     "importance_tags": ["[방법전환]", "[평가축]"]
+    },
+    {
+     "title": "A Simple World Action Model",
+     "arxiv": "https://arxiv.org/abs/2612.07966",
+     "importance_tags": ["[방법전환]", "[해부분석]"]
+    }
+   ],
+   "why": "지금까지 많은 world model은 영상 생성 모델에서 가져온 VAE 인코더를 그대로 써서 미래 프레임을 예측했는데, 이 잠재공간은 애초에 '세계 모델링'을 염두에 두고 설계된 게 아니라서 해석하거나 제어하기 어렵다는 문제가 있었습니다. 오늘 네 편은 이 가정 자체를 다시 묻습니다. Beyond Pixels는 영상과 함께 명시적인 상태 정보를 같이 학습에 넣어서, 전체 클립의 10%만 상태-영상 쌍으로 맞추고 나머지는 영상만 있어도 완전히 맞춘 모델과 거의 같은 상태 오차(gFID 0.4 이내)를 냈고, 모델 스스로 '지금 상태를 얼마나 확신하는지'까지 알게 만들었습니다. Denoising Predictive Coding은 아예 영상 생성 모델을 픽셀이나 고정된 VAE 특징이 아니라 '미래 잠재표현을 얼마나 잘 디노이징하는지' 자체를 학습 신호로 삼는 JEPA(조인트 임베딩 예측 구조) 방식으로 바꿔서, 4,500시간 로봇 데이터만으로 훨씬 적은 파라미터로 기존 vision-language-action/world-action 모델과 맞먹는 성능을 냈습니다. DOLA는 행동을 직접 라벨링하지 않고도 '관측이 어떻게 달라졌는지'만으로 행동 표현을 학습해, 가장 강력한 베이스라인의 7% 미만 파라미터로 더 낮은 probing 오차를 보였습니다. 가장 도발적인 건 A Simple World Action Model(FAR)인데, '미래를 상상하거나 반복적으로 디노이징하는 메커니즘이 정말 필요한가'를 직접 묻고, 고정된 사전학습 시각 특징에 L1 손실 하나로 행동을 바로 회귀하는 것만으로 LIBERO 98.50%, RoboTwin 2.0 93.00%라는 기존 복잡한 world-action 모델과 맞먹는 성능을 5.70ms 지연시간으로 냈습니다. 네 편을 합치면, world/action 모델의 발전 방향이 '더 정교한 생성 메커니즘을 추가하는 것'에서 '어떤 표현이 실제로 행동 예측에 필요한 정보를 담고 있는지 가려내는 것'으로 바뀌고 있다는 뜻입니다.",
+   "confidence": "High",
+   "lab_action": "DOLA의 delta-observation 방식으로 랩이 보유한 비라벨 로봇/조작 영상에서 latent action을 추출해 보는 1주 개념검증을 하고, FAR의 'frozen encoder + L1 회귀' 레시피를 랩 VLA 베이스라인과 나란히 LIBERO에서 성공률·지연시간 두 축으로 비교한다."
+  },
+  {
+   "cluster": "3D·장면 복원에 물리 법칙과 구조적 제약을 training-free로 주입하는 설계가 늘어남",
+   "papers": [
+    {
+     "title": "StructArt: Dense-to-Structural Representation and Learning for Physical Articulation Inference",
+     "arxiv": "https://arxiv.org/abs/2612.06891",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "PhyMulti3D: Physics-Guided Multimodal 3D Reconstruction via Explicit Radar-Camera Geometric Association",
+     "arxiv": "https://arxiv.org/abs/2612.06674",
+     "importance_tags": ["[방법전환]", "[평가축]"]
+    },
+    {
+     "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.07983",
+     "importance_tags": ["[방법전환]"]
+    }
+   ],
+   "why": "오늘 세 편은 전혀 다른 문제(움직이는 부품의 관절 구조 추정 vs 레이더/라이다로 깊이 복원 vs 한 장의 사진에서 가려진 물체까지 복원)를 다루지만, 공통적으로 '신경망을 처음부터 다시 학습시키는 대신, 물리 법칙이나 기하학적 제약을 복원 과정에 직접 끼워 넣는다'는 같은 설계를 씁니다. StructArt는 3D Gaussian Splatting이 만드는 조각난 형상 표현과 달리, 실제로는 한 부품 전체가 몇 개 안 되는 파라미터(회전축, 이동 방향)로 움직인다는 물리적 사실을 이용해서 조밀한 Gaussian 복원과 압축된 구조적 움직임 추론을 분리했고, Articulate-100 벤치마크에서 조인트 타입(회전/이동) 분류 정확도 98.95%를 냈습니다. PhyMulti3D는 신경망을 전혀 학습시키지 않고, 레이더·라이다의 희소한 거리 측정값을 장면의 의미 구간별로 나눠 평면·등거리 같은 물리적으로 말이 되는 모양을 맞춘 뒤 다듬는 방식만으로 기존 학습 기반 방법 대비 평균절대오차를 최대 54.2% 줄였고, 이 깊이로 영상 생성 모델(GEN3C)을 조건화했더니 단안 깊이를 쓸 때보다 PSNR 22.8%·SSIM 11.7% 개선, FID는 58.8% 감소했습니다. ReGIC는 한 장의 사진만으로 가려진 물체의 보이지 않는 부분까지 복원할 때, 서로 다른 두 사전학습 모델(3D 생성 모델과 단안 기하 추정 모델)이 서로의 결과를 상호 보정하게 만들어 3D-FRONT 데이터셋에서 물리적 안정성 84.48%를 달성했습니다. 세 편을 합치면, 3D/장면 복원에서 '데이터로 전부 학습시키기'보다 '이미 알고 있는 물리·기하 지식을 training-free로 끼워 넣기'가 다시 주목받고 있다는 뜻입니다.",
+   "confidence": "Medium",
+   "lab_action": "PhyMulti3D의 segmentation-gated local Gaussian process 방식을 랩의 희소 센서-카메라 융합 깊이 복원 설비(라이다/레이더 보유 시)에 1주 내 이식해 training-free 베이스라인 대비 MAE를 비교하고, ReGIC의 상호 기하 보정(RGG) 아이디어가 랩의 비가시 영역 복원 파이프라인에도 적용 가능한지 held-out 장면으로 1차 검증한다."
+  },
+  {
+   "cluster": "Agent 평가 인프라가 '성공률 하나'에서 harness(실행 환경) 설정 자체의 신뢰도를 점검하는 쪽으로",
+   "papers": [
+    {
+     "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks",
+     "arxiv": "https://arxiv.org/abs/2612.06911",
+     "importance_tags": ["[평가축]", "[경고신호]"]
+    },
+    {
+     "title": "Nacra: Toward Large-Scale, Open-Source Infrastructure for Agent Evaluation and RL Environments",
+     "arxiv": "https://arxiv.org/abs/2612.06559",
+     "importance_tags": ["[인프라]"]
+    },
+    {
+     "title": "Beyond Source Records: Benchmarking Memory Control in LLM Agents",
+     "arxiv": "https://arxiv.org/abs/2612.06827",
+     "importance_tags": ["[평가축]", "[경고신호]"]
+    },
+    {
+     "title": "CoEvo-RSI: A Recursive Self-Improvement Framework for Long-Horizon Model-Harness Co-Evolution",
+     "arxiv": "https://arxiv.org/abs/2612.06756",
+     "importance_tags": ["[방법전환]"]
+    }
+   ],
+   "why": "지금까지 LLM 기반 agent는 보통 '한 harness(agent를 감싸는 실행 환경·도구 집합) 아래에서 작업 성공률(TSR)이 몇 퍼센트인가'로만 평가돼 왔습니다. 오늘 네 편을 합치면, 이 '성공률 하나'라는 평가 방식 자체가 얼마나 불안정한지를 하나씩 드러냅니다. HSA(Harness Sensitivity Audit)는 harness 설정값 19가지를 하나씩만 바꿔가며 성공률이 얼마나 흔들리는지 점검했는데, 진짜 도구 목록 뒤에 비슷하게 생긴 가짜 도구 30개를 추가하기만 해도 성공률이 최대 9퍼센트포인트, 순서를 섞어 넣으면 24퍼센트포인트까지 떨어졌고, 반대로 '결과 없음'을 다시 확인하라는 규칙 하나만 추가해도 일시적 오류로 잃었던 성공의 57~70%를 되찾았습니다. 즉 모델 자체를 바꾸지 않고 harness 설정 하나만 바꿔도 같은 agent의 성공률이 완전히 다르게 보일 수 있다는 뜻입니다. Nacra는 이런 평가를 대규모로 돌릴 때 '인프라 장애'와 '모델의 진짜 실패'를 구분하지 못해 보상이 잘못 매겨지는 문제를, 모든 실행 기록을 위변조 불가능한 로그로 남기고 2,144건의 권한 점검에서 단 한 건의 오류도 없이 통과하는 통제 계층으로 풀었습니다. Beyond Source Records는 agent의 메모리에서 원본 기록 하나를 지우거나 바꿨을 때 그 정보가 요약·계획·이전 결과물 속에는 여전히 남아 있는 모순을 600개 시나리오로 측정했고, CoEvo-RSI는 모델과 그 모델을 둘러싼 harness를 번갈아 같이 발전시킬 때 생기는 불일치를 40라운드에 걸쳐 추적했습니다. 네 편을 합치면, agent 연구의 다음 과제가 '더 똑똑한 모델'이 아니라 '그 모델을 평가하고 있는 틀 자체가 공정하고 일관된지'로 옮겨가고 있다는 뜻입니다.",
+   "confidence": "High",
+   "lab_action": "랩이 쓰는 agentic LLM 파이프라인에 HSA의 harness 변경 항목 일부(가짜 도구 추가, 재질의 규칙, 빈 결과 처리)를 적용해 성공률이 얼마나 흔들리는지 1주 내 점검하고, Nacra의 '인프라 장애와 모델 실패 구분' 로깅 원칙을 랩 자동화 파이프라인의 실패 로그 설계에 반영한다."
+  },
+  {
+   "cluster": "Few-step/one-step diffusion이 복원·편집에서 '빠르다'를 넘어 '품질을 어떻게 지키는가'를 따지는 단계로",
+   "papers": [
+    {
+     "title": "PLID: Pixel-Latent Integration for High-Fidelity Image Motion Deblurring with One-Step Diffusion",
+     "arxiv": "https://arxiv.org/abs/2612.07246",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "REVE: Region-Aware Velocity Extrapolation for Accelerated Image Editing",
+     "arxiv": "https://arxiv.org/abs/2612.07412",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "LoCoFlow: Global Context-Guided Generative Flow Model for High-Resolution Local Motion Deblurring",
+     "arxiv": "https://arxiv.org/abs/2612.06871",
+     "importance_tags": ["[방법전환]", "[평가축]"]
+    },
+    {
+     "title": "CanvasDrift: Ultra-High-Resolution Generation with Few-Step Diffusion Models via Cross-Scale Self-Verification",
+     "arxiv": "https://arxiv.org/abs/2612.06508",
+     "importance_tags": ["[방법전환]"]
+    }
+   ],
+   "why": "diffusion 기반 영상 복원·생성은 원래 여러 단계를 거쳐 천천히 디노이징해야 품질이 나온다는 전제가 있었는데, 오늘 네 편은 '한 번 또는 몇 번만 디노이징해도 품질을 지킬 수 있는가'라는 질문에 각자 다른 답을 냅니다. PLID는 모션 블러 복원에서 구조(DINO 기반 가이던스)와 픽셀 단위 잔차 보정을 분리해서, 한 번의 디노이징만으로도 기존 다단계 방법과 비슷하거나 더 나은 화질을 냈습니다. LoCoFlow는 전체 영상을 다 처리하는 대신 블러가 있는 영역만 찾아 거기에만 생성 연산을 집중시키는 one-step 방식으로 고해상도 국소 블러를 복원했고, 기존 화질 지표가 블러 정도를 잘 못 잡는다는 문제도 같이 짚어 새 측정 지표(DEPD)까지 제안했습니다. REVE는 명령어 기반 영상 편집에서 편집할 영역은 속도를 희생해서라도 디테일을 살리고 편집하지 않는 영역은 이전 계산을 재사용해 속도를 아끼는 식으로 영역별로 다른 전략을 써서 2.54~2.73배 빨라지면서도 디테일 손실을 최소화했습니다. CanvasDrift는 4단계 디노이징만으로 4K 고해상도 이미지를 약 20초 만에 생성하면서도, 전체 구도와 세부 디테일이 서로 어긋나는 문제를 '교차 스케일 자기검증'으로 잡아냈습니다. 네 편을 합치면, 몇 단계로 줄인 diffusion 모델에서 '속도'는 이미 확보된 전제이고, 다음 경쟁은 '그 몇 안 되는 단계 안에서 디테일과 구조를 얼마나 잃지 않는가'로 옮겨갔다는 뜻입니다.",
+   "confidence": "Medium",
+   "lab_action": "랩의 계산영상 복원 파이프라인에 PLID의 '구조 가이던스+픽셀 잔차 분리' 설계를 1주 내 개념검증하고, LoCoFlow의 블러 민감 지표(DEPD)를 랩 화질 평가 기준에 추가해 기존 PSNR/SSIM이 놓치는 블러 잔존량을 따로 측정한다."
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "GSteeR/Robust3R 스타일 백본-독립 보정·강건성 모듈을 랩 feed-forward 3DGS 파이프라인에 이식",
+   "claim": "레이-공간 표현으로 설계한 보정 모듈과 모달리티 결손에 대비한 강건성 벤치마크를 적용하면, 랩이 쓰는 feed-forward 3D 복원기도 재학습 없이 다른 조건에 전이될 수 있다.",
+   "supporting_papers": [
+    {"title": "GSteeR: Steering Feed-Forward Gaussian Splatting with Ray-Space Gradient Feedback", "arxiv": "https://arxiv.org/abs/2612.07225"},
+    {"title": "Robust3R: Feed-Forward 3D Reconstruction from Unreliable Multimodal Data", "arxiv": "https://arxiv.org/abs/2612.06591"}
+   ]
+  },
+  {
+   "title": "FAR의 'frozen encoder + L1 회귀' 최소 구성을 랩 VLA 설계의 베이스라인으로 검증",
+   "claim": "미래 상상·반복 디노이징 없이 고정된 사전학습 시각 특징에서 행동을 직접 회귀하는 것만으로도, 랩 VLA 파이프라인이 추가 메커니즘 없이 어디까지 버티는지 가늠할 수 있다.",
+   "supporting_papers": [
+    {"title": "A Simple World Action Model", "arxiv": "https://arxiv.org/abs/2612.07966"},
+    {"title": "DOLA: Latent Action Representation Learning from Delta Observations", "arxiv": "https://arxiv.org/abs/2612.06391"}
+   ]
+  },
+  {
+   "title": "HSA(Harness Sensitivity Audit) 프로토콜을 랩 agentic LLM 파이프라인에 적용",
+   "claim": "harness 설정(가짜 도구, 재질의 규칙, 빈 결과 처리) 하나만 바꿔도 성공률이 크게 흔들릴 수 있으므로, 랩이 쓰는 자동화 agent 파이프라인도 같은 점검을 거쳐야 신뢰할 수 있는 성공률을 보고할 수 있다.",
+   "supporting_papers": [
+    {"title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks", "arxiv": "https://arxiv.org/abs/2612.06911"},
+    {"title": "Nacra: Toward Large-Scale, Open-Source Infrastructure for Agent Evaluation and RL Environments", "arxiv": "https://arxiv.org/abs/2612.06559"}
+   ]
+  }
+ ],
+ "phylogeny_tags": []
+}
