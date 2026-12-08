@@ -1,43 +1,43 @@
 {
  "date": "2026-12-08",
  "source_listing_date": "2026-12-08",
- "source_mode": "journal-only",
- "note": "2026-12-08(화) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Monday, 7 December 2026\"을 가리켜(post_date=2026-12-08 > listing_date=2026-12-07) arXiv 섹션은 발행하지 않는다. Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했다. 1차 시도에서 computational microscopy/quantitative phase imaging/metasurface optics/light field microscopy/optical diffraction tomography 5개 쿼리가 HTTP 429(rate limit)로 실패해, 쿼리별로 간격을 두고 재시도한 끝에 9개 쿼리를 모두 확보했다. 병합·중복 제거 후 415건을 모았다. OpenAlex enrich 패스는 23/415편에 인용수·개념을 보강했고, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 9편을 추가 확보해 총 스캔 424건이 됐다. classify.py가 424건을 스캔해 90건(21.2%)을 9개 ROI 버킷에 배정했다. 이 중 Virtual Staining/Pathology 버킷의 2건(Indole Derived Near-Infrared DNA Fluorescent Probe, 독일어판 Angewandte Chemie DOI 10.1002/ange.3284901 / 영어판 Angewandte Chemie International Edition DOI 10.1002/anie.3284901)은 같은 논문의 두 언어판 중복이라 오늘의 클러스터·인사이트·부록에서는 하나로 합쳐 다뤘다(원시 버킷 카운트에는 둘 다 포함됨). Calendar Audit 결과 최근 평일(12/1~12/4, 12/7)은 모두 완성본(source_mode=new 또는 pastweek-date-section)으로 존재해 누락 복구는 불필요했다. 오늘의 핵심은 (1) Fourier ptychography가 물리 제약 신경망(Zernike pupil 정규화)과 다중 채널(파장·편광) 동시 코딩으로 확장되는 신호(2편), (2) 컴퓨터생성홀로그래피(CGH)가 근안 디스플레이에서 속도와 스펙클 억제를 동시에 겨냥하는 신호(2편), (3) 메타표면이 압축 광학·다중 모드 센싱·물리 기반 자기지도 디노이징까지 떠맡는 이미징 모듈로 확장되는 신호(3편), (4) 병리 영상에서 라벨-프리/가상 염색이 화학 염색 자체를 줄이는 쪽으로 수렴하는 신호(3편, 언어판 중복 포함), (5) 희소·분산 조리개 촬상에서 신경망이 전통적 신호처리·파면센서를 대체하는 신호(2편), (6) 저선량·저조영제 CT 프로토콜에서 재구성 알고리즘이 화질을 지탱하는 신호(2편)다. 계산광학 핵심 ROI 중 Lensless/Coded Imaging은 오늘 선택 0편으로 완전히 비었다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-08 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정이다.",
+ "source_mode": "new",
+ "note": "2026-12-08(화) daily 업그레이드 실행. 오늘 아침 1차 실행 시점에는 5개 추적 카테고리 전부 /new listing이 전날(12/7, 월) 배치에 머물러 있어 journal-only로 먼저 발행했다. 이후 재점검한 Date Source Contract에서 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 'Tuesday, 8 December 2026'으로 넘어간 것을 확인해(post_date=2026-12-08 == listing_date=2026-12-08), 같은 저널 내용을 유지한 채 arXiv 섹션을 추가해 완성본으로 업그레이드했다(source_mode: journal-only -> new). arXiv /new+cross 수집량은 cs.LG 562편(304 new + 258 cross), cs.CV 540편(451 new + 89 cross), cs.AI 551편(224 new + 327 cross), eess.IV 35편(24 new + 11 cross), eess.SP 60편(39 new + 21 cross)으로 합계 1748편이며 replacement는 없었다. 5개 카테고리를 병합·중복 제거(arxiv_id 기준)한 뒤 스캔한 arXiv 고유 논문은 1393편이고, 이 중 463편(33.2%)이 9개 ROI 버킷에 배정됐다. 저널 쪽은 오늘 아침 1차 실행에서 이미 Crossref/OpenAlex 수집·classify를 완료해 둔 424건(선택 90건, 21.2%)을 그대로 유지했다(arXiv listing 유무와 무관하게 저널은 독립 수집이라 재수집하지 않음). arXiv와 저널은 각각 arxiv_id/DOI 기준으로 식별자가 겹치지 않아 병합 시 중복 제거가 추가로 발생하지 않았고, combined total_scanned=1393+424=1817, combined selected=463+90=553이다. 버킷별 합산(arxiv+journal): Fourier Ptychography/Microscopy 1+5=6, Lensless/Coded Imaging 1+0=1, Phase Imaging/Holography 4+7=11, Meta-Optics/Diffractive 1+7=8, Light-Field/Novel Sensors 8+2=10, Tomography/3D Imaging 40+24=64, Virtual Staining/Pathology 57+16=73, Reconstruction/Inverse Problems 34+10=44, Deep Learning Methods(catch-all) 317+19=336. arXiv 쪽 Virtual Staining/Pathology(57편)와 Reconstruction/Inverse Problems(34편), Tomography/3D Imaging(40편)은 대부분 'staining'/'tomography'/'3D reconstruction' 단어만 겹치는 일반 CV/로보틱스/임상 논문(EV충전 수요예측, 강화학습, LLM 파인튜닝, 3D Gaussian Splatting 기반 로봇·자율주행 장면 복원 등)이었고, 실제 계산광학 신호는 Tomography 버킷 안의 cryo-EM/압축분광/sparse-view CT 3편과 Light-Field 버킷 안의 이벤트 카메라 4편 정도로 좁혀졌다. arXiv Deep Learning Methods catch-all(317편)은 대부분 일반 ML(시계열, 그래프, 강화학습, LLM 파인튜닝)이라 랩 ROI와 직접 관련된 플랫폼 전환급 논문은 확인되지 않아 클러스터/must-read에 포함하지 않았다. 오늘의 핵심 클러스터는 5개다: (1) 메타표면이 압축 광학·다중모드 센싱·자기지도 디노이징까지 떠맡는 이미징 모듈로 확장(저널 3편), (2) 병리 영상에서 라벨-프리/가상 염색이 화학 염색 자체를 줄이는 쪽으로 수렴(저널 3편), (3) 3D Gaussian splatting이 압축 분광·cryo-EM·저선량 CT처럼 신호가 부족한 촬상 모달리티까지 흡수(arXiv 3편, 신규), (4) 이벤트 카메라가 빠른 보조 센서에서 보정 가능한 1차 촬상 채널로 올라섬(arXiv 4편, 신규), (5) 저선량·저조영제·희소뷰 촬상 전반에서 재구성 알고리즘이 줄어든 물리 신호를 메우는 역할로 수렴(저널 2편+arXiv 1편). Fourier ptychography/CGH/희소조리개 저널 클러스터는 오늘 표에서 빠지고 도메인 Watch Lens로 내렸다.",
  "arxiv_gate": {
   "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
-  "listing_date_observed": "2026-12-07",
+  "listing_date_observed": "2026-12-08",
   "post_date": "2026-12-08",
-  "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 5개 카테고리 전부 /new listing이 Monday 2026-12-07을 가리켜 post_date보다 하루 뒤처져 있음을 확인."
+  "action": "post_date == listing_date로 확인돼 /new 기반 arXiv 섹션을 추가 발행. source_mode를 journal-only에서 new로 업그레이드하고, 기존 저널 콘텐츠(클러스터 2개, 인사이트, 벤치마크)는 유지한 채 병합했다."
  },
  "daily_new_counts": {
   "by_cat": {
-   "cs.LG": 0,
-   "cs.CV": 0,
-   "cs.AI": 0,
-   "eess.IV": 0,
-   "eess.SP": 0
+   "cs.LG": 562,
+   "cs.CV": 540,
+   "cs.AI": 551,
+   "eess.IV": 35,
+   "eess.SP": 60
   },
   "scope": "new+cross; replacements excluded",
   "journal_count": 424
  },
  "totals": {
-  "total_scanned": 424,
-  "selected": 90
+  "total_scanned": 1817,
+  "selected": 553
  },
  "classified": {
-  "total_scanned": 424,
-  "selected": 90,
+  "total_scanned": 1817,
+  "selected": 553,
   "by_bucket": {
-   "Fourier Ptychography/Microscopy": 5,
-   "Lensless/Coded Imaging": 0,
-   "Phase Imaging/Holography": 7,
-   "Meta-Optics/Diffractive": 7,
-   "Light-Field/Novel Sensors": 2,
-   "Tomography/3D Imaging": 24,
-   "Virtual Staining/Pathology": 16,
-   "Reconstruction/Inverse Problems": 10,
-   "Deep Learning Methods": 19
+   "Fourier Ptychography/Microscopy": 6,
+   "Lensless/Coded Imaging": 1,
+   "Phase Imaging/Holography": 11,
+   "Meta-Optics/Diffractive": 8,
+   "Light-Field/Novel Sensors": 10,
+   "Tomography/3D Imaging": 64,
+   "Virtual Staining/Pathology": 73,
+   "Reconstruction/Inverse Problems": 44,
+   "Deep Learning Methods": 336
   }
  },
- "daily_thesis": "오늘은 arXiv가 어제(12/7) 배치에 머물러 있어 저널 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 ROI에서는 Fourier ptychography가 물리 제약 신경망과 다중 채널 코딩으로, CGH가 근안 디스플레이 속도·스펙클 동시 해결로 조용히 확장됐고, 그 바깥에서는 메타표면이 압축 광학·다중모드 센싱·자기지도 디노이징까지 떠맡는 이미징 모듈로 확장되는 흐름, 병리 영상에서 라벨-프리/가상 염색이 화학 염색 자체를 줄이는 쪽으로 수렴하는 흐름, 저선량 CT 프로토콜에서 재구성 알고리즘이 화질을 지탱하는 흐름이 뚜렷합니다."
+ "daily_thesis": "오늘은 아침 journal-only로 먼저 나갔다가 arXiv listing이 2026-12-08로 넘어온 것을 확인해 같은 날 안에 arXiv+저널 완성본으로 업그레이드한 날입니다. 저널 쪽은 메타표면이 압축 광학·다중모드 센싱·자기지도 디노이징까지 떠맡는 이미징 모듈로, 병리 영상은 라벨-프리/가상 염색이 화학 염색 자체를 줄이는 쪽으로 수렴하는 흐름을 유지했고, 새로 들어온 arXiv 쪽에서는 3D Gaussian splatting이 압축분광·cryo-EM·저선량 CT처럼 신호가 부족한 촬상 모달리티까지 번지는 흐름과, 이벤트 카메라가 빠른 보조 센서에서 벗어나 센서 특성을 정량적으로 보정하는 1차 촬상 채널로 올라서는 흐름이 뚜렷했습니다."
 }
