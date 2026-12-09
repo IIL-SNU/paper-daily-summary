@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-09",
+ "results": [
+  {
+   "benchmark": "FreeTransformSR, 경량 이미지 초해상도",
+   "metric": "PSNR (BSD100 x2 / Urban100 x4)",
+   "value": 32.41,
+   "value_str": "BSD100(x2) 32.41dB(634K 파라미터), Urban100(x4) 27.00dB(653K 파라미터), 기존 경쟁 모델 대비 더 빠른 추론 속도",
+   "paper": "https://doi.org/10.3390/jimaging12120623",
+   "paper_title": "FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform"
+  },
+  {
+   "benchmark": "MC-Former, 뇌 MRI 움직임 보정 (비전 트랜스포머 + 자기지도학습)",
+   "metric": "PSNR / SSIM (보정 전 → 보정 후)",
+   "value": 32.76,
+   "value_str": "시뮬레이션 움직임: PSNR 26.20→32.76dB, SSIM 0.7840→0.9474 / 실제 움직임(PMoC3D): PSNR 21.06→21.17dB, SSIM 0.6695→0.6747(개선 폭 축소)",
+   "paper": "https://doi.org/10.3390/jimaging12120625",
+   "paper_title": "MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning"
+  },
+  {
+   "benchmark": "CLIP vs M3AE, 의료 영상-텍스트 검색 (ROCO 데이터셋, 통제 비교)",
+   "metric": "Recall@10 (image-to-text)",
+   "value": 50.4,
+   "value_str": "대조학습(CLIP) Recall@1/5/10 = 20.9%/31.0%/50.4%, 생성 기반(M3AE)은 추가 미세조정 없이는 거의 무작위 수준, PubMedCLIP 대비 Recall@10 31.8%(동일 프로토콜)",
+   "paper": "https://doi.org/10.1051/epjconf/202639703001",
+   "paper_title": "Contrastive (CLIP) and generative (M3AE) multimodal learning for medical imaging"
+  },
+  {
+   "benchmark": "배아 세포 분열 피크 판별, 광학 흐름 기반 시간축 분류 (돼지 SCNT 배아 368개)",
+   "metric": "AUC (입력 프레임 구간별)",
+   "value": 0.92,
+   "value_str": "30프레임 전체 입력 AUC 0.92, 11~20번째 프레임(피크 55~100분 전) 입력만으로 AUC 0.89(최적 조기 예측 구간), 21~30번째 프레임은 AUC 0.77로 하락",
+   "paper": "https://doi.org/10.1002/jemt.70212",
+   "paper_title": "Classification of Cleavage-Associated Cytoplasmic Velocity Peaks With Discriminative Temporal Features Based on Optical Flow Analysis of Time-Lapse Embryo Images"
+  }
+ ]
+}

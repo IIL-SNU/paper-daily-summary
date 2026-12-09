@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-09",
+ "source_listing_date": "2026-12-09",
+ "source_mode": "journal-only",
+ "note": "2026-12-09(수) daily 실행. Date Source Contract 점검 결과 cs.LG/cs.CV/cs.AI/eess.IV/eess.SP 5개 카테고리 전부 /new listing이 여전히 \"Tuesday, 8 December 2026\"을 가리켜(post_date=2026-12-09 > listing_date=2026-12-08) arXiv 섹션은 발행하지 않는다. Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했다. 1차 시도에서 lensless imaging/computer-generated holography/metasurface optics/light field microscopy/virtual staining 5개 쿼리가 HTTP 429(rate limit)로 실패해, 약 5초 간격을 두고 재시도한 끝에 9개 쿼리를 모두 확보했다. 병합·중복 제거 후 432건을 모았다. OpenAlex enrich 패스는 10/432편에 인용수·개념을 보강했고, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 12편을 추가 확보해 classify.py가 총 443건을 스캔해 90건(20.3%)을 9개 ROI 버킷에 배정했다. 이 중 Phase Imaging/Holography 버킷의 'Antithetic Temporal Multiplexing in Pupil-Constrained Computer-Generated Holography for Near-Eye Displays'(DOI 10.1364/oe.622432)는 2026-12-08 daily에서 이미 다룬 논문이 Crossref created-date 재인덱싱으로 다시 잡힌 것이라 오늘의 클러스터·인사이트·부록에서는 제외했다(원시 버킷 카운트에는 포함됨). Calendar Audit 결과 최근 평일(12/1~12/4, 12/7~12/8)은 모두 완성본(source_mode=new)으로 존재해 누락 복구는 불필요했다. 오늘의 핵심은 (1) 이미지 초해상도(SR) 방법론이 일반 영상·산업현장(석탄-폐석)·뇌 MRI까지 동시에 쏟아진 신호(4편), (2) 임상 영상 해석을 떠맡는 딥러닝 모델이 뇌 MRI 움직임 보정부터 CT 뇌졸중 분류, 의료 멀티모달 정렬까지 넓게 등장한 신호(4편), (3) 라벨-프리 영상이 메타표면 광학·자외선 흡수 현미경·리뷰 세 갈래에서 수렴하는 신호(3편), (4) 현미경 영상을 계산으로 보강하는 두 갈래 - 시간축 분석과 공간 초해상도(2편), (5) 파면/수차 계측이 비간섭·간섭 두 경로로 각각 개선된 신호(2편, 모두 abstract 없이 제목 기준)다. 계산광학 핵심 ROI 중 Lensless/Coded Imaging은 오늘 선택 0편으로 완전히 비었다. 이 daily는 저널만으로 발행하는 잠정본이며, arXiv /pastweek에 2026-12-09 섹션이 생기면 다음 Calendar Audit이 Backfill로 덮어써 업그레이드할 예정이다.",
+ "arxiv_gate": {
+  "checked_categories": ["cs.LG", "cs.CV", "cs.AI", "eess.IV", "eess.SP"],
+  "listing_date_observed": "2026-12-08",
+  "post_date": "2026-12-09",
+  "action": "arXiv 섹션 미발행, 저널만으로 journal-only 발행. 5개 카테고리 전부 /new listing이 Tuesday 2026-12-08을 가리켜 post_date보다 하루 뒤처져 있음을 확인."
+ },
+ "daily_new_counts": {
+  "by_cat": {
+   "cs.LG": 0,
+   "cs.CV": 0,
+   "cs.AI": 0,
+   "eess.IV": 0,
+   "eess.SP": 0
+  },
+  "scope": "new+cross; replacements excluded",
+  "journal_count": 443
+ },
+ "totals": {
+  "total_scanned": 443,
+  "selected": 90
+ },
+ "classified": {
+  "total_scanned": 443,
+  "selected": 90,
+  "by_bucket": {
+   "Fourier Ptychography/Microscopy": 2,
+   "Lensless/Coded Imaging": 0,
+   "Phase Imaging/Holography": 7,
+   "Meta-Optics/Diffractive": 10,
+   "Light-Field/Novel Sensors": 3,
+   "Tomography/3D Imaging": 25,
+   "Virtual Staining/Pathology": 16,
+   "Reconstruction/Inverse Problems": 2,
+   "Deep Learning Methods": 25
+  }
+ },
+ "daily_thesis": "오늘도 arXiv가 어제(12/8) 배치에 머물러 있어 저널 수집만으로 발행하는 journal-only 날입니다. 계산광학 핵심 ROI보다는 바깥 고리에서 신호가 뚜렷한데, 이미지 초해상도 방법론이 일반 영상·산업현장·뇌 MRI에 동시에 등장했고, 임상 영상 해석을 딥러닝에 맡기는 흐름이 뇌 MRI 움직임 보정부터 CT 뇌졸중 분류까지 넓어졌으며, 라벨-프리 영상은 메타표면 광학과 자외선 흡수 현미경 쪽에서 계속 수렴하고 있습니다."
+}
