@@ -1,67 +1,77 @@
 {
  "date": "2026-12-09",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
   {
-   "cluster": "이미지 초해상도(SR) 방법론이 일반 영상·산업현장·뇌 MRI까지 동시에 쏟아짐",
+   "cluster": "CT 재구성이 기하별 전용 알고리즘에서 투영 표현을 통일하는 범용 프레임워크로 수렴",
    "papers": [
     {
-     "title": "FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform",
-     "doi": "https://doi.org/10.3390/jimaging12120623",
+     "title": "Generalized Radon Space: Unified Projection Representation Across CT Geometries",
+     "arxiv": "https://arxiv.org/abs/2612.12735",
+     "importance_tags": ["[방법전환]", "[표준후보]"]
+    },
+    {
+     "title": "Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space (S-GRS)",
+     "arxiv": "https://arxiv.org/abs/2612.12525",
      "importance_tags": ["[방법전환]"]
     },
     {
-     "title": "MSF-SR: Multi-scale Fourier for image super-resolution",
-     "doi": "https://doi.org/10.1016/j.imavis.2026.106299",
+     "title": "Unified Continuous Filtered Backprojection by 2D Learnable Interpolation Network (2D-LInFBP)",
+     "arxiv": "https://arxiv.org/abs/2612.12914",
      "importance_tags": ["[방법전환]"]
     },
     {
-     "title": "CGSRFormer: Structure-Aware and Wavelet-Frequency-Enhanced Transformer for Coal-Gangue Image Super-Resolution",
-     "doi": "https://doi.org/10.1364/ao.619156",
-     "importance_tags": ["[실사용전환]"]
+     "title": "TomosipoDynamic: A native and unifying algorithm development framework for realistic dynamic CT reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.13229",
+     "importance_tags": ["[인프라]"]
     },
     {
-     "title": "Uncertainty-aware brain MRI super-resolution via Bayesian Monte Carlo dropout with pixel-wise predictive uncertainty estimation",
-     "doi": "https://doi.org/10.1016/j.mri.2026.110875",
+     "title": "Object-Adaptive Scan Design for Sparse View CT Imaging (EVCL)",
+     "arxiv": "https://arxiv.org/abs/2612.13566",
      "importance_tags": ["[평가축]"]
     }
    ],
-   "why": "초해상도(SR)는 저해상도 영상을 계산으로 고해상도로 복원하는 기법인데, 오늘은 이 기법이 적용되는 영역이 네 갈래로 동시에 넓어졌습니다. FreeTransformSR은 채널별 저랭크 학습 변환을 써서 파라미터 수를 653K까지 줄이면서도 BSD100(x2)에서 32.41dB, Urban100(x4)에서 27.00dB를 내 '가벼우면서 성능은 유지'하는 쪽을 겨냥하고, MSF-SR은 다중 스케일 푸리에 특징으로 일반 영상 SR을 다룹니다. CGSRFormer는 똑같은 SR 아이디어를 석탄-폐석(coal-gangue) 선별이라는 산업 현장 영상에 적용해, 구조를 보존하는 웨이블릿-주파수 트랜스포머로 현장 영상 품질을 끌어올리려 합니다. 뇌 MRI SR 논문은 한 걸음 더 나아가 '얼마나 선명해졌는가'뿐 아니라 '그 복원 결과를 얼마나 믿을 수 있는가'를 픽셀 단위 불확실성으로 같이 보여주려 합니다. 네 편을 합치면, SR 연구의 중심이 '해상도를 얼마나 올리는가' 하나에서, 가벼운 모델·특정 산업 현장·의료 영상의 신뢰도까지 각자의 응용 맥락에 맞춰 갈라지고 있다는 뜻입니다.",
-   "confidence": "Medium",
-   "confidence_note": "FreeTransformSR은 abstract에 구체적인 PSNR·파라미터 수치가 있어 근거가 분명하지만, MSF-SR·CGSRFormer·뇌 MRI SR 3편은 Crossref에 abstract가 등록되지 않아 제목과 저널 맥락 기준입니다.",
-   "lab_action": "FreeTransformSR의 채널별 저랭크 학습 변환 모듈을 랩이 쓰는 경량 SR 베이스라인에 이식해, 같은 파라미터 예산에서 BSD100/Urban100 대비 랩 보유 도메인 영상(FP/홀로그래피 복원 결과)의 PSNR/SSIM을 1주 내 비교한다."
+   "why": "CT 시스템마다 parallel-beam·fan-beam·static 같은 측정 기하가 달라서, 한 기하에서 학습한 복원 모델을 다른 기하로 그대로 옮겨 쓸 수 없었습니다. Generalized Radon Space(GRS) 논문은 모든 광선을 방향과 오프셋만으로 표현하는 기하-독립적인 연속 공간을 제안해, parallel-beam·fan-beam·static CT 측정을 같은 장을 서로 다른 경로로 샘플링한 것으로 다시 보게 만듭니다. S-GRS는 이 틀 위에서 실제로 학습 가능한 예측기를 만들어, 기하 간 변환·융합을 재훈련 없이 처리하면서 추론 시간을 영상당 10분에서 1초 미만으로 줄였습니다. 2D-LInFBP는 가장 널리 쓰이는 해석적 재구성 방법(FBP)의 이산화 오차를 2차원 연속 표현으로 체계적으로 줄이고, TomosipoDynamic은 동적 CT 재구성 알고리즘들을 하나의 오픈소스 프레임워크로 통합했으며, EVCL은 스캔 설계 자체를 재구성 품질과 직접 연결된 지표로 최적화합니다. 다섯 편을 합치면, CT 재구성 연구의 초점이 기하 하나에 맞춘 전용 알고리즘에서 여러 기하·시간·스캔 설계까지 하나의 통일된 수학적 표현과 소프트웨어 틀로 다루는 쪽으로 옮겨가고 있다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 연구팀 5편이 같은 날 같은 방향(기하 통일)으로 수렴했고, S-GRS(추론 10분→1초, PSNR +2.3dB)와 EVCL은 abstract에 구체적인 정량 개선치가 있습니다.",
+   "lab_action": "GRS의 광선을 방향·오프셋만으로 표현하는 기하-독립적 연속 장 아이디어를 랩 FP/광장(light-field) 촬상의 서로 다른 조리개·조명 구성에 적용해, 여러 측정 구성을 하나의 implicit neural representation으로 융합했을 때 복원 품질이 개선되는지 1주 내 시뮬레이션으로 검증한다."
   },
   {
-   "cluster": "임상 영상 해석을 떠맡는 딥러닝 모델이 뇌 MRI 움직임 보정부터 CT 뇌졸중 분류, 멀티모달 정렬까지 넓게 등장",
+   "cluster": "이벤트 카메라가 검출·추적·3D 복원·주행 판단 전 단계의 1차 센서로 확장",
    "papers": [
     {
-     "title": "MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning",
-     "doi": "https://doi.org/10.3390/jimaging12120625",
+     "title": "LeDet: Low-Latency Event-Wise Detection of Small Objects",
+     "arxiv": "https://arxiv.org/abs/2612.12418",
+     "importance_tags": ["[방법전환]", "[실사용전환]"]
+    },
+    {
+     "title": "Detection of Moving Objects via an Event-based Camera and a Fast Steering Mirror",
+     "arxiv": "https://arxiv.org/abs/2612.13074",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Beyond Endpoint Error: Evaluating Event-Based Optical Flow by Driving Outcomes",
+     "arxiv": "https://arxiv.org/abs/2612.13148",
+     "importance_tags": ["[평가축]", "[경고신호]"]
+    },
+    {
+     "title": "Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.13322",
      "importance_tags": ["[방법전환]", "[평가축]"]
     },
     {
-     "title": "INTELLIGENT CEREBRAL STROKE CLASSIFICATION USING DEEP LEARNING AND CT IMAGING",
-     "doi": "https://doi.org/10.64751/7j9ksd23",
-     "importance_tags": ["[실사용전환]"]
-    },
-    {
-     "title": "Contrastive (CLIP) and generative (M3AE) multimodal learning for medical imaging",
-     "doi": "https://doi.org/10.1051/epjconf/202639703001",
-     "importance_tags": ["[평가축]", "[위험보류]"]
-    },
-    {
-     "title": "Deep learning salivary gland delineation for standardised dose/volume metrics feature extraction and xerostomia modelling in ARTSCAN III",
-     "doi": "https://doi.org/10.1016/j.phro.2026.101155",
-     "importance_tags": ["[실사용전환]"]
+     "title": "EventPilot: Event Cameras for Dynamic Driving Reasoning and Planning",
+     "arxiv": "https://arxiv.org/abs/2612.13599",
+     "importance_tags": ["[인프라]", "[스케일업]"]
     }
    ],
-   "why": "네 편 모두 '의료 영상에서 사람이 하던 해석·정렬·판독을 딥러닝이 대신 떠맡는다'는 같은 방향을 서로 다른 임상 문제에서 보여줍니다. MC-Former는 뇌 MRI 촬영 중 환자가 움직여 생기는 화질 저하를, 비전 트랜스포머 기반 자기지도학습으로 보정해서 시뮬레이션 움직임 조건에서 PSNR을 26.20dB에서 32.76dB로, SSIM을 0.7840에서 0.9474로 끌어올렸습니다(단, 실제 움직임이 섞인 PMoC3D 데이터셋에서는 PSNR 21.06→21.17dB, SSIM 0.6695→0.6747로 개선 폭이 훨씬 작아, 저자들 스스로도 임상 적용 전 추가 검증이 필요하다고 밝혔습니다). CT 뇌졸중 분류 논문은 전이학습된 CNN(ResNet18, EfficientNetB0)과 전통 분류기(로지스틱회귀, SVM, 랜덤포레스트)를 결합해 뇌졸중 유무와 유형을 판별하는데, 출혈성 뇌졸중은 CT 영상의 밝기 차이가 뚜렷해 잘 구분되지만 허혈성 뇌졸중은 분할이 훨씬 까다롭다고 보고합니다. CLIP·M3AE 비교 논문은 '어느 멀티모달 학습 방식이 의료 영상-텍스트 검색에 더 적합한지'를 같은 평가 프로토콜로 처음 통제 비교해, 대조학습(CLIP) 쪽이 재구성 기반(M3AE)보다 검색 성능이 뚜렷이 높다는 것을 보였습니다(Recall@10 기준 50.4% vs 거의 무작위 수준). 침샘 윤곽 추출 논문은 방사선치료 계획에 쓰이는 침샘 용적·선량 지표 추출을 자동화합니다. 네 편을 합치면, 의료 영상에서 '전처리(움직임 보정)-판독(분류)-검색(멀티모달 정렬)-치료계획(장기 윤곽)'이라는 전체 파이프라인 단계마다 딥러닝이 독립적으로 침투하고 있다는 뜻입니다.",
+   "why": "이벤트 카메라는 그동안 일반 카메라가 놓치는 빠른 순간을 보조로 잡아주는 센서 취급을 받았는데, 오늘 묶음 다섯 편은 검출·추적·평가·3D 복원·주행 판단까지 이벤트 신호를 1차 입력으로 직접 쓰는 쪽으로 확장됩니다. LeDet은 이벤트를 시간 구간으로 묶지 않고 이벤트 하나하나를 그대로 처리하는 경량 순환 구조로 작은 물체를 22마이크로초 지연으로 검출해, 기존 최강 baseline보다 IoU를 13.08%p 끌어올렸습니다. 고속 조향 거울(FSM) 논문은 거울 움직임이 만들어내는 가짜 이벤트를 수학적으로 제거해 진짜 움직이는 물체만 골라내고, Beyond Endpoint Error 논문은 기존 평가 지표(평균 종점 오차)가 실제 자율주행 안전과 거의 무관하다는 것을 보여 비슷한 오차의 두 모델이 충돌률에서 4배 이상 차이 났음을 밝혔습니다. Legato-GS는 이벤트 타임스탬프를 그대로 동적 장면 3D 복원에 반영해 PSNR을 최대 3.70dB 높였고, EventPilot은 이벤트 신호를 언어모델에 결합해 주행 판단까지 확장합니다. 다섯 편을 합치면, 이벤트 카메라 연구가 지각 파이프라인의 거의 모든 단계에서 동시에 1차 센서 지위를 주장하고 있고, 그중 한 편은 기존 평가 지표 자체의 타당성에 의문을 던진다는 뜻입니다.",
    "confidence": "High",
-   "confidence_note": "서로 다른 저널·연구팀 4편 중 3편(MC-Former, 뇌졸중 분류, CLIP/M3AE)이 abstract에 구체적인 정량 수치(PSNR/SSIM, 분류기 종류, Recall@K)를 제시하며 같은 방향(딥러닝이 해석 파이프라인 단계별로 침투)을 독립적으로 보여줍니다.",
-   "lab_action": "MC-Former의 '마스킹 자기지도 사전학습 → 시뮬레이션 움직임으로 지도학습' 2단계 구조를 랩 보유 MRI/현미경 영상에 적용해, 실제 움직임 아티팩트가 섞인 held-out 세트에서 PMoC3D와 비슷하게 개선 폭이 줄어드는지 1주 내 재현 검증한다."
+   "confidence_note": "서로 다른 응용(검출, 조준, 평가, 복원, 주행판단) 5편이 모두 이벤트를 1차 센서로 쓰는 같은 축으로 모였고, LeDet·Legato-GS·Beyond Endpoint Error는 구체적인 정량 개선치/반증 사례가 abstract에 명시돼 있습니다.",
+   "lab_action": "Legato-GS의 이벤트를 contrast-threshold crossing으로 직접 모델링해 타임스탬프 단위로 지도학습하는 구조를 랩 이벤트 기반 동적 촬상/홀로그래피 파이프라인에 이식해, 시간 구간 통합 방식 대비 미세 움직임 복원 정밀도가 개선되는지 1주 내 벤치마크한다."
   },
   {
-   "cluster": "라벨-프리 영상이 메타표면 광학·자외선 흡수 현미경·리뷰 세 갈래에서 수렴",
+   "cluster": "라벨-프리 계산 병리영상이 저널과 arXiv 양쪽에서 동시에 수렴",
    "papers": [
     {
      "title": "Quantitative label-free histological imaging via an engineered meta-pupil",
@@ -74,75 +84,140 @@
      "importance_tags": ["[방법전환]"]
     },
     {
-     "title": "Virtual staining in the multimodal era: A systematic review of algorithms and applications",
-     "doi": "https://doi.org/10.1016/j.media.2026.104422",
-     "importance_tags": ["[통합정리]"]
-    }
-   ],
-   "why": "세 편 모두 화학 염색 없이(label-free) 생물 시료의 정량 정보를 얻으려는 흐름인데, 접근 방식이 각기 다릅니다. meta-pupil 논문(Nature Communications)은 현미경의 동공면에 설계된 메타표면(meta-pupil)을 넣어, 염색 없이도 조직의 정량적 위상·굴절률 같은 정보를 바로 읽어내는 광학 하드웨어 쪽 해법입니다. UV 직접 흡수 현미경(UV-DAM)은 반대로 조명 쪽을 바꾸는데, 깊은 자외선 광원과 흡수 전용 조명 방식을 결합해 단일 바이러스 입자 수준에서 DNA가 들어있는 캡시드와 빈 캡시드를 흡수 지문만으로 구분합니다 - 둘 다 형광 라벨이나 염색 시약 없이 분자 정보를 얻는다는 점이 같습니다. 가상 염색 리뷰 논문은 이 흐름 전체를 '멀티모달 시대'라는 틀로 정리하며, 여러 영상 모달리티를 함께 쓰는 가상 염색 알고리즘들을 체계적으로 조망합니다. 세 편을 합치면, 라벨-프리 이미징이 더 이상 단일 기법이 아니라 광학 하드웨어(메타표면), 조명 방식(UV 흡수), 알고리즘 종합(리뷰)이라는 서로 다른 층위에서 동시에 발전하고 있다는 뜻입니다.",
-   "confidence": "Medium",
-   "confidence_note": "UV-DAM(Nano Letters)은 abstract로 구체적인 원리와 응용(바이러스 캡시드 구분)이 확인되지만, meta-pupil(Nature Communications)과 리뷰 논문은 Crossref에 abstract가 없어 제목과 저널 맥락 기준이라 전체 확신도는 중간으로 봅니다.",
-   "lab_action": "meta-pupil 논문의 '동공면 메타표면 삽입으로 염색 없이 정량 위상 정보 획득' 설계를 랩 보유 현미경 동공면에 이식 가능한지 광학계 호환성부터 1주 내 검토하고, UV-DAM의 흡수 전용 조명 스킴을 랩의 라벨-프리 영상 파이프라인에 참고 사례로 정리한다."
-  },
-  {
-   "cluster": "현미경 영상을 계산으로 보강하는 두 갈래 - 시간축 분석과 공간 초해상도",
-   "papers": [
-    {
-     "title": "Classification of Cleavage-Associated Cytoplasmic Velocity Peaks With Discriminative Temporal Features Based on Optical Flow Analysis of Time-Lapse Embryo Images",
-     "doi": "https://doi.org/10.1002/jemt.70212",
-     "importance_tags": ["[평가축]", "[데이터전환]"]
-    },
-    {
-     "title": "Practical Implementation of Multi-Image Super-Resolution Microscopy Using Controlled Subpixel-Shift Acquisition and a Deep Learning Framework",
-     "doi": "https://doi.org/10.1002/jemt.70205",
+     "title": "CrossWave enables reduced-sensing microscopy through cross-wavelength knowledge distillation",
+     "arxiv": "https://arxiv.org/abs/2612.12060",
      "importance_tags": ["[방법전환]", "[실사용전환]"]
-    }
-   ],
-   "why": "두 편 모두 '현미경 하드웨어를 바꾸지 않고 계산만으로 정보를 더 뽑아낸다'는 같은 철학이지만 축이 다릅니다. 배아 시간축 분석 논문은 체세포 핵이식으로 복제된 돼지 배아 368개의 타임랩스 영상에서 세포질 움직임 속도 곡선을 광학 흐름(optical flow)으로 추출했는데, 속도 곡선에서 감지된 피크 849개 중 실제 세포 분열(cleavage)과 일치하는 건 318개뿐이었습니다. CNN과 셀프어텐션을 결합한 모델로 각 피크가 진짜 분열인지 판별했더니, 분열 피크보다 55~100분 앞선 구간(11~20번째 프레임)을 입력으로 썼을 때 AUC 0.89로 가장 높은 식별력을 보였습니다 - 즉 세포가 갈라지기 한참 전부터 이미 그 조짐이 세포질 움직임에 담겨 있다는 뜻입니다. 반면 다중영상 초해상도(MISR) 논문은 시간이 아니라 공간 해상도 쪽인데, 서브픽셀 단위로 미세하게 어긋난 여러 장의 저배율(10배율) 영상을 찍어 합성하면, 딥러닝 프레임워크(RAMS)를 거쳐 고배율(20배율) 영상과 비슷한 수준의 해상도를 얻을 수 있음을 혈액 샘플 영상으로 보였습니다. 두 편을 합치면, 저가형·범용 현미경 장비로도 시간축에서는 더 이른 징후를, 공간축에서는 더 넓은 시야와 더 깊은 피사계심도를 동시에 얻어내려는 '계산으로 하드웨어 한계를 메우는' 접근이 서로 다른 응용(발생생물학, 혈액 검사)에서 독립적으로 나타나고 있다는 뜻입니다.",
-   "confidence": "Medium",
-   "confidence_note": "두 편 모두 abstract에 구체적인 정량 수치(AUC, 배율 비교)가 있어 근거는 분명하지만, 같은 저널(Microscopy Research and Technique)에 실렸을 뿐 서로 다른 연구팀이라 방법론적 직접 연결이라기보다 '계산 현미경이라는 공통 철학'으로 묶었습니다.",
-   "lab_action": "MISR의 서브픽셀 시프트 촬영 프로토콜(2×2/3×3 패턴)을 랩 보유 저배율 현미경 설정에 적용해, RAMS 프레임워크로 복원한 영상이 실제 고배율 촬영 대비 어느 정도 해상도를 재현하는지 1주 내 비교한다."
-  },
-  {
-   "cluster": "파면/수차 계측이 비간섭·간섭 두 경로로 각각 개선",
-   "papers": [
+    },
     {
-     "title": "Non-interferometric measurement method for spherical lens wavefront via hybrid Ptychographic Iterative Engine",
-     "doi": "https://doi.org/10.1364/ao.618581",
+     "title": "TopoPath-Zero: Topology-Constrained Multi-Vision-Language Reasoning for Label-Free Histopathology Tissue Segmentation",
+     "arxiv": "https://arxiv.org/abs/2612.12627",
      "importance_tags": ["[방법전환]"]
     },
     {
-     "title": "Wavelength-Tuning Interferometric Testing of Large-Aperture Grating Diffracted Wavefronts",
-     "doi": "https://doi.org/10.1364/oe.620840",
+     "title": "BC100-MultiSet: A Dataset and Multi-Task Framework for H&E-based Breast Cancer Biomarker Prediction with Nuclear Maps",
+     "arxiv": "https://arxiv.org/abs/2612.11823",
+     "importance_tags": ["[인프라]"]
+    }
+   ],
+   "why": "저널 두 편(메타표면 동공 삽입 정량 조직영상, UV 직접흡수현미경)이 보여주던 염색 없이 정량 정보를 얻는 흐름에, 오늘 arXiv 세 편이 같은 방향에서 서로 다른 조각을 더합니다. CrossWave는 보조 파장에서 배운 지식을 적은 수의 파장만 측정하는 조건으로 증류시켜 촬영 자체를 줄이는 reduced-sensing microscopy를 제안하고, TopoPath-Zero는 픽셀 단위 라벨 없이 여러 비전-언어 모델의 제로샷 예측을 위상 제약으로 중재해 병리 조직을 분할하며, BC100-MultiSet은 핵 단위 형태 정보까지 포함한 H&E 기반 바이오마커 예측 데이터셋을 공개했습니다. 저널 두 편과 arXiv 세 편을 합치면, 라벨-프리 계산 병리영상이라는 하나의 목표를 광학 하드웨어, 측정을 줄이는 계산 방법, 라벨 없는 분할, 해석 가능한 데이터 인프라라는 서로 다른 층위에서 동시에 공략하고 있다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 소스(Nature Communications, Nano Letters, arXiv 3편) 5편이 독립적으로 같은 방향을 보여주며, CrossWave·TopoPath-Zero·BC100-MultiSet은 abstract에 구체적인 방법·데이터 규모가 명시돼 있습니다.",
+   "lab_action": "CrossWave의 보조 파장 지식을 소수 파장 측정으로 증류하는 구조를 랩 FP/멀티스펙트럴 현미경 파이프라인에 이식해, 측정 파장 수를 줄여도 보유 데이터셋에서 복원 품질이 유지되는지 1주 내 비교한다."
+  },
+  {
+   "cluster": "임상 영상 해석을 떠맡는 딥러닝 모델이 뇌 MRI 움직임 보정부터 CT 뇌졸중 분류, 멀티모달 정렬까지 넓게 등장",
+   "papers": [
+    {
+     "title": "MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning",
+     "doi": "https://doi.org/10.3390/jimaging12120625",
+     "importance_tags": ["[방법전환]", "[평가축]"]
+    },
+    {
+     "title": "Intelligent Cerebral Stroke Classification Using Deep Learning and CT Imaging",
+     "doi": "https://doi.org/10.64751/7j9ksd23",
+     "importance_tags": ["[실사용전환]"]
+    },
+    {
+     "title": "Contrastive (CLIP) and generative (M3AE) multimodal learning for medical imaging",
+     "doi": "https://doi.org/10.1051/epjconf/202639703001",
+     "importance_tags": ["[평가축]", "[위험보류]"]
+    },
+    {
+     "title": "Deep learning salivary gland delineation for standardised dose/volume metrics",
+     "doi": "https://doi.org/10.1016/j.phro.2026.101155",
+     "importance_tags": ["[실사용전환]"]
+    }
+   ],
+   "why": "네 편 모두 의료 영상에서 사람이 하던 해석·정렬·판독을 딥러닝이 대신 떠맡는다는 같은 방향을 서로 다른 임상 문제에서 보여줍니다. MC-Former는 뇌 MRI 움직임 보정에서 시뮬레이션 조건 PSNR을 26.20→32.76dB로 끌어올렸지만 실제 움직임(PMoC3D)에서는 21.06→21.17dB로 개선이 작았습니다. CT 뇌졸중 분류 논문은 출혈성 뇌졸중은 잘 구분하지만 허혈성 뇌졸중 분할은 까다롭다고 보고하고, CLIP·M3AE 비교 논문은 의료 영상-텍스트 검색에서 대조학습이 Recall@10 50.4%로 재구성 기반보다 뚜렷이 우세함을 보였으며, 침샘 윤곽 추출 논문은 방사선치료 계획 단계를 자동화합니다. 네 편을 합치면, 의료 영상에서 전처리-판독-검색-치료계획이라는 전체 파이프라인 단계마다 딥러닝이 독립적으로 침투하고 있다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저널·연구팀 4편 중 3편(MC-Former, 뇌졸중 분류, CLIP/M3AE)이 abstract에 구체적인 정량 수치를 제시하며 같은 방향을 독립적으로 보여줍니다.",
+   "lab_action": "MC-Former의 마스킹 자기지도 사전학습 → 시뮬레이션 움직임 지도학습 2단계 구조를 랩 보유 MRI/현미경 영상에 적용해, 실제 움직임 아티팩트가 섞인 held-out 세트에서 PMoC3D와 비슷하게 개선 폭이 줄어드는지 1주 내 재현 검증한다."
+  },
+  {
+   "cluster": "SR 방법론이 응용 확산과 제어 정밀화라는 두 축에서 동시에 발전",
+   "papers": [
+    {
+     "title": "FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform",
+     "doi": "https://doi.org/10.3390/jimaging12120623",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "CGSRFormer: Structure-Aware and Wavelet-Frequency-Enhanced Transformer for Coal-Gangue Image Super-Resolution",
+     "doi": "https://doi.org/10.1364/ao.619156",
+     "importance_tags": ["[실사용전환]"]
+    },
+    {
+     "title": "AGPOSR: Adaptive Generative Prior Orchestration for Image Super-Resolution",
+     "arxiv": "https://arxiv.org/abs/2612.12319",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "ReViseSR: Revising Generative Real-World Super-Resolution Where It Fails",
+     "arxiv": "https://arxiv.org/abs/2612.12336",
+     "importance_tags": ["[방법전환]", "[평가축]"]
+    },
+    {
+     "title": "NAGDiff: Pixel-Space Diffusion with Null-Space Guidance and Adaptive Token Granularity for Image Super-Resolution",
+     "arxiv": "https://arxiv.org/abs/2612.12848",
      "importance_tags": ["[방법전환]"]
     }
    ],
-   "why": "렌즈나 회절격자가 빛의 파면(wavefront)을 얼마나 정확히 만들어내는지 검사하는 일은 보통 두 길 중 하나를 택해야 했습니다 - 간섭계를 써서 정밀하지만 장비가 복잡해지거나, 비간섭 방식으로 장비는 단순하지만 정밀도를 희생하거나. 하이브리드 타이코그래피 반복 엔진(ptychographic iterative engine) 논문은 구면 렌즈의 파면을 간섭계 없이, 타이코그래피(여러 각도에서 겹치는 패턴을 찍어 위상 정보를 복원하는 기법)만으로 측정하는 비간섭 경로를 택했습니다. 파장 튜닝 간섭 검사 논문은 반대로 간섭계 경로를 유지하면서, 레이저 파장을 미세하게 바꿔가며 대구경 회절격자의 파면을 더 정밀하게 검사하는 방법을 다룹니다. 두 편을 합치면, 파면 계측이라는 같은 목적을 향해 비간섭·간섭 두 진영이 각자의 경로에서 계속 개선되고 있다는 뜻이고, 어느 한쪽이 다른 쪽을 대체하기보다는 측정 대상(구면 렌즈 vs 대구경 격자)에 따라 다른 경로가 선택되고 있는 것으로 보입니다.",
-   "confidence": "Low",
-   "confidence_note": "두 편 모두 Crossref에 abstract가 등록되지 않아 제목과 저널(둘 다 Optica 계열) 맥락만으로 연결한 것이라, 실제 두 방법의 정밀도 비교나 적용 대상의 구체적 차이는 본문 확인이 필요합니다.",
-   "lab_action": "하이브리드 타이코그래피 반복 엔진의 비간섭 파면 측정 방식을 랩 FP 광학계의 렌즈 수차 교정 단계에 적용할 수 있는지 1차 검토하고, 두 방법(비간섭 타이코그래피 vs 파장튜닝 간섭)의 파면 복원 정밀도를 같은 테스트 렌즈로 비교하는 실험 설계를 1주 내 스케치한다."
+   "why": "저널 쪽(FreeTransformSR, CGSRFormer)이 SR 아이디어를 경량화·산업현장으로 넓히는 동안, 오늘 arXiv 세 편은 그 아이디어 자체가 더 정교해지는 쪽을 보여줍니다. AGPOSR은 영역별로 다른 생성 사전을 적응적으로 조합하고, ReViseSR은 이미 잘 복원된 영역은 건드리지 않고 못 고친 부분만 선택적으로 다시 고치며, NAGDiff는 믿을 수 있는 구조를 먼저 복원한 뒤 그 구조가 바뀌지 않는 방향으로만 디테일을 더합니다. 저널 쪽이 SR의 응용 영역을 넓히는 이야기였다면 arXiv 쪽은 그 영역 안에서 어디를 얼마나 고칠지를 더 정밀하게 제어하는 이야기라, 두 소스를 합치면 SR 연구가 응용 확산과 제어 정밀화라는 두 축에서 동시에 발전하고 있다는 뜻입니다.",
+   "confidence": "Medium",
+   "confidence_note": "FreeTransformSR·AGPOSR·ReViseSR·NAGDiff는 abstract에 구체적인 방법·수치가 있지만, CGSRFormer는 저널 맥락 기준이라 전체 확신도는 중간~높음으로 봅니다.",
+   "lab_action": "ReViseSR의 진단적으로 조건화된 선택적 보정 구조를 랩 FP/홀로그래피 복원 후처리 SR 단계에 적용해, 이미 신뢰할 수 있는 영역을 생성 모델이 다시 건드리지 않는지 1주 내 정성 비교한다."
+  },
+  {
+   "cluster": "서로 다른 촬상 모달리티에서 물리적 혼선을 명시적으로 분해하는 접근이 독립적으로 수렴",
+   "papers": [
+    {
+     "title": "UnMix-SEM: Uncalibrated Multi-Detector Intrinsics Extraction and Denoising in Single-View Scanning Electron Microscopy",
+     "arxiv": "https://arxiv.org/abs/2612.13210",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Emergent Fourier Signatures Enable Structure-Adaptive Inversion of Cascaded Nondepolarizing Polarization Systems",
+     "arxiv": "https://arxiv.org/abs/2612.11994",
+     "importance_tags": ["[방법전환]", "[해부분석]"]
+    },
+    {
+     "title": "ODF-PSN: An Outlier-Inlier Dual-Region Decoupling Feature-Guided Network for Photometric Stereo",
+     "arxiv": "https://arxiv.org/abs/2612.12403",
+     "importance_tags": ["[방법전환]"]
+    },
+    {
+     "title": "Calibrated Spectral Rendering for Quantitative Underwater Color Restoration",
+     "arxiv": "https://arxiv.org/abs/2612.12895",
+     "importance_tags": ["[평가축]", "[인프라]"]
+    }
+   ],
+   "why": "네 편 모두 서로 다른 촬상 모달리티(주사전자현미경, 편광 측정, 광도계 스테레오, 수중 영상)에서 측정을 어렵게 만드는 물리적 효과 자체를 모델 안에 명시적으로 넣어 역문제를 푸는 같은 전략을 씁니다. UnMix-SEM은 SEM 영상의 표면 지형·재료·아티팩트를 분해하고, 편광 역변환 논문은 다층 편광 구조를 각도별 푸리에 계수로 식별하며, ODF-PSN은 광도계 스테레오의 이상치·정상 영역을 분리 처리하고, 수중 색 복원 논문은 3D 분광 렌더러로 처음 정량적 정답 기준(5~18% 오차)을 만들었습니다. 네 편을 합치면, 데이터가 많으면 알아서 배우는 것이 아니라 그 모달리티 고유의 물리적 혼선을 먼저 명시적으로 분해·모델링한 뒤 학습하는 접근이 여러 촬상 분야에서 독립적으로 수렴하고 있다는 뜻입니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 4개 촬상 모달리티에서 각각 1편씩 같은 전략이 반복되지만, 모달리티 간 교차 검증이나 공통 벤치마크는 아직 없어 High까지는 아닙니다.",
+   "lab_action": "Calibrated Spectral Rendering의 3D 분광 렌더러로 실측 색상표 대비 오차를 정량화하는 평가 틀을 랩이 보유한 산란 매질(수중·생체조직) 촬상 실험에 적용해, 기존 복원 알고리즘의 정량적 신뢰도를 1주 내 같은 기준으로 재평가한다."
   }
  ],
  "research_topics": [
   {
-   "title": "FreeTransformSR의 경량 저랭크 변환 모듈을 랩 FP/홀로그래피 복원 파이프라인에 이식",
-   "claim": "채널별 자유 저랭크 학습 변환을 쓰면, 랩이 쓰는 FP·홀로그래피 복원 파이프라인의 후처리 SR 단계도 파라미터 수를 크게 줄이면서 해상도를 유지할 수 있다.",
+   "title": "GRS의 기하-독립적 연속 투영 표현을 랩 FP/광장 촬상의 다중 조리개 융합에 적용",
+   "claim": "서로 다른 조리개·조명 구성을 하나의 기하-독립적 연속 공간으로 표현하면, 랩 FP/광장 촬상의 측정 구성 간 변환·융합이 재훈련 없이 가능해질 것이다.",
    "supporting_papers": [
-    {"title": "FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform", "arxiv": "https://doi.org/10.3390/jimaging12120623"}
+    {"title": "Generalized Radon Space: Unified Projection Representation Across CT Geometries", "arxiv": "https://arxiv.org/abs/2612.12735"},
+    {"title": "Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space", "arxiv": "https://arxiv.org/abs/2612.12525"}
    ]
   },
   {
-   "title": "MC-Former의 마스킹 자기지도 사전학습 구조를 랩 MRI/현미경 움직임 보정에 재현",
-   "claim": "비전 트랜스포머 기반 마스킹 사전학습 후 시뮬레이션 움직임으로 지도학습하는 2단계 구조는, 랩이 보유한 영상에서도 시뮬레이션 조건에서는 개선되지만 실제 움직임에서는 개선 폭이 줄어드는 같은 패턴을 보일 것이다.",
+   "title": "Legato-GS의 이벤트 타임스탬프 단위 지도학습을 랩 이벤트 기반 동적 촬상에 이식",
+   "claim": "이벤트를 시간 구간으로 뭉치지 않고 개별 타임스탬프로 직접 모델링하면, 랩 이벤트 기반 동적 촬상 파이프라인에서도 미세 움직임 복원 정밀도가 개선될 것이다.",
    "supporting_papers": [
-    {"title": "MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning", "arxiv": "https://doi.org/10.3390/jimaging12120625"}
+    {"title": "Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction", "arxiv": "https://arxiv.org/abs/2612.13322"}
    ]
   },
   {
-   "title": "meta-pupil 동공면 삽입형 라벨-프리 정량 영상 설계를 랩 현미경 광학계에 호환성 검토",
-   "claim": "현미경 동공면에 메타표면을 삽입해 염색 없이 정량 위상 정보를 얻는 설계는, 랩이 보유한 현미경 광학계의 동공면 접근성에 따라 이식 가능 여부가 갈릴 것이다.",
+   "title": "CrossWave의 교차 파장 증류를 랩 멀티스펙트럴 현미경 파이프라인에 적용",
+   "claim": "보조 파장 지식을 소수 파장 측정으로 증류하면, 랩 멀티스펙트럴 현미경에서도 측정 파장 수를 줄이면서 복원 품질을 유지할 수 있을 것이다.",
    "supporting_papers": [
-    {"title": "Quantitative label-free histological imaging via an engineered meta-pupil", "arxiv": "https://doi.org/10.1038/s41467-026-79991-8"}
+    {"title": "CrossWave enables reduced-sensing microscopy through cross-wavelength knowledge distillation", "arxiv": "https://arxiv.org/abs/2612.12060"}
    ]
   }
  ],

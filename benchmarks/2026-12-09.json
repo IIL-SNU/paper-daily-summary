@@ -2,12 +2,44 @@
  "date": "2026-12-09",
  "results": [
   {
+   "benchmark": "S-GRS, CT 기하 간 투영 변환·융합 (parallel/fan/static CT)",
+   "metric": "추론 시간 / 재구성 PSNR 개선",
+   "value": 2.3,
+   "value_str": "영상당 추론 시간 약 10분→1초 미만, end-to-end 학습 시 FBP-UNet 대비 PSNR 최대 +2.3dB",
+   "paper": "https://arxiv.org/abs/2612.12525",
+   "paper_title": "Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space (S-GRS)"
+  },
+  {
+   "benchmark": "LeDet, 이벤트 기반 소형 물체 검출 (EV-UAV)",
+   "metric": "IoU / ACC (vs 최강 baseline) / 지연시간",
+   "value": 88.98,
+   "value_str": "IoU 88.98%(+13.08%p), ACC +15.36%p, 평균 지연 22마이크로초(최고속 baseline 대비 1,000배 이상 단축), 파라미터 0.16M",
+   "paper": "https://arxiv.org/abs/2612.12418",
+   "paper_title": "LeDet: Low-Latency Event-Wise Detection of Small Objects"
+  },
+  {
+   "benchmark": "Legato-GS, 이벤트 기반 동적 Gaussian 복원 (vs E-D3DGS)",
+   "metric": "PSNR 개선폭",
+   "value": 3.70,
+   "value_str": "단일쌍 벤치마크 4개 전부 최대 +3.70dB, 6개 멀티뷰 시퀀스 평균 +2.32dB",
+   "paper": "https://arxiv.org/abs/2612.13322",
+   "paper_title": "Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction"
+  },
+  {
    "benchmark": "FreeTransformSR, 경량 이미지 초해상도",
    "metric": "PSNR (BSD100 x2 / Urban100 x4)",
    "value": 32.41,
    "value_str": "BSD100(x2) 32.41dB(634K 파라미터), Urban100(x4) 27.00dB(653K 파라미터), 기존 경쟁 모델 대비 더 빠른 추론 속도",
    "paper": "https://doi.org/10.3390/jimaging12120623",
    "paper_title": "FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform"
+  },
+  {
+   "benchmark": "AI 반복재구성, 폐 초저선량 CT 간유리음영결절 검출 (ULDCT-AIIR, 50명/81결절)",
+   "metric": "선량 감소율 / 결절 검출률(의사 2인)",
+   "value": 93.7,
+   "value_str": "SDCT 대비 선량 93.7% 감소(6.27→0.40mSv), 결절 검출률 64.2%→95.1% / 67.9%→96.3%, Lung-RADS 일치도 kappa=0.34→0.77",
+   "paper": "https://doi.org/10.2174/0115734056507825261127045553",
+   "paper_title": "Artificial Intelligence Model-based Iterative Reconstruction for Lung Ultra-lowdose CT"
   },
   {
    "benchmark": "MC-Former, 뇌 MRI 움직임 보정 (비전 트랜스포머 + 자기지도학습)",
@@ -24,14 +56,6 @@
    "value_str": "대조학습(CLIP) Recall@1/5/10 = 20.9%/31.0%/50.4%, 생성 기반(M3AE)은 추가 미세조정 없이는 거의 무작위 수준, PubMedCLIP 대비 Recall@10 31.8%(동일 프로토콜)",
    "paper": "https://doi.org/10.1051/epjconf/202639703001",
    "paper_title": "Contrastive (CLIP) and generative (M3AE) multimodal learning for medical imaging"
-  },
-  {
-   "benchmark": "배아 세포 분열 피크 판별, 광학 흐름 기반 시간축 분류 (돼지 SCNT 배아 368개)",
-   "metric": "AUC (입력 프레임 구간별)",
-   "value": 0.92,
-   "value_str": "30프레임 전체 입력 AUC 0.92, 11~20번째 프레임(피크 55~100분 전) 입력만으로 AUC 0.89(최적 조기 예측 구간), 21~30번째 프레임은 AUC 0.77로 하락",
-   "paper": "https://doi.org/10.1002/jemt.70212",
-   "paper_title": "Classification of Cleavage-Associated Cytoplasmic Velocity Peaks With Discriminative Temporal Features Based on Optical Flow Analysis of Time-Lapse Embryo Images"
   }
  ]
 }

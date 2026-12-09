@@ -79,19 +79,20 @@ html[data-theme=light] body{background-color:#fff}
 <a class=home href="../index.html">← 홈</a>
 <h1>Imaging Intelligence Daily Briefing — 2026-12-09 (수요일)</h1>
 <div class=meta>
-  <div>📅 발행일: 2026-12-09 (수요일) · Journal-only mode (source_mode=journal-only)</div>
-  <div>📚 소스: Date Source Contract 점검 결과 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 5개 카테고리 전부 /new listing이 "Tuesday, 8 December 2026"을 가리킵니다(post_date=2026-12-09 &gt; listing_date=2026-12-08). Crossref/OpenAlex 저널 수집은 arXiv listing과 무관하게 항상 수행하므로 --days 1(랩 키워드 9개)로 수집했습니다. 1차 시도에서 lensless imaging·computer-generated holography·metasurface optics·light field microscopy·virtual staining 5개 쿼리가 rate-limit(HTTP 429)에 걸려, 약 5초 간격을 두고 재시도해 모두 확보했습니다. 병합·중복 제거 후 432건을 모았고, OpenAlex enrich가 10/432편에 인용수·개념을 보강했으며, OpenAlex works 보충 수집으로 12편을 추가했습니다(총 스캔 443건). classify.py가 90건(20.3%)을 9개 ROI 버킷에 배정했습니다. 이 중 Phase Imaging/Holography 버킷의 1건(Antithetic Temporal Multiplexing CGH, DOI 10.1364/oe.622432)은 2026-12-08 daily에서 이미 다룬 논문이 Crossref 재인덱싱으로 다시 잡힌 것이라, 오늘의 클러스터·인사이트·부록에서는 제외했습니다(원시 버킷 카운트에는 포함).</div>
-  <div>🔢 arXiv: 오늘 미발행(0편, listing이 어제 화요일 배치에 머물러 있어 제외)</div>
-  <div>🔢 저널: 병합·중복 제거 후 스캔 443건 → ROI 배정 90건 (20.3%, 중복 1건 제외 처리)</div>
+  <div>📅 발행일: 2026-12-09 (수요일) · arXiv+저널 full daily (source_mode=new)</div>
+  <div>🔁 업그레이드 노트: 오늘 아침 1차 실행 시점에는 5개 추적 카테고리 전부 /new listing이 전날(12/8, 화) 배치에 머물러 있어 journal-only로 먼저 발행했습니다. 이후 Date Source Contract를 재점검해 cs.LG·cs.CV·cs.AI·eess.IV·eess.SP 전부 /new listing이 "Wednesday, 9 December 2026"으로 넘어온 것을 확인했고(post_date=listing_date=2026-12-09), 기존 저널 내용은 유지한 채 arXiv 섹션을 더해 완성본으로 다시 발행합니다.</div>
+  <div>🔢 arXiv(new+cross, replacement 제외): cs.LG 285편(146 new+139 cross) · cs.CV 221편(191 new+30 cross) · cs.AI 315편(126 new+189 cross) · eess.IV 8편(3 new+5 cross) · eess.SP 30편(23 new+7 cross) → 합계 859편, 카테고리 간 중복 제거 후 고유 689편</div>
+  <div>🔢 저널(Crossref/OpenAlex, --days 1): 병합·중복 제거 후 426건 + OpenAlex works 보충 12건 → 438건</div>
+  <div>🔢 합계: 스캔 1126건(arXiv 689 + 저널 438, 식별자 체계가 달라 교차 중복 거의 없음, DOI 1건만 양쪽에서 중복 제외) → ROI 배정 328건(29.1%)</div>
 </div>
 <h2>📌 오늘의 결론</h2>
 <blockquote>
-오늘도 <strong>arXiv listing이 어제(12/8, 화) 배치에 머물러 있어 저널(Crossref/OpenAlex) 수집만으로 발행하는 journal-only 날</strong>입니다. 계산광학 핵심 ROI 안에서는 큰 사건이 없었던 대신, 그 바깥에서 네 갈래 신호가 뚜렷합니다 — 이미지 초해상도(SR, 저해상도 영상을 계산으로 고해상도로 복원하는 기법) 방법론이 일반 영상·산업현장(석탄-폐석 선별)·뇌 MRI까지 동시에 쏟아진 흐름(4편), 임상 영상 해석을 딥러닝에 맡기는 흐름이 뇌 MRI 움직임 보정부터 CT 뇌졸중 분류, 의료 멀티모달 정렬까지 넓어진 흐름(4편), 라벨-프리(염색 없는) 영상이 메타표면 광학·자외선 흡수 현미경·종합 리뷰 세 갈래에서 수렴하는 흐름(3편), 그리고 현미경 영상을 계산으로 보강하는 두 갈래 - 시간축 분석과 공간 초해상도가 서로 다른 응용(발생생물학, 혈액 검사)에서 독립적으로 나타난 흐름(2편)입니다. 계산광학 핵심 ROI 중에서는 파면/수차 계측이 비간섭·간섭 두 경로로 각각 조용히 개선된 신호(2편, 제목 기준)가 가장 가까운 소식이고, Lensless/Coded Imaging은 오늘도 완전히 비었습니다.
+오늘은 아침에 journal-only로 먼저 나갔다가, arXiv listing이 당일치(12/9)로 넘어온 걸 확인해 같은 날 안에 업그레이드한 날입니다. 저널 쪽에서 봤던 흐름 — SR(초해상도) 방법론이 여러 응용 영역으로 퍼지는 흐름, 임상 영상 해석을 딥러닝에 맡기는 흐름, 라벨-프리 영상이 메타표면·UV 조명·리뷰로 수렴하는 흐름 — 은 그대로 유지되고, 새로 들어온 arXiv 쪽에서 두 가지가 가장 뚜렷합니다. 하나는 CT(컴퓨터 단층촬영) 재구성 연구가 "기하 구조 하나에 맞춘 전용 알고리즘을 잘 만드는 것"에서 "여러 측정 기하와 시간, 심지어 스캔 설계까지 하나의 통일된 수학적 표현으로 다루는 것"으로 옮겨가고 있다는 점입니다(5편). 다른 하나는 이벤트 카메라(밝기 변화가 있는 픽셀만 마이크로초 단위로 보고하는 센서)가 검출·추적·3D 복원·주행 판단이라는 지각 파이프라인의 거의 모든 단계에서 동시에 1차 센서 지위를 주장하고 있고, 그중 한 편은 "지금까지 쓰던 평가 지표 자체가 실제 안전과 거의 무관할 수 있다"는 경고까지 던진다는 점입니다(5편). 랩 입장에서는 CT 쪽의 기하-독립적 투영 표현 아이디어를 FP·광장 촬상의 다중 조리개 구성 융합에, 이벤트 카메라 쪽의 이벤트 단위 지도학습 구조를 랩의 이벤트 기반 동적 촬상 파이프라인에 바로 적용해볼 수 있는 재료입니다.
 </blockquote>
 <h2>🔭 주간 동향</h2>
-<p>오늘 2026-12-09 확인 기준 5개 추적 카테고리 전부 /new listing이 여전히 "Tuesday, 8 December 2026"을 가리켜(post_date가 listing_date보다 하루 앞서 있음) arXiv 섹션은 발행하지 않고, Crossref/OpenAlex 저널 수집만으로 classify.py를 돌렸습니다. Crossref 9개 쿼리 중 5개(lensless imaging, computer-generated holography, metasurface optics, light field microscopy, virtual staining)가 1차 시도에서 HTTP 429(rate limit)로 실패해, 5초 안팎의 간격을 두고 쿼리별로 재시도한 끝에 전부 확보했습니다. 병합·중복 제거 후 432건을 모았고, OpenAlex enrich가 10/432편에 인용수·개념을 보강했으며, OpenAlex works 보충 수집(computational imaging/Fourier ptychography/metasurface optics, --days 1)으로 12편을 추가해 총 스캔 443건이 됐습니다. 이 중 90건(20.3%)이 9개 ROI 버킷에 배정됐는데, 어제(21.2%)와 비슷한 수준입니다. 버킷을 하나씩 다시 읽어본 결과 오늘 뚜렷한 신호는 다섯 갈래입니다 — (1) SR 방법론이 일반 영상·산업현장·뇌 MRI에 동시에 등장한 흐름(4편), (2) 임상 영상 해석을 딥러닝에 맡기는 흐름이 전처리-판독-검색-치료계획 단계마다 넓어진 흐름(4편), (3) 라벨-프리 영상이 메타표면 광학·UV 흡수 현미경·리뷰로 수렴하는 흐름(3편), (4) 현미경 영상의 시간축·공간축을 계산으로 보강하는 두 갈래(2편), (5) 파면/수차 계측이 비간섭·간섭 두 경로로 개선되는 흐름(2편)입니다. 반대로 Lensless/Coded Imaging은 오늘 선택된 논문이 0편으로, 랩 핵심 ROI 중 하나가 이틀 연속 완전히 비어 있었습니다. Tomography/3D Imaging(25편)과 Virtual Staining/Pathology(16편)은 막대가 길지만, 대부분 안과 OCT·정형외과 CT·수의학 치과 영상처럼 "tomography"·"staining" 단어만 겹치는 순수 임상 응용입니다.</p>
+<p>오늘(2026-12-09) 최종 수집량은 arXiv 5개 추적 카테고리의 /new+cross 합계 859편(cs.LG 285 · cs.CV 221 · cs.AI 315 · eess.IV 8 · eess.SP 30, replacement 제외)과 저널(Crossref/OpenAlex) 438건입니다. arXiv는 카테고리 간 중복 논문을 arxiv_id 기준으로 제거해 고유 689편으로 좁혔고, classify.py가 arXiv+저널 합계 1126건 중 328편(29.1%)을 9개 ROI 버킷에 배정했습니다. 버킷을 하나씩 다시 읽어보니 arXiv 쪽 Tomography/3D Imaging(40편), Virtual Staining/Pathology(35편), Reconstruction/Inverse Problems(32편)은 버킷 이름만 보면 커 보이지만, 실제로는 안과 OCT·정형외과 CT·EEG 파운데이션 모델·LLM 에이전트처럼 "tomography"·"staining"·"reconstruction" 단어만 겹치는 일반 CV·임상·ML 논문이 다수 섞여 있었습니다. 그 안에서 실제 계산광학·계산 영상 신호로 걸러지는 건 Tomography 버킷 속 CT 재구성 기하 통일 논문 5편, Light-Field/Novel Sensors 버킷 속 이벤트 카메라 논문 5편, Virtual Staining 버킷 속 라벨-프리 계산 병리영상 arXiv 3편, Reconstruction 버킷 속 역문제 solver 2편, Deep Learning Methods catch-all 속 SR 정밀화 3편과 촬상 모달리티별 물리 보정 4편 정도였습니다. 그 결과 오늘의 핵심 신호는 여섯 갈래로 정리됩니다 — (1) CT 재구성이 기하 통일 투영 표현으로 수렴(arXiv 5편, 오늘 신규), (2) 이벤트 카메라가 지각 파이프라인 전 단계의 1차 센서로 확장(arXiv 5편, 오늘 신규), (3) 라벨-프리 계산 병리영상이 저널+arXiv 양쪽에서 수렴(저널 2편+arXiv 3편), (4) 임상 영상 해석을 떠맡는 딥러닝이 파이프라인 전 단계에 등장(저널 4편, 어제 저널-only본에서 유지), (5) SR 방법론이 응용 확산과 제어 정밀화 두 축에서 동시에 발전(저널 2편+arXiv 3편), (6) 서로 다른 촬상 모달리티에서 물리적 혼선을 명시적으로 분해하는 접근이 독립적으로 수렴(arXiv 4편, 오늘 신규). 반대로 Lensless/Coded Imaging은 저널 0편·arXiv 1편(그나마 LLM 논문이 "lensless"와 무관하게 키워드만 겹침)으로 여전히 랩 핵심 ROI 중 가장 얇습니다.</p>
 <h2>🧭 어제와 달라진 점</h2>
-<p>어제(12/8, 화)는 아침에 journal-only로 먼저 나갔다가 낮에 arXiv listing이 당일치로 올라온 걸 확인해 같은 날 안에 업그레이드됐습니다. 그 결과 어제는 저널 쪽(메타표면의 이미징 모듈화, 병리 영상 라벨-프리/가상 염색 수렴)과 arXiv 쪽(3D Gaussian splatting이 압축 분광·cryo-EM·저선량 CT로 번지는 흐름, 이벤트 카메라가 보정 가능한 1차 촬상 채널로 올라서는 흐름)이 함께 다뤄졌습니다. 오늘은 arXiv가 다시 하루 뒤처지면서 저널만으로 발행하는 날이라, 어제 arXiv 쪽에서 봤던 3DGS·이벤트 카메라 이야기는 오늘 다시 등장하지 않습니다. 대신 어제도 있었던 "라벨-프리 영상의 수렴" 테마는 오늘도 이어지는데, 대표 논문은 완전히 다릅니다 — 어제는 PARS 라벨-프리 핵 분할과 NIR DNA 프로브가 중심이었다면, 오늘은 메타표면 동공(meta-pupil) 삽입형 정량 영상과 UV 직접 흡수 현미경이 새로 들어왔습니다. 어제 없었고 오늘 새로 두드러진 축은 이미지 초해상도(SR) 방법론의 다영역 확산과, 의료 영상 해석 파이프라인 전 단계(움직임 보정-판독-검색-치료계획)에 딥러닝이 동시다발적으로 침투하는 흐름입니다.</p>
+<p>어제(12/8, 화)는 저널(메타표면의 이미징 모듈화, 병리 영상 라벨-프리/가상 염색 수렴)과 arXiv(3D Gaussian splatting이 압축 분광·cryo-EM·저선량 CT로 번지는 흐름, 이벤트 카메라가 보정 가능한 1차 촬상 채널로 올라서는 흐름)가 함께 다뤄졌습니다. 오늘 아침 1차본(journal-only)은 arXiv가 다시 하루 뒤처진 줄 알고 저널만으로 발행했는데, 재확인 결과 listing이 실제로는 당일(12/9)로 이미 넘어와 있어 업그레이드했습니다. 그 결과 오늘은 어제와 전혀 다른 각도에서 비슷한 단어를 다시 만납니다 — "CT 재구성"이라는 주제는 어제 저선량·저조영제 임상 프로토콜과 sparse-view 알고리즘이 다뤘다면, 오늘은 그 알고리즘들이 기하 구조별로 제각각이던 상황 자체를 하나의 통일된 수학적 표현으로 묶으려는 더 근본적인 이야기입니다. "이벤트 카메라"도 어제는 센서 민감도·흐림·시점 편향을 보정해 신뢰할 수 있는 1차 채널로 쓰려는 이야기였다면, 오늘은 그 센서가 검출·추적·평가·3D 복원·주행 판단이라는 지각 파이프라인 전체에 동시에 침투하고 있고, 그중 한 편(Beyond Endpoint Error)은 기존 평가 지표 자체의 타당성에 의문을 던진다는 점에서 결이 다릅니다. 오늘 아침 journal-only 버전과 비교하면, 저널 쪽 클러스터(SR 다영역 확산, 임상 영상 해석 DL, 라벨-프리 영상 수렴) 3개는 그대로 유지하면서 라벨-프리 클러스터와 SR 클러스터에는 각각 arXiv 신규 논문 3편씩을 더해 근거를 보강했고, 나머지 2개(현미경 계산 보강, 파면/수차 계측)는 오늘 arXiv의 더 강한 신호(CT 기하 통일, 이벤트 카메라)에 자리를 내주고 도메인 Watch Lens로 내려갔습니다.</p>
 <h2>🧩 오늘의 클러스터 지도</h2>
 <table>
 <thead>
@@ -99,148 +100,186 @@ html[data-theme=light] body{background-color:#fff}
 </thead>
 <tbody>
 <tr>
-  <td><strong>이미지 초해상도(SR) 방법론이 일반 영상·산업현장·뇌 MRI까지 동시에 쏟아짐</strong></td>
+  <td><strong>CT 재구성이 기하별 전용 알고리즘에서 투영 표현을 통일하는 범용 프레임워크로 수렴</strong></td>
   <td>
-    <a href="https://doi.org/10.3390/jimaging12120623" target=_blank>FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1016/j.imavis.2026.106299" target=_blank>MSF-SR: Multi-scale Fourier for image super-resolution</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1364/ao.619156" target=_blank>CGSRFormer: Structure-Aware and Wavelet-Frequency-Enhanced Transformer for Coal-Gangue Image Super-Resolution</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1016/j.mri.2026.110875" target=_blank>Uncertainty-aware brain MRI super-resolution via Bayesian Monte Carlo dropout</a> <span class="pill">JNL</span>
+    <a href="https://arxiv.org/abs/2612.12735" target=_blank>Generalized Radon Space: Unified Projection Representation Across CT Geometries</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.12525" target=_blank>Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space (S-GRS)</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.12914" target=_blank>Unified Continuous Filtered Backprojection by 2D Learnable Interpolation Network (2D-LInFBP)</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.13229" target=_blank>TomosipoDynamic</a> <span class="pill">IV</span><br>
+    <a href="https://arxiv.org/abs/2612.13566" target=_blank>Object-Adaptive Scan Design for Sparse View CT Imaging (EVCL)</a> <span class="pill">IV</span>
   </td>
-  <td>초해상도(SR)는 저해상도 영상을 계산으로 고해상도로 복원하는 기법인데, 오늘은 이 기법이 적용되는 영역이 네 갈래로 동시에 넓어졌습니다. FreeTransformSR은 채널별 저랭크 학습 변환(데이터로부터 적응적인 기저 함수를 학습하는 방식)을 써서 파라미터 수를 653K까지 줄이면서도 BSD100(×2)에서 32.41dB, Urban100(×4)에서 27.00dB를 내 "가벼우면서 성능은 유지"하는 쪽을 겨냥하고, MSF-SR은 다중 스케일 푸리에 특징으로 일반 영상 SR을 다룹니다. CGSRFormer는 똑같은 SR 아이디어를 석탄-폐석(coal-gangue) 선별이라는 산업 현장 영상에 적용해, 구조를 보존하는 웨이블릿-주파수 트랜스포머로 현장 영상 품질을 끌어올리려 합니다. 뇌 MRI SR 논문은 한 걸음 더 나아가 "얼마나 선명해졌는가"뿐 아니라 "그 복원 결과를 얼마나 믿을 수 있는가"를 픽셀 단위 불확실성으로 같이 보여주려 합니다. 네 편을 합치면, SR 연구의 중심이 해상도를 얼마나 올리는가 하나에서, 가벼운 모델·특정 산업 현장·의료 영상의 신뢰도까지 각자의 응용 맥락에 맞춰 갈라지고 있다는 뜻입니다.</td>
-  <td>Medium<br><small>FreeTransformSR은 abstract에 구체적인 PSNR·파라미터 수치가 있어 근거가 분명하지만, 나머지 3편은 Crossref에 abstract가 등록되지 않아 제목과 저널 맥락 기준입니다.</small></td>
-  <td>FreeTransformSR의 채널별 저랭크 학습 변환 모듈을 랩이 쓰는 경량 SR 베이스라인에 이식해, 같은 파라미터 예산에서 BSD100/Urban100 대비 랩 보유 도메인 영상(FP/홀로그래피 복원 결과)의 PSNR/SSIM을 1주 내 비교한다.</td>
+  <td>CT 시스템마다 parallel-beam·fan-beam·static 같은 측정 기하가 달라서, 한 기하에서 학습한 복원 모델을 다른 기하로 그대로 옮겨 쓸 수 없었습니다. Generalized Radon Space(GRS) 논문은 모든 광선을 방향과 오프셋만으로 표현하는 기하-독립적인 연속 공간을 제안해, parallel-beam·fan-beam·static CT 측정을 "같은 장(field)을 서로 다른 경로로 샘플링한 것"으로 다시 보게 만듭니다. 같은 날 나온 S-GRS는 이 틀 위에서 실제로 학습 가능한 예측기를 만들어, 기하 간 변환·융합을 재훈련 없이 처리하면서 추론 시간을 영상당 10분에서 1초 미만으로 줄였습니다. 2D-LInFBP는 반대 방향에서 접근하는데, 가장 널리 쓰이는 해석적 재구성 방법(FBP)이 이산화 때문에 생기는 오차를 1차원이 아니라 2차원 연속 표현으로 체계적으로 줄입니다. TomosipoDynamic은 물체가 움직이는 동안 찍은 CT처럼 시간축이 추가된 재구성을 위해 여러 알고리즘(모션 보정, 시간-의존 deep image prior, video diffusion)을 하나의 오픈소스 프레임워크로 통합했고, EVCL 논문은 아예 복원 알고리즘이 아니라 "애초에 어떤 자세에서 몇 장을 찍을지"를 재구성 품질과 직접 연결된 지표로 최적화하는 스캔 설계 쪽을 다룹니다. 다섯 편을 합치면, CT 재구성 연구의 초점이 "기하 하나에 맞춘 복원 알고리즘을 더 잘 만드는 것"에서 "여러 기하·시간·스캔 설계까지 하나의 통일된 수학적 표현과 소프트웨어 틀로 다루는 것"으로 옮겨가고 있다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 연구팀 5편이 같은 날 같은 방향(기하 통일)으로 수렴했고, S-GRS(추론 10분→1초, PSNR +2.3dB)와 EVCL은 abstract에 구체적인 정량 개선치가 있습니다.</small></td>
+  <td>GRS의 "광선을 방향·오프셋만으로 표현하는 기하-독립적 연속 장" 아이디어를 랩 FP/광장(light-field) 촬상의 서로 다른 조리개·조명 구성에 적용해, 여러 측정 구성을 하나의 implicit neural representation으로 융합했을 때 복원 품질이 개선되는지 1주 내 시뮬레이션으로 검증한다.</td>
+</tr>
+<tr>
+  <td><strong>이벤트 카메라가 검출·추적·3D 복원·주행 판단 전 단계의 1차 센서로 확장</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.12418" target=_blank>LeDet: Low-Latency Event-Wise Detection of Small Objects</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.13074" target=_blank>Detection of Moving Objects via an Event-based Camera and a Fast Steering Mirror</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.13148" target=_blank>Beyond Endpoint Error: Evaluating Event-Based Optical Flow by Driving Outcomes</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.13322" target=_blank>Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.13599" target=_blank>EventPilot: Event Cameras for Dynamic Driving Reasoning and Planning</a> <span class="pill b">CV</span>
+  </td>
+  <td>이벤트 카메라는 그동안 "일반 카메라가 놓치는 빠른 순간을 보조로 잡아주는 센서" 취급을 받았는데, 오늘 묶음 다섯 편은 검출·추적·평가·3D 복원·주행 판단까지 이벤트 신호를 1차 입력으로 직접 쓰는 쪽으로 확장됩니다. LeDet은 이벤트를 시간 구간으로 묶지 않고 이벤트 하나하나를 그대로 처리하는 경량 순환 구조로 작은 물체를 22마이크로초 지연으로 검출해, 기존 최강 baseline보다 IoU를 13.08%p 끌어올렸습니다. 고속 조향 거울(FSM) 논문은 거울 자체가 움직이며 이벤트 카메라를 조준하는 상황에서 거울 움직임이 만들어내는 가짜 이벤트를 수학적으로 제거해, 배경을 움직이는 물체로 잘못 분류하는 비율을 90% 넘게 줄였습니다. Beyond Endpoint Error 논문은 더 근본적인 질문을 던지는데, 기존에 이벤트 기반 광학 흐름 모델을 평가하던 지표(평균 종점 오차, EPE)가 실제 자율주행 안전과 거의 무관하다는 것을 보여줍니다 — 비슷한 EPE를 가진 두 모델이 실제 충돌률에서 4배 이상 차이가 났습니다. Legato-GS는 이벤트를 시간 구간으로 뭉치지 않고 이벤트 하나하나의 타임스탬프를 그대로 동적 장면의 3D Gaussian 복원에 반영해, 기존 방법보다 PSNR을 최대 3.70dB 높였습니다. EventPilot은 아예 이벤트 신호를 언어모델에 결합해 다른 차가 얼마나 빨리 다가오는지까지 판단하게 합니다. 다섯 편을 합치면, 이벤트 카메라 연구가 지각 파이프라인의 거의 모든 단계에서 동시에 1차 센서 지위를 주장하고 있고, 그중 한 편은 "지금까지 쓰던 평가 지표 자체가 실제로 중요한 걸 재지 못했을 수 있다"는 경고까지 함께 던진다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 응용(검출, 조준, 평가, 복원, 주행판단) 5편이 모두 이벤트를 1차 센서로 쓰는 같은 축으로 모였고, LeDet·Legato-GS·Beyond Endpoint Error는 구체적인 정량 개선치/반증 사례가 abstract에 명시돼 있습니다.</small></td>
+  <td>Legato-GS의 "이벤트를 contrast-threshold crossing으로 직접 모델링해 타임스탬프 단위로 지도학습하는" 구조를 랩 이벤트 기반 동적 촬상/홀로그래피 파이프라인에 이식해, 시간 구간 통합 방식 대비 미세 움직임 복원 정밀도가 개선되는지 1주 내 벤치마크한다.</td>
+</tr>
+<tr>
+  <td><strong>라벨-프리 계산 병리영상이 저널과 arXiv 양쪽에서 동시에 수렴</strong></td>
+  <td>
+    <a href="https://doi.org/10.1038/s41467-026-79991-8" target=_blank>Quantitative label-free histological imaging via an engineered meta-pupil</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1021/acs.nanolett.6c04877" target=_blank>Ultraviolet Direct Absorption Microscopy (UV-DAM)</a> <span class="pill">JNL</span><br>
+    <a href="https://arxiv.org/abs/2612.12060" target=_blank>CrossWave: reduced-sensing microscopy via cross-wavelength distillation</a> <span class="pill b">CE</span><br>
+    <a href="https://arxiv.org/abs/2612.12627" target=_blank>TopoPath-Zero: Label-Free Histopathology Tissue Segmentation</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.11823" target=_blank>BC100-MultiSet</a> <span class="pill b">QB</span>
+  </td>
+  <td>저널 두 편(메타표면 동공 삽입 정량 조직영상, UV 직접흡수현미경)이 보여주던 "염색 없이 정량 정보를 얻는다"는 흐름에, 오늘 arXiv 세 편이 같은 방향에서 서로 다른 조각을 더합니다. CrossWave는 다중 파장 현미경이 보통 중복된 정보를 여러 번 찍는다는 점에서 출발해, 보조 파장에서 배운 지식을 적은 수의 파장만 측정하는 조건으로 증류시켜 촬영 자체를 줄이는 "reduced-sensing microscopy"를 제안합니다. TopoPath-Zero는 픽셀 단위 라벨 없이, 여러 비전-언어 모델의 제로샷 예측을 위상 제약으로 중재해 병리 조직을 분할합니다 — 기존 방법이 염색·형태 변이에 약해 마스크가 조각나거나 종양 주변 기질을 놓치던 문제를 정면으로 다룹니다. BC100-MultiSet은 데이터셋 자체를 인프라로 내놓는데, H&amp;E 염색 영상에서 ER·PR·HER2·Ki-67 같은 임상 바이오마커를 예측하면서 199,839개 핵의 형태까지 같이 보여주는 다중과제 프레임워크를 공개했습니다. 저널 두 편과 arXiv 세 편을 합치면, 라벨-프리 계산 병리영상이라는 하나의 목표를 광학 하드웨어(메타표면, UV 조명), 측정 자체를 줄이는 계산 방법(CrossWave), 라벨 없는 분할(TopoPath-Zero), 해석 가능한 데이터 인프라(BC100-MultiSet)라는 서로 다른 층위에서 동시에 공략하고 있다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 소스(Nature Communications, Nano Letters, arXiv 3편) 5편이 독립적으로 같은 방향을 보여주며, CrossWave·TopoPath-Zero·BC100-MultiSet은 abstract에 구체적인 방법·데이터 규모가 명시돼 있습니다.</small></td>
+  <td>CrossWave의 "보조 파장 지식을 소수 파장 측정으로 증류"하는 구조를 랩 FP/멀티스펙트럴 현미경 파이프라인에 이식해, 측정 파장 수를 줄여도 보유 데이터셋에서 복원 품질이 유지되는지 1주 내 비교한다.</td>
 </tr>
 <tr>
   <td><strong>임상 영상 해석을 떠맡는 딥러닝 모델이 뇌 MRI 움직임 보정부터 CT 뇌졸중 분류, 멀티모달 정렬까지 넓게 등장</strong></td>
   <td>
-    <a href="https://doi.org/10.3390/jimaging12120625" target=_blank>MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.3390/jimaging12120625" target=_blank>MC-Former: Motion Correction in Brain MRI</a> <span class="pill">JNL</span><br>
     <a href="https://doi.org/10.64751/7j9ksd23" target=_blank>Intelligent Cerebral Stroke Classification Using Deep Learning and CT Imaging</a> <span class="pill">JNL</span><br>
     <a href="https://doi.org/10.1051/epjconf/202639703001" target=_blank>Contrastive (CLIP) and generative (M3AE) multimodal learning for medical imaging</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1016/j.phro.2026.101155" target=_blank>Deep learning salivary gland delineation for standardised dose/volume metrics</a> <span class="pill">JNL</span>
+    <a href="https://doi.org/10.1016/j.phro.2026.101155" target=_blank>Deep learning salivary gland delineation</a> <span class="pill">JNL</span>
   </td>
-  <td>네 편 모두 "의료 영상에서 사람이 하던 해석·정렬·판독을 딥러닝이 대신 떠맡는다"는 같은 방향을 서로 다른 임상 문제에서 보여줍니다. MC-Former는 뇌 MRI 촬영 중 환자가 움직여 생기는 화질 저하를 비전 트랜스포머 기반 자기지도학습으로 보정해서, 시뮬레이션 움직임 조건에서 PSNR을 26.20dB에서 32.76dB로, SSIM을 0.7840에서 0.9474로 끌어올렸습니다. 다만 실제 움직임이 섞인 PMoC3D 데이터셋에서는 PSNR 21.06→21.17dB, SSIM 0.6695→0.6747로 개선 폭이 훨씬 작아, 저자들 스스로도 임상 적용 전 추가 검증이 필요하다고 밝혔습니다. CT 뇌졸중 분류 논문은 전이학습된 CNN(ResNet18, EfficientNetB0)과 전통 분류기(로지스틱회귀, SVM, 랜덤포레스트)를 결합했는데, 출혈성 뇌졸중은 CT 영상의 밝기 차이가 뚜렷해 잘 구분되지만 허혈성 뇌졸중은 분할이 훨씬 까다롭다고 보고합니다. CLIP·M3AE 비교 논문은 어느 멀티모달 학습 방식이 의료 영상-텍스트 검색에 더 적합한지를 같은 평가 프로토콜로 처음 통제 비교해, 대조학습(CLIP) 쪽이 재구성 기반(M3AE)보다 검색 성능이 뚜렷이 높다는 것을 보였습니다(Recall@10 기준 50.4% vs 거의 무작위 수준). 침샘 윤곽 추출 논문은 방사선치료 계획에 쓰이는 침샘 용적·선량 지표 추출을 자동화합니다. 네 편을 합치면, 의료 영상에서 전처리(움직임 보정)-판독(분류)-검색(멀티모달 정렬)-치료계획(장기 윤곽)이라는 전체 파이프라인 단계마다 딥러닝이 독립적으로 침투하고 있다는 뜻입니다.</td>
+  <td>네 편 모두 "의료 영상에서 사람이 하던 해석·정렬·판독을 딥러닝이 대신 떠맡는다"는 같은 방향을 서로 다른 임상 문제에서 보여줍니다. MC-Former는 뇌 MRI 촬영 중 환자가 움직여 생기는 화질 저하를 비전 트랜스포머 기반 자기지도학습으로 보정해서, 시뮬레이션 움직임 조건에서 PSNR을 26.20dB에서 32.76dB로, SSIM을 0.7840에서 0.9474로 끌어올렸습니다. 다만 실제 움직임이 섞인 PMoC3D 데이터셋에서는 PSNR 21.06→21.17dB, SSIM 0.6695→0.6747로 개선 폭이 훨씬 작아, 저자들 스스로도 임상 적용 전 추가 검증이 필요하다고 밝혔습니다. CT 뇌졸중 분류 논문은 전이학습된 CNN(ResNet18, EfficientNetB0)과 전통 분류기를 결합했는데, 출혈성 뇌졸중은 CT 영상의 밝기 차이가 뚜렷해 잘 구분되지만 허혈성 뇌졸중은 분할이 훨씬 까다롭다고 보고합니다. CLIP·M3AE 비교 논문은 어느 멀티모달 학습 방식이 의료 영상-텍스트 검색에 더 적합한지를 같은 평가 프로토콜로 처음 통제 비교해, 대조학습(CLIP) 쪽이 재구성 기반(M3AE)보다 검색 성능이 뚜렷이 높다는 것을 보였습니다(Recall@10 기준 50.4% vs 거의 무작위 수준). 침샘 윤곽 추출 논문은 방사선치료 계획에 쓰이는 침샘 용적·선량 지표 추출을 자동화합니다. 네 편을 합치면, 의료 영상에서 전처리(움직임 보정)-판독(분류)-검색(멀티모달 정렬)-치료계획(장기 윤곽)이라는 전체 파이프라인 단계마다 딥러닝이 독립적으로 침투하고 있다는 뜻입니다.</td>
   <td>High<br><small>서로 다른 저널·연구팀 4편 중 3편(MC-Former, 뇌졸중 분류, CLIP/M3AE)이 abstract에 구체적인 정량 수치를 제시하며 같은 방향을 독립적으로 보여줍니다.</small></td>
   <td>MC-Former의 "마스킹 자기지도 사전학습 → 시뮬레이션 움직임으로 지도학습" 2단계 구조를 랩 보유 MRI/현미경 영상에 적용해, 실제 움직임 아티팩트가 섞인 held-out 세트에서 PMoC3D와 비슷하게 개선 폭이 줄어드는지 1주 내 재현 검증한다.</td>
 </tr>
 <tr>
-  <td><strong>라벨-프리 영상이 메타표면 광학·자외선 흡수 현미경·리뷰 세 갈래에서 수렴</strong></td>
+  <td><strong>SR 방법론이 응용 확산과 제어 정밀화라는 두 축에서 동시에 발전</strong></td>
   <td>
-    <a href="https://doi.org/10.1038/s41467-026-79991-8" target=_blank>Quantitative label-free histological imaging via an engineered meta-pupil</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1021/acs.nanolett.6c04877" target=_blank>Ultraviolet Direct Absorption Microscopy for Single Particle Protein/Nucleic Acid Quantification</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1016/j.media.2026.104422" target=_blank>Virtual staining in the multimodal era: A systematic review</a> <span class="pill">JNL</span>
+    <a href="https://doi.org/10.3390/jimaging12120623" target=_blank>FreeTransformSR</a> <span class="pill">JNL</span><br>
+    <a href="https://doi.org/10.1364/ao.619156" target=_blank>CGSRFormer</a> <span class="pill">JNL</span><br>
+    <a href="https://arxiv.org/abs/2612.12319" target=_blank>AGPOSR</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.12336" target=_blank>ReViseSR</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.12848" target=_blank>NAGDiff</a> <span class="pill b">CV</span>
   </td>
-  <td>세 편 모두 화학 염색 없이(label-free) 생물 시료의 정량 정보를 얻으려는 흐름인데, 접근 방식이 각기 다릅니다. meta-pupil 논문(Nature Communications)은 현미경의 동공면에 설계된 메타표면(meta-pupil)을 넣어, 염색 없이도 조직의 정량적 위상·굴절률 같은 정보를 바로 읽어내는 광학 하드웨어 쪽 해법입니다. UV 직접 흡수 현미경(UV-DAM)은 반대로 조명 쪽을 바꾸는데, 깊은 자외선 광원과 흡수 전용 조명 방식을 결합해 단일 바이러스 입자 수준에서 DNA가 들어있는 캡시드와 빈 캡시드를 흡수 지문만으로 구분합니다 - 형광 라벨이나 염색 시약 없이 분자 정보를 얻는다는 점이 meta-pupil과 같습니다. 가상 염색 리뷰 논문은 이 흐름 전체를 "멀티모달 시대"라는 틀로 정리하며, 여러 영상 모달리티를 함께 쓰는 가상 염색 알고리즘들을 체계적으로 조망합니다. 세 편을 합치면, 라벨-프리 이미징이 더 이상 단일 기법이 아니라 광학 하드웨어(메타표면), 조명 방식(UV 흡수), 알고리즘 종합(리뷰)이라는 서로 다른 층위에서 동시에 발전하고 있다는 뜻입니다.</td>
-  <td>Medium<br><small>UV-DAM(Nano Letters)은 abstract로 구체적인 원리와 응용이 확인되지만, meta-pupil(Nature Communications)과 리뷰 논문은 Crossref에 abstract가 없어 제목과 저널 맥락 기준이라 전체 확신도는 중간으로 봅니다.</small></td>
-  <td>meta-pupil 논문의 "동공면 메타표면 삽입으로 염색 없이 정량 위상 정보 획득" 설계를 랩 보유 현미경 동공면에 이식 가능한지 광학계 호환성부터 1주 내 검토하고, UV-DAM의 흡수 전용 조명 스킴을 랩의 라벨-프리 영상 파이프라인에 참고 사례로 정리한다.</td>
+  <td>어제까지 저널에서 보던 "SR 아이디어 하나가 일반 영상·산업현장·의료영상으로 퍼진다"는 흐름(FreeTransformSR의 경량화, CGSRFormer의 석탄-폐석 선별 적용 등)에, 오늘 arXiv 세 편은 그 아이디어 자체가 더 정교해지는 쪽을 보여줍니다. AGPOSR은 "같은 내용의 영역이라도 필요한 복원 강도가 다르다"는 관찰에서 출발해, 영역별로 다른 생성 사전(generative prior)을 적응적으로 조합합니다. ReViseSR은 생성 기반 SR이 그럴듯해 보이지만 국소적으로 환각(hallucination)을 만든다는 문제를, 이미 잘 복원된 영역은 건드리지 않고 못 고친 부분만 골라 다시 고치는 선택적 수정 구조로 풉니다. NAGDiff는 몇 단계짜리 diffusion SR이 원래 저해상도 관측이 뒷받침하는 구조까지 바꿔버리는 문제를, 이미 믿을 수 있는 구조를 먼저 복원한 뒤 그 구조가 바뀌지 않는 방향으로만 디테일을 더하는 방식으로 막습니다. 저널 쪽이 SR을 적용하는 응용 영역을 넓히는 이야기였다면, arXiv 쪽은 그 영역 안에서 "어디를 얼마나 고칠지"를 더 정밀하게 제어하는 이야기라, 두 소스를 합치면 SR 연구가 응용 확산과 제어 정밀화라는 두 축에서 동시에 발전하고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>FreeTransformSR·AGPOSR·ReViseSR·NAGDiff는 abstract에 구체적인 방법·수치가 있지만, CGSRFormer는 저널 맥락 기준이라 전체 확신도는 중간~높음으로 봅니다.</small></td>
+  <td>ReViseSR의 "진단적으로 조건화된 선택적 보정" 구조를 랩 FP/홀로그래피 복원 후처리 SR 단계에 적용해, 이미 신뢰할 수 있는 영역을 생성 모델이 다시 건드리지 않는지 1주 내 정성 비교한다.</td>
 </tr>
 <tr>
-  <td><strong>현미경 영상을 계산으로 보강하는 두 갈래 - 시간축 분석과 공간 초해상도</strong></td>
+  <td><strong>서로 다른 촬상 모달리티에서 물리적 혼선을 명시적으로 분해하는 접근이 독립적으로 수렴</strong></td>
   <td>
-    <a href="https://doi.org/10.1002/jemt.70212" target=_blank>Classification of Cleavage-Associated Cytoplasmic Velocity Peaks via Optical Flow Analysis of Time-Lapse Embryo Images</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1002/jemt.70205" target=_blank>Practical Implementation of Multi-Image Super-Resolution Microscopy Using Controlled Subpixel-Shift Acquisition</a> <span class="pill">JNL</span>
+    <a href="https://arxiv.org/abs/2612.13210" target=_blank>UnMix-SEM</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.11994" target=_blank>Emergent Fourier Signatures (편광 시스템 역변환)</a> <span class="pill b">LG</span><br>
+    <a href="https://arxiv.org/abs/2612.12403" target=_blank>ODF-PSN (Photometric Stereo)</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.12895" target=_blank>Calibrated Spectral Rendering (수중 색 복원)</a> <span class="pill b">CV</span>
   </td>
-  <td>두 편 모두 "현미경 하드웨어를 바꾸지 않고 계산만으로 정보를 더 뽑아낸다"는 같은 철학이지만 축이 다릅니다. 배아 시간축 분석 논문은 체세포 핵이식으로 복제된 돼지 배아 368개의 타임랩스 영상에서 세포질 움직임 속도 곡선을 광학 흐름(optical flow)으로 추출했는데, 속도 곡선에서 감지된 피크 849개 중 실제 세포 분열(cleavage)과 일치하는 건 318개뿐이었습니다. CNN과 셀프어텐션을 결합한 모델로 각 피크가 진짜 분열인지 판별했더니, 분열 피크보다 55~100분 앞선 구간을 입력으로 썼을 때 AUC 0.89로 가장 높은 식별력을 보였습니다 - 세포가 갈라지기 한참 전부터 이미 그 조짐이 세포질 움직임에 담겨 있다는 뜻입니다. 반면 다중영상 초해상도(MISR) 논문은 시간이 아니라 공간 해상도 쪽인데, 서브픽셀 단위로 미세하게 어긋난 여러 장의 저배율(10배율) 영상을 찍어 합성하면, 딥러닝 프레임워크(RAMS)를 거쳐 고배율(20배율) 영상과 비슷한 수준의 해상도를 얻을 수 있음을 혈액 샘플 영상으로 보였습니다. 두 편을 합치면, 저가형·범용 현미경 장비로도 시간축에서는 더 이른 징후를, 공간축에서는 더 넓은 시야와 더 깊은 피사계심도를 동시에 얻어내려는 "계산으로 하드웨어 한계를 메우는" 접근이 서로 다른 응용에서 독립적으로 나타나고 있다는 뜻입니다.</td>
-  <td>Medium<br><small>두 편 모두 abstract에 구체적인 정량 수치(AUC, 배율 비교)가 있어 근거는 분명하지만, 같은 저널(Microscopy Research and Technique)에 실렸을 뿐 서로 다른 연구팀이라 "계산 현미경이라는 공통 철학"으로 묶었습니다.</small></td>
-  <td>MISR의 서브픽셀 시프트 촬영 프로토콜(2×2/3×3 패턴)을 랩 보유 저배율 현미경 설정에 적용해, RAMS 프레임워크로 복원한 영상이 실제 고배율 촬영 대비 어느 정도 해상도를 재현하는지 1주 내 비교한다.</td>
-</tr>
-<tr>
-  <td><strong>파면/수차 계측이 비간섭·간섭 두 경로로 각각 개선</strong></td>
-  <td>
-    <a href="https://doi.org/10.1364/ao.618581" target=_blank>Non-interferometric measurement method for spherical lens wavefront via hybrid Ptychographic Iterative Engine</a> <span class="pill">JNL</span><br>
-    <a href="https://doi.org/10.1364/oe.620840" target=_blank>Wavelength-Tuning Interferometric Testing of Large-Aperture Grating Diffracted Wavefronts</a> <span class="pill">JNL</span>
-  </td>
-  <td>렌즈나 회절격자가 빛의 파면(wavefront)을 얼마나 정확히 만들어내는지 검사하는 일은 보통 두 길 중 하나를 택해야 했습니다 - 간섭계를 써서 정밀하지만 장비가 복잡해지거나, 비간섭 방식으로 장비는 단순하지만 정밀도를 희생하거나. 하이브리드 타이코그래피 반복 엔진 논문은 구면 렌즈의 파면을 간섭계 없이, 타이코그래피(여러 각도에서 겹치는 패턴을 찍어 위상 정보를 복원하는 기법)만으로 측정하는 비간섭 경로를 택했습니다. 파장 튜닝 간섭 검사 논문은 반대로 간섭계 경로를 유지하면서, 레이저 파장을 미세하게 바꿔가며 대구경 회절격자의 파면을 더 정밀하게 검사하는 방법을 다룹니다. 두 편을 합치면, 파면 계측이라는 같은 목적을 향해 비간섭·간섭 두 진영이 각자의 경로에서 계속 개선되고 있다는 뜻이고, 측정 대상(구면 렌즈 vs 대구경 격자)에 따라 다른 경로가 선택되고 있는 것으로 보입니다.</td>
-  <td>Low<br><small>두 편 모두 Crossref에 abstract가 등록되지 않아 제목과 저널(둘 다 Optica 계열) 맥락만으로 연결한 것이라, 실제 두 방법의 정밀도 비교는 본문 확인이 필요합니다.</small></td>
-  <td>하이브리드 타이코그래피 반복 엔진의 비간섭 파면 측정 방식을 랩 FP 광학계의 렌즈 수차 교정 단계에 적용할 수 있는지 1차 검토하고, 두 방법(비간섭 타이코그래피 vs 파장튜닝 간섭)의 파면 복원 정밀도를 같은 테스트 렌즈로 비교하는 실험 설계를 1주 내 스케치한다.</td>
+  <td>네 편 모두 서로 다른 촬상 모달리티(주사전자현미경, 편광 측정, 광도계 스테레오, 수중 영상)에서 "측정을 어렵게 만드는 물리적 효과 자체를 모델 안에 명시적으로 넣어 역문제를 푼다"는 같은 전략을 씁니다. UnMix-SEM은 주사전자현미경(SEM) 영상이 표면 지형·재료 조성·그림자 아티팩트가 하나의 밝기 값으로 뒤섞여 찍힌다는 문제를, 비정형 다중 검출기 설정에서도 그 구성요소로 분해합니다. 편광 역변환 논문은 여러 층의 편광 소자를 거친 빛의 뮐러 행렬 하나만으로는 각 층을 구별할 수 없다는 근본적인 모호성을, 각도에 따른 응답의 푸리에 계수로 풀어내는 구조-적응형 역변환으로 해결합니다. ODF-PSN은 광도계 스테레오(photometric stereo)에서 복잡한 표면 반사가 만드는 이상치 영역과 정상 영역을 분리된 두 갈래로 처리해 표면 법선 복원을 개선합니다. 수중 색 복원 논문은 "물 없는 원본 장면을 볼 수 없어 정답을 알 수 없다"는 근본적인 한계를, 실측 색상표에 맞춘 3D 분광 렌더러로 처음 정량적인 정답에 가까운 기준(5~18% 오차)을 만들어 풀어냅니다. 네 편을 합치면, 데이터가 많으면 알아서 배우는 것이 아니라 그 모달리티 고유의 물리적 혼선을 먼저 명시적으로 분해·모델링한 뒤 학습하는 접근이 여러 촬상 분야에서 독립적으로 수렴하고 있다는 뜻입니다.</td>
+  <td>Medium<br><small>서로 다른 4개 촬상 모달리티에서 각각 1편씩 같은 전략이 반복되지만, 모달리티 간 교차 검증이나 공통 벤치마크는 아직 없어 High까지는 아닙니다.</small></td>
+  <td>Calibrated Spectral Rendering의 "3D 분광 렌더러로 실측 색상표 대비 오차를 정량화"하는 평가 틀을 랩이 보유한 산란 매질(수중·생체조직) 촬상 실험에 적용해, 기존 복원 알고리즘의 정량적 신뢰도를 1주 내 같은 기준으로 재평가한다.</td>
 </tr>
 </tbody>
 </table>
 <h2>🔬 도메인 Watch Lens</h2>
 <div class=skim>
 <ul>
-<li>Lensless/Coded Imaging: 오늘도 선택된 논문이 0편입니다. 랩 핵심 ROI 중 하나가 이틀 연속 완전히 비어 있는 날로, 다음 저널 수집에서도 반복되면 쿼리 자체를 점검할 필요가 있습니다.</li>
-<li>Fourier Ptychography/Microscopy: 2편 중 "Counting Cells to Predict Alkaloids?"(알칼로이드 함량을 예측하는 식물 현미경 정량 분석 논문)는 "quantitative microscopy" 단어만 겹치는 무관 논문이라 제외했고, 남은 1편(비간섭 타이코그래피 파면 측정)만 클러스터5에 넣었습니다.</li>
-<li>Meta-Optics/Diffractive(10편)는 막대가 꽤 길지만, 실제로 영상 응용과 직접 연결되는 논문은 사이드로브 억제 Bessel beam 광시트 현미경 1편뿐이고(아래 버킷별 주요 논문 참고), 나머지 9편은 THz 통신·안테나·비선형 고조파 발생·플라즈몬 공명처럼 일반 포토닉스 응용이라 독립 클러스터로 올리지 않았습니다.</li>
-<li>Light-Field/Novel Sensors: 3편 중 2편(폐루프 광전자 뉴로모픽 시스템 리뷰, 산화물 이종접합 광전자 시냅스)은 광장(light field) 자체보다 뉴로모픽 광전소자 쪽이라 이미징 응용과 결이 달라 독립 클러스터로 올리지 않았고, 남은 1편(light-field 공간-각도 초해상도)은 단일 논문이라 클러스터 기준(2편) 미달입니다.</li>
-<li>Phase Imaging/Holography(7편) 중 "Flat holography for spinor fields"(고에너지 물리의 평면 홀로그래피 이론), "An Active Elastic Metasurface"(탄성파 메타표면), "Limits on a host star..."(외계행성 간섭 관측)는 "holography"·"interferometric" 단어만 겹치는 무관 논문이라 제외했습니다.</li>
-<li>Tomography/3D Imaging(25편)은 막대가 가장 길지만 대부분 안과 OCT·치과 CBCT·정형외과 CT·수의학 증례처럼 "tomography" 단어만 겹치는 순수 임상 응용이라, 영상 방법론에 실제로 기여하는 논문은 2편(JTU-Net 분할, 내시경 OCT 마이크로렌즈) 정도입니다(아래 버킷별 주요 논문 참고).</li>
-<li>Virtual Staining/Pathology(16편)도 클러스터3의 3편을 제외하면 치의학·수의학·화학 합성·관광학 통계처럼 "staining"/"virtual" 단어만 겹치는 무관 논문이 대부분입니다.</li>
+<li>Lensless/Coded Imaging: 오늘도 선택된 논문이 0편에 가깝습니다(arXiv 1편은 "Block Boundary Curse"라는 언어모델 논문이 "lensless"와 무관하게 키워드만 겹침). 랩 핵심 ROI 중 하나가 계속 비어 있는 날로, 다음 저널/arXiv 수집에서도 반복되면 쿼리 자체를 점검할 필요가 있습니다.</li>
+<li>Fourier Ptychography/Microscopy: arXiv 쪽은 1편(비간섭 타이코그래피 파면 측정, 저널 재확인)뿐이고 나머지 2편(SAR-광학 변환, 알칼로이드 정량 현미경)은 "ptychograph"·"microscopy" 단어만 겹치는 무관 논문입니다.</li>
+<li>Meta-Optics/Diffractive(10편)는 저널의 Bessel beam 광시트 현미경 1편만 영상 응용과 직접 연결되고, 나머지 9편은 THz 통신·비선형 고조파·플라즈몬 공명 같은 일반 포토닉스 응용입니다.</li>
+<li>Phase Imaging/Holography(8편) 중 OpenTIE(transport-of-intensity 정량 위상 영상 벤치마크 데이터셋)와 파장 튜닝 간섭 검사는 여전히 유효한 신호지만, 오늘은 arXiv의 CT·이벤트 카메라 신호가 더 강해 상단 클러스터 표에서는 빠졌습니다. "Reconfigurable Holographic Surfaces 서베이"·"Holographic Bio-Radar 서베이"는 통신·생체 레이더 응용이라 계산 이미징과 결이 다릅니다.</li>
+<li>Light-Field/Novel Sensors(14편) 중 Defocus-Informed Monocular Metric Depth Estimation(대규모 light-field 데이터셋 활용)과 light-field 공간-각도 초해상도(저널)는 이벤트 카메라 클러스터와 별개의 단일 신호라 독립 클러스터로 올리지 않았습니다.</li>
+<li>Tomography/3D Imaging(40편)은 막대가 가장 길지만 대부분 안과 OCT·정형외과 CT·수의학 증례이거나, 자율주행·로봇 장면의 일반 3DGS/NeRF 논문입니다. 실제 계산영상 신호는 클러스터1(CT 기하 통일 5편)과 JTU-Net(다중모달 폐 종양 분할, 저널), 내시경 OCT 마이크로렌즈(저널) 정도입니다.</li>
 </ul>
 </div>
 <h2>📐 arXiv(방법) vs 저널(응용) 대비</h2>
-<p>오늘도 arXiv가 발행되지 않아 이 대비 자체를 할 수 없는 날입니다. 참고로 오늘 저널 내부에서는 클러스터1(SR)과 클러스터2(임상 영상 해석 DL)가 서로 다른 버킷이면서도 같은 방향을 공유했는데, 둘 다 "범용 딥러닝 기법 하나가 여러 응용 도메인에 동시에 꽂힌다"는 패턴입니다 - SR 쪽에서는 하나의 아키텍처 아이디어가 일반 영상·산업 현장·뇌 MRI로, 의료 영상 DL 쪽에서는 하나의 '사람 해석 대체' 문제의식이 움직임 보정·분류·검색·치료계획으로 퍼졌습니다. 반대로 클러스터3(라벨-프리)과 클러스터4(현미경 계산 보강)는 "하드웨어가 못 하는 일을 계산이 메운다"는 비슷한 결론에 서로 다른 영역(병리학 vs 발생생물학/혈액검사)에서 독립적으로 도달했습니다. arXiv가 다시 올라오면 그다음 날부터는 방법론 쪽 키워드와의 대비를 재개합니다.</p>
+<p>오늘은 arXiv가 다시 발행돼 이 대비를 재개할 수 있는 날입니다. 공통 키워드로 보면 "label-free"와 "reconstruction"이 arXiv·저널 양쪽에 동시에 등장하지만 맥락은 다릅니다 — 저널 쪽은 메타표면·UV 조명이라는 광학 하드웨어로 염색 없는 정량 영상을 만드는 쪽이고, arXiv 쪽(CrossWave, TopoPath-Zero)은 계산·알고리즘으로 측정 자체를 줄이거나 라벨 없이 분할하는 쪽입니다. 즉 저널이 "하드웨어로 어떻게 덜 침습적으로 찍을까"를 다룬다면, arXiv는 "이미 찍은 영상에서 계산으로 어떻게 더 적게 측정하거나 더 적은 라벨로 분석할까"를 다루는 셈이라, 두 소스를 합치면 하드웨어와 알고리즘이 같은 방향(침습·측정·라벨 최소화)으로 수렴하는 그림이 보입니다. 반대로 "CT 재구성"이라는 주제는 저널의 임상 프로토콜(ULDCT 선량 감소)과 arXiv의 기하 통일 알고리즘(GRS, S-GRS)이 같은 문제의 서로 다른 단에서 독립적으로 답하고 있어, 두 흐름을 교차 참조할 수는 있지만 같은 클러스터로 합치지는 않았습니다. 이벤트 카메라는 오늘 arXiv에만 등장하고 저널 쪽에는 대응하는 신호가 없어, 순수 방법론 전용 흐름으로 남습니다.</p>
 <h2>💡 오늘의 인사이트</h2>
 
 <div class=ins>
-  <h3>1. 이미지 초해상도(SR) 방법론이 일반 영상·산업현장·뇌 MRI까지 동시에 쏟아짐</h3>
-  <p>FreeTransformSR은 채널별 저랭크 학습 변환으로 653K 파라미터만 쓰면서도 BSD100(×2) 32.41dB, Urban100(×4) 27.00dB를 냈고, CGSRFormer는 같은 SR 아이디어를 석탄-폐석 선별 영상에, 뇌 MRI SR 논문은 복원 결과의 픽셀 단위 불확실성 추정에 적용했습니다.</p>
-  <p class=conf-note>Confidence: Medium</p>
+  <h3>1. CT 재구성이 기하별 전용 알고리즘에서 투영 표현을 통일하는 범용 프레임워크로 수렴</h3>
+  <p>Generalized Radon Space(GRS)는 모든 광선을 방향·오프셋만으로 표현하는 기하-독립적 연속 공간을 제안했고, S-GRS는 그 위에서 학습 가능한 예측기로 기하 간 변환·융합을 10분에서 1초 미만으로 줄였습니다. 2D-LInFBP는 FBP의 이산화 오차를 2차원 연속 표현으로, TomosipoDynamic은 동적 CT 재구성 알고리즘들을 하나의 오픈소스 프레임워크로 통합했습니다.</p>
+  <p class=conf-note>Confidence: High</p>
 </div>
 
 <div class=ins>
-  <h3>2. 임상 영상 해석을 떠맡는 딥러닝 모델이 파이프라인 전 단계에 동시 침투</h3>
+  <h3>2. 이벤트 카메라가 검출·추적·3D 복원·주행 판단 전 단계의 1차 센서로 확장</h3>
+  <p>LeDet은 이벤트 단위 처리로 22마이크로초 지연의 소형 물체 검출을 달성했고, Legato-GS는 이벤트 타임스탬프를 직접 지도신호로 써서 PSNR을 최대 3.70dB 높였습니다. Beyond Endpoint Error는 기존 평가 지표(EPE)가 실제 충돌률과 거의 무관하다는 것을 보여, 이벤트 기반 광학 흐름 평가 체계 자체에 의문을 던졌습니다.</p>
+  <p class=conf-note>Confidence: High</p>
+</div>
+
+<div class=ins>
+  <h3>3. 라벨-프리 계산 병리영상이 저널과 arXiv 양쪽에서 동시에 수렴</h3>
+  <p>meta-pupil과 UV-DAM이 광학 하드웨어로 염색 없는 정량 영상을 만드는 동안, CrossWave는 다중 파장 측정 자체를 증류로 줄이고, TopoPath-Zero는 라벨 없이 비전-언어 모델 합의로 조직을 분할하며, BC100-MultiSet은 핵 단위 형태 정보까지 포함한 바이오마커 예측 데이터셋을 공개했습니다.</p>
+  <p class=conf-note>Confidence: High</p>
+</div>
+
+<div class=ins>
+  <h3>4. 임상 영상 해석을 떠맡는 딥러닝 모델이 파이프라인 전 단계에 동시 침투</h3>
   <p>MC-Former는 뇌 MRI 움직임 보정에서 시뮬레이션 조건 PSNR을 26.20→32.76dB로 끌어올렸지만 실제 움직임(PMoC3D)에서는 21.06→21.17dB로 개선이 작았고, CLIP·M3AE 비교 논문은 의료 영상-텍스트 검색에서 대조학습이 Recall@10 50.4%로 재구성 기반보다 뚜렷이 우세함을 보였습니다.</p>
   <p class=conf-note>Confidence: High</p>
 </div>
 
 <div class=ins>
-  <h3>3. 라벨-프리 영상이 메타표면 광학·UV 흡수 현미경·리뷰 세 갈래에서 수렴</h3>
-  <p>meta-pupil 논문은 현미경 동공면에 메타표면을 넣어 염색 없이 정량 위상 정보를 얻고, UV-DAM은 깊은 자외선 흡수 조명만으로 단일 바이러스 입자의 DNA 유무를 구분했으며, 리뷰 논문은 가상 염색 알고리즘 전체를 멀티모달 시대라는 틀로 정리했습니다.</p>
+  <h3>5. SR 방법론이 응용 확산과 제어 정밀화라는 두 축에서 동시에 발전</h3>
+  <p>FreeTransformSR·CGSRFormer가 SR을 경량화·산업현장으로 넓히는 동안, AGPOSR은 영역별 생성 사전을 적응적으로 조합하고 ReViseSR·NAGDiff는 각각 선택적 보정과 구조 보존형 재노이즈로 생성 SR의 환각 문제를 정밀하게 제어합니다.</p>
+  <p class=conf-note>Confidence: Medium</p>
+</div>
+
+<div class=ins>
+  <h3>6. 서로 다른 촬상 모달리티에서 물리적 혼선을 명시적으로 분해하는 접근이 독립적으로 수렴</h3>
+  <p>UnMix-SEM은 SEM 영상에서 지형·재료·아티팩트를 분해하고, 편광 역변환 논문은 다층 편광 구조를 각도별 푸리에 계수로 식별하며, ODF-PSN은 광도계 스테레오의 이상치·정상 영역을 분리 처리하고, 수중 색 복원 논문은 3D 분광 렌더러로 처음 정량적 정답 기준(5~18% 오차)을 만들었습니다.</p>
   <p class=conf-note>Confidence: Medium</p>
 </div>
 
 <h2>🔬 추천 연구주제</h2>
 
 <div class=dd>
-  <h3>A. FreeTransformSR의 경량 저랭크 변환 모듈을 랩 FP/홀로그래피 복원 파이프라인에 이식</h3>
-  <p>이 논문은 채널별 자유 저랭크 학습 변환으로 파라미터 수를 653K까지 줄이면서도 경쟁력 있는 PSNR을 유지했습니다. 랩이 쓰는 FP·홀로그래피 복원 파이프라인의 후처리 SR 단계에도 같은 모듈이 통하는지 검증할 가치가 있습니다.</p>
+  <h3>A. GRS의 기하-독립적 연속 투영 표현을 랩 FP/광장 촬상의 다중 조리개 융합에 적용</h3>
+  <p>이 논문은 서로 다른 CT 측정 기하를 광선의 방향·오프셋만으로 표현되는 하나의 연속 장으로 통합해, 기하 간 변환·재훈련 없는 투영 합성을 가능하게 했습니다. 랩의 FP·광장 촬상도 조리개 위치나 조명 패턴이 다른 여러 측정을 서로 다른 "기하"로 보면, 같은 틀을 적용해볼 가치가 있습니다.</p>
   <p><strong>실행 1주차:</strong></p>
   <ul>
-    <li>대상 논문: FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform (DOI 10.3390/jimaging12120623)</li>
-    <li>공통 benchmark: 랩 FP/홀로그래피 복원 결과 held-out 세트, BSD100/Urban100과 동일한 ×2/×4 배율 설정</li>
-    <li>비교축: 기존 SR 후처리 모듈 대비 PSNR/SSIM과 파라미터 수·추론 속도</li>
-    <li>실패해도 남는 결과: 이득이 재현되지 않더라도, 채널별 저랭크 변환을 손실함수/아키텍처에 추가하는 코드 모듈 자체는 다음 경량화 실험에 재사용 가능하다.</li>
+    <li>대상 논문/코드: Generalized Radon Space: Unified Projection Representation Across CT Geometries (arXiv 2612.12735), Cross-Geometry Supervised Projection Learning (arXiv 2612.12525)</li>
+    <li>공통 benchmark: 랩 FP/광장 광학계의 서로 다른 조리개·조명 구성 시뮬레이션 측정 세트</li>
+    <li>비교축: 기존 기하별 전용 복원 대비, GRS 스타일 통합 표현 기반 복원의 품질(PSNR/SSIM)과 교차 구성 일반화 여부</li>
+    <li>실패해도 남는 결과: 이득이 재현되지 않더라도, 서로 다른 측정 구성을 공통 좌표계로 표현하는 전처리 모듈 자체는 다음 다중 조리개 실험에 재사용 가능하다.</li>
   </ul>
 </div>
 
 <div class=dd>
-  <h3>B. MC-Former의 마스킹 자기지도 사전학습 구조를 랩 MRI/현미경 움직임 보정에 재현</h3>
-  <p>이 논문은 비전 트랜스포머 기반 마스킹 사전학습 후 시뮬레이션 움직임으로 지도학습하는 2단계 구조로 움직임 보정을 시도했는데, 시뮬레이션 조건과 실제 조건(PMoC3D) 사이에 뚜렷한 성능 격차가 있었습니다. 랩이 보유한 영상에서도 같은 격차가 재현되는지 확인할 가치가 있습니다.</p>
+  <h3>B. Legato-GS의 이벤트 타임스탬프 단위 지도학습을 랩 이벤트 기반 동적 촬상에 이식</h3>
+  <p>이 논문은 이벤트를 시간 구간으로 뭉치지 않고 개별 타임스탬프를 contrast-threshold crossing으로 직접 모델링해, 동적 장면 3D 복원 PSNR을 기존 방법보다 최대 3.70dB 높였습니다. 랩이 보유한 이벤트 기반 설비에서도 같은 구조로 미세 움직임 복원이 개선되는지 검증할 가치가 있습니다.</p>
   <p><strong>실행 1주차:</strong></p>
   <ul>
-    <li>대상 논문: MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning (DOI 10.3390/jimaging12120625)</li>
-    <li>공통 benchmark: 랩 보유 MRI/현미경 영상 중 실제 움직임 아티팩트가 섞인 held-out 세트</li>
-    <li>비교축: 시뮬레이션 움직임 vs 실제 움직임 조건에서의 PSNR/SSIM 개선 폭 격차</li>
-    <li>실패해도 남는 결과: 격차가 재현되지 않더라도, 마스킹 자기지도 사전학습 파이프라인 자체는 다음 영상 복원 실험에 재사용 가능하다.</li>
+    <li>대상 논문/코드: Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction (arXiv 2612.13322)</li>
+    <li>공통 benchmark: 랩 이벤트 카메라 설비의 동적 장면 촬상 held-out 세트</li>
+    <li>비교축: 시간 구간 통합 방식 vs 이벤트 단위 지도학습 방식의 PSNR과 미세 움직임 복원 정밀도</li>
+    <li>실패해도 남는 결과: 개선이 재현되지 않더라도, contrast-threshold crossing 모델링 코드 모듈은 다음 이벤트 기반 복원 실험에 재사용 가능하다.</li>
   </ul>
 </div>
 
 <div class=dd>
-  <h3>C. meta-pupil 동공면 삽입형 라벨-프리 정량 영상 설계를 랩 현미경 광학계에 호환성 검토</h3>
-  <p>이 논문은 현미경 동공면에 메타표면을 삽입해 염색 없이 정량 위상 정보를 얻었습니다. 랩이 보유한 현미경 광학계의 동공면 접근성에 따라 같은 설계를 이식할 수 있는지 1차로 검토할 가치가 있습니다.</p>
+  <h3>C. CrossWave의 교차 파장 증류를 랩 멀티스펙트럴 현미경 파이프라인에 적용</h3>
+  <p>이 논문은 다중 파장 측정 간의 중복 정보를 보조 파장에서 소수 파장으로 증류시켜, 촬영 자체를 줄이는 reduced-sensing microscopy를 제안했습니다. 랩이 보유한 멀티스펙트럴 현미경 데이터에서도 측정 파장 수를 줄이면서 복원 품질을 유지할 수 있는지 검증할 가치가 있습니다.</p>
   <p><strong>실행 1주차:</strong></p>
   <ul>
-    <li>대상 논문: Quantitative label-free histological imaging via an engineered meta-pupil (DOI 10.1038/s41467-026-79991-8)</li>
-    <li>공통 benchmark: 랩 현미경 광학계의 동공면 위치·접근성 실측</li>
-    <li>비교축: 메타표면 삽입 가능 여부, 가능하다면 기존 염색 기반 정량 위상 측정 대비 일치도</li>
-    <li>실패해도 남는 결과: 이식이 불가능하더라도, 동공면 접근성 실측 결과는 다음 메타표면 기반 설계 검토에 재사용 가능하다.</li>
+    <li>대상 논문: CrossWave enables reduced-sensing microscopy through cross-wavelength knowledge distillation (arXiv 2612.12060)</li>
+    <li>공통 benchmark: 랩 멀티스펙트럴 현미경 held-out 세트, 전체 파장 측정 대비 일부 파장만 사용한 복원 비교</li>
+    <li>비교축: 전체 파장 측정 vs 증류 기반 소수 파장 측정의 복원 품질(PSNR/SSIM)과 측정 시간 단축 폭</li>
+    <li>실패해도 남는 결과: 품질 유지가 재현되지 않더라도, 교차 파장 증류 학습 파이프라인 자체는 다음 분광 촬상 실험에 재사용 가능하다.</li>
   </ul>
 </div>
 
 <h2>📊 오늘의 버킷 현황</h2>
-<p><small>막대 너비: Deep Learning Methods(25편, catch-all)를 제외한 버킷 중 최댓값인 Tomography/3D Imaging(25편)을 100%로 정규화. Deep Learning Methods는 catch-all이라 100% 고정(라벨엔 실제 편수 표시).</small></p>
+<p><small>막대 너비: Deep Learning Methods(185편, catch-all)를 제외한 버킷 중 최댓값인 Tomography/3D Imaging(40편)을 100%로 정규화. Deep Learning Methods는 catch-all이라 100% 고정(라벨엔 실제 편수 표시). 모든 편수는 arXiv+저널 합산입니다.</small></p>
 
-<div class=bucket-bar><span class=nm>Fourier Ptychography/Microscopy</span><span class=bar><span class=fill style="width:8%"></span></span><span class=n>2편</span></div>
-<div class=bucket-bar><span class=nm>Lensless/Coded Imaging</span><span class=bar><span class=fill style="width:0%"></span></span><span class=n>0편</span></div>
-<div class=bucket-bar><span class=nm>Phase Imaging/Holography</span><span class=bar><span class=fill style="width:28%"></span></span><span class=n>7편</span></div>
-<div class=bucket-bar><span class=nm>Meta-Optics/Diffractive</span><span class=bar><span class=fill style="width:40%"></span></span><span class=n>10편</span></div>
-<div class=bucket-bar><span class=nm>Light-Field/Novel Sensors</span><span class=bar><span class=fill style="width:12%"></span></span><span class=n>3편</span></div>
-<div class=bucket-bar><span class=nm>Tomography/3D Imaging</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>25편</span></div>
-<div class=bucket-bar><span class=nm>Virtual Staining/Pathology</span><span class=bar><span class=fill style="width:64%"></span></span><span class=n>16편</span></div>
-<div class=bucket-bar><span class=nm>Reconstruction/Inverse Problems</span><span class=bar><span class=fill style="width:8%"></span></span><span class=n>2편</span></div>
-<div class=bucket-bar><span class=nm>Deep Learning Methods (catch-all)</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>25편</span></div>
+<div class=bucket-bar><span class=nm>Fourier Ptychography/Microscopy</span><span class=bar><span class=fill style="width:7.5%"></span></span><span class=n>3편</span></div>
+<div class=bucket-bar><span class=nm>Lensless/Coded Imaging</span><span class=bar><span class=fill style="width:2.5%"></span></span><span class=n>1편</span></div>
+<div class=bucket-bar><span class=nm>Phase Imaging/Holography</span><span class=bar><span class=fill style="width:20%"></span></span><span class=n>8편</span></div>
+<div class=bucket-bar><span class=nm>Meta-Optics/Diffractive</span><span class=bar><span class=fill style="width:25%"></span></span><span class=n>10편</span></div>
+<div class=bucket-bar><span class=nm>Light-Field/Novel Sensors</span><span class=bar><span class=fill style="width:35%"></span></span><span class=n>14편</span></div>
+<div class=bucket-bar><span class=nm>Tomography/3D Imaging</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>40편</span></div>
+<div class=bucket-bar><span class=nm>Virtual Staining/Pathology</span><span class=bar><span class=fill style="width:87.5%"></span></span><span class=n>35편</span></div>
+<div class=bucket-bar><span class=nm>Reconstruction/Inverse Problems</span><span class=bar><span class=fill style="width:80%"></span></span><span class=n>32편</span></div>
+<div class=bucket-bar><span class=nm>Deep Learning Methods (catch-all)</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>185편</span></div>
 
-<p><small>⚠️ 참고: Tomography/3D Imaging(25편)과 Meta-Optics/Diffractive(10편)은 막대가 길지만, 실질 계산영상 신호는 각각 2편, 1편 정도이고 나머지는 순수 임상·실험 응용이거나 일반 포토닉스 응용입니다(위 도메인 Watch Lens 참고).</small></p>
+<p><small>⚠️ 참고: Tomography/3D Imaging(40편), Virtual Staining/Pathology(35편), Reconstruction/Inverse Problems(32편)은 막대가 길지만, arXiv 기여분 대부분이 안과·정형외과 임상 응용이거나 로봇/자율주행 3DGS, LLM 에이전트, world model처럼 키워드 우연 일치입니다. 실질 계산영상 신호는 클러스터 지도의 약 19편(CT 기하통일 5, 이벤트카메라 5, 라벨프리 병리 5, 역문제 solver 2, SR 정밀화 2) 정도이고 나머지는 도메인 Watch Lens·Skim-only에서 다룬 롱테일입니다.</small></p>
 
 <h2>🗂 버킷별 주요 논문</h2>
 
@@ -253,171 +292,233 @@ html[data-theme=light] body{background-color:#fff}
   왜 주요: Phase Imaging/Holography의 오늘 인프라 논문. transport-of-intensity 방식 정량 위상 영상용 오픈소스 벤치마크 데이터셋·코드베이스.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1364/oe.620840" target=_blank>Wavelength-Tuning Interferometric Testing of Large-Aperture Grating Diffracted Wavefronts</a></strong> [JNL]<br>
-  왜 주요: 대구경 회절격자의 파면을 파장 튜닝 간섭계로 정밀 검사하는 두 번째 대표 논문.
-</div>
-<div class=roi-item>
   <strong><a href="https://doi.org/10.1007/s00340-026-08730-0" target=_blank>Dielectric metasurface generated sidelobe-suppressed Bessel beams for advanced light sheet microscopy</a></strong> [JNL]<br>
-  왜 주요: Meta-Optics/Diffractive 10편 중 영상 응용과 직접 연결되는 유일한 논문. 실리콘 나이트라이드 메타표면으로 사이드로브를 최대 57% 줄인 Bessel beam을 만들어 광시트 현미경 축 방향 해상도 개선을 겨냥.
+  왜 주요: Meta-Optics/Diffractive의 오늘 대표. 메타표면으로 사이드로브를 억제한 Bessel beam을 만들어 광시트 현미경 축 방향 해상도 개선을 겨냥.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1016/j.patcog.2026.115502" target=_blank>Asymmetric SAI collaborative fusion light-field spatial-angular super-resolution based on EPI linear constraint</a></strong> [JNL]<br>
-  왜 주요: Light-Field/Novel Sensors의 오늘 대표. 서브조리개영상(SAI) 간 비대칭 융합과 EPI(epipolar plane image) 선형 제약으로 광장 영상의 공간-각도 해상도를 함께 높임.
+  <strong><a href="https://arxiv.org/abs/2612.12140" target=_blank>Defocus-Informed Monocular Metric Depth Estimation with a Large-Scale Light-Field Dataset</a></strong> [CV]<br>
+  왜 주요: Light-Field/Novel Sensors의 오늘 대표(이벤트 카메라 클러스터와 별개). 디포커스 흐림을 직접 활용한 대규모 light-field 깊이 데이터셋으로 단안 깊이 추정의 스케일 모호성을 해소.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12735" target=_blank>Generalized Radon Space: Unified Projection Representation Across CT Geometries</a></strong> [CV]<br>
+  왜 주요: Tomography/3D Imaging의 오늘 must-read. 오늘 클러스터1(CT 기하 통일)의 핵심 기반 논문.
 </div>
 <div class=roi-item>
   <strong><a href="https://doi.org/10.3390/jimaging12120624" target=_blank>JTU-Net: Jointly-Supervised Triple U-Net for Multi-Modal Medical Image Segmentation of Lung Tumors</a></strong> [JNL]<br>
-  왜 주요: Tomography/3D Imaging의 오늘 대표. CT·PET·PET/CT 세 branch U-Net을 상호 지도학습해 단일 모달 라벨만으로도 폐 종양 다중 모달 분할을 가능하게 함.
-</div>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.1364/oe.619578" target=_blank>Multi-layer Thin-film Coated 3D Printed Microlens Suppresses Artifacts in Endoscopic Optical Coherence Tomography</a></strong> [JNL]<br>
-  왜 주요: 내시경 OCT용 3D 프린팅 마이크로렌즈에 다층 박막 코팅을 더해 영상 아티팩트를 억제하는 하드웨어 논문.
+  왜 주요: Tomography/3D Imaging의 두 번째 대표. CT·PET·PET/CT 세 branch U-Net을 상호 지도학습해 단일 모달 라벨만으로 다중 모달 폐 종양 분할을 가능하게 함.
 </div>
 <div class=roi-item>
   <strong><a href="https://doi.org/10.1038/s41467-026-79991-8" target=_blank>Quantitative label-free histological imaging via an engineered meta-pupil</a></strong> [JNL]<br>
   왜 주요: Virtual Staining/Pathology의 오늘 must-read. 현미경 동공면 메타표면 삽입으로 염색 없이 정량 조직 영상 획득.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1002/jemt.70205" target=_blank>Practical Implementation of Multi-Image Super-Resolution Microscopy Using Controlled Subpixel-Shift Acquisition</a></strong> [JNL]<br>
-  왜 주요: Reconstruction/Inverse Problems의 오늘 대표. 서브픽셀 시프트 촬영+RAMS 딥러닝 프레임워크로 저배율 현미경 영상을 고배율 수준으로 복원.
+  <strong><a href="https://arxiv.org/abs/2612.12627" target=_blank>TopoPath-Zero: Topology-Constrained Multi-Vision-Language Reasoning for Label-Free Histopathology Tissue Segmentation</a></strong> [CV]<br>
+  왜 주요: Virtual Staining/Pathology의 오늘 arXiv 대표. 픽셀 라벨 없이 여러 VLM의 제로샷 예측을 위상 제약으로 중재해 병리 조직 분할.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/jimaging12120623" target=_blank>FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform</a></strong> [JNL]<br>
-  왜 주요: Deep Learning Methods catch-all 중 오늘 선정(과대표 방지 위해 2편으로 제한). 653K 파라미터로 BSD100 32.41dB, Urban100 27.00dB 달성.
+  <strong><a href="https://arxiv.org/abs/2612.13119" target=_blank>Posterior-Geometric Primal-Dual Diffusion for Inverse Problems</a></strong> [CV]<br>
+  왜 주요: Reconstruction/Inverse Problems의 오늘 대표. diffusion 사후분포의 비등방성을 고려한 primal-dual 구조로 역문제 solver의 국소 아티팩트를 줄임.
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/jimaging12120625" target=_blank>MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning</a></strong> [JNL]<br>
-  왜 주요: Deep Learning Methods catch-all 중 오늘 두 번째 선정. 오늘의 must-read. 시뮬레이션 대비 실제 움직임에서 개선 폭이 줄어드는 정직한 한계 보고까지 포함.
+  <strong><a href="https://doi.org/10.2174/0115734056507825261127045553" target=_blank>AI Model-based Iterative Reconstruction for Lung Ultra-lowdose CT</a></strong> [JNL]<br>
+  왜 주요: Reconstruction/Inverse Problems의 두 번째 대표. 선량 93.7% 감소에도 간유리음영결절 검출률을 64.2%→95.1%로 끌어올림.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12319" target=_blank>AGPOSR: Adaptive Generative Prior Orchestration for Image Super-Resolution</a></strong> [CV]<br>
+  왜 주요: Deep Learning Methods catch-all 중 오늘 선정(과대표 방지 위해 2편으로 제한). 영역별로 다른 생성 사전을 적응적으로 조합해 복원 강도를 차등화.
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.13210" target=_blank>UnMix-SEM: Uncalibrated Multi-Detector Intrinsics Extraction and Denoising in Single-View Scanning Electron Microscopy</a></strong> [CV]<br>
+  왜 주요: Deep Learning Methods catch-all 중 오늘 두 번째 선정. SEM 영상의 표면 지형·재료·아티팩트를 비정형 다중 검출기 설정에서도 분해.
 </div>
 
 <h2>📈 벤치마크 SOTA 추이</h2>
 <table>
 <thead><tr><th>Benchmark</th><th>Metric</th><th>Result</th><th>Paper</th></tr></thead>
 <tbody>
-<tr><td>FreeTransformSR, 경량 이미지 초해상도</td><td>PSNR (BSD100 ×2 / Urban100 ×4)</td><td>BSD100(×2) 32.41dB(634K 파라미터), Urban100(×4) 27.00dB(653K 파라미터)</td><td><a href="https://doi.org/10.3390/jimaging12120623" target=_blank>FreeTransformSR</a></td></tr>
+<tr><td>S-GRS, CT 기하 간 투영 변환·융합 (parallel/fan/static CT)</td><td>추론 시간 / 재구성 PSNR 개선</td><td>영상당 추론 시간 약 10분→1초 미만, end-to-end 학습 시 FBP-UNet 대비 PSNR 최대 +2.3dB</td><td><a href="https://arxiv.org/abs/2612.12525" target=_blank>S-GRS</a></td></tr>
+<tr><td>LeDet, 이벤트 기반 소형 물체 검출 (EV-UAV)</td><td>IoU / ACC (vs 최강 baseline) / 지연시간</td><td>IoU 88.98%(+13.08%p), ACC +15.36%p, 평균 지연 22μs(최고속 baseline 대비 1,000배 이상 단축), 파라미터 0.16M</td><td><a href="https://arxiv.org/abs/2612.12418" target=_blank>LeDet</a></td></tr>
+<tr><td>Legato-GS, 이벤트 기반 동적 Gaussian 복원 (vs E-D3DGS)</td><td>PSNR 개선폭</td><td>단일쌍 벤치마크 4개 전부 최대 +3.70dB, 6개 멀티뷰 시퀀스 평균 +2.32dB</td><td><a href="https://arxiv.org/abs/2612.13322" target=_blank>Legato-GS</a></td></tr>
+<tr><td>FreeTransformSR, 경량 이미지 초해상도</td><td>PSNR (BSD100 x2 / Urban100 x4)</td><td>BSD100(x2) 32.41dB(634K 파라미터), Urban100(x4) 27.00dB(653K 파라미터)</td><td><a href="https://doi.org/10.3390/jimaging12120623" target=_blank>FreeTransformSR</a></td></tr>
+<tr><td>AI 반복재구성, 폐 초저선량 CT 간유리음영결절 검출 (ULDCT-AIIR, 50명/81결절)</td><td>선량 감소율 / 결절 검출률(의사 2인)</td><td>SDCT 대비 선량 93.7% 감소(6.27→0.40mSv), 결절 검출률 64.2%→95.1% / 67.9%→96.3%, Lung-RADS 일치도 κ=0.34→0.77</td><td><a href="https://doi.org/10.2174/0115734056507825261127045553" target=_blank>AIIR Lung ULDCT</a></td></tr>
 <tr><td>MC-Former, 뇌 MRI 움직임 보정</td><td>PSNR / SSIM (보정 전 → 후)</td><td>시뮬레이션: 26.20→32.76dB / 0.7840→0.9474, 실제(PMoC3D): 21.06→21.17dB / 0.6695→0.6747</td><td><a href="https://doi.org/10.3390/jimaging12120625" target=_blank>MC-Former</a></td></tr>
 <tr><td>CLIP vs M3AE, 의료 영상-텍스트 검색(ROCO)</td><td>Recall@10 (image-to-text)</td><td>CLIP 50.4% vs M3AE 거의 무작위 수준, PubMedCLIP 31.8%(동일 프로토콜)</td><td><a href="https://doi.org/10.1051/epjconf/202639703001" target=_blank>CLIP/M3AE 비교</a></td></tr>
-<tr><td>배아 세포 분열 피크 판별 (돼지 SCNT 배아 368개)</td><td>AUC (입력 프레임 구간별)</td><td>30프레임 전체 AUC 0.92, 55~100분 전 구간만으로 AUC 0.89</td><td><a href="https://doi.org/10.1002/jemt.70212" target=_blank>배아 분열 피크 분류</a></td></tr>
 </tbody>
 </table>
 
 <h2>🌟 오늘의 must-read</h2>
 
 <div class=dd>
-  <h3>[TIER A] Quantitative label-free histological imaging via an engineered meta-pupil</h3>
-  <div class=tag>[방법전환] [인프라]</div>
-  <p><strong>왜 A급인가:</strong> 오늘 클러스터3(라벨-프리 영상의 수렴)의 대표 논문이자, Nature Communications에 실린 고품질 저널 논문으로, 랩이 다루는 메타표면 설계와 정량 위상 영상 두 축이 동시에 맞닿아 있습니다. "염색 없이 정량 정보를 얻는다"는 목표를 알고리즘이 아니라 광학 하드웨어(동공면 설계) 쪽에서 푼다는 점이 오늘 수집분 중 가장 직접적인 계산광학 ROI 적합성을 보입니다.</p>
-  <p><strong>핵심:</strong> 병리 영상에서 정량적인 정보(두께, 굴절률, 건조질량 등)를 얻으려면 보통 염색이나 복잡한 간섭계가 필요합니다. 이 논문은 현미경의 동공면(pupil plane, 렌즈 뒤쪽에서 공간 주파수 정보가 모이는 평면)에 특별히 설계된 메타표면을 삽입해, 한 번의 촬영만으로 조직의 정량적 위상 정보를 바로 얻어내는 "meta-pupil" 방식을 제안합니다. 이는 기존의 정량 위상 영상(QPI) 기법들이 흔히 요구하는 여러 번의 촬영이나 복잡한 광학 경로 없이, 일반 현미경에 메타표면 하나만 추가해 라벨-프리 정량 영상을 구현하려는 시도입니다(abstract 없음, 제목·저널 기준).</p>
-  <p><strong>약점:</strong> Crossref에 abstract가 등록되지 않아 구체적인 정량 성능(위상 복원 정밀도, 기존 QPI 기법 대비 속도·정확도 우위)은 본문 확인이 필요하고, 메타표면 삽입이 요구하는 현미경 개조 난이도나 범용 현미경과의 호환성도 확인되지 않았습니다.</p>
-  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 보유한 현미경 동공면에 비슷한 메타표면을 이식할 수 있는지 1주 내 광학계 호환성부터 검토할 가치가 있으며, 성공한다면 랩의 라벨-프리 영상 파이프라인에 염색 의존도를 줄이는 하드웨어 경로를 하나 더 추가하게 됩니다.</p>
+  <h3>[TIER A] Generalized Radon Space: Unified Projection Representation Across CT Geometries</h3>
+  <div class=tag>[방법전환] [표준후보]</div>
+  <p><strong>왜 A급인가:</strong> 오늘 클러스터1(CT 기하 통일)의 기반이 되는 논문이자, 오늘 전체 수집분 중 "서로 다른 측정 기하를 어떻게 하나의 수학적 대상으로 다룰 것인가"라는 질문에 가장 근본적으로 답하는 논문입니다. 랩이 FP·광장 촬상에서 서로 다른 조리개·조명 구성을 다룰 때도 같은 틀을 적용할 수 있는지가 바로 연결됩니다.</p>
+  <p><strong>핵심:</strong> CT는 parallel-beam, fan-beam, static CT처럼 서로 다른 측정 기하를 쓰는데, 기존 학습 기반 복원 모델은 투영 데이터(sinogram)를 "한 기하의 view-detector 격자 영상"으로만 다뤄서, 한 기하에서 학습한 모델을 다른 기하로 옮기거나 여러 기하의 측정을 함께 쓸 수 없었습니다. 이 논문은 Radon 변환의 공통 X선 직선 매개변수화를 바탕으로, 모든 광선을 방향과 오프셋이라는 좌표만으로 표현하는 연속적인 "Generalized Radon Space(GRS)"를 제안합니다. 이 공간에서는 parallel-beam·fan-beam·static CT 측정이 전부 "같은 장(object-dependent ray-integral field)을 서로 다른 경로로 샘플링한 것"이 되어, 기하가 다르다는 사실이 사라집니다. implicit neural representation이 이 장을 학습하면, 측정되지 않은 임의의 광선 좌표에서도 투영값을 추정할 수 있어 같은 기하 내 투영 완성과 기하 간 합성이 모두 가능해지고, 여러 기하의 측정을 보완적 관측치로 함께 반영할 수도 있습니다. 시뮬레이션과 실측 CT 데이터 실험에서 GRS는 기존 sinogram 좌표계보다 더 유리한 연속 투영 모델링 공간을 제공하고, 다양한 샘플링 조건에서 재구성 품질을 높이며, 서로 다른 CT 기하 사이의 견고한 투영 합성을 가능하게 함을 보였습니다.</p>
+  <p><strong>약점:</strong> GRS는 2차원 CT 투영을 다루는 틀로 제시됐고, 3차원 콘빔 CT나 더 복잡한 비표준 기하로 확장될 때도 같은 연속 표현이 유지되는지는 본문 확인이 필요합니다. 또한 implicit neural representation 학습에 필요한 측정 다양성(여러 기하·여러 자세)의 최소 요건도 abstract만으로는 알 수 없습니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩의 FP·광장 촬상에서 조리개 위치, 조명 패턴, 초점면이 다른 여러 측정을 "서로 다른 기하"로 보고, GRS처럼 광선 좌표만으로 표현되는 공통 연속 공간에 implicit neural representation을 학습시켜 측정 구성 간 변환·융합이 가능한지 1주 내 개념검증할 가치가 있습니다.</p>
 </div>
 
 <div class=dd>
-  <h3>[TIER A] MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning</h3>
+  <h3>[TIER A] Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction</h3>
   <div class=tag>[방법전환] [평가축]</div>
-  <p><strong>왜 A급인가:</strong> 오늘 클러스터2(임상 영상 해석 DL 확산)의 대표 논문이자, 오늘 수집분 중 드물게 "시뮬레이션에서는 잘 되지만 실제 조건에서는 개선 폭이 줄어든다"는 정직한 한계까지 abstract에 구체적인 수치로 보고한 논문입니다. 랩이 쓰는 영상 복원 평가 설계에도 바로 참고할 수 있는 방법론적 모범 사례입니다.</p>
-  <p><strong>핵심:</strong> MRI 촬영 중 환자 움직임은 화질을 떨어뜨리고 진단 정확도를 낮추는 흔한 문제입니다. 이 논문은 비전 트랜스포머 기반 인코더-디코더 구조(스킵 연결 포함)인 MC-Former를 제안합니다. 먼저 움직임이 없는 영상의 패치 50%를 무작위로 가린 뒤 복원하는 자기지도 사전학습을 거치고, 이후 합성 움직임 아티팩트를 섞은 영상으로 지도학습합니다. 52명 피험자의 3T 뇌 MRI 데이터(학습 35명/13,700 슬라이스, 검증 5명/1,950 슬라이스, 테스트 12명/4,680 슬라이스)로 평가한 결과, 시뮬레이션 움직임 조건에서 PSNR을 26.20dB에서 32.76dB로, SSIM을 0.7840에서 0.9474로 끌어올렸습니다. 하지만 독립적인 실제 움직임 데이터셋(PMoC3D, 8명 피험자 27개 스캔)에서는 PSNR이 21.06→21.17dB, SSIM이 0.6695→0.6747로 개선 폭이 훨씬 작았습니다.</p>
-  <p><strong>약점:</strong> 저자들이 스스로 밝혔듯, 실제 움직임 조건에서의 개선이 미미해 임상 적용 전 추가 검증이 필요합니다. 또한 합성 움직임 아티팩트가 실제 환자 움직임의 다양한 패턴(주기적 vs 비주기적, 경미 vs 심각)을 얼마나 잘 대표하는지도 abstract만으로는 확인할 수 없습니다.</p>
-  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 보유한 MRI/현미경 영상 복원 파이프라인에 같은 "마스킹 자기지도 사전학습 → 합성 아티팩트로 지도학습" 구조를 적용해, 실제 아티팩트가 섞인 held-out 세트에서 비슷한 시뮬레이션-실측 격차가 재현되는지 1주 내 검증할 가치가 있으며, 이는 랩의 다른 복원 모델 평가에도 "시뮬레이션 성능만으로 끝내지 않는다"는 평가 설계 기준을 더하게 됩니다.</p>
+  <p><strong>왜 A급인가:</strong> 오늘 클러스터2(이벤트 카메라의 지각 파이프라인 확장)의 가장 구체적인 정량 근거이자, 이벤트 카메라를 "보조 센서"가 아니라 "동적 장면 3D 복원의 핵심 지도신호"로 직접 활용한 드문 사례입니다. 랩이 다루는 이벤트 기반 동적 촬상·홀로그래피 복원 전반에 "이벤트 단위 지도학습"이라는 새 설계 축을 더합니다.</p>
+  <p><strong>핵심:</strong> 희소한 RGB 관측만으로 동적 장면을 복원하면 프레임 사이의 움직임이 모호해집니다. 이벤트 카메라는 나노초 단위 타임스탬프로 밝기 변화를 비동기적으로 측정해 이 공백을 메울 수 있지만, 기존 이벤트 기반 복원 방법들은 보통 이벤트를 거친 시간 구간으로 묶어 정밀한 타이밍 정보를 버렸습니다. Legato-GS는 개별 이벤트의 타임스탬프를 희소 RGB 관측과 함께 직접 활용하는 연속시간 동적 Gaussian 복원 방법입니다. 이벤트를 "렌더링된 밝기가 직전 이벤트 대비 대비(contrast) 임계값을 넘는 순간"으로 모델링하고, 임계값을 넘지 못한 구간과 이벤트가 없는 구간까지 함께 고려합니다. 장면의 동역학과 센서 특성을 함께 최적화하면, 이벤트 지도신호가 미세한 움직임·외형·일시적 구조를 제약합니다. 앵커링된 이벤트 개수 목적함수와 이벤트 기반 대비 극대화라는 두 가지 보완적 제약을 함께 씁니다. 네 개의 실제 RGB-이벤트 카메라 쌍으로 촬영한 고화질 멀티뷰 데이터셋에서, Legato-GS는 단일쌍 벤치마크 4개 전부에서 기존 E-D3DGS 대비 PSNR을 최대 +3.70dB, 6개 멀티뷰 시퀀스에서 평균 +2.32dB 높였습니다.</p>
+  <p><strong>약점:</strong> 비교 대상이 E-D3DGS 한 baseline으로 한정돼 있어, 이벤트를 쓰지 않는 최신 범용 동적 3DGS 방법 대비 절대적 우위는 본문 확인이 필요하고, 저자들이 직접 공개한 RGB-이벤트 데이터셋 6개 장면이 실제 랩이 다루는 촬상 조건(조명, 움직임 속도)을 얼마나 대표하는지도 abstract만으로는 알 수 없습니다.</p>
+  <p><strong>우리 랩 파이프라인 영향:</strong> 랩이 보유한 이벤트 기반 설비에서 "이벤트를 contrast-threshold crossing으로 직접 모델링해 타임스탬프 단위로 지도학습하는" 구조를 적용해, 시간 구간 통합 방식 대비 미세 움직임 복원 정밀도가 얼마나 개선되는지 1주 내 벤치마크할 가치가 있으며, 이는 랩의 다른 동적 복원 모델에도 "이벤트를 구간으로 뭉치지 않는다"는 설계 기준을 더하게 됩니다.</p>
 </div>
 
 <h2>⚠️ 리스크·한계 필터</h2>
 
 <div class=risk>
   <p><strong>[오늘 리포트 자체의 구조적 한계]</strong></p>
-  <p>[Dataset risk] 오늘도 arXiv가 발행되지 않아 journal-only로 발행했습니다. 전체 스캔 443건 대비 선택 90건(20.3%)이라는 배정 비율은 어제(21.2%)와 비슷한 수준이지만, Tomography/3D Imaging과 Meta-Optics/Diffractive에 순수 임상·일반 포토닉스 응용이 여전히 많이 섞여 있습니다.</p>
-  <p>[Metric risk] Crossref 메타데이터에 abstract가 등록되지 않은 논문이 많아(오늘 클러스터 대표 논문 15편 중 abstract로 구체 수치가 확인되는 건 6편 정도), 나머지는 제목·저널 맥락 기준이라 abstract 기반 판단보다 불확실성이 큽니다.</p>
-  <p>[Claim risk] Phase Imaging/Holography 버킷의 "Antithetic Temporal Multiplexing CGH" 논문(DOI 10.1364/oe.622432)은 2026-12-08 daily에서 이미 다룬 논문이 Crossref created-date 재인덱싱으로 다시 잡힌 것입니다. trends.json의 버킷 카운트(Phase Imaging/Holography 7편)에는 이 중복이 그대로 포함돼 있어, 원시 카운트를 그대로 비교에 쓰면 실제보다 1편 많게 집계될 수 있습니다.</p>
+  <p>[Dataset risk] arXiv 쪽 9개 ROI 버킷 중 Tomography/3D Imaging(40편), Virtual Staining/Pathology(35편), Reconstruction/Inverse Problems(32편)은 키워드 매치 기반 분류의 한계로 실제 계산광학 신호와 무관한 논문이 대부분 섞여 들어왔습니다(안과·정형외과 임상 증례, 로봇/자율주행 3DGS, EEG 파운데이션 모델, LLM 에이전트 등). 버킷 선택 비율(29.1%)이 최근 며칠과 비슷한 수준인 것도 이 희석 효과 때문입니다.</p>
+  <p>[Metric risk] 저널 클러스터 대표 논문 중 다수(meta-pupil, OpenTIE, 파장 튜닝 간섭 검사, 광시트 Bessel beam 일부 세부사항)가 Crossref에 abstract가 등록되지 않아 제목·저널 맥락 기준으로 분류했습니다. 반면 오늘 새로 들어온 arXiv 대표 논문은 전부 abstract 전문이 확보돼 있어 두 소스 간 확신 수준이 다릅니다.</p>
+  <p>[Claim risk] 클러스터1(CT 기하 통일)의 다섯 편은 모두 시뮬레이션 또는 제한된 실측 데이터로만 검증됐고, 상용 CT 스캐너 전반에 걸친 교차 검증은 abstract 기준으로 확인되지 않습니다.</p>
 </div>
 
 <div class=risk>
   <p><strong>[개별 논문 리스크]</strong></p>
-  <p>[Baseline risk] SR 클러스터의 4개 논문 중 3편(MSF-SR, CGSRFormer, 뇌 MRI SR)이 Crossref에 abstract가 등록되지 않아 제목과 저널 맥락만으로 분류했으므로, 비교 baseline이나 정량적 개선폭은 본문 확인 전까지 보류합니다.</p>
-  <p>[Dataset risk] MC-Former는 52명이라는 비교적 작은 피험자 집단으로 학습·평가됐고, 실제 움직임 데이터셋(PMoC3D)도 8명에 그쳐 더 다양한 환자군에서도 같은 격차가 재현되는지는 본문 확인이 필요합니다.</p>
-  <p>[Claim risk] CT 뇌졸중 분류 논문은 "높은 성공 수준"을 보고했지만 허혈성 뇌졸중의 분할이 더 어렵다는 점을 스스로 인정하고 있어, 전체 정확도 수치가 허혈성/출혈성 유형별로 어떻게 갈리는지는 본문에서 직접 확인해야 합니다.</p>
-  <p>[Metric risk] 파면 계측 클러스터의 2개 논문은 abstract가 없어 "비간섭" "간섭" 구분이 제목에서 유추한 해석이라, 실제 두 방법의 정밀도·측정 대상 범위는 본문 확인이 필요합니다.</p>
+  <p>[Baseline risk] Legato-GS는 E-D3DGS 한 baseline과만 비교됐고, 이벤트를 쓰지 않는 최신 범용 동적 3DGS 방법과의 직접 비교는 abstract에 없습니다.</p>
+  <p>[Deployment risk] LeDet의 22마이크로초 지연·IoU 88.98%는 EV-UAV 한 데이터셋 기준이라, 랩이 쓰는 센서·장면 조건에서도 같은 폭의 개선이 재현되는지는 확인이 필요합니다.</p>
+  <p>[Dataset risk] BC100-MultiSet은 단일 기관 100명 환자 데이터로 구축돼, 다기관 데이터에서도 같은 바이오마커 예측 성능이 재현되는지는 확인되지 않았습니다.</p>
+  <p>[Claim risk] TopoPath-Zero는 training-free 방식이라 추가 학습 없이 적용 가능하다는 장점이 있지만, 성능 상한이 기반 VLM들의 제로샷 능력에 묶여 있어 염색·기관이 크게 다른 조직에서의 일반화는 본문 확인이 필요합니다.</p>
 </div>
 
 <h2>🧊 Skim-only 후보</h2>
 <div class=skim>
 <ul>
-<li>Meta-Optics/Diffractive 10편 중 THz 그래핀 메타표면 표면 플라즈몬 모드, 위상전환 메타표면 vortex beam 생성, 위상-only 메타표면 기본파/고조파 독립 제어처럼 통신·비선형광학 응용은 계산 이미징과는 결이 다릅니다.</li>
-<li>Tomography/3D Imaging 25편 중 다수 — 당뇨망막병증 OCT 증례, 정형외과 CT 골밀도 측정, 수의학 치과 CT 해부학처럼 CT/OCT를 "사용"하지만 영상 재구성 방법론에는 기여하지 않는 순수 임상 응용입니다.</li>
-<li>Virtual Staining/Pathology 16편 중 다수 — UNESCO 세계유산 관광객 감성분석, EFL 영어교육 AI 비디오, 태양광 패널 기울기 각도 실험처럼 "virtual"/"staining" 단어만 겹치는 완전 무관 논문입니다.</li>
-<li>Deep Learning Methods 25편 중 다수 — NFT 아바타 아트 분석, 공급망 의사결정 프레임워크, 금융 분야 AI 생성 텍스트 탐지처럼 범용 AI 응용은 계산 영상 ROI와 결이 달라 메모만 남깁니다.</li>
+<li>arXiv Virtual Staining/Pathology 버킷 35편 중 다수 — AI 메모리 패브릭 가속, 시계열 이상탐지, EEG 파운데이션 모델 연속학습, 해양 LLM 에이전트처럼 "staining"/"label-free" 단어만 우연히 겹치는 완전 무관 논문입니다.</li>
+<li>arXiv Reconstruction/Inverse Problems 32편 중 다수 — 진동 기반 결함 식별, world model 지속학습, 전력망 스위치 최적화처럼 범용 역문제 응용은 계산 영상 복원과 결이 달라 메모만 남깁니다.</li>
+<li>arXiv Tomography/3D Imaging 40편 중 다수 — 로봇 조작용 egocentric 3D reconstruction, 자율주행 amodal 4D reconstruction, 바늘 추적(needle tracking)처럼 순수 CV/로보틱스/의료기기 3DGS 논문은 계산 영상 ROI와는 다른 응용입니다.</li>
+<li>Deep Learning Methods catch-all(185편)도 대부분 world model, VLA, LLM 에이전트, 시계열/그래프 파운데이션 모델처럼 일반 ML이라, 랩 ROI와 직접 관련된 플랫폼 전환급 논문은 위 클러스터·버킷별 주요 논문에 포함된 것 외에는 확인되지 않았습니다.</li>
+<li>Meta-Optics/Diffractive 저널 9편(광시트 현미경 제외) 중 상전이 메타표면 vortex beam 제어, THz 그래핀 메타표면 플라즈몬 모드, 비선형 고조파 발생처럼 통신·비선형광학 응용은 계산 이미징과는 결이 다릅니다.</li>
 </ul>
 </div>
 
 <h2>📄 부록 — 전체 ROI 논문 압축 목록</h2>
-<p><small>오늘 90건(중복 1건 제외 실질 89건) 전체를 개별 bullet로 쓰는 대신, 클러스터 지도의 대표 논문과 버킷별 주요 논문 중심으로 압축했습니다. 하위 롱테일(순수 임상 응용·통신/센서 응용·키워드 우연 일치)은 도메인 Watch Lens·Skim-only 섹션에서 버킷/카운트만 표시하고 개별 bullet은 생략합니다.</small></p>
+<p><small>오늘 전체 328건(arXiv 약 238 + 저널 90) 중 클러스터 지도의 대표 논문과 버킷별 주요 논문 중심으로 압축했습니다. 하위 롱테일(순수 임상 응용·일반 포토닉스 응용·키워드 우연 일치)은 도메인 Watch Lens·Skim-only 섹션에서 버킷/카운트만 표시하고 개별 bullet은 생략합니다.</small></p>
 
-<h3>이미지 초해상도(SR)의 다영역 확산 (4편)</h3>
+<h3>CT 재구성의 기하 통일 (5편, 전부 arXiv 신규)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/jimaging12120623" target=_blank>FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform</a></strong> <span class=pill>JNL</span><br>
-  문제: 경량 SR 모델은 보통 성능을 희생함 / 방법: 채널별 자유 저랭크 학습 변환+적응적 강도 변조 / 의미: 653K 파라미터로 BSD100 32.41dB, Urban100 27.00dB 달성 / 우선순위: Must-read
+  <strong><a href="https://arxiv.org/abs/2612.12735" target=_blank>Generalized Radon Space: Unified Projection Representation Across CT Geometries</a></strong> <span class="pill b">CV</span><br>
+  문제: CT 측정 기하마다 투영 데이터 구조가 달라 학습 기반 복원 모델이 기하 간 이식·융합을 못 함 / 방법: 광선을 방향·오프셋으로 표현하는 기하-독립적 연속 공간(GRS)+implicit neural representation / 의미: 재훈련 없이 기하 간 투영 합성·융합 가능 / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1016/j.imavis.2026.106299" target=_blank>MSF-SR: Multi-scale Fourier for image super-resolution</a></strong> <span class=pill>JNL</span><br>
-  문제: 일반 영상 SR의 다중 스케일 정보 활용(abstract 없음, 제목 기준) / 방법: 다중 스케일 푸리에 특징 추출 / 의미: 주파수 영역 다중 스케일 SR 접근 / 우선순위: Read
+  <strong><a href="https://arxiv.org/abs/2612.12525" target=_blank>Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space (S-GRS)</a></strong> <span class="pill b">CV</span><br>
+  문제: GRS로 매핑된 투영은 불규칙한 광선 집합이라 격자 기반 신경망이 바로 처리할 수 없음 / 방법: 연속 컨볼루션으로 불규칙 관측 인코딩+좌표 기반 쿼리로 임의 광선 예측 / 의미: 추론 10분→1초 미만, end-to-end 학습 시 PSNR 최대 +2.3dB / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1364/ao.619156" target=_blank>CGSRFormer: Structure-Aware and Wavelet-Frequency-Enhanced Transformer for Coal-Gangue Image Super-Resolution</a></strong> <span class=pill>JNL</span><br>
-  문제: 석탄-폐석 선별용 산업 현장 영상의 해상도 한계(abstract 없음, 제목 기준) / 방법: 구조 인식+웨이블릿-주파수 강화 트랜스포머 / 의미: SR을 산업 현장 응용으로 확장 / 우선순위: Read
+  <strong><a href="https://arxiv.org/abs/2612.12914" target=_blank>Unified Continuous Filtered Backprojection by 2D Learnable Interpolation Network (2D-LInFBP)</a></strong> <span class="pill b">CV</span><br>
+  문제: FBP의 이산화가 detector 샘플링과 각도 합산 양쪽에서 오차를 만듦 / 방법: 1차원 LInFBP를 2차원 detector-투영거리 공간으로 확장+회전-일관 컨볼루션 모듈 / 의미: sparse-view CT에서 기존 FBP·학습형 FBP 대비 재구성 품질 우위, 이론적 오차 한계도 분석 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1016/j.mri.2026.110875" target=_blank>Uncertainty-aware brain MRI super-resolution via Bayesian Monte Carlo dropout</a></strong> <span class=pill>JNL</span><br>
-  문제: SR 결과를 얼마나 믿을 수 있는지 알기 어려움(abstract 없음, 제목 기준) / 방법: 베이지안 몬테카를로 드롭아웃 기반 픽셀 단위 불확실성 추정 / 의미: 뇌 MRI SR에 신뢰도 정보를 추가 / 우선순위: Read
-</div>
-
-<h3>임상 영상 해석 DL의 파이프라인 전 단계 침투 (4편)</h3>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.3390/jimaging12120625" target=_blank>MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning</a></strong> <span class=pill>JNL</span><br>
-  문제: MRI 촬영 중 환자 움직임으로 화질 저하 / 방법: 마스킹 자기지도 사전학습+합성 아티팩트 지도학습, 비전 트랜스포머 인코더-디코더 / 의미: 시뮬레이션 PSNR 26.20→32.76dB, 실제 움직임에서는 개선 폭 축소 / 우선순위: Must-read
+  <strong><a href="https://arxiv.org/abs/2612.13229" target=_blank>TomosipoDynamic</a></strong> <span class="pill">IV</span><br>
+  문제: 동적 CT 재구성 알고리즘들이 각자 다른 코드베이스에서 개발돼 프로토타이핑 효율이 낮음 / 방법: 시간 인식 연산자+모션보정/TD-DIP/video diffusion을 공유하는 오픈소스 프레임워크 / 의미: 실제 콘빔 CT 데이터에 TD-DIP를 처음 적용 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.64751/7j9ksd23" target=_blank>Intelligent Cerebral Stroke Classification Using Deep Learning and CT Imaging</a></strong> <span class=pill>JNL</span><br>
-  문제: 뇌졸중 CT 판독의 조기·정확 진단 필요 / 방법: 전이학습 CNN(ResNet18, EfficientNetB0)+전통 분류기 결합 / 의미: 출혈성은 잘 구분되나 허혈성 분할은 여전히 까다로움 / 우선순위: Read
-</div>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.1051/epjconf/202639703001" target=_blank>Contrastive (CLIP) and generative (M3AE) multimodal learning for medical imaging</a></strong> <span class=pill>JNL</span><br>
-  문제: 의료 영상-텍스트 멀티모달 학습 방식 간 공정한 비교 부재 / 방법: 동일 프로토콜로 CLIP vs M3AE 통제 비교, ROCO 데이터셋 73,474쌍 / 의미: 대조학습이 검색 과제에서 뚜렷이 우세(Recall@10 50.4% vs 무작위 수준) / 우선순위: Read
-</div>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.1016/j.phro.2026.101155" target=_blank>Deep learning salivary gland delineation for standardised dose/volume metrics</a></strong> <span class=pill>JNL</span><br>
-  문제: 방사선치료 계획의 침샘 윤곽 추출 표준화(abstract 없음, 제목 기준) / 방법: 딥러닝 기반 침샘 자동 윤곽 추출 / 의미: 구강건조증(xerostomia) 모델링용 선량/용적 지표 자동화 / 우선순위: Read
+  <strong><a href="https://arxiv.org/abs/2612.13566" target=_blank>Object-Adaptive Scan Design for Sparse View CT Imaging (EVCL)</a></strong> <span class="pill">IV</span><br>
+  문제: sparse-view CT에서 효과적인 스캔 전략(자세·뷰 선택)을 자동 설계하기 어려움 / 방법: 빔 하드닝·측정 잡음을 반영한 확률적 비선형 모델 기반 Expected View Covariance Loss / 의미: 기존 휴리스틱 대비 재구성 오차·아티팩트 감소, 더 정확한 치수 측정 / 우선순위: Read
 </div>
 
-<h3>라벨-프리 영상의 수렴 (3편)</h3>
+<h3>이벤트 카메라의 지각 파이프라인 확장 (5편, 전부 arXiv 신규)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12418" target=_blank>LeDet: Low-Latency Event-Wise Detection of Small Objects</a></strong> <span class="pill b">CV</span><br>
+  문제: 이벤트 스트림을 시간 구간으로 묶으면 이벤트 카메라 고유의 저지연 장점이 사라짐 / 방법: 지역 시간 인코딩+시간 인식 게이트 메모리의 공간 희소 순환 구조 / 의미: EV-UAV에서 IoU 88.98%(+13.08%p), 평균 지연 22μs / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.13074" target=_blank>Detection of Moving Objects via an Event-based Camera and a Fast Steering Mirror</a></strong> <span class="pill b">CV</span><br>
+  문제: FSM으로 이벤트 카메라를 조준하면 거울 자체 움직임이 가짜 이벤트(배경)를 만듦 / 방법: 듀얼축 FSM 회전각 기반 비선형 이벤트 워핑으로 ego-motion 제거+동적 임계값 클러스터링 / 의미: 실시간 동작하면서 최적화 기반 방법과 동등한 성능 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.13148" target=_blank>Beyond Endpoint Error: Evaluating Event-Based Optical Flow by Driving Outcomes</a></strong> <span class="pill b">CV</span><br>
+  문제: 이벤트 기반 광학 흐름을 평균 종점 오차(EPE)로만 평가하면 실제 주행 안전과의 관계를 알 수 없음 / 방법: CARLA 기반 1,350개 위험상황 데이터셋+흐름이 차량 반응을 결정하는 open-loop 평가 프로토콜 / 의미: 비슷한 EPE의 모델이 충돌률에서 4배 이상 차이 / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.13322" target=_blank>Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction</a></strong> <span class="pill b">CV</span><br>
+  문제: 기존 이벤트 기반 복원이 이벤트를 거친 시간 구간으로 묶어 정밀 타이밍을 버림 / 방법: 개별 이벤트를 contrast-threshold crossing으로 모델링한 연속시간 동적 Gaussian 복원 / 의미: E-D3DGS 대비 PSNR 최대 +3.70dB / 우선순위: Must-read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.13599" target=_blank>EventPilot: Event Cameras for Dynamic Driving Reasoning and Planning</a></strong> <span class="pill b">CV</span><br>
+  문제: 기존 event-language 데이터가 장면 내용 위주라 이벤트가 동작 추론·계획에 기여하는 근거가 부족함 / 방법: 1.76M QA쌍의 물리·기하 기반 벤치마크+게이트형 지역 이벤트 주입 VLM / 의미: 저하된 프레임·실제 역조건에서 RGB 전용 모델 대비 큰 이득 / 우선순위: Read
+</div>
+
+<h3>라벨-프리 계산 병리영상의 수렴 (5편, 저널 2+arXiv 3)</h3>
 <div class=roi-item>
   <strong><a href="https://doi.org/10.1038/s41467-026-79991-8" target=_blank>Quantitative label-free histological imaging via an engineered meta-pupil</a></strong> <span class=pill>JNL</span><br>
-  문제: 염색 없이 조직의 정량 정보를 얻기 어려움(abstract 없음, 제목 기준) / 방법: 현미경 동공면에 설계된 메타표면 삽입 / 의미: 하드웨어 경로로 라벨-프리 정량 위상 영상 구현 / 우선순위: Must-read
+  문제: 병리 영상에서 정량 정보를 얻으려면 염색이나 복잡한 간섭계가 필요함(abstract 없음, 제목 기준) / 방법: 현미경 동공면에 설계된 메타표면(meta-pupil) 삽입 / 의미: 한 번의 촬영으로 염색 없이 정량 위상 정보 획득 / 우선순위: Must-read
 </div>
 <div class=roi-item>
   <strong><a href="https://doi.org/10.1021/acs.nanolett.6c04877" target=_blank>Ultraviolet Direct Absorption Microscopy for Single Particle Protein/Nucleic Acid Quantification</a></strong> <span class=pill>JNL</span><br>
-  문제: 단일 입자 수준 생체분자 특이성 확보가 어려움 / 방법: 깊은 UV 광원+흡수 전용 조명(UV-DAM) / 의미: 라벨 없이 단일 바이러스의 DNA 유무를 흡수 지문으로 구분 / 우선순위: Read
+  문제: 단일 바이오나노입자의 분자 구성을 라벨 없이 구분하기 어려움 / 방법: 맞춤 조명+흡수 전용 UV 직접 흡수 현미경(UV-DAM) / 의미: DNA 포함/빈 캡시드를 흡수 지문만으로 구분 / 우선순위: Read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1016/j.media.2026.104422" target=_blank>Virtual staining in the multimodal era: A systematic review</a></strong> <span class=pill>JNL</span><br>
-  문제: 가상 염색 알고리즘·응용이 산발적으로 흩어져 있음(abstract 없음, 제목 기준) / 방법: 멀티모달 시대 관점의 체계적 리뷰 / 의미: 가상 염색 연구 전체를 한 장의 지도로 정리 / 우선순위: Read
-</div>
-
-<h3>현미경 영상의 시간축·공간축 계산 보강 (2편)</h3>
-<div class=roi-item>
-  <strong><a href="https://doi.org/10.1002/jemt.70212" target=_blank>Classification of Cleavage-Associated Cytoplasmic Velocity Peaks via Optical Flow Analysis of Time-Lapse Embryo Images</a></strong> <span class=pill>JNL</span><br>
-  문제: 배아 선택이 주관적 형태 평가에 의존 / 방법: 광학 흐름 기반 세포질 속도 곡선+CNN/셀프어텐션 피크 판별 / 의미: 분열 55~100분 전 구간만으로 AUC 0.89 / 우선순위: Read
+  <strong><a href="https://arxiv.org/abs/2612.12060" target=_blank>CrossWave enables reduced-sensing microscopy through cross-wavelength knowledge distillation</a></strong> <span class="pill b">CE</span><br>
+  문제: 다중분광 현미경이 중복 정보를 여러 파장에 걸쳐 반복 측정해 광학 복잡도·시간이 늘어남 / 방법: 보조 파장 지식을 소수 파장 측정 조건으로 증류 / 의미: 측정 파장 수를 줄인 reduced-sensing microscopy 구현 / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1002/jemt.70205" target=_blank>Practical Implementation of Multi-Image Super-Resolution Microscopy Using Controlled Subpixel-Shift Acquisition</a></strong> <span class=pill>JNL</span><br>
-  문제: 저배율 현미경의 좁은 해상도 한계 / 방법: 서브픽셀 시프트 촬영+RAMS 딥러닝 프레임워크 / 의미: 10배율 촬영으로 20배율 수준 해상도 재현, 시야·피사계심도는 그대로 유지 / 우선순위: Read
+  <strong><a href="https://arxiv.org/abs/2612.12627" target=_blank>TopoPath-Zero: Topology-Constrained Multi-Vision-Language Reasoning for Label-Free Histopathology Tissue Segmentation</a></strong> <span class="pill b">CV</span><br>
+  문제: 제로샷 VLM 기반 병리 분할이 염색·형태 변이에 약해 마스크가 조각나고 종양 기질을 놓침 / 방법: 복수 VLM 예측을 위상 제약으로 중재하는 training-free 프레임워크 / 의미: 픽셀 라벨 없이 계산 병리 분할 확장 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.11823" target=_blank>BC100-MultiSet</a></strong> <span class="pill b">QB</span><br>
+  문제: AI 모델이 H&amp;E 기반 바이오마커를 예측하지만 세포 형태 근거를 보여주지 못함 / 방법: 199,839개 주석 핵+6개 환자 수준 타깃을 연결한 다중과제 데이터셋·모델(HoVer-NeXt-BCmtl) / 의미: 바이오마커 예측과 핵 형태 해석을 동시에 제공하는 인프라 / 우선순위: Read
 </div>
 
-<h3>파면/수차 계측의 비간섭·간섭 두 경로 (2편)</h3>
+<h3>임상 영상 해석 DL의 파이프라인 전 단계 침투 (4편, 전부 저널)</h3>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1364/ao.618581" target=_blank>Non-interferometric measurement method for spherical lens wavefront via hybrid Ptychographic Iterative Engine</a></strong> <span class=pill>JNL</span><br>
-  문제: 구면 렌즈 파면 측정에 간섭계가 필요한 경우가 많음(abstract 없음, 제목 기준) / 방법: 하이브리드 타이코그래피 반복 엔진 / 의미: 비간섭 경로로 파면 측정 / 우선순위: Read
+  <strong><a href="https://doi.org/10.3390/jimaging12120625" target=_blank>MC-Former: Motion Correction in Brain MRI Using Vision Transformers and Self-Supervised Learning</a></strong> <span class=pill>JNL</span><br>
+  문제: MRI 촬영 중 환자 움직임이 화질·진단 정확도를 떨어뜨림 / 방법: 마스킹 자기지도 사전학습+시뮬레이션 움직임 지도학습 2단계 ViT / 의미: 시뮬레이션 PSNR 26.20→32.76dB, 실제(PMoC3D)는 21.06→21.17dB로 개선폭 축소 / 우선순위: Must-read
 </div>
 <div class=roi-item>
-  <strong><a href="https://doi.org/10.1364/oe.620840" target=_blank>Wavelength-Tuning Interferometric Testing of Large-Aperture Grating Diffracted Wavefronts</a></strong> <span class=pill>JNL</span><br>
-  문제: 대구경 회절격자 파면 검사의 정밀도(abstract 없음, 제목 기준) / 방법: 파장 튜닝 간섭 검사 / 의미: 간섭 경로에서 대구경 격자 파면 정밀 검사 / 우선순위: Read
+  <strong><a href="https://doi.org/10.64751/7j9ksd23" target=_blank>Intelligent Cerebral Stroke Classification Using Deep Learning and CT Imaging</a></strong> <span class=pill>JNL</span><br>
+  문제: CT 영상에서 뇌졸중 유무·유형(출혈성/허혈성)을 자동 판별해야 함 / 방법: 전이학습 CNN(ResNet18, EfficientNetB0)+전통 분류기 결합 / 의미: 출혈성은 잘 구분되지만 허혈성 분할은 까다로움을 보고 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1051/epjconf/202639703001" target=_blank>Contrastive (CLIP) and generative (M3AE) multimodal learning for medical imaging</a></strong> <span class=pill>JNL</span><br>
+  문제: 의료 영상-텍스트 검색에 어떤 멀티모달 학습 방식이 적합한지 통제 비교가 없었음 / 방법: CLIP(대조학습) vs M3AE(생성 기반)를 같은 프로토콜로 비교 / 의미: CLIP이 Recall@10 50.4%로 뚜렷이 우세 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1016/j.phro.2026.101155" target=_blank>Deep learning salivary gland delineation for standardised dose/volume metrics</a></strong> <span class=pill>JNL</span><br>
+  문제: 방사선치료 계획의 침샘 용적·선량 지표 추출이 수작업에 의존함(abstract 없음, 제목 기준) / 방법: 딥러닝 기반 침샘 윤곽 자동 추출 / 의미: 치료계획 단계의 표준화된 지표 추출 자동화 / 우선순위: Read
+</div>
+
+<h3>SR 방법론의 응용 확산과 제어 정밀화 (5편, 저널 2+arXiv 3)</h3>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.3390/jimaging12120623" target=_blank>FreeTransformSR: Efficient Lightweight Image Super-Resolution via Free Low-Rank Learnable Transform</a></strong> <span class=pill>JNL</span><br>
+  문제: 경량 SR 모델이 성능과 파라미터 수 사이에서 타협해야 함 / 방법: 채널별 저랭크 학습 변환 / 의미: 653K 파라미터로 BSD100(x2) 32.41dB, Urban100(x4) 27.00dB / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1364/ao.619156" target=_blank>CGSRFormer: Structure-Aware and Wavelet-Frequency-Enhanced Transformer for Coal-Gangue Image Super-Resolution</a></strong> <span class=pill>JNL</span><br>
+  문제: 산업 현장(석탄-폐석 선별) 영상의 해상도가 낮아 선별 정확도에 영향(abstract 없음, 제목 기준) / 방법: 구조 보존 웨이블릿-주파수 트랜스포머 SR / 의미: 일반 SR 아이디어의 산업 응용 확산 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12319" target=_blank>AGPOSR: Adaptive Generative Prior Orchestration for Image Super-Resolution</a></strong> <span class="pill b">CV</span><br>
+  문제: 같은 내용 유형이라도 영역마다 필요한 복원 강도가 다름 / 방법: content-aware prior orchestration으로 영역별 생성 사전 적응 조합 / 의미: 공유 백본 안에서 영역별 복원 능력을 특화·조율 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12336" target=_blank>ReViseSR: Revising Generative Real-World Super-Resolution Where It Fails</a></strong> <span class="pill b">CV</span><br>
+  문제: 생성 기반 SR의 반복 재생성이 이미 잘 복원된 영역까지 바꿔버림 / 방법: 진단 조건화 잔차 수정으로 교정 강도·적용 여부를 분리 결정 / 의미: 국소 환각만 선택적으로 보정 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12848" target=_blank>NAGDiff: Pixel-Space Diffusion with Null-Space Guidance and Adaptive Token Granularity for Image Super-Resolution</a></strong> <span class="pill b">CV</span><br>
+  문제: 몇 단계짜리 diffusion SR이 저해상도 관측이 뒷받침하는 구조까지 바꿔버림 / 방법: 구조 앵커 복원 후 null-space 유도 재노이즈로 선택적 디테일 추가 / 의미: 구조 보존과 디테일 생성의 분리 / 우선순위: Read
+</div>
+
+<h3>촬상 모달리티별 물리 기반 혼선 분해 (4편, 전부 arXiv 신규)</h3>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.13210" target=_blank>UnMix-SEM</a></strong> <span class="pill b">CV</span><br>
+  문제: SEM 영상은 표면 지형·재료 조성·아티팩트가 하나의 밝기로 뒤섞여 찍힘 / 방법: 비정형 다중 검출기 설정에서 데이터 기반 성분 분해 / 의미: 그림자·경직된 검출기 구성 요구 문제 완화 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.11994" target=_blank>Emergent Fourier Signatures Enable Structure-Adaptive Inversion of Cascaded Nondepolarizing Polarization Systems</a></strong> <span class="pill b">LG</span><br>
+  문제: 단일 뮐러 행렬로는 다층 편광 시스템의 개별 층을 유일하게 식별할 수 없음 / 방법: 각도-분해 뮐러 행렬의 Fourier 계수를 활용한 구조-적응형 딥러닝 역변환 / 의미: 다층 편광 구조의 식별·물리적 특성화 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12403" target=_blank>ODF-PSN: An Outlier-Inlier Dual-Region Decoupling Feature-Guided Network for Photometric Stereo</a></strong> <span class="pill b">CV</span><br>
+  문제: 복잡한 표면 반사가 만드는 이상치·정상 영역이 뒤섞여 표면 법선 복원 정확도가 떨어짐 / 방법: 이상치·정상 영역을 분리한 이중 분기 특징 추출 / 의미: 복잡 반사 조건에서 photometric stereo 복원 개선 / 우선순위: Read
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.12895" target=_blank>Calibrated Spectral Rendering for Quantitative Underwater Color Restoration</a></strong> <span class="pill b">CV</span><br>
+  문제: 수중 영상 복원은 물 없는 원본 장면을 볼 수 없어 정답을 알 수 없음 / 방법: 실측 색상표에 맞춘 3D 분광 렌더러로 정답에 가까운 기준 생성 / 의미: held-out 실측 색상표 예측 오차 5~18%로 정량 평가 체계 수립 / 우선순위: Read
 </div>
 
 <h2>🔗 참고 링크</h2>
@@ -431,7 +532,7 @@ html[data-theme=light] body{background-color:#fff}
 </ul>
 
 <footer>
-이미징/계산광학 랩 자동 브리핑. arXiv(cs.LG·cs.CV·cs.AI·eess.IV·eess.SP) + Crossref/OpenAlex 저널 수집 기반. 오늘은 arXiv listing이 어제(12/8) 배치에 머물러 있어 저널(Crossref/OpenAlex)만으로 발행하는 journal-only 잠정본입니다.
+이미징/계산광학 랩 자동 브리핑. arXiv(cs.LG·cs.CV·cs.AI·eess.IV·eess.SP) + Crossref/OpenAlex 저널 수집 기반. 오늘은 아침 journal-only로 먼저 발행된 뒤 arXiv listing이 당일치로 확인돼 같은 날 안에 arXiv+저널 완성본으로 업그레이드했습니다.
 </footer>
 
 <a class=home href="../index.html">← 홈</a>
