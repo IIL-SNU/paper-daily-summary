@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-10",
+  "source_mode": "journal-only",
+  "clusters": [
+    {
+      "cluster": "정량 위상 영상(QPI)·홀로그래피 하드웨어가 광학 뉴럴넷 추론부터 파면 선보정까지 다섯 갈래로 동시 등장",
+      "papers": [
+        {"title": "Optical inference in quantitative phase cell classification", "doi": "https://doi.org/10.1063/10.0047700", "importance_tags": ["[방법전환]"]},
+        {"title": "Physics-aware optical diffractive neural networks for robust quantitative phase cell classification", "doi": "https://doi.org/10.1063/5.0351251", "importance_tags": ["[방법전환]", "[실사용전환]"]},
+        {"title": "Improved wavefront control with spatial light modulators using single-pass phase precompensation", "doi": "https://doi.org/10.1016/j.optcom.2026.134070", "importance_tags": ["[방법전환]"]},
+        {"title": "Robust tilt phase-shifting interferometry based on spatial-frequency tilt removal network", "doi": "https://doi.org/10.1016/j.optlastec.2026.117371", "importance_tags": ["[방법전환]"]},
+        {"title": "Dual-field-of-view off-axis digital holography based on the Kramers–Kronig relations", "doi": "https://doi.org/10.1364/ao.619567", "importance_tags": ["[방법전환]"]}
+      ],
+      "why": "정량 위상 영상(QPI)은 염색 없이 세포의 굴절률·두께 같은 물리량을 직접 재는 기법인데, 오늘은 이 QPI를 '찍는' 쪽과 '해석하는' 쪽이 같이 발전했습니다. ODNN 논문은 QPI로 얻은 위상 지도를 전자 회로가 아니라 빛의 회절 자체로 분류하는 광학 신경망을 만들어, 실측 정확도 77.25%를 물리 인지 시뮬레이션(78.56%)에 거의 근접시켰습니다. Scilight 논문도 같은 흐름(회절 신경망+QPI 유세포분석)을 짧게 요약해 올렸고, 나머지 세 편(SLM 위상 선보정, 기울기 위상천이 간섭계, Kramers-Kronig 기반 오프액시스 홀로그래피)은 QPI/홀로그래피 신호를 찍는 쪽 하드웨어를 각각 개선합니다. 다섯 편을 합치면, 찍는 광학과 해석하는 신경망이 QPI라는 같은 목표 아래 각자 발전하고 있다는 뜻입니다.",
+      "confidence": "Medium",
+      "confidence_note": "같은 버킷(Phase Imaging/Holography) 전체 5편이 모두 QPI/홀로그래피로 수렴하지만, abstract로 구체 수치가 확인되는 건 1편(ODNN)뿐이라 나머지는 제목·저널 맥락 기준입니다.",
+      "lab_action": "ODNN의 물리인지 학습(aberration injection + TV 정규화 + 균형 차동 검출) 구조를 랩 QPI 파이프라인의 분류 단계에 이식해, 블라인드 실측 정확도와 시뮬레이션 정확도 차이가 1.3%p 수준으로 재현되는지 같은 세포주(또는 랩 보유 세포 데이터)로 1주 내 검증한다."
+    },
+    {
+      "cluster": "임상 영상 판독을 떠맡는 딥러닝이 장기별로 외부 검증 수치를 동반해 동시 등장",
+      "papers": [
+        {"title": "Differentiating spinal multiple myeloma from osteolytic metastases using a non-contrast computed tomography radiomics nomogram", "doi": "https://doi.org/10.3389/fonc.2026.2010199", "importance_tags": ["[표준후보]"]},
+        {"title": "Voxel-level Radiomics and Deep Learning based on MRI for Predicting Pathological Complete Response after Neoadjuvant Chemoradiotherapy in Rectal Cancer", "doi": "https://doi.org/10.2174/0115734056511765261201174827", "importance_tags": ["[방법전환]"]},
+        {"title": "Cine Cardiac Magnetic Resonance Radiomics and Pretrained Vision Transformer Features for Identifying Late Gadolinium Enhancement in Hypertrophic Cardiomyopathy", "doi": "https://doi.org/10.1002/jmri.70658", "importance_tags": ["[해부분석]"]},
+        {"title": "Artificial Intelligence Model-based Iterative Reconstruction for Lung Ultra-lowdose CT", "doi": "https://doi.org/10.2174/0115734056507825261127045553", "importance_tags": ["[실사용전환]"]}
+      ],
+      "why": "네 편 모두 '의사가 눈으로 판독하던 걸 모델이 대신 점수로 내준다'는 같은 방향인데, 장기와 목적이 다 다릅니다. 척추 종양 논문은 비조영 CT만으로 다발골수종과 전이암을 가려내는 노모그램을 만들어, 외부 64명 검증에서 임상 변수만 쓴 모델(AUC 0.740)보다 라디오믹스를 더한 모델(AUC 0.861)이 확실히 나았습니다. 직장암 논문은 반대 방향으로 '치료가 끝난 뒤 암이 완전히 없어졌는지'를 수술 전 MRI만으로 미리 맞히려는 시도인데, Vision-Mamba 구조로 AUC 0.927을 냈습니다. 심장 MRI 논문은 조영제(가돌리늄) 없이 찍은 cine 영상만으로 조영 증강이 필요한 환자인지 걸러내려 했고, 라디오믹스 점수는 도움이 됐지만 사전학습된 Vision Transformer 특징은 추가 이득이 없었다고 정직하게 보고합니다. 폐 CT 논문은 판독이 아니라 촬영 자체를 손보는 쪽인데, AI 반복재구성으로 방사선량을 93.7% 줄이면서도 간유리결절 검출률을 64%대에서 95%대로 오히려 끌어올렸습니다. 네 편을 합치면, 딥러닝이 장기(척추·직장·심장·폐)와 역할(진단·반응예측·스크리닝·저선량 촬영)을 가리지 않고 같은 패턴으로 번지고 있고, 중요한 건 다들 외부 검증이나 비교 모델을 함께 보고한다는 점입니다.",
+      "confidence": "High",
+      "confidence_note": "서로 다른 저널·기관 4편 모두 abstract에 구체적인 AUC/검출률 수치와 비교 baseline을 제시하며 같은 방향(영상만으로 판독 대체)을 독립적으로 보여줍니다.",
+      "lab_action": "척추 종양 논문의 '임상변수+라디오믹스' 2단 모델 설계를 랩이 보유한 CT/MRI 복원 영상에 적용해, 복원 알고리즘을 바꿨을 때 라디오믹스 특징의 재현성(ΔAUC)이 흔들리는지 1주 내 ablation으로 확인한다."
+    },
+    {
+      "cluster": "압축센싱·비선형 피팅 기반 영상 복원이 현미경과 체내 MRI 양쪽에서 측정-해상도 트레이드오프를 정량화",
+      "papers": [
+        {"title": "Optimization Design of Compressed Sensing-Based Stochastic Optical Reconstruction Microscopy", "doi": "https://doi.org/10.3390/photonics13121173", "importance_tags": ["[해부분석]"]},
+        {"title": "Multiexponential Analysis of Renal DWI: A Comparison of Different Fitting Methods for Application to In Vivo Data", "doi": "https://doi.org/10.2174/0115734056532962261201041948", "importance_tags": ["[평가축]"]},
+        {"title": "Physics-constrained 3D electrical impedance tomography with pressure-dependent contact impedance compensation", "doi": "https://doi.org/10.1016/j.measurement.2026.124245", "importance_tags": ["[방법전환]"]}
+      ],
+      "why": "셋 다 '측정 모델을 더 정확히 세우면 복원 품질이 어떻게 달라지는가'를 파고드는 역문제(inverse problem) 논문인데 영역이 다릅니다. CS-STORM 논문은 압축센싱 기반 초해상도 현미경에서 측정 행렬·격자 크기·픽셀 크기·형광 파장 네 변수가 서로 얽혀 있다는 걸 와이블 분포로 모델링해, 격자 크기를 무작정 키우면 측정 행렬 성능은 좋아져도 공간 해상도가 오히려 떨어진다는 트레이드오프를 정량적으로 보여줍니다. 신장 확산 MRI 논문은 여러 b-value로 찍은 신호를 여러 지수함수로 분리하는 피팅 방법들을 15명의 건강한 사람과 만성 신장병 환자 1명으로 비교해, 비음수 최소제곱(NNLS) 계열이 초기값 추정 없이도 더 안정적이라는 걸 확인했습니다. 전기 임피던스 단층촬영(EIT) 논문은 측정 전극의 접촉 임피던스가 압력에 따라 달라진다는 물리적 사실을 복원 모델에 직접 넣어, 복원 오차를 줄이려 합니다. 세 편을 합치면, 겉보기엔 다른 세 영상 기법(형광 현미경·확산 MRI·EIT)이 모두 '측정 장치의 물리적 한계를 모델에 직접 반영하면 복원이 좋아진다'는 같은 전략을 쓰고 있다는 뜻입니다.",
+      "confidence": "Medium",
+      "confidence_note": "세 편 모두 abstract에 구체적인 정량 트레이드오프 서술이 있지만, 서로 다른 모달리티라 같은 저자군·벤치마크 공유는 아니라서 Medium으로 둡니다.",
+      "lab_action": "CS-STORM의 '측정 행렬 성능 vs 격자 크기' 와이블 분포 모델링 방법론을 랩이 쓰는 압축센싱 기반 복원 파이프라인(FP/홀로그래피)에도 적용해, 랩 측정 행렬의 최적 격자 크기-해상도 지점을 1주 내 재현 계산한다."
+    },
+    {
+      "cluster": "영상 AI 발전 현황을 정리하는 리뷰·스코핑 논문이 OCT·뇌 MRI·분광영상 세 모달리티에서 동시 등장",
+      "papers": [
+        {"title": "Artificial intelligence and optical coherence tomography biomarkers: Where do we stand today", "doi": "https://doi.org/10.4103/hjoo.hjoo_46_26", "importance_tags": ["[통합정리]"]},
+        {"title": "Artificial Intelligence for Brain MRI Diagnosis: A Scoping Review and Evidence-Gap Map Across Neurological Diseases", "doi": "https://doi.org/10.2174/0115734056523075261026051524", "importance_tags": ["[통합정리]", "[경고신호]"]},
+        {"title": "Systematic review: the role of artificial intelligence in medical spectral imaging", "doi": "https://doi.org/10.1117/1.jbo.31.12.120901", "importance_tags": ["[통합정리]"]}
+      ],
+      "why": "세 편 모두 '지금까지 이 모달리티에 AI를 적용한 연구들을 한 장의 지도로 정리하면 어떤 모습인가'를 묻는 리뷰인데, 공통적으로 '연구는 쏟아지는데 실제 임상에서 쓸 수 있는 단계는 아니다'라는 결론에 도달합니다. OCT 리뷰는 망막 유체량 같은 바이오마커는 CE 인증 소프트웨어까지 나왔지만, 드루젠 표현형 같은 다른 바이오마커는 개별 환자 판단에 쓰기엔 아직 못 미덥다고 선을 긋습니다. 뇌 MRI 스코핑 리뷰는 1,020건을 훑어 61건을 추렸는데, 뇌종양과 알츠하이머에는 연구가 몰려 있고 뇌졸중·다발성경화증·소아 신경영상은 상대적으로 빈약하며, 외부 검증과 전향적 임상 평가가 일관되게 부족하다고 지적합니다. 의료 분광영상(HSI) 리뷰는 174편을 분석해 대부분 머신러닝이나 CNN에 머물러 있고 비전 트랜스포머·생성형 AI 활용은 아직 적으며, 픽셀 단위로 데이터를 나눠 검증하면 환자 정보가 새어 들어가 성능이 부풀려질 수 있다는 걸 지적합니다. 세 편을 합치면, 같은 날 세 모달리티에서 독립적으로 '연구 결과를 믿고 바로 쓰기엔 검증 방식이 아직 느슨하다'는 경고가 나온 셈입니다.",
+      "confidence": "Medium",
+      "confidence_note": "세 편 모두 abstract에 구체적인 리뷰 대상 편수(174편, 61편 등)와 공통된 결론(검증 부족)이 있어 신호는 분명하지만, 리뷰 논문 특성상 새 실험 결과는 아니라 Medium으로 둡니다.",
+      "lab_action": "세 리뷰가 공통으로 지적한 '픽셀/슬라이스 단위 분할로 인한 성능 과대평가' 문제를 랩이 쓰는 평가 파이프라인에도 적용해, 환자 단위(patient-wise) split과 기존 split 간 성능 차이가 얼마나 나는지 랩 보유 데이터셋으로 1주 내 재확인한다."
+    },
+    {
+      "cluster": "메타표면 기반 이미징 광학 하드웨어 — 각도 다중화와 광시트 현미경 2편만 관찰됨 (Watch)",
+      "papers": [
+        {"title": "Experimental observation of milliradian-resolved metasurface angular multiplexing", "doi": "https://doi.org/10.1038/s41467-026-80012-x", "importance_tags": ["[방법전환]"]},
+        {"title": "Dielectric metasurface generated sidelobe-suppressed bessel beams for advanced light sheet microscopy", "doi": "https://doi.org/10.1007/s00340-026-08730-0", "importance_tags": ["[방법전환]"]}
+      ],
+      "why": "Meta-Optics/Diffractive 버킷 14편 중 실제로 '이미징'과 맞닿은 건 이 2편뿐입니다. 각도 다중화 논문은 메타표면 하나로 밀리라디안(1도의 1/1000 수준) 단위까지 서로 다른 각도 채널을 분리해내는 실험을 보고했고(Nature Communications), 사이드로브 억제 Bessel beam 논문은 실리콘 나이트라이드 메타표면으로 광시트 현미경에 쓰는 Bessel beam의 옆불빛(sidelobe)을 57%(0차)·45%(1차) 줄여 축 방향 해상도를 높이려 합니다. 두 편을 합치면 '메타표면 하나로 광학계의 특정 성능 하나를 깎아낸다'는 같은 전략이지만, 아직 2편뿐이고 서로 다른 각도-다중화/광시트 응용이라 독립 클러스터로 올리기엔 근거가 얇습니다.",
+      "confidence": "Low",
+      "confidence_note": "2편 모두 abstract가 Crossref에 없어(각도 다중화는 제목만, Bessel beam은 abstract 있음) 제목·저널 맥락 기준이고, 서로 다른 응용이라 공통 클러스터로 묶기엔 근거가 약합니다.",
+      "lab_action": "Bessel beam 논문의 사이드로브 억제 메타표면 설계(실리콘 나이트라이드, 0차/1차 각각 57%/45% 억제)가 랩 보유 광시트/라이트필드 현미경 광학계에 이식 가능한지 1주 내 호환성만 1차 검토한다(독립 실험 투입 전 단계)."
+    }
+  ],
+  "research_topics": [
+    {
+      "title": "ODNN의 물리인지 학습 구조를 랩 QPI 분류 파이프라인에 이식",
+      "claim": "aberration injection + TV 정규화 + 균형 차동 검출을 결합하면 시뮬레이션-실측 격차를 1.3%p 수준으로 줄일 수 있다는 결과를, 랩이 보유한 QPI 세포 데이터에서도 재현되는지 확인할 가치가 있다.",
+      "supporting_papers": [
+        {"title": "Physics-aware optical diffractive neural networks for robust quantitative phase cell classification", "doi": "https://doi.org/10.1063/5.0351251"}
+      ],
+      "week1_protocol": {
+        "target": "Physics-aware optical diffractive neural networks for robust quantitative phase cell classification (DOI 10.1063/5.0351251)",
+        "benchmark": "랩 보유 QPI 세포주 데이터(2종 이상), murine BA/F3 vs human Jurkat과 유사한 이진 분류 설정",
+        "comparison_axis": "물리인지 학습 적용 전/후 blind 실측 정확도와 시뮬레이션 정확도 간 격차(%p)",
+        "fallback_result": "격차가 재현되지 않더라도, aberration injection + TV 정규화 모듈 자체는 다음 광학 뉴럴넷 실험에 재사용 가능한 코드 자산으로 남는다."
+      }
+    },
+    {
+      "title": "척추 종양 논문의 2단 라디오믹스 모델 설계를 랩 CT/MRI 복원 영상 평가에 적용",
+      "claim": "임상 변수만 쓴 모델(AUC 0.740)과 라디오믹스를 더한 모델(AUC 0.861)의 격차가, 복원 알고리즘이 바뀌었을 때도 안정적으로 유지되는지는 확인되지 않았다.",
+      "supporting_papers": [
+        {"title": "Differentiating spinal multiple myeloma from osteolytic metastases using a non-contrast computed tomography radiomics nomogram", "doi": "https://doi.org/10.3389/fonc.2026.2010199"}
+      ],
+      "week1_protocol": {
+        "target": "Differentiating spinal multiple myeloma... non-contrast CT radiomics nomogram (DOI 10.3389/fonc.2026.2010199)",
+        "benchmark": "랩 보유 CT 복원 파이프라인의 서로 다른 재구성 알고리즘(FBP vs 반복재구성 등) 출력",
+        "comparison_axis": "같은 라디오믹스 특징 추출 파이프라인을 복원 알고리즘만 바꿔 돌렸을 때 ΔAUC 재현성",
+        "fallback_result": "ΔAUC가 재현되지 않더라도, 라디오믹스 특징이 재구성 알고리즘에 얼마나 민감한지 보여주는 negative result로 남아 다음 복원 알고리즘 선택 기준에 참고할 수 있다."
+      }
+    },
+    {
+      "title": "CS-STORM의 측정 행렬-격자 크기 트레이드오프 모델링을 랩 압축센싱 복원에 재현",
+      "claim": "측정 행렬 성능이 격자 크기에 따라 와이블 분포를 따른다는 결과가, 랩이 쓰는 FP/홀로그래피 압축센싱 복원 설정에서도 같은 형태로 나타나는지 확인할 가치가 있다.",
+      "supporting_papers": [
+        {"title": "Optimization Design of Compressed Sensing-Based Stochastic Optical Reconstruction Microscopy", "doi": "https://doi.org/10.3390/photonics13121173"}
+      ],
+      "week1_protocol": {
+        "target": "Optimization Design of Compressed Sensing-Based Stochastic Optical Reconstruction Microscopy (DOI 10.3390/photonics13121173)",
+        "benchmark": "랩 보유 압축센싱 복원 파이프라인, 격자 크기/픽셀 크기를 격자 단위로 스윕",
+        "comparison_axis": "측정 행렬 최대 열 상관계수 vs 복원 SNR/SSIM",
+        "fallback_result": "와이블 분포가 재현되지 않더라도, 격자 크기 스윕 결과 자체는 랩 압축센싱 파라미터 튜닝의 참고 곡선으로 남는다."
+      }
+    }
+  ],
+  "phylogeny_tags": []
+}

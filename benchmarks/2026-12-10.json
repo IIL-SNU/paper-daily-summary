@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-10",
+  "results": [
+    {
+      "benchmark": "QPI 세포 분류 (ODNN, murine BA/F3 vs human Jurkat)",
+      "metric": "Accuracy (blind experimental / 보정 후 / 이상적 수치 시뮬레이션)",
+      "value": 77.25,
+      "value_str": "blind 77.25% → 보정 후 77.31% (물리인지 시뮬레이션 78.56%, 이상적 회절 조건 94.69%)",
+      "paper": "https://doi.org/10.1063/5.0351251",
+      "paper_title": "Physics-aware optical diffractive neural networks for robust quantitative phase cell classification"
+    },
+    {
+      "benchmark": "척추 다발골수종 vs 골용해성 전이 감별 (비조영 CT 라디오믹스 노모그램, 외부 검증 64명)",
+      "metric": "AUC (clinical / radiomics / combined)",
+      "value": 0.861,
+      "value_str": "clinical 0.740 → radiomics 0.842 → combined 0.861 (ΔAUC=0.121, P=0.038)",
+      "paper": "https://doi.org/10.3389/fonc.2026.2010199",
+      "paper_title": "Differentiating spinal multiple myeloma from osteolytic metastases using a non-contrast computed tomography radiomics nomogram"
+    },
+    {
+      "benchmark": "직장암 신보조항암화학방사선요법 후 병리학적 완전관해(pCR) 예측 (3D Vision-Mamba, LARC 257명)",
+      "metric": "AUC / Accuracy / Sensitivity / Specificity",
+      "value": 0.927,
+      "value_str": "AUC 0.927, Accuracy 0.830, Sensitivity 0.795, Specificity 0.917 (ViT·3D-ResNet-18 대비 유의하게 우세, P<0.05)",
+      "paper": "https://doi.org/10.2174/0115734056511765261201174827",
+      "paper_title": "Voxel-level Radiomics and Deep Learning based on MRI for Predicting Pathological Complete Response after Neoadjuvant Chemoradiotherapy in Rectal Cancer"
+    },
+    {
+      "benchmark": "비후성 심근병증 지연조영증강(LGE) 유무 판별 (cine radiomics vs mViT, 3센터 1368명)",
+      "metric": "External AUC (conventional cardiac MRI → +Rscore)",
+      "value": 0.8633,
+      "value_str": "conventional 0.8027 → +Rscore 0.8633 (ΔAUC=0.061), 최종 CatBoost external AUC 0.870, mViT 추가는 개선 없음",
+      "paper": "https://doi.org/10.1002/jmri.70658",
+      "paper_title": "Cine Cardiac Magnetic Resonance Radiomics and Pretrained Vision Transformer Features for Identifying Late Gadolinium Enhancement in Hypertrophic Cardiomyopathy"
+    },
+    {
+      "benchmark": "폐 초저선량 CT(ULDCT) AI 반복재구성(AIIR) 간유리결절 검출 (53명, GGN>3mm)",
+      "metric": "방사선량 감소율 / GGN 검출률(HIR→AIIR)",
+      "value": 93.7,
+      "value_str": "선량 93.7%↓(SDCT 6.27→ULDCT 0.40mSv), 검출률 64.2%→95.1%·67.9%→96.3%(판독의 2인), Lung-RADS 일치도 κ=0.34→0.77",
+      "paper": "https://doi.org/10.2174/0115734056507825261127045553",
+      "paper_title": "Artificial Intelligence Model-based Iterative Reconstruction for Lung Ultra-lowdose CT"
+    },
+    {
+      "benchmark": "EEG→이미지 카테고리 디코딩 (DreamLens, EEG-ImageNet 80 클래스)",
+      "metric": "Top-1 / Top-5 Accuracy",
+      "value": 51.36,
+      "value_str": "Top-1 51.36%, Top-5 86.74% (CNN 인코더 40.44%, EEG Conformer 37.16% 대비 우세), 추론 4ms/trial(노트북 CPU)",
+      "paper": "https://doi.org/10.3390/jimaging12120629",
+      "paper_title": "Deep Learning-Based Decoding of Visual Categories from EEG via CLIP Semantic Alignment"
+    }
+  ]
+}
