@@ -48,6 +48,46 @@
       "value_str": "Top-1 51.36%, Top-5 86.74% (CNN 인코더 40.44%, EEG Conformer 37.16% 대비 우세), 추론 4ms/trial(노트북 CPU)",
       "paper": "https://doi.org/10.3390/jimaging12120629",
       "paper_title": "Deep Learning-Based Decoding of Visual Categories from EEG via CLIP Semantic Alignment"
+    },
+    {
+      "benchmark": "초해상도 MRI 환각(hallucination) 오진 탐지 (PCD, MSD 뇌종양 / fastMRI 무릎 반월판)",
+      "metric": "AUROC 개선폭 (vs 최선 baseline) / 10% 오경보율 기준 검출률",
+      "value": 0.057,
+      "value_str": "AUROC +0.057(MSD)·+0.053(무릎), 반월판 파열 환각 AUROC>0.94(baseline<0.69), 10% false-alarm 기준 MSD 50%대·무릎 85~88% 검출",
+      "paper_title": "PCD: Reference-Free Detection of Impactful Hallucinations in Super-Resolved MRI",
+      "paper": "https://arxiv.org/abs/2612.14903"
+    },
+    {
+      "benchmark": "두 장짜리 feed-forward 3D 복원의 '그림 vs 기하' 반응 기울기 (5개 모델 x 3개 데이터셋)",
+      "metric": "Relief response slope (이상적 기하 반응=1)",
+      "value": 0.11,
+      "value_str": "카메라 내부파라미터 기지 조건에서도 반응 기울기 0.02~0.11(이상치 1 대비 현저히 낮음), 8뷰+실제 포즈 조건에선 Depth Anything 3가 대부분 개선",
+      "paper_title": "Pictorial Bias in Two-View Feed-Forward 3D Reconstruction",
+      "paper": "https://arxiv.org/abs/2612.14400"
+    },
+    {
+      "benchmark": "디지털 병리 분포밖(OOD) 탐지 보정 (CHORD, 외부 3개 코호트 10,867 슬라이드)",
+      "metric": "Near-OOD AUROC 개선폭 (평균, 무보정 대비)",
+      "value": 2.5,
+      "value_str": "near-OOD AUROC 평균 +2.5%p, far-OOD AUROC·FPR95도 3개 코호트 전부 개선, global alignment baseline은 오히려 악화",
+      "paper_title": "CHORD: Class-Aware Cohort Alignment for Out-of-Distribution Detection in Digital Pathology",
+      "paper": "https://arxiv.org/abs/2612.15104"
+    },
+    {
+      "benchmark": "라벨-프리 조직 영역 분할 (PEMOG, H&E·Ki-67 WSI)",
+      "metric": "Dice / Precision / Recall",
+      "value": 0.989,
+      "value_str": "Dice 0.989±0.009, Precision 0.983±0.014, Recall 0.995±0.009 (지도학습 없이 PCA+엔트로피+다중Otsu+측지재구성)",
+      "paper_title": "Unsupervised Tissue Segmentation of Histopathological Whole Slide Images",
+      "paper": "https://arxiv.org/abs/2612.14987"
+    },
+    {
+      "benchmark": "조직영상 세포 분류 무라벨 도메인 적응 (CellUDA, CoNSeP/BRCA-M2C/PanopTILs)",
+      "metric": "Macro-F1 개선폭 / 학습 속도 / GPU 메모리",
+      "value": 5.6,
+      "value_str": "macro-F1 최대 +5.6%p(최선 baseline 대비), 학습 5배 이상 가속, 피크 GPU 메모리 10~40GB 절감",
+      "paper_title": "CellUDA: Unsupervised Domain Adaptation for Cell Classification in Histopathology",
+      "paper": "https://arxiv.org/abs/2612.15465"
     }
   ]
 }
