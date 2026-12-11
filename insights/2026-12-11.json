@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-11",
+  "source_mode": "journal-only",
+  "clusters": [
+    {
+      "cluster": "간섭·홀로그래피 계측이 '그냥 찍기'에서 편광·파면·위상 정량으로 한 단계 더 들어감",
+      "papers": [
+        {
+          "title": "Birefringence analysis of chalcogenide glasses and biological tissues by polarization digital holographic microscopy",
+          "doi": "https://doi.org/10.1364/ao.616178",
+          "importance_tags": [
+            "[방법전환]",
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Quantitative Phase Imaging Reveals Dynamic and Cell‐Line‐Specific Radiation‐Response Phenotypes Across Immune and Tumor Cell Models",
+          "doi": "https://doi.org/10.1002/cyto.a.70081",
+          "importance_tags": [
+            "[방법전환]",
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Learned Adaptive Computational Holography from Stereo Image Pairs for Depth-of-field-tunable 3D Display",
+          "doi": "https://doi.org/10.1109/tvcg.2026.3762220",
+          "importance_tags": [
+            "[방법전환]",
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Vector-analysis-based model for thin-film thickness determination in white-light scanning interferometry",
+          "doi": "https://doi.org/10.1016/j.optlaseng.2026.110323",
+          "importance_tags": [
+            "[방법전환]",
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Holographic beam-pointing stabilization using a spatial light modulator",
+          "doi": "https://doi.org/10.1364/oe.619294",
+          "importance_tags": [
+            "[방법전환]",
+            "[실사용전환]"
+          ]
+        }
+      ],
+      "why": "위상 영상과 홀로그래피 논문이 오늘 다섯 편 나왔는데, 공통점은 '이미지를 예쁘게 얻는 것'보다 '그 이미지에서 물리량을 숫자로 뽑는 것'에 무게가 실려 있다는 점입니다. 편광 디지털 홀로그래피(PS-DHM) 논문은 홀로그램에서 존스 행렬을 뽑아 칼코게나이드 유리 회절소자와 생쥐 뇌 절편의 복굴절을 지도로 그렸고, 정량 위상 영상(QPI) 논문은 방사선을 쬔 세포 세 종류의 질량·면적·형태 변화를 연속 추적해 clonogenic assay로는 같아 보이던 세포주들의 초기 궤적이 다르다는 걸 보여줍니다(abstract 기준). 나머지 세 편(스테레오 쌍에서 배우는 적응형 컴퓨터 생성 홀로그램, 백색광 주사 간섭계의 박막 두께 모델, SLM 빔 포인팅 안정화)은 제목 기준으로 같은 축에서 계산·제어 쪽을 맡습니다. 그래서 오늘 흐름은 위상 계측이 '관찰 도구'에서 '정량 측정 + 제어 장치'로 넘어가는 신호이고, 랩의 QPI·홀로그래피 파이프라인에서는 결과 영상보다 추출한 물리량의 재현성을 먼저 점검해야 한다는 뜻입니다.",
+      "confidence": "Medium",
+      "confidence_note": "5편이 같은 버킷에서 정량화 방향으로 모이지만, abstract가 확인되는 건 2편뿐이라 나머지 3편은 제목·저널 기준입니다.",
+      "lab_action": "랩 QPI 세포 시계열 데이터에서 질량·면적·형태 factor 세 지표를 따로 뽑아, 같은 조건 반복 촬영 3회 사이의 변동계수(CV)를 비교하는 재현성 표를 1주 내 만든다. 지표별로 CV가 가장 큰 항목이 곧 다음 보정 대상이다."
+    },
+    {
+      "cluster": "메타표면 설계에 미분가능 최적화와 신경망 대리모델이 들어가는 사례가 광학·마이크로파에서 동시에 나옴",
+      "papers": [
+        {
+          "title": "Differentiable inverse design of broadband near-infrared achromatic metalenses using a shared Fourier-feature residual network",
+          "doi": "https://doi.org/10.1016/j.optcom.2026.134094",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Numerical Investigation of an End-to-End Simulation Framework for Metasurface-Based Optical Convolutional Neural Networks for Image Classification",
+          "doi": "https://doi.org/10.1088/2040-8986/aeccf8",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Neural network-assisted design of air-spaced broadband low-RCS coding metasurfaces",
+          "doi": "https://doi.org/10.1016/j.optlastec.2026.117378",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Machine learning-based inverse modeling of a multi-resonant metasurface for dual-parameter microwave dielectric sensing",
+          "doi": "https://doi.org/10.1016/j.mtcomm.2026.116883",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "예전 메타표면 설계는 단위 셀을 하나씩 전자기 시뮬레이션으로 훑어 맞추는 방식이 많았는데, 오늘 논문들은 설계 과정 자체를 학습 가능한 함수로 바꿉니다. 광대역 근적외 색수차 보정 메타렌즈 논문은 Fourier-feature 잔차 신경망 하나를 공유해 미분가능하게 역설계하고, Journal of Optics 논문은 메타표면의 투과 위상과 편광 다중화로 합성곱 신경망 분류까지 이어지는 end-to-end 시뮬레이션 틀을 제안합니다(abstract 기준, 수치 결과는 본문 확인 필요). 나머지 두 편은 저RCS 코딩 메타표면 설계와 다중 공진 메타표면의 마이크로파 유전율 센싱 역모델링에 신경망을 쓴 사례입니다. 즉 광학과 마이크로파라는 서로 다른 파장대에서 같은 날 '시뮬레이터를 신경망으로 대체하거나 미분 가능하게 만든다'는 전략이 반복됐다는 점이 핵심이고, 랩의 meta-optics 역설계에서도 파라미터 스윕 대신 이 방식을 비교 실험할 근거가 생겼습니다.",
+      "confidence": "Medium",
+      "confidence_note": "4편이 같은 전략을 쓰지만 대부분 abstract 없이 제목 기준이고, 파장대가 달라 직접 비교 가능한 수치는 없습니다.",
+      "lab_action": "랩의 메타렌즈 후보 하나를 정해 (a) 파라미터 스윕, (b) 미분가능 역설계, (c) 신경망 대리모델 세 방식으로 같은 목표 초점 효율에 도달하는 데 필요한 시뮬레이션 호출 횟수와 최종 효율을 한 표로 비교한다."
+    },
+    {
+      "cluster": "메타표면이 LiDAR·내시경·THz 센서의 수신단 광학을 맡고, 후단 신호처리가 그 약점을 메우는 구성",
+      "papers": [
+        {
+          "title": "Polarization-Encoded RMCW LiDAR with Intrinsic Background-Light Rejection via Metasurface-Enabled Differential Detection",
+          "doi": "https://doi.org/10.1021/acsphotonics.6c01240",
+          "importance_tags": [
+            "[실사용전환]",
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Structured Illumination Endo‐Microscopy With Meta‐Optics and Deep Learning",
+          "doi": "https://doi.org/10.1002/adma.75995",
+          "importance_tags": [
+            "[실사용전환]",
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Focus-switchable terahertz imaging system based on a dual-prism and a multi-zone metalens",
+          "doi": "https://doi.org/10.1016/j.optlaseng.2026.110320",
+          "importance_tags": [
+            "[실사용전환]",
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "이 묶음은 메타표면을 '신기한 광학 소자'가 아니라 센서의 한 부품으로 박아 넣은 논문들입니다. PolSK RMCW LiDAR 논문은 서로 직교하는 원편광 두 상태로 의사난수 코드를 실어 보내고, 유전체 메타표면 하나가 편광 분리와 집광을 동시에 맡아 차동 검출로 배경광을 걷어냅니다. 보고된 거리 표준편차는 1~3 m에서 0.826~0.892 mm이고, 송신 출력을 50 mW에서 50 μW로 낮췄을 때 상관 영역 SNR 이득은 평균 2.66 dB입니다(abstract 기준). 구조광 내시경(SIEM) 논문은 메타광학으로 다중 깊이 영상을 얻고 딥러닝으로 형광 영상을 보정해 해상도를 2배로 끌어올리는 구성이며, THz 논문은 이중 프리즘과 다구역 메타렌즈로 초점을 전환하는 영상계입니다. 정리하면 메타표면의 가치가 소자 성능 자체에서 시스템 단 이득(배경광 제거, 다중 깊이 영상)으로 옮겨가는 중이라, 랩이 메타광학을 평가할 때도 소자 효율보다 시스템 SNR·해상도 이득으로 물어봐야 합니다.",
+      "confidence": "Medium",
+      "confidence_note": "3편 모두 메타표면을 시스템 부품으로 쓰지만 응용(LiDAR·내시경·THz)이 달라 같은 벤치마크는 없습니다.",
+      "lab_action": "LiDAR 논문의 '송신 출력 감소 대비 SNR 이득' 곡선 형식을 따라, 랩의 메타광학 이미징 시스템도 조도를 단계적으로 낮췄을 때 PSNR 또는 SNR이 어떻게 변하는지 3~4개 조도 지점에서 측정해 같은 형식의 곡선을 그린다."
+    },
+    {
+      "cluster": "희소·불완전 측정에서 단층 영상을 되살리는 복원이 CBCT·STEM-EELS·지구물리·마이크로파에서 동시에 등장",
+      "papers": [
+        {
+          "title": "MAGIC: Motion-aware Gaussian Splatting in Dynamic CBCT Imaging",
+          "doi": "https://doi.org/10.1109/tmi.2026.3761711",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        },
+        {
+          "title": "Deep learning enables high-fidelity 3D valency reconstruction of nanomaterials from sparse STEM-EELS tomography data",
+          "doi": "https://doi.org/10.1038/s41467-026-79539-w",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        },
+        {
+          "title": "Stochastic variational inference for electrical resistivity tomography and time-domain induced polarization with adjoint-state gradients",
+          "doi": "https://doi.org/10.1088/1361-6420/aecd19",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        },
+        {
+          "title": "Image Reconstruction for Biomedical Microwave Brain Imaging—A Categorical Review",
+          "doi": "https://doi.org/10.1155/ijbi/1956115",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        }
+      ],
+      "why": "네 편 모두 '측정이 충분하지 않은 상태에서 3D 정보를 어떻게 복원하나'를 다루지만, 쓰는 도구가 확연히 다릅니다. MAGIC은 움직이는 장기를 찍는 동적 CBCT에 모션을 인지하는 Gaussian Splatting을 도입한 논문으로, 3DGS 계열이 의료 단층 촬영으로 들어오는 사례입니다. Nature Communications 논문은 희소한 STEM-EELS 단층 데이터에서 나노물질의 3D 원자가(valency) 분포를 딥러닝으로 복원합니다. 지구물리 쪽 Inverse Problems 논문은 전기비저항 단층(ERT)과 유도분극(TDIP) 역산을 확률적 변분추론으로 풀어, 결정론적 역산이 주지 못하는 '데이터가 어떤 특징을 실제로 제약하는지'를 불확실성으로 보여주려 합니다(abstract 기준). 마이크로파 뇌영상 리뷰는 복원 기법을 데이터 의존성 기준으로 분류합니다. 이 흐름은 복원 결과 하나만 내놓는 시대에서 불확실성과 의존 데이터까지 같이 보고하는 쪽으로 평가가 옮겨간다는 신호이므로, 랩의 단층 복원 결과에도 불확실성 지도를 같이 붙여 보는 실험이 의미 있습니다.",
+      "confidence": "Medium",
+      "confidence_note": "서로 다른 분야 4편이 같은 문제를 보지만 수치 비교가 가능한 공통 benchmark는 없고, MAGIC·STEM-EELS는 abstract가 없습니다.",
+      "lab_action": "랩의 sparse-view 단층 복원 하나(예: ODT 또는 CT)에서 투영 각도를 100%·50%·25%·12%로 줄이며, 복원 오차와 MC dropout 등으로 얻은 불확실성 지도가 오차 위치와 얼마나 겹치는지(상관계수) 표로 정리한다."
+    },
+    {
+      "cluster": "물리방정식을 손실에 넣는 PINN이 파면 복원·레이저 계측·PDE 모델링에서 같은 날 세 분야로 퍼짐",
+      "papers": [
+        {
+          "title": "Shear-parameter-conditioned physics-informed U-Net for wavefront reconstruction in lateral shearing interferometry",
+          "doi": "https://doi.org/10.1016/j.optlaseng.2026.110326",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        },
+        {
+          "title": "Physics-informed neural network for robust laser spot diameter measurement under industrial disturbances",
+          "doi": "https://doi.org/10.1364/ao.624196",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        },
+        {
+          "title": "Physics-Informed Machine Learning for Partial Differential Equations: Mechanisms, Trade-offs, and Computational Insights",
+          "doi": "https://doi.org/10.4186/ej.2026.30.11.83",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        },
+        {
+          "title": "Fourier-Feature Physics-Informed Neural Networks for Thermo-Hydro-Mechanical Modelling of Oil–Water Flow in Fractured Porous Media",
+          "doi": "https://doi.org/10.3390/modelling7060284",
+          "importance_tags": [
+            "[방법전환]",
+            "[통합정리]"
+          ]
+        }
+      ],
+      "why": "Physics-informed 신경망(PINN)은 데이터만 맞추지 않고 지배 방정식도 손실에 넣어 학습하는 방식인데, 오늘은 광학 계측 두 편과 PDE 모델링 두 편이 같이 나왔습니다. 광학 쪽에서는 횡방향 전단 간섭계의 파면 복원에 shear 파라미터를 조건으로 받는 U-Net을 쓰고(제목 기준), 산업 현장 외란 아래 레이저 스폿 직경 측정에도 PINN을 씁니다. PDE 쪽은 PINN의 메커니즘과 trade-off를 정리한 리뷰와, 석유-물 열-수리-역학 모델링에 Fourier-feature PINN을 적용한 논문입니다. 흥미로운 건 광학 두 편 모두 abstract가 없어 어떤 baseline과 비교했는지 알 수 없다는 점이라, 아직은 '적용 사례가 늘고 있다'는 신호이지 '더 낫다'는 증거는 아닙니다. 랩이 쓰는 위상 복원 파이프라인에서도 physics loss가 정말 기여하는지를 ablation으로 확인해야 합니다.",
+      "confidence": "Low",
+      "confidence_note": "4편이 같은 기법을 쓰지만 광학 2편은 제목만 확인되고 비교 baseline이 없어 Low입니다.",
+      "lab_action": "랩의 위상 복원(또는 파면 복원) 네트워크에서 physics loss 가중치를 0·0.1·1·10으로 바꿔 학습하고, 학습 데이터를 10%·100%로 줄였을 때의 복원 오차를 2×4 표로 비교해 physics loss가 데이터 부족 상황에서만 이득인지 확인한다."
+    }
+  ],
+  "research_topics": [
+    {
+      "title": "QPI 추출 물리량의 반복 촬영 재현성 표",
+      "claim": "PS-DHM·QPI 방사선 반응 논문이 보여준 물리량 추출을 랩 QPI 데이터에서 재현성 수치로 정리한다.",
+      "supporting_papers": [
+        {
+          "title": "Birefringence analysis of chalcogenide glasses and biological tissues by polarization digital holographic microscopy",
+          "doi": "https://doi.org/10.1364/ao.616178"
+        },
+        {
+          "title": "Quantitative Phase Imaging Reveals Dynamic and Cell‐Line‐Specific Radiation‐Response Phenotypes Across Immune and Tumor Cell Models",
+          "doi": "https://doi.org/10.1002/cyto.a.70081"
+        }
+      ],
+      "week1_protocol": {
+        "target": "10.1364/ao.616178, 10.1002/cyto.a.70081",
+        "benchmark": "랩 QPI 세포 시계열 3회 반복",
+        "comparison_axis": "질량·면적·형태 factor의 변동계수",
+        "fallback_result": "지표별 재현성 한계표"
+      }
+    },
+    {
+      "title": "메타렌즈 역설계 3방식의 시뮬레이션 호출 대비 효율 비교",
+      "claim": "미분가능 역설계와 광학 CNN 시뮬레이션 논문을 근거로 설계 방식별 비용을 비교한다.",
+      "supporting_papers": [
+        {
+          "title": "Differentiable inverse design of broadband near-infrared achromatic metalenses using a shared Fourier-feature residual network",
+          "doi": "https://doi.org/10.1016/j.optcom.2026.134094"
+        },
+        {
+          "title": "Numerical Investigation of an End-to-End Simulation Framework for Metasurface-Based Optical Convolutional Neural Networks for Image Classification",
+          "doi": "https://doi.org/10.1088/2040-8986/aeccf8"
+        }
+      ],
+      "week1_protocol": {
+        "target": "10.1016/j.optcom.2026.134094, 10.1088/2040-8986/aeccf8",
+        "benchmark": "랩 메타렌즈 후보 1개",
+        "comparison_axis": "호출 횟수 vs 최종 초점 효율",
+        "fallback_result": "방식별 비용 곡선"
+      }
+    },
+    {
+      "title": "sparse-view 복원의 투영 각도 대비 불확실성 상관",
+      "claim": "희소 단층 복원 논문들의 공통 문제를 불확실성 지도로 평가한다.",
+      "supporting_papers": [
+        {
+          "title": "MAGIC: Motion-aware Gaussian Splatting in Dynamic CBCT Imaging",
+          "doi": "https://doi.org/10.1109/tmi.2026.3761711"
+        },
+        {
+          "title": "Deep learning enables high-fidelity 3D valency reconstruction of nanomaterials from sparse STEM-EELS tomography data",
+          "doi": "https://doi.org/10.1038/s41467-026-79539-w"
+        },
+        {
+          "title": "Stochastic variational inference for electrical resistivity tomography and time-domain induced polarization with adjoint-state gradients",
+          "doi": "https://doi.org/10.1088/1361-6420/aecd19"
+        }
+      ],
+      "week1_protocol": {
+        "target": "10.1109/tmi.2026.3761711, 10.1038/s41467-026-79539-w, 10.1088/1361-6420/aecd19",
+        "benchmark": "랩 ODT 또는 CT 복원",
+        "comparison_axis": "투영 각도 100/50/25/12% 대비 오차·불확실성 상관",
+        "fallback_result": "불확실성이 오차를 못 잡는 조건 목록"
+      }
+    }
+  ],
+  "phylogeny_tags": []
+}
