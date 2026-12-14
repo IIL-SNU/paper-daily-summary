@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-14",
+  "source_mode": "new",
+  "clusters": [
+    {
+      "cluster": "Gaussian splatting이 \"장면\"만이 아니라 카메라 포즈·센서 장착 오차까지 같이 푸는 쪽으로 넓어짐",
+      "papers": [
+        {
+          "title": "Enabling VGGT for Pose-Free Sparse-View 3D Gaussian Splatting",
+          "arxiv": "https://arxiv.org/abs/2612.17828"
+        },
+        {
+          "title": "Probabilistic Projection for Adaptive Camera Optimization in Gaussian Splatting (ProbProj)",
+          "arxiv": "https://arxiv.org/abs/2612.18122"
+        },
+        {
+          "title": "RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation",
+          "arxiv": "https://arxiv.org/abs/2612.17894"
+        },
+        {
+          "title": "3D-GIFs: 3D Gaussian Infrared Fields for Multisensory Scene Reconstruction",
+          "arxiv": "https://arxiv.org/abs/2612.18033"
+        },
+        {
+          "title": "PolySplat: Workload-Regime-Aware Rasterization for 3D Gaussian Splatting",
+          "arxiv": "https://arxiv.org/abs/2612.18148"
+        }
+      ],
+      "why": "3D Gaussian splatting(여러 장의 사진으로 3D 장면을 작은 가우시안 덩어리 여러 개로 복원하는 방법)은 그동안 \"카메라 위치는 이미 정확히 안다\"는 가정 위에서 화질을 겨뤘습니다. 오늘은 그 가정을 직접 건드리는 논문이 여러 편 같이 나왔습니다. ProbProj는 카메라 포즈를 하나의 값이 아니라 불확실성을 가진 분포로 두고, 정렬이 나쁠수록 투영된 splat을 더 흐리게 번지게 해서 큰 포즈 오차에서도 기울기가 살아 있게 만듭니다. RigSplat은 자율주행 데이터에서 센서 하나하나가 아니라 차량 전체(rig)의 움직임과 카메라·라이다 장착 위치를 장면과 함께 refine하고, PandaSet·Argoverse 2·nuScenes 세 데이터셋에서 held-out 카메라 복원 성능을 올렸다고 보고합니다. VGGT 논문은 포즈 없이 몇 장만 있는 상황에서 VGGT 출력을 그대로 쓰면 3DGS의 near-plane culling이 스케일 가정과 안 맞아 화질이 깨진다는 점을 짚고 scale-adaptive near-plane으로 고칩니다. 3D-GIFs는 같은 틀을 RGB와 열화상 두 센서로 넓히면서 열전도와 Stefan-Boltzmann 복사 같은 물리 prior를 넣습니다. 즉 \"렌더링 화질 경쟁\"에서 \"측정 장치(카메라·센서 리그)의 오차를 복원 안으로 끌어들이는 경쟁\"으로 무게가 옮겨가고 있고, 이는 랩이 쓰는 비표준 광학계(조명 각도·초점 위치 오차)를 복원과 같이 풀 때 그대로 참고할 설계 선택지입니다.",
+      "confidence": "High",
+      "lab_action": "ProbProj의 포즈 분포 smoothing을 랩의 FP·홀로그래피 복원에서 조명 각도 오차(LED 위치 오차)에 대응시키는 가상 실험으로 옮깁니다. LED 위치에 0.5~2° 오차를 인위로 주고 (a) 고정 포즈 (b) 포즈 분포 (c) joint refinement 세 설정의 복원 PSNR을 비교하는 표를 만든다."
+    },
+    {
+      "cluster": "연산이 아니라 광학·센서 앞단에서 문제(계산량·개인정보·측정 오차)를 먼저 푸는 설계",
+      "papers": [
+        {
+          "title": "Phase-space splatting: Fourier-transform-free Fourier ptychography with Gabor atoms",
+          "arxiv": "https://arxiv.org/abs/2612.18597"
+        },
+        {
+          "title": "A Gaussian Aperture Camera for Person Detection Without Face Recording",
+          "arxiv": "https://arxiv.org/abs/2612.17486"
+        },
+        {
+          "title": "MOD-ISP: A Modular, Open, and Differentiable Image Signal Processor",
+          "arxiv": "https://arxiv.org/abs/2612.18891"
+        },
+        {
+          "title": "Refocus-Consistent Watermarking for Light-Field Images via DC-QIM Embedding",
+          "arxiv": "https://arxiv.org/abs/2612.17980"
+        },
+        {
+          "title": "Architected metasurfaces enable compensation-free multidimensional visible light communication through complex underwater turbulence",
+          "doi": "https://doi.org/10.1117/1.ap.9.1.016013"
+        },
+        {
+          "title": "Closed-Loop 3D Multiphoton Targeting Enabled by Real-Time Light-Field Microscopy",
+          "doi": "https://doi.org/10.1364/oe.623272"
+        }
+      ],
+      "why": "오늘 눈에 띄는 건 \"후처리 알고리즘을 더 강하게\" 대신 \"광학/표현 단계에서 문제를 구조적으로 바꾸는\" 논문이 여러 곳에서 나왔다는 점입니다. Phase-space splatting은 Fourier ptychography의 복소 필드를 픽셀 대신 Gabor atom으로 표현해, 가우시안의 푸리에 변환이 다시 가우시안이라는 성질로 FFT 없이 순방향 모델을 해석적으로 계산합니다. abstract 기준 비용이 O(HW log HW)에서 O(HW)로 줄고, 2048x2048에서 2.6배 빠르고 메모리는 7.5배 적다고 합니다. Gaussian Aperture Camera는 개인정보 보호 카메라에서 블러를 센서 픽셀 폭이 아니라 장면의 물리 스케일로 고정하는 가우시안 조리개를 써서, COCO 사람 검출 AP를 기존 메타광학 프라이버시 카메라의 36.9에서 45.7로 올리고 얼굴 인증 AUROC는 0.72에서 0.66으로 낮춥니다. 계산비용 0으로 얼굴만 지운다는 점이 포인트입니다. MOD-ISP는 17단계 DNG 호환 ISP 전체를 PyTorch의 미분가능 모듈로 만들어 raw 복원 네트워크를 최종 표시 영역에서 바로 학습하게 합니다. 저널 쪽에서는 아키텍처 메타표면이 수중 난류 채널을 시간·공간·편광 128차원 상태 공간으로 다루고, 실시간 light-field microscopy가 다광자 타깃팅 루프를 닫는다는 논문이 같은 방향(앞단 광학이 뒷단 알고리즘 부담을 줄임)으로 읽힙니다. 이 묶음이 말해주는 건 \"더 큰 네트워크\"보다 \"표현·조리개·ISP 설계를 바꾸면 계산 병목이 사라진다\"는 판단 기준입니다.",
+      "confidence": "Medium",
+      "lab_action": "Phase-space splatting의 Gabor atom FP를 랩 FP 재구성 코드와 같은 데이터(예: 2048x2048 LED 어레이 측정)로 돌려 FFT 기반 baseline 대비 시간·메모리·복원 PSNR을 한 표로 만들고, 위상 정확도가 줄지 않는 조건(atom 개수)을 찾는다."
+    },
+    {
+      "cluster": "의료영상 foundation model은 다시 학습하지 않고 \"얇은 readout/정렬 head\"만 붙이는 쪽으로 이동",
+      "papers": [
+        {
+          "title": "SQuARe: Robust Study-Level Radiology Models from Any Frozen Volume Encoder",
+          "arxiv": "https://arxiv.org/abs/2612.18634"
+        },
+        {
+          "title": "Registration-in-the-Loop Cross-Modal Similarity Learning from Foundation-Model Features (RegLAMP)",
+          "arxiv": "https://arxiv.org/abs/2612.18860"
+        },
+        {
+          "title": "Decoding JEPAs in Ultrasound Imaging (DecJEPA)",
+          "arxiv": "https://arxiv.org/abs/2612.18609"
+        },
+        {
+          "title": "Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets",
+          "arxiv": "https://arxiv.org/abs/2612.18696"
+        },
+        {
+          "title": "LesionCompass: Probing Location Understanding in Text-Prompted 3D Medical Models",
+          "arxiv": "https://arxiv.org/abs/2612.18862"
+        }
+      ],
+      "why": "의료영상에서 foundation model(대규모로 미리 학습해 둔 범용 인코더)을 쓰려면 보통 병원 데이터로 다시 학습해야 했습니다. 오늘 나온 다섯 편은 그 부담을 줄이는 방법을 각자의 문제에서 따로 풀었습니다. SQuARe는 MRI·CT 한 검사(study)가 여러 볼륨으로 이뤄지고 시퀀스가 빠지거나 이름이 틀리는 현실을 받아들여, 얼어 있는 단일 볼륨 인코더 위에 학습된 query가 모든 볼륨 토큰을 cross-attend하는 readout만 얹어 study-level 분류기로 바꿉니다. RegLAMP는 얼어 있는 foundation 특징에 모달리티별 선형 head만 붙이고, 최적화 기반 정합 알고리즘을 미분해 유사도 척도를 정합 결과로 직접 학습시킵니다. Segmento는 새 3D 생체영상 데이터에서 몇 개의 주석 예시만 context로 주면 task 별 재학습 없이 여러 라벨을 한 번에 분할합니다. DecJEPA는 초음파 speckle에 약한 JEPA 사전학습에 디코더를 붙여 저수준 디테일을 복원하고, LesionCompass는 그렇게 만든 text-prompted 3D 모델이 \"위치\"를 정말 쓰는지를 CT 4,257건·병변 14,737개·텍스트-마스크 60,877쌍으로 시험합니다. 이 벤치마크 결과로 보면 대부분의 전용 모델이 zero-shot에서 말한 위치를 쓰지 않았다는 점이 중요해서, \"붙이기 쉬워졌다\"와 \"붙인 결과가 실제로 맞는가\"를 같이 봐야 합니다.",
+      "confidence": "High",
+      "lab_action": "SQuARe식 query-readout을 랩이 가진 다중 컨트라스트(예: 위상·진폭·형광) 현미경 stack에 옮겨, frozen 병리 foundation encoder 한 개로 \"stack 단위 분류\"가 단일 채널 학습 대비 몇 %p 차이 나는지 1주 내 비교한다."
+    },
+    {
+      "cluster": "병리·3D 의료영상에서 \"라벨 없이/적게 읽기\"와 \"사람처럼 덜 보고 찾기\"가 평가 대상이 됨",
+      "papers": [
+        {
+          "title": "HistoGym: Benchmarking Whole-Slide Navigation Agents Against Pathologists under an Observation Budget",
+          "arxiv": "https://arxiv.org/abs/2612.18471"
+        },
+        {
+          "title": "Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification (ROAM)",
+          "arxiv": "https://arxiv.org/abs/2612.18876"
+        },
+        {
+          "title": "DILITHIUM: Deep Learning with Limited Supervision for the Segmentation of Vessels in 7T MRA",
+          "arxiv": "https://arxiv.org/abs/2612.18829"
+        },
+        {
+          "title": "Detecting Lymph Node Metastasis in Micro-CT: Radiomic vs. Foundation-model Representations",
+          "arxiv": "https://arxiv.org/abs/2612.17503"
+        },
+        {
+          "title": "UnsupTissueFlow: Motion-guided Unsupervised Soft Tissue Segmentation",
+          "arxiv": "https://arxiv.org/abs/2612.17632"
+        }
+      ],
+      "why": "병리 슬라이드와 3D 의료영상은 한 장이 기가픽셀이거나 3D 라벨이 비싸서, 오늘 논문들은 \"얼마나 덜 보고도 맞히나\"를 직접 재기 시작했습니다. HistoGym은 병리의가 슬라이드를 배율을 바꿔가며 일부만 보고 병변을 찾는 과정을 이미지 피라미드 위의 순차 결정 문제로 정의하고, 19명 병리의의 실제 열람 기록과 6종 방법을 같은 에피소드에서 비교합니다. 결과가 흥미로운데, 타일 단위 종양 분류기로 후보를 점수 매기는 방법은 볼수록 더 찾아서 예산 근처에서 87%에 닿지만(병리의는 같은 예산에서 77%), 강화학습·모방학습·VLM 기반 agent는 전체 슬라이드에서 최대 24%만 찾았습니다. 이유는 낮은 배율 한 장은 종양이 아래에 있는지는 알려주지만 어느 방향으로 움직일지는 알려주지 않기 때문이라고 설명합니다. ROAM은 WSI 분류에서 영역 토큰을 optimal transport로 expert에 배정해 공간적으로 일관된 MoE를 만들고, DILITHIUM은 7T MRA 혈관 분할에서 3D 라벨 대신 2D MIP 라벨만 쓰면 Dice가 무감독 53.8~54.3에서 60.6~64.8로 오른다고 보여줍니다. Micro-CT 림프절 논문은 441개 패치로 radiomic과 foundation 표현 중 무엇이 전이 신호를 담는지를 처음부터 비교합니다. 정리하면 이 흐름은 \"더 큰 모델\"이 아니라 \"어떤 형태의 약한 라벨과 어떤 탐색 방식이 비용 대비 가장 효율적인가\"를 묻는 단계입니다.",
+      "confidence": "Medium",
+      "lab_action": "HistoGym의 에피소드 프로토콜(9개 시작창 크기 x 3개 병변 크기)을 랩의 FP·QPI 기반 WSI 데이터에 그대로 이식해, \"한 번에 고해상도로 복원하는 영역\"을 순차로 고르는 policy가 전체 복원 대비 시간·타일 수를 얼마나 줄이는지 baseline 표를 만든다."
+    },
+    {
+      "cluster": "배포 후 의료 AI를 \"라벨 없이 감시\"하고 \"언제 기권할지\" 정하는 신뢰성 도구가 같이 등장",
+      "papers": [
+        {
+          "title": "Towards reliable label-free performance estimation under distribution shift",
+          "arxiv": "https://arxiv.org/abs/2612.18660"
+        },
+        {
+          "title": "When Should a NOVA Classifier Abstain? Benchmarking Model Uncertainty Against Expert Disagreement",
+          "arxiv": "https://arxiv.org/abs/2612.18949"
+        },
+        {
+          "title": "Identifiability Limits and Native Signal Preservation in Physics-Based Pre-Contrast MRI Synthesis",
+          "arxiv": "https://arxiv.org/abs/2612.18309"
+        },
+        {
+          "title": "Lessons learned from deploying imaging AI with the open PACS-AI platform",
+          "doi": "https://doi.org/10.1038/s41746-026-03577-3"
+        }
+      ],
+      "why": "모델을 병원에 배포하고 나면 정답 라벨이 거의 없는 상태로 계속 감시해야 합니다. Label-free performance estimation 논문은 기존의 confidence 기반 추정이 정확도만 추정하고 이진 분류에 묶여 있으며 분포 이동에서 confidence와 정답 관계가 깨질 수 있다는 세 가지 한계를 짚고, 다중 클래스 confusion matrix로 확장해 정밀도·재현율 같은 임상 지표를 라벨 없이 추정하는 틀을 제안합니다. NOVA 분류기 논문은 의료 영상은 아니지만 같은 질문, 즉 \"모델의 불확실성이 전문가들의 의견 불일치와 얼마나 맞물리나\"를 120개 식품과 159명 평가자로 재서 Spearman 0.85, 논쟁 식품 판별 AUC 0.90을 얻고 기권(abstention)이 논쟁 사례를 전문가에게 몰아줄 수 있음을 보입니다. 사전 조영 MRI 합성 논문은 한 걸음 더 나아가, 사후 조영 영상에서 사전 영상을 추정하는 일은 이완 신호와 조영제 흡수가 섞여 원리적으로 식별 불가능한 부분이 있음을 이상화 모델로 유도합니다. 저널의 PACS-AI 논문은 6개 기관에서 실제 배포 경험을 정리해, 한 센터의 혈관조영 모델 9종이 2,743건 검사에서 7,875개 작업 중 7,360개(93.5%)가 기대한 유한 출력을 냈지만, 통합·자원 계획·피드백 수집이 검증만큼 병목이라고 보고합니다. 합치면 \"정확도 보고서\"에서 \"배포 후 운영 중 감시·기권·식별 한계 점검\"으로 평가 관심이 넓어지는 중입니다.",
+      "confidence": "Medium",
+      "lab_action": "Label-free estimation의 confusion matrix 추정을 랩의 복원 품질 판정기(예: 홀로그램 복원 성공/실패 분류)에 적용해, 조명 조건·샘플 종류가 바뀐 3개 도메인 이동 세트에서 라벨 없이 추정한 precision/recall과 실제 값의 오차를 측정한다."
+    }
+  ],
+  "insights": [
+    {
+      "title": "3DGS의 경쟁 축이 \"화질\"에서 \"카메라·센서 정렬 오차를 복원이 흡수하는가\"로 이동",
+      "claim": "예전에는 포즈가 맞다고 가정하고 splat 화질을 비교했지만, 오늘은 ProbProj(포즈 분포), RigSplat(rig·장착 오차 공동 refine), VGGT pose-free(스케일 불일치 수정), 3D-GIFs(RGB-열화상 물리 prior) 네 편이 모두 측정 장치의 오차를 복원 안에서 같이 푼다는 쪽을 택했습니다. 랩 입장에서는 FP나 홀로그래피 복원에서 LED 위치·초점 오차를 \"사전 보정\"으로 두지 않고 복원 변수로 넣는 설계의 근거가 됩니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "Enabling VGGT for Pose-Free Sparse-View 3D Gaussian Splatting",
+          "arxiv": "https://arxiv.org/abs/2612.17828"
+        },
+        {
+          "title": "Probabilistic Projection for Adaptive Camera Optimization in Gaussian Splatting (ProbProj)",
+          "arxiv": "https://arxiv.org/abs/2612.18122"
+        },
+        {
+          "title": "RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation",
+          "arxiv": "https://arxiv.org/abs/2612.17894"
+        },
+        {
+          "title": "3D-GIFs: 3D Gaussian Infrared Fields for Multisensory Scene Reconstruction",
+          "arxiv": "https://arxiv.org/abs/2612.18033"
+        }
+      ]
+    },
+    {
+      "title": "앞단 광학·표현을 바꿔 계산 병목을 없애는 논문이 FP·프라이버시 카메라·ISP에서 동시에 등장",
+      "claim": "Phase-space splatting은 FFT 없이 FP 순방향 모델을 계산해 2048x2048에서 2.6배 빠르고 메모리 7.5배 절감, Gaussian aperture camera는 계산비용 0으로 사람 검출 AP 36.9→45.7과 얼굴 AUROC 0.72→0.66을 동시에 얻었습니다. 이 둘은 \"복원 네트워크를 키우지 않아도 표현·조리개를 바꾸면 풀린다\"는 같은 판단 기준을 보여줍니다.",
+      "confidence": "Medium",
+      "papers": [
+        {
+          "title": "Phase-space splatting: Fourier-transform-free Fourier ptychography with Gabor atoms",
+          "arxiv": "https://arxiv.org/abs/2612.18597"
+        },
+        {
+          "title": "A Gaussian Aperture Camera for Person Detection Without Face Recording",
+          "arxiv": "https://arxiv.org/abs/2612.17486"
+        },
+        {
+          "title": "MOD-ISP: A Modular, Open, and Differentiable Image Signal Processor",
+          "arxiv": "https://arxiv.org/abs/2612.18891"
+        }
+      ]
+    },
+    {
+      "title": "frozen foundation model 위에 얇은 readout/정렬 head를 얹는 방식이 의료영상 4개 과제에 동시 등장, 단 위치 이해는 아직 약함",
+      "claim": "SQuARe(study-level readout), RegLAMP(정합용 선형 head), Segmento(in-context 분할), DecJEPA(초음파 사전학습)가 모두 backbone 재학습 없이 가벼운 모듈만 붙입니다. 그런데 LesionCompass는 CT 4,257건·병변 14,737개로 시험했을 때 대부분의 전용 모델이 zero-shot에서 프롬프트에 적힌 위치를 쓰지 않는다고 보고해, \"붙이기 쉬워짐\"과 \"실제로 이해함\" 사이의 간극을 드러냅니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "SQuARe: Robust Study-Level Radiology Models from Any Frozen Volume Encoder",
+          "arxiv": "https://arxiv.org/abs/2612.18634"
+        },
+        {
+          "title": "Registration-in-the-Loop Cross-Modal Similarity Learning from Foundation-Model Features (RegLAMP)",
+          "arxiv": "https://arxiv.org/abs/2612.18860"
+        },
+        {
+          "title": "Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets",
+          "arxiv": "https://arxiv.org/abs/2612.18696"
+        },
+        {
+          "title": "LesionCompass: Probing Location Understanding in Text-Prompted 3D Medical Models",
+          "arxiv": "https://arxiv.org/abs/2612.18862"
+        }
+      ]
+    }
+  ],
+  "research_topics": [
+    {
+      "title": "Phase-space splatting(Gabor atom)을 랩 FP 재구성의 속도·메모리 baseline과 정면 비교",
+      "claim": "abstract가 보고한 2.6배 속도·7.5배 메모리 절감이 랩이 쓰는 실제 측정(LED 어레이·노이즈·수차 존재)에서도 유지되는지, 그리고 위상 복원 정확도가 떨어지지 않는 atom 개수를 찾는 것이 목표입니다.",
+      "supporting_papers": [
+        {
+          "title": "Phase-space splatting: Fourier-transform-free Fourier ptychography with Gabor atoms",
+          "arxiv": "https://arxiv.org/abs/2612.18597"
+        }
+      ],
+      "week1_protocol": {
+        "target": "Phase-space splatting: Fourier-transform-free Fourier ptychography with Gabor atoms (arXiv 2612.18597)",
+        "common_benchmark": "랩 FP 측정 2~3세트(해상도 512²·1024²·2048²) + 기존 FFT 기반 반복 재구성",
+        "comparison_axes": "재구성 시간 / 최대 GPU 메모리 / 복원 위상 오차 / atom 개수별 수렴 곡선",
+        "fallback_output": "속도는 빠르지만 위상 정확도가 떨어지는 조건의 negative 결과표(워크숍 short 후보)"
+      }
+    },
+    {
+      "title": "HistoGym 프로토콜로 \"복원할 영역을 순차 선택\"하는 FP/QPI WSI 탐색 baseline 구축",
+      "claim": "HistoGym은 낮은 배율에서 방향 정보가 부족해 학습형 agent가 최대 24%밖에 못 찾는다고 했습니다. 랩의 계산 현미경은 \"어디를 고해상도로 복원할지\"가 곧 비용이라, 같은 순차 결정 설정에서 후보 비교 기반 방법이 랩 복원 파이프라인에서도 이기는지 확인합니다.",
+      "supporting_papers": [
+        {
+          "title": "HistoGym: Benchmarking Whole-Slide Navigation Agents Against Pathologists under an Observation Budget",
+          "arxiv": "https://arxiv.org/abs/2612.18471"
+        }
+      ],
+      "week1_protocol": {
+        "target": "HistoGym (arXiv 2612.18471) 코드·에피소드 정의",
+        "common_benchmark": "HistoGym 공개 에피소드 + 랩 WSI 1세트에 같은 9개 시작창 x 3개 병변 크기 설정 이식",
+        "comparison_axes": "찾은 병변 비율 / 열람 타일 수 / 고해상도 복원 호출 수",
+        "fallback_output": "이식 실패 지점(도메인 차이) 정리표"
+      }
+    },
+    {
+      "title": "ProbProj식 포즈 분포 smoothing을 FP LED 위치 오차 보정에 이식하는 시뮬레이션",
+      "claim": "ProbProj는 포즈 분포의 공분산을 splat 투영에 전파해 정렬이 나쁠수록 더 흐리게 번지게 합니다. FP에서 LED 위치 오차는 같은 구조(조명 각도가 렌더링에 들어감)라, 오차 분포를 복원 변수로 두는 설계가 고정 보정 대비 이득이 있는지 시뮬레이션으로 확인합니다.",
+      "supporting_papers": [
+        {
+          "title": "Probabilistic Projection for Adaptive Camera Optimization in Gaussian Splatting (ProbProj)",
+          "arxiv": "https://arxiv.org/abs/2612.18122"
+        },
+        {
+          "title": "RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation",
+          "arxiv": "https://arxiv.org/abs/2612.17894"
+        }
+      ],
+      "week1_protocol": {
+        "target": "ProbProj (arXiv 2612.18122), RigSplat (arXiv 2612.17894)",
+        "common_benchmark": "합성 FP 데이터 + LED 위치에 0.5/1/2° 오차 주입",
+        "comparison_axes": "고정 위치 / 위치 분포(공분산 전파) / joint refinement 3설정의 복원 PSNR·위상 오차",
+        "fallback_output": "오차 크기별 이득이 없다는 negative 결과"
+      }
+    }
+  ],
+  "phylogeny_tags": []
+}

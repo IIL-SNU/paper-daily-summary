@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "note": "2026-12-14(월) 오전 weekly 전용 실행(mode=weekly)이 지난주(12/7~12/11) 회고를 생성하며 만든 파일. 당일 daily 실행(14:00 KST)이 arXiv/저널 수집분을 이 파일에 병합한다. 이 시점에는 daily 필드(source_mode, daily_new_counts 등)가 없다.",
+  "note": "2026-12-14(월) 오전 weekly 실행이 만든 파일에 daily 실행(arXiv /new 716편: cs.LG 243, cs.CV 167, cs.AI 268, eess.IV 18, eess.SP 20, new+cross, replacements 제외 · arxiv_id YYMM=2612로 listing_date와 일치 확인)이 병합했다. 저널은 Crossref 9개 쿼리 --days 1 + OpenAlex works/enrich로 339건을 수집했으나 Crossref 'metasurface optics' 쿼리가 429 rate limit으로 실패했다. classify.py가 914건 중 220건(24.1%)을 배정했다(40% 가이드라인 미달은 cs.LG/cs.AI 범용 논문 비중 때문으로 최근 daily와 유사해 parser 오류로 보지 않음). 요약은 /new abstract 기준이며 본문 수치는 확인하지 않았다.",
   "weekly_retrospective_context": {
     "iso_week": "2026-50",
     "week_start": "2026-12-07",
@@ -30,5 +30,50 @@
       "Reconstruction/Inverse Problems": 143,
       "Deep Learning Methods": 910
     }
-  }
+  },
+  "source_listing_date": "2026-12-14",
+  "source_mode": "new",
+  "arxiv_gate": {
+    "checked_categories": [
+      "cs.LG",
+      "cs.CV",
+      "cs.AI",
+      "eess.IV",
+      "eess.SP"
+    ],
+    "listing_date_observed": "2026-12-14",
+    "post_date": "2026-12-14",
+    "action": "5개 카테고리 전부 /new listing이 'Monday, 14 December 2026'(post_date와 일치)임을 확인하고 scripts/fetch_arxiv.py로 /new를 파싱했다."
+  },
+  "daily_new_counts": {
+    "by_cat": {
+      "cs.LG": 243,
+      "cs.CV": 167,
+      "cs.AI": 268,
+      "eess.IV": 18,
+      "eess.SP": 20
+    },
+    "scope": "new+cross; replacements excluded",
+    "journal_count": 339
+  },
+  "totals": {
+    "total_scanned": 914,
+    "selected": 220
+  },
+  "classified": {
+    "total_scanned": 914,
+    "selected": 220,
+    "by_bucket": {
+      "Fourier Ptychography/Microscopy": 1,
+      "Lensless/Coded Imaging": 0,
+      "Phase Imaging/Holography": 4,
+      "Meta-Optics/Diffractive": 2,
+      "Light-Field/Novel Sensors": 2,
+      "Tomography/3D Imaging": 26,
+      "Virtual Staining/Pathology": 34,
+      "Reconstruction/Inverse Problems": 30,
+      "Deep Learning Methods": 121
+    }
+  },
+  "daily_thesis": "오늘은 \"측정 장치의 오차를 복원이 같이 흡수한다\"가 3D Gaussian splatting과 의료영상 foundation 쪽에서 동시에 보인 날입니다. ProbProj·RigSplat·VGGT pose-free 3DGS가 카메라 포즈와 센서 장착 오차를 장면과 함께 푸는 쪽으로 넓어졌고, 의료영상에서는 SQuARe·RegLAMP·Segmento처럼 foundation 인코더를 얼려 둔 채 얇은 readout만 얹는 방식이 같은 날 네 가지로 나왔습니다. 한편 광학 쪽 신호는 적지만 선명합니다 — Phase-space splatting은 Fourier ptychography의 FFT를 없애 2048² 해상도에서 2.6배 빠르고 메모리 7.5배 절감이라고 보고했고, Gaussian aperture camera는 계산비용 0의 조리개 설계만으로 프라이버시 카메라의 사람 검출 AP를 36.9에서 45.7로 올렸습니다. 저널은 주말 직후라 새로 등록된 계산광학 논문이 거의 없어 보조 근거에 그칩니다."
 }
