@@ -1,0 +1,517 @@
+{
+  "date": "2026-12-14",
+  "iso_week": "2026-50",
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-11",
+  "weekly_thesis": "지난주는 Gaussian splatting과 이벤트 카메라가 ‘RGB 장면용 도구’에서 ‘측정 물리와 센서 특성을 품은 범용 solver·1차 채널’로 확장된 한 주였고, 주 초반(월·화)에는 그 확장 자체가, 주 후반(목·금)에는 그 결과를 믿어도 되는지 사후 점검하는 쪽(컨포멀 불확실성, 환각 탐지, OOD 감시)이 중심이 되며 질문이 바뀌었습니다. 이벤트 카메라는 화·수 이틀 연속 올라온 뒤 목·금에 사라져 ‘이틀짜리 파동’인지 확인이 필요하고, 랩 핵심 ROI 중 메타표면과 QPI/홀로그래피는 하드웨어-학습 공동설계로 한 단계 올라선 반면 Fourier Ptychography·Lensless는 닷새 합산 14편·2편으로 공백이 이어졌습니다.",
+  "hot_vs_cold": {
+    "hot": [
+      {
+        "cluster": "3D Gaussian splatting·feed-forward 3D 복원이 “다른 백본·센서·측정 물리로 옮겨 쓰는 범용 solver”로 닷새 내내 번짐",
+        "why": "월요일에는 GSteeR·Robust3R·LiV3R가 복원기를 백본마다 다시 학습하지 않고 옮겨 쓰는 설계를, 화요일에는 DAH-GS(압축 분광)·CryoSHARP(cryo-EM)·희소뷰 X선-CT 연구가 신호가 모자란 촬상 모달리티를, 금요일에는 SAR·연속시간 단층(LEO-Gaussian)과 MoG의 효율화가 비가시광 센서와 비용 문제를 다뤘습니다. 3DGS가 ‘예쁜 렌더링 도구’에서 ‘측정 모델을 안에 품은 역문제 풀이기’로 읽히기 시작했다는 뜻입니다.",
+        "papers": [
+          "https://arxiv.org/abs/2612.07225",
+          "https://arxiv.org/abs/2612.09739",
+          "https://arxiv.org/abs/2612.08164",
+          "https://arxiv.org/abs/2612.16541",
+          "https://arxiv.org/abs/2612.16324"
+        ]
+      },
+      {
+        "cluster": "이벤트 카메라가 “보정 가능한 1차 촬상 채널”로 화·수 이틀 연속 올라섬 — 지난주 weekly 예측 적중",
+        "why": "화요일 SwiftEvGS·DEWM 등 4편에 이어 수요일 LeDet·Legato-GS·EventPilot 등 5편이 검출·추적·3D 복원·주행 판단 전 단계에서 이벤트 신호를 주 입력으로 썼고, Beyond Endpoint Error는 광류 지표 자체가 주행 결과와 맞는지를 되물었습니다. 목·금에는 이어지지 않아 ‘이틀짜리 파동’인지 확인이 필요합니다.",
+        "papers": [
+          "https://arxiv.org/abs/2612.08153",
+          "https://arxiv.org/abs/2612.09639",
+          "https://arxiv.org/abs/2612.12418",
+          "https://arxiv.org/abs/2612.13148",
+          "https://arxiv.org/abs/2612.13322"
+        ]
+      },
+      {
+        "cluster": "디지털 병리 AI가 “모델 만들기”에서 “파이프라인 전 단계 → 평가·감사”로 이동",
+        "why": "화·수요일 가상 염색·라벨프리 조직 영상(화학 염색 자체를 줄이는 쪽), 목요일 WSI 전처리·분할·정합·도메인적응·OOD 탐지의 다섯 단계 동시 등장, 금요일 OmniPathBench·Sepia 같은 평가 틀로 이어졌습니다. 그동안 비어 있던 Virtual Staining/Pathology ROI가 한 주 동안 가장 연속적으로 채워진 축입니다.",
+        "papers": [
+          "https://doi.org/10.1016/j.neucom.2026.135915",
+          "https://arxiv.org/abs/2612.14987",
+          "https://arxiv.org/abs/2612.14605",
+          "https://arxiv.org/abs/2612.16976",
+          "https://arxiv.org/abs/2612.16520"
+        ]
+      }
+    ],
+    "cold": [
+      {
+        "cluster": "Fourier Ptychography·Lensless — 닷새 합산 14편·2편, 구조적 공백 지속",
+        "why": "FP 버킷은 닷새 합산 14편(대부분 키워드 우연 일치), Lensless/Coded는 2편이 전부였고 daily 요약도 ‘실질 신호 거의 없음’을 반복했습니다. 지난주 weekly 예측 3(‘반복계산→실시간’이 FP·렌즈리스로 번진다)은 그래서 빗나갔습니다."
+      },
+      {
+        "cluster": "월요일에만 떴던 world/action 모델 단순화(FAR 등)와 agent harness 감사",
+        "why": "월요일 ‘단순한 최소 구성이 더 잘 통한다’는 world/action 모델과 harness 설정이 성공률을 흔든다는 감사가 주요 클러스터였지만, 화요일 이후 대표 클러스터에서는 다시 나오지 않았습니다. 랩 ROI와도 거리가 있어 Watch-only로 내립니다."
+      },
+      {
+        "cluster": "AI 생성 이미지 판별·few-step diffusion — 지난주 섬광 이후 클러스터 표에서 사라짐",
+        "why": "지난주 목요일 하루 폭발했던 AI 생성 이미지 판별은 이번 주 daily 클러스터 표에 한 번도 오르지 않았고, few-step diffusion은 월요일 한 번뿐이었습니다. 지난주 weekly가 ‘하루짜리 섬광일 수 있다’고 본 쪽이 맞았던 셈입니다."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "cluster": "3D Gaussian splatting·feed-forward 3D 복원이 백본·센서·측정 모달리티를 넘나드는 범용 solver로 확장",
+      "papers": [
+        {
+          "title": "GSteeR: Steering Feed-Forward Gaussian Splatting with Ray-Space Gradient Feedback",
+          "arxiv": "https://arxiv.org/abs/2612.07225",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Robust3R: Feed-Forward 3D Reconstruction from Unreliable Multimodal Data",
+          "arxiv": "https://arxiv.org/abs/2612.06591",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "DAH-GS: Degradation-Aware Hyperspectral Gaussian Splatting from Compressive Spectral Measurements",
+          "arxiv": "https://arxiv.org/abs/2612.08164",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "CryoSHARP: A Unified Gaussian Splatting Framework for Homogeneous and Heterogeneous Cryo-EM Reconstruction",
+          "arxiv": "https://arxiv.org/abs/2612.09739",
+          "importance_tags": [
+            "[방법전환]",
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "SAR-2DGS: Resolution-Decoupled 2D Gaussian Surfel Splatting for Explicit 3D Surface Reconstruction from Multi-View SAR Images",
+          "arxiv": "https://arxiv.org/abs/2612.16324",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "Gaussian splatting(장면을 수많은 3D 가우시안으로 표현해 빠르게 그리는 방식)은 원래 RGB 사진 여러 장으로 장면을 렌더링하는 도구였습니다. 이번 주에는 월요일에 복원기를 백본·센서별로 다시 학습하지 않고 옮겨 쓰는 설계(GSteeR·Robust3R·LiV3R), 화요일에 압축 분광(DAH-GS)·cryo-EM(CryoSHARP)처럼 신호가 모자란 촬상으로의 확장, 금요일에 SAR 레이더·연속시간 단층(LEO-Gaussian)과 효율화(MoG)가 이어졌습니다. 즉 3DGS가 ‘카메라 사진을 그리는 도구’에서 ‘측정 방정식을 안에 품은 역문제 solver’로 쓰이기 시작했다는 뜻이고, 랩의 FP·홀로그래피 다중측정 복원에도 같은 틀을 시험해 볼 근거가 생겼습니다.",
+      "confidence": "High",
+      "confidence_note": "월·화·금 서로 다른 팀 10편 이상이 ‘다른 측정 물리에 얹는다’는 같은 방향, CryoSHARP는 4개 EMPIAR 데이터셋·CryoBench 1~2위라는 수치 동반",
+      "lab_action": "CryoSHARP·DAH-GS의 ‘측정 forward model 내장 3DGS’를 랩 FP/홀로그래피 다중측정 데이터 1종에 적용해, 기존 반복 복원 대비 해상도·시간·메모리를 같은 표에 비교"
+    },
+    {
+      "cluster": "이벤트 카메라가 보조 센서에서 검출·추적·3D 복원·주행 판단의 1차 입력으로, 그리고 평가 지표 자체가 의심받기 시작",
+      "papers": [
+        {
+          "title": "SwiftEvGS: Efficient Event-Based Pose-Free Gaussian Splatting",
+          "arxiv": "https://arxiv.org/abs/2612.08153",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "DEWM: Disentangling Physical Dynamics from Sensor Thresholds in Event-Based World Models for Robotic Manipulation",
+          "arxiv": "https://arxiv.org/abs/2612.09639",
+          "importance_tags": [
+            "[해부분석]"
+          ]
+        },
+        {
+          "title": "LeDet: Low-Latency Event-Wise Detection of Small Objects",
+          "arxiv": "https://arxiv.org/abs/2612.12418",
+          "importance_tags": [
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Beyond Endpoint Error: Evaluating Event-Based Optical Flow by Driving Outcomes",
+          "arxiv": "https://arxiv.org/abs/2612.13148",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "Legato-GS: Per-Event Supervision for Dynamic Gaussian Reconstruction",
+          "arxiv": "https://arxiv.org/abs/2612.13322",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "이벤트 카메라(밝기가 변한 픽셀만 비동기로 알리는 센서)는 오랫동안 ‘RGB가 흔들릴 때 돕는 보조 센서’였습니다. 화요일에는 SwiftEvGS·DEWM이 센서 임계값과 물리 동역학을 분리해 보정 가능한 채널로 다뤘고, 수요일에는 LeDet(작은 물체 검출)·Legato-GS(이벤트 단위 지도)·EventPilot(주행 판단)이 이벤트를 과제의 주된 입력으로 삼았습니다. 특히 Beyond Endpoint Error는 광류 오차가 낮아도 실제 주행 결과가 좋은지는 별개라고 짚어, 이벤트 비전의 평가 기준이 ‘픽셀 오차’에서 ‘과제 결과’로 옮겨 가야 한다는 의미를 남겼습니다.",
+      "confidence": "High",
+      "confidence_note": "화·수 이틀 연속 서로 다른 과제 9편, 평가 지표 비판 논문 동반 (목·금 재현은 없음)",
+      "lab_action": "랩 저조도·고속 복원 벤치마크에서 Beyond Endpoint Error 방식으로 광류 오차 대신 ‘후속 검출/복원 성공률’을 기준으로 이벤트 vs RGB를 재비교"
+    },
+    {
+      "cluster": "디지털 병리가 라벨프리·가상 염색에서 WSI 파이프라인 전 단계, 그리고 평가·감사로 이동",
+      "papers": [
+        {
+          "title": "Deep learning-based virtual staining in histopathology: From image similarity to clinical evidence",
+          "arxiv": "https://doi.org/10.1016/j.neucom.2026.135915",
+          "importance_tags": [
+            "[통합정리]"
+          ]
+        },
+        {
+          "title": "Deep Learning-Based Nuclei Segmentation for Label-Free Histology Using Photon Absorption Remote Sensing Microscopy",
+          "arxiv": "https://doi.org/10.15353/jcvis.v11i1.10011",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Unsupervised Tissue Segmentation of Histopathological Whole Slide Images (PEMOG)",
+          "arxiv": "https://arxiv.org/abs/2612.14987",
+          "importance_tags": [
+            "[인프라]"
+          ]
+        },
+        {
+          "title": "PathoAlign: Pathology-Adapted Dense Correspondence for Gigapixel Whole-Slide Image Registration",
+          "arxiv": "https://arxiv.org/abs/2612.14605",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "OmniPathBench: A Comprehensive Benchmark for Pathology MLLMs Across Visual Modalities and Clinical Tasks",
+          "arxiv": "https://arxiv.org/abs/2612.16976",
+          "importance_tags": [
+            "[평가축]",
+            "[인프라]"
+          ]
+        },
+        {
+          "title": "Sepia: A Public Framework for Evaluating Pathology Foundation Models on Immunohistochemistry",
+          "arxiv": "https://arxiv.org/abs/2612.16520",
+          "importance_tags": [
+            "[평가축]",
+            "[인프라]"
+          ]
+        }
+      ],
+      "why": "예전에는 가상 염색이 ‘화학 염색 이미지와 얼마나 비슷한가’로 평가됐는데, 화요일 리뷰(VSrev)는 ‘임상 근거까지 가는가’로 질문을 바꿨고 PARS는 염색 없이 핵을 분할했습니다. 목요일에는 PEMOG(전처리)·PathClick(분할)·PathoAlign(정합)·CellUDA(도메인 적응)가 전 단계에서 한꺼번에 나왔고, 금요일 OmniPathBench·Sepia는 병리 foundation model을 어떻게 재야 하는지를 다뤘습니다. 이 분야가 ‘모델을 만든다’에서 ‘파이프라인 전체와 평가 기준을 정리한다’로 넘어가고 있어, 랩의 가상 염색 결과도 같은 평가 틀로 점검할 필요가 있습니다.",
+      "confidence": "High",
+      "confidence_note": "화·수·목·금 나흘 연속, 서로 다른 팀 10편 이상, 비어 있던 Virtual Staining/Pathology ROI(주간 185편)를 채움",
+      "lab_action": "랩 가상 염색 결과를 OmniPathBench·Sepia 방식의 과제 기반 평가(분할·분류 성능)로 다시 재고, 이미지 유사도 지표(SSIM 등)와의 순위가 얼마나 갈라지는지 표로 정리"
+    },
+    {
+      "cluster": "복원 결과를 “믿어도 되는지” 사후 점검하는 방법이 3D·의료·agent 평가에서 동시에 등장",
+      "papers": [
+        {
+          "title": "What Are We Actually Measuring? A Harness Sensitivity Audit",
+          "arxiv": "https://arxiv.org/abs/2612.06911",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
+          "arxiv": "https://arxiv.org/abs/2612.15426",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "Pictorial Bias in Two-View Feed-Forward 3D Reconstruction",
+          "arxiv": "https://arxiv.org/abs/2612.14400",
+          "importance_tags": [
+            "[경고신호]"
+          ]
+        },
+        {
+          "title": "PCD: Reference-Free Detection of Impactful Hallucinations in Super-Resolved MRI",
+          "arxiv": "https://arxiv.org/abs/2612.14903",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "Your OOD Monitor Has Seen These Patients: Group Overlap Miscalibrates Deployment Monitors in Medical Imaging",
+          "arxiv": "https://arxiv.org/abs/2612.16298",
+          "importance_tags": [
+            "[경고신호]"
+          ]
+        },
+        {
+          "title": "Accurate but Not Always Reliable: Auditing Calibration and Interpretability of Federated Gastrointestinal Endoscopy Classifiers",
+          "arxiv": "https://arxiv.org/abs/2612.16679",
+          "importance_tags": [
+            "[경고신호]"
+          ]
+        }
+      ],
+      "why": "월요일 HSA는 agent 평가가 실행 환경(harness) 설정 하나에 흔들린다고 보였고, 목요일에는 3DGS에 유한 표본 보장이 붙는 컨포멀 불확실성(Conformal)과 2-view feed-forward 3D의 편향(Pictorial Bias), 초해상 MRI의 환각 탐지(PCD)가 나왔습니다. 금요일 OOD Monitor 연구는 같은 환자가 학습·모니터링에 섞이면 배포 감시기가 보정이 틀어진다고, 내시경 연구는 정확도가 높아도 보정이 나쁠 수 있다고 짚었습니다. ‘성능 숫자’ 옆에 ‘그 숫자를 언제까지 믿을 수 있는가’를 같이 내는 것이 요구되기 시작했다는 뜻이고, 랩 복원 논문에도 신뢰도 곡선을 붙이는 쪽이 유리해질 것입니다.",
+      "confidence": "High",
+      "confidence_note": "월·목·금 서로 다른 응용(agent, 3D, MRI, 내시경) 6편이 같은 ‘사후 점검’ 축",
+      "lab_action": "PCD의 reference-free 환각 탐지와 Conformal의 픽셀 불확실성을 랩 FP/홀로그래피 초해상 복원 결과에 파일럿 적용해, 신뢰도 점수와 실제 복원 오차의 상관 곡선을 측정"
+    },
+    {
+      "cluster": "메타표면이 이미징·센싱 모듈로 시스템화되고 설계는 미분가능 최적화·신경망 대리모델로 이동",
+      "papers": [
+        {
+          "title": "Metasurface-enabled compressive periscope telephoto modules",
+          "arxiv": "https://doi.org/10.3788/col202624.123601",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Scalable Plasmonic Metasurface-Enabled Physics-Guided Self-Supervised Cellular Imaging",
+          "arxiv": "https://doi.org/10.1021/acs.nanolett.6c03149",
+          "importance_tags": [
+            "[방법전환]",
+            "[인프라]"
+          ]
+        },
+        {
+          "title": "Dual-mode structured-light 3D measurement based on a polarization-multiplexed metasurface",
+          "arxiv": "https://doi.org/10.1016/j.optlaseng.2026.110313",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Differentiable inverse design of broadband near-infrared achromatic metalenses using a shared Fourier-feature residual network",
+          "arxiv": "https://doi.org/10.1016/j.optcom.2026.134094",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Polarization-Encoded RMCW LiDAR with Intrinsic Background-Light Rejection via Metasurface-Enabled Differential Detection",
+          "arxiv": "https://doi.org/10.1021/acsphotonics.6c01240",
+          "importance_tags": [
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Structured Illumination Endo-Microscopy With Meta-Optics and Deep Learning",
+          "arxiv": "https://doi.org/10.1002/adma.75995",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "화요일에는 압축 광학(periscope telephoto), 편광 다중화 구조광 3D 계측, 플라즈몬 메타표면 기반 자기지도 세포 이미징처럼 메타표면이 렌즈를 넘어 시스템의 한 모듈이 되는 사례가 나왔습니다. 금요일에는 광대역 근적외 색수차 메타렌즈의 미분가능 역설계, 메타표면 광학 CNN, LiDAR·내시경·THz 수신단까지 이어졌고, 설계 도구가 격자 탐색에서 학습 기반 역설계로 바뀌는 점이 겹쳤습니다. 즉 하드웨어(메타표면)와 후단 신호처리를 함께 설계하지 않으면 경쟁력이 없다는 신호이고, 랩 메타광학 연구의 설계 도구 비교에 바로 연결됩니다.",
+      "confidence": "High",
+      "confidence_note": "화·금 서로 다른 저널 8편 이상, Meta-Optics 버킷 주간 56편 (단 금요일 논문은 제목 기준)",
+      "lab_action": "메타렌즈 역설계 3방식(미분가능 Fourier-feature 신경망·대리모델·격자 탐색)을 같은 목표 초점 효율에서 시뮬레이션 호출 횟수 대비로 비교"
+    },
+    {
+      "cluster": "QPI·홀로그래피 계측이 광학 신경망 추론, 파면 선보정, 편광·세포 반응 정량으로 갈라져 성숙",
+      "papers": [
+        {
+          "title": "Physics-aware optical diffractive neural networks for robust quantitative phase cell classification",
+          "arxiv": "https://doi.org/10.1063/5.0351251",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Optical inference in quantitative phase cell classification",
+          "arxiv": "https://doi.org/10.1063/10.0047700",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Improved wavefront control with spatial light modulators using single-pass phase precompensation",
+          "arxiv": "https://doi.org/10.1016/j.optcom.2026.134070",
+          "importance_tags": [
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Birefringence analysis of chalcogenide glasses and biological tissues by polarization digital holographic microscopy",
+          "arxiv": "https://doi.org/10.1364/ao.616178",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "Quantitative Phase Imaging Reveals Dynamic and Cell-Line-Specific Radiation-Response Phenotypes Across Immune and Tumor Cell Models",
+          "arxiv": "https://doi.org/10.1002/cyto.a.70081",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        }
+      ],
+      "why": "QPI(양적 위상 영상, 빛의 위상 지연으로 세포를 라벨 없이 재는 방식)와 홀로그래피 하드웨어는 목요일에 광학 회절 신경망 추론(ODNN, 블라인드 실측 정확도 77.25%), QPI 세포 분류, SLM 위상 선보정, KK 기반 오프액시스 복원의 다섯 갈래로 동시에 나왔습니다. 금요일에는 편광 디지털 홀로그래픽 현미경의 복굴절 정량과 방사선 반응 표현형 QPI가 뒤를 이었습니다. 위상 영상이 ‘그냥 찍기’에서 ‘물리량을 정량하고 광학 단계에서 추론까지 하는 것’으로 한 단계 넘어갔다는 뜻이고, 랩 핵심 ROI(위상·홀로그래피)에서 가장 직접 연결되는 축입니다.",
+      "confidence": "Medium",
+      "confidence_note": "목·금 이틀, 같은 버킷 7편 (금요일 논문은 제목 기준이라 수치 주장은 보류)",
+      "lab_action": "QPI로 뽑은 위상·복굴절 물리량을 같은 샘플로 반복 촬영해 재현성(변동계수)을 표로 만들고, ODNN식 광학 추론과 디지털 분류기의 정확도·지연시간을 비교"
+    },
+    {
+      "cluster": "희소·불완전 측정에서 단층을 되살리는 복원이 CT 기하 통일과 다모달 확장으로 동시 진행",
+      "papers": [
+        {
+          "title": "Generalized Radon Space: Unified Projection Representation Across CT Geometries",
+          "arxiv": "https://arxiv.org/abs/2612.12735",
+          "importance_tags": [
+            "[방법전환]",
+            "[표준후보]"
+          ]
+        },
+        {
+          "title": "Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space (S-GRS)",
+          "arxiv": "https://arxiv.org/abs/2612.12525",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Unified Continuous Filtered Backprojection by 2D Learnable Interpolation Network (2D-LInFBP)",
+          "arxiv": "https://arxiv.org/abs/2612.12914",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "MAGIC: Motion-aware Gaussian Splatting in Dynamic CBCT Imaging",
+          "arxiv": "https://doi.org/10.1109/tmi.2026.3761711",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Deep learning enables high-fidelity 3D valency reconstruction of nanomaterials from sparse STEM-EELS tomography data",
+          "arxiv": "https://doi.org/10.1038/s41467-026-79539-w",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "수요일 Generalized Radon Space(GRS)·S-GRS·2D-LInFBP는 parallel-beam·fan-beam처럼 서로 다른 CT 측정 기하를 하나의 연속 투영 표현으로 묶어, 한 기하에서 학습한 모델을 다른 기하로 옮길 수 있게 했습니다. 화요일에는 저선량 CBCT·저조영제 CTA가, 금요일에는 동적 CBCT(MAGIC)·STEM-EELS·지구물리 전기 토모그래피까지 같은 ‘적게 재고 더 되살린다’ 방향이 이어졌습니다. 측정 기하가 바뀔 때마다 모델을 새로 만들 필요가 줄 수 있다는 뜻이고, 랩의 FP·광장 촬상처럼 조리개·조명 구성이 다양한 설정에 그대로 질문할 수 있는 틀입니다.",
+      "confidence": "High",
+      "confidence_note": "화·수·금 서로 다른 모달리티(CT, EELS, 지구물리) 8편 이상, 수요일 abstract 기반 5편",
+      "lab_action": "GRS식 기하-독립 표현을 랩 다중 조리개 FP 측정(조명 각도 격자가 다른 2개 구성)에 적용해, 한 구성에서 학습한 복원기가 다른 구성에서 얼마나 유지되는지 측정"
+    }
+  ],
+  "predictions": [
+    {
+      "title": "이벤트 카메라가 “1차 채널”을 넘어 과제 결과 기준 평가로 정착하는가",
+      "claim": "이번 주 화·수 이틀 연속 올라온 이벤트 카메라 흐름이 다음 주에도 이어지고, 평가 기준이 픽셀 오차에서 과제 결과로 옮겨 가는지 확인합니다.",
+      "rationale": "이번 주 daily 클러스터 흐름의 관성과 반전 조건을 함께 본 판정입니다.",
+      "hit_condition": "이벤트 카메라 클러스터가 다음 주 5일 중 2일 이상 등장하고, 그중 1편 이상이 지연시간·주행/추적 성공률 같은 과제 단위 평가를 핵심 기여로 내세운다",
+      "miss_condition": "다음 주 5일 중 1일 이하만 이벤트 카메라가 등장하거나, 등장해도 모두 기존 EPE·정확도 지표 경쟁에 머문다"
+    },
+    {
+      "title": "의료·병리 AI의 ‘정확도 이후’ 평가(보정·OOD·벤치마크 감사)가 계속 이어지는가",
+      "claim": "목·금 이틀 연속 나온 사후 점검 흐름이 의료·병리를 넘어 다른 영상 복원 논문으로도 이어지는지 확인합니다.",
+      "rationale": "이번 주 daily 클러스터 흐름의 관성과 반전 조건을 함께 본 판정입니다.",
+      "hit_condition": "다음 주 5일 중 3일 이상에서 의료·병리·복원 논문이 보정·불확실성·OOD·환각 탐지·벤치마크 감사를 핵심 기여로 내세운다",
+      "miss_condition": "다음 주 5일 중 3일 이상 의료 AI 논문이 다시 단일 정확도(AUC·Dice) 보고 중심으로 돌아간다"
+    },
+    {
+      "title": "Gaussian splatting이 측정 forward model을 안에 품는 방향이 FP·홀로그래피·현미경까지 오는가",
+      "claim": "이번 주 DAH-GS·CryoSHARP·LEO-Gaussian으로 확인된 ‘측정 물리 내장형 3DGS’가 광학 계산 영상(현미경·홀로그래피·FP) 쪽에도 나타나는지 확인합니다.",
+      "rationale": "이번 주 daily 클러스터 흐름의 관성과 반전 조건을 함께 본 판정입니다.",
+      "hit_condition": "다음 주 5일 중 1일 이상에서 3DGS/NeRF 계열 논문이 현미경·홀로그래피·ptychography·분광 PSF 등 광학 측정 모델을 forward model로 내장한다",
+      "miss_condition": "다음 주 5일 내내 3DGS 논문이 RGB·로봇·자율주행 장면에만 머문다"
+    }
+  ],
+  "prediction_review": [
+    {
+      "title": "목요일 반짝했던 이벤트 카메라 1차 입력화와 AI 생성 이미지 판별 네 그룹화가 다음 주에도 재현되는가",
+      "label": "✅",
+      "reason": "적중 조건은 ‘5일 중 2일 이상에서 이벤트 카메라가 표준 과제의 1차 입력으로 쓰이는 논문이 1편 이상’(또는 AI 생성 이미지 판별 클러스터 재등장)이었습니다. 화요일(SwiftEvGS·DEWM 등 4편)과 수요일(LeDet·Legato-GS·EventPilot 등 5편) 이틀 연속 이벤트 카메라가 클러스터로 올라 조건을 충족했습니다. AI 생성 이미지 판별은 재등장하지 않았지만 조건이 ‘또는’이라 적중입니다."
+    },
+    {
+      "title": "Feed-forward 3D 복원의 질문 축이 다음 주에도 “신뢰도/역할분담/증거·오류검출”에 머무는가",
+      "label": "◐",
+      "reason": "적중 조건은 ‘5일 중 3일 이상에서 대표 논문이 신뢰도·불확실성·역할분담·오류검출을 핵심 기여로’였는데, 해당하는 날은 목요일(Conformal Uncertainty·Pictorial Bias)이 명확하고 월요일(Robust3R의 강건성)이 부분적이었습니다. 반대로 빗나감 조건(‘3일 이상 순수 성능·속도 경쟁’)도 금요일 MoG 효율화 한 번뿐이라 성립하지 않았고, 화·수요일은 3DGS가 다른 촬상 모달리티·CT 기하 통일 쪽으로 번져 둘 다 아닌 제3의 방향이었습니다. 그래서 부분 적중으로 봅니다."
+    },
+    {
+      "title": "PulseUNet의 “반복계산 → 실시간” 전환이 다음 주 렌즈리스·Fourier ptychography로 더 번지는가",
+      "label": "✗",
+      "reason": "적중 조건은 ‘5일 중 1일 이상에서 렌즈리스 또는 FP 버킷에 foundation-model/실시간 추론을 표방하는 논문이 등장’이었는데, 두 버킷의 닷새 합산은 FP 14편·Lensless 2편이었고 daily 기록은 ‘실질 신호 거의 없음’(월·화·수)이 반복됐습니다. 해당 표방 논문이 클러스터 표나 daily에서 확인되지 않아 빗나감으로 판정합니다(제목·daily 기록 기준이며 본문 전수 확인은 아님)."
+    }
+  ],
+  "themes": [
+    {
+      "title": "3DGS는 렌더링 도구에서 ‘측정 물리를 품은 범용 역문제 solver’로, 그리고 그 결과를 믿어도 되는지 점검하는 도구와 함께 진화",
+      "summary": "월요일 백본 전이, 화요일 신호 부족 모달리티(분광·cryo-EM), 목요일 컨포멀 불확실성, 금요일 비가시광·효율화까지 같은 기술이 질문을 바꿨습니다. 다음 주에는 이 확장이 광학 계산 영상(FP·홀로그래피)에 닿는지가 관건입니다.",
+      "confidence": "High"
+    },
+    {
+      "title": "센서가 ‘보조’에서 ‘1차 채널’로 — 이벤트 카메라와 메타표면, 평가 기준도 함께 흔들림",
+      "summary": "이벤트 카메라는 화·수 이틀 연속 1차 입력이 되었고, 메타표면은 렌즈 소자에서 시스템 모듈로 올라섰습니다. 두 흐름 모두 하드웨어와 후단 학습을 함께 설계해야 하고, 평가도 과제 결과로 옮겨 가야 한다는 점이 공통입니다. 다음 주에는 이 평가 이동이 이어지는지를 봅니다.",
+      "confidence": "High"
+    },
+    {
+      "title": "병리·의료 영상 AI의 ‘정확도 이후’ — 파이프라인 정리와 평가·감사로 이동하는 한 주",
+      "summary": "라벨프리·가상 염색(화·수), WSI 다섯 단계(목), 보정·OOD·벤치마크 감사(금)로 이어졌습니다. 같은 기간 3D·초해상 MRI에서도 사후 점검이 따로 등장해, 신뢰 확인이 의료 밖으로 번지고 있습니다. 다음 주에는 이 흐름이 복원 일반으로 번지는지가 관건입니다.",
+      "confidence": "High"
+    }
+  ],
+  "top5": [
+    {
+      "title": "CryoSHARP: A Unified Gaussian Splatting Framework for Homogeneous and Heterogeneous Cryo-EM Reconstruction",
+      "arxiv": "https://arxiv.org/abs/2612.09739",
+      "why": "cryo-EM처럼 반복 알고리즘이 지배하던 분야에 3DGS가 통합 solver로 들어와 4개 EMPIAR 데이터셋에서 기존 CryoSplat을 앞서고 CryoBench 비균일성 벤치마크에서 1~2위를 기록했습니다. 이번 주 ‘3DGS가 측정 물리를 품은 solver가 된다’는 축을 가장 구체적으로 보여줍니다.",
+      "tag": "[방법전환]"
+    },
+    {
+      "title": "Scalable Plasmonic Metasurface-Enabled Physics-Guided Self-Supervised Cellular Imaging",
+      "arxiv": "https://doi.org/10.1021/acs.nanolett.6c03149",
+      "why": "플라즈몬 메타표면의 형광 증폭 hotspot 격자를 자기지도 디노이징의 물리 사전 정보로 써서, 정답 영상 없이도 라이브 세포 영상을 복원합니다. 메타광학과 계산 현미경이라는 랩 두 축이 한 논문에서 만나 주간 대표로도 골랐습니다.",
+      "tag": "[방법전환]"
+    },
+    {
+      "title": "Generalized Radon Space: Unified Projection Representation Across CT Geometries",
+      "arxiv": "https://arxiv.org/abs/2612.12735",
+      "why": "서로 다른 CT 측정 기하를 연속 투영 표현 하나로 묶어, 한 기하에서 학습한 모델을 다른 기하로 옮길 수 있게 합니다. 수요일 CT 기하 통일 흐름의 기반이라 후속 논문이 계속 쓸 만한 표현입니다.",
+      "tag": "[방법전환]"
+    },
+    {
+      "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
+      "arxiv": "https://arxiv.org/abs/2612.15426",
+      "why": "3DGS 렌더링에 픽셀 단위 불확실성과 유한 표본 보장을 붙인 논문입니다. ‘결과를 믿어도 되는가’를 사후 점검하는 목요일 흐름을 이론적 보장까지 연결해, 랩 복원 결과에 붙이기 가장 쉬운 형태입니다.",
+      "tag": "[평가축]"
+    },
+    {
+      "title": "Beyond Endpoint Error: Evaluating Event-Based Optical Flow by Driving Outcomes",
+      "arxiv": "https://arxiv.org/abs/2612.13148",
+      "why": "광류 오차가 낮아도 주행 결과가 좋은지는 별개라고 지적하며 이벤트 카메라 평가를 ‘과제 결과’로 옮깁니다. 이벤트 흐름이 센서 성능 경쟁을 넘어 평가 기준 논쟁으로 들어간 신호입니다.",
+      "tag": "[평가축]"
+    }
+  ],
+  "next_week_actions": [
+    {
+      "title": "CryoSHARP·DAH-GS식 측정 내장 3DGS를 랩 FP/홀로그래피 다중측정 복원의 대안 solver로 비교",
+      "action": "랩 보유 FP 또는 홀로그래피 다중측정 데이터 1종에 공개 코드/재구현을 적용해, 기존 반복 복원 대비 해상도(PSNR/SSIM)·소요시간·메모리를 같은 조건에서 측정합니다.",
+      "expected_output": "기존 반복 복원 vs 측정 내장 3DGS의 해상도·시간·메모리 비교표"
+    },
+    {
+      "title": "Plasmonic 메타표면 hotspot prior 자기지도 디노이징의 개념검증을 랩 형광 현미경 시뮬레이션으로 재현",
+      "action": "규칙적 hotspot 격자를 사전 정보로 쓰는 자기지도 디노이징을 시뮬레이션 영상으로 구현하고, hotspot 사이에 걸치는 세포·움직임 조건에서의 성능 저하를 확인합니다.",
+      "expected_output": "hotspot 사전정보 유무에 따른 SNR 개선·실패 조건 표"
+    },
+    {
+      "title": "PCD·Conformal식 신뢰도 점수를 랩 초해상/복원 결과에 붙여 오차와의 상관 곡선 만들기",
+      "action": "랩 FP/홀로그래피 초해상 복원 결과 1세트에 reference-free 환각 탐지와 픽셀 불확실성 구간을 적용해, 점수가 높은 구역과 실제 복원 오차가 얼마나 겹치는지 측정합니다.",
+      "expected_output": "신뢰도 점수 vs 실제 복원 오차 캘리브레이션 곡선"
+    }
+  ],
+  "skim_only": [
+    {
+      "title": "[Watch-only] 물리방정식을 손실에 넣는 PINN의 광학·계측 확산 (파면 복원·레이저 계측·PDE)",
+      "note": "금요일 하루, 제목 기준 4편이고 광학 연결이 약해 Low로 둡니다. 다음 주에 FP·QPI 복원에 직접 들어오는지 지켜봅니다.",
+      "confidence": "Low"
+    },
+    {
+      "title": "[Watch-only] 월요일의 world/action 모델 단순화(FAR)와 agent harness 감사",
+      "note": "월요일 하루만 대표 클러스터였고 이후 재현이 없습니다. 랩 ROI와는 멀어서 후속 반복 여부만 지켜봅니다.",
+      "confidence": "Low"
+    },
+    {
+      "title": "[Watch-only] Fourier Ptychography·Lensless 공백",
+      "note": "닷새 합산 14편·2편으로 구조적 공백이 이어집니다. 키워드 확장(aperture synthesis, coded illumination)이 필요한지 다음 주 daily에서 점검합니다.",
+      "confidence": "Low"
+    }
+  ]
+}
