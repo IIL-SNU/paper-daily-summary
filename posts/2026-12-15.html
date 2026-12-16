@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang=ko>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Daily Briefing — 2026-12-15</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:1rem 1.5rem;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.75;color:#1a1a1a;font-size:15px;word-break:keep-all}
+h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem;margin-top:1rem}
+h2{font-size:1.1rem;margin-top:2rem;color:#2a2a6e;padding-bottom:.3rem;border-bottom:1px solid #e0e0f0}
+h3{font-size:1rem;margin-top:1.2rem;color:#0d1117}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.87rem}
+th,td{border:1px solid #ccc;padding:.55rem .8rem;vertical-align:top;text-align:left}
+th{background:#f0f0f8;font-size:.83rem;font-weight:600}
+blockquote{border-left:4px solid #2a2a6e;padding:.6rem 1.1rem;margin:1rem 0;background:#f8f8ff;border-radius:0 6px 6px 0;color:#0c0c3a;font-size:.95rem}
+a{color:#2a2a6e}
+a:hover{text-decoration:underline}
+.home{display:inline-block;padding:6px 12px;background:#f3f4f6;color:#374151;border:1px solid #d1d5db;border-radius:7px;font-size:13px;font-weight:500;margin:0 0 14px;text-decoration:none}
+.meta{font-size:13px;color:#3b434d;padding:11px 16px;background:#f6f8fa;border-left:3px solid #7c3aed;border-radius:6px;margin:12px 0 20px}
+.meta div{margin:2px 0}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:9px;background:#fef3c7;color:#854d0e;border:1px solid #fde68a;margin-left:4px}
+.pill.a{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.pill.b{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.ins{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:13px 18px;margin:10px 0}
+.ins h3{margin-top:0;color:#14532d}
+.ins .conf-note{font-size:12.5px;color:#166534;margin-top:4px}
+.dd{background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:18px 24px;margin:14px 0}
+.dd h3{margin-top:0;color:#713f12}
+.tag{font-weight:600;color:#854d0e;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px;margin:12px 0 3px}
+.risk{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:13px 17px;margin:10px 0;font-size:13.5px;color:#7c2d12}
+.risk p{margin:.4rem 0}
+.bucket-bar{font-family:monospace;display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13.5px}
+.bucket-bar .nm{flex:0 0 250px;color:#475569}
+.bucket-bar .bar{flex:1;height:13px;background:#eef2ff;border-radius:3px;overflow:hidden}
+.bucket-bar .fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#7c3aed)}
+.bucket-bar .n{flex:0 0 48px;text-align:right;font-variant-numeric:tabular-nums}
+.skim{background:#f9f9f9;border:1px solid #e5e7eb;border-radius:7px;padding:11px 16px;margin:8px 0;font-size:13.5px;color:#555}
+.roi-item{margin:.7rem 0;font-size:.88rem;padding:.5rem .8rem;border-left:3px solid #c7d2fe;background:#fafbff}
+.roi-item strong{color:#2a2a6e}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid #e5e7eb;color:#666;font-size:12.5px;line-height:1.7}
+hr{border:none;border-top:1px solid #e5e7eb;margin:2rem 0}
+</style>
+<style id=dark-theme>
+html[data-theme=dark] body{background:#0d1117;color:#c9d1d9}
+html[data-theme=dark] .container{background:#161b22;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] h4{color:#e6edf3}
+html[data-theme=dark] a{color:#58a6ff}
+html[data-theme=dark] hr{border-color:#30363d}
+html[data-theme=dark] .lead,html[data-theme=dark] .cats,html[data-theme=dark] .sub,html[data-theme=dark] .footer,html[data-theme=dark] .conf-note,html[data-theme=dark] small,html[data-theme=dark] .entry .d,html[data-theme=dark] .entry .s,html[data-theme=dark] .br .nm,html[data-theme=dark] .bucket-bar .nm{color:#8b949e}
+html[data-theme=dark] .entry,html[data-theme=dark] .entry .t{color:#e6edf3}
+/* neutral light surfaces -> dark slate */
+html[data-theme=dark] .meta,html[data-theme=dark] .home,html[data-theme=dark] .skim,html[data-theme=dark] .roi-item,html[data-theme=dark] .tc,html[data-theme=dark] blockquote,html[data-theme=dark] .thesis,html[data-theme=dark] th,html[data-theme=dark] table.cl th,html[data-theme=dark] .entry,html[data-theme=dark] pre,html[data-theme=dark] code{background:#1c2330;border-color:#30363d;color:#c9d1d9}
+html[data-theme=dark] .home:hover,html[data-theme=dark] .entry:hover{background:#222b3a;border-color:#3d4759}
+html[data-theme=dark] table,html[data-theme=dark] th,html[data-theme=dark] td{border-color:#30363d}
+html[data-theme=dark] .br .bar,html[data-theme=dark] .bucket-bar .bar{background:#21304a}
+/* semantic tinted boxes -> dark tint + readable accent text */
+html[data-theme=dark] .ins,html[data-theme=dark] .action-card{background:#13241b;border-color:#1f3b2a}
+html[data-theme=dark] .hot,html[data-theme=dark] .hot-box{background:#291719;border-color:#4a2327}
+html[data-theme=dark] .cold,html[data-theme=dark] .cold-box,html[data-theme=dark] .pred-card{background:#15212f;border-color:#243a52}
+html[data-theme=dark] .dd,html[data-theme=dark] .theme-card{background:#272110;border-color:#473c14}
+html[data-theme=dark] .risk{background:#271d10;border-color:#473414}
+html[data-theme=dark] .pill{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .tag{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .pill.a{background:#291719;color:#fca5a5;border-color:#4a2327}
+html[data-theme=dark] .pill.b{background:#15212f;color:#93c5fd;border-color:#243a52}
+html[data-theme=dark] .entry.wk{background:#272110;border-color:#5c4d1a}
+/* floating toggle button */
+#themeToggle{position:fixed;top:14px;right:14px;z-index:99;width:38px;height:38px;border-radius:50%;border:1px solid #d0d7de;background:#fff;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s}
+#themeToggle:hover{transform:scale(1.08)}
+html[data-theme=dark] #themeToggle{background:#21262d;border-color:#30363d;color:#e6edf3}
+@media print{#themeToggle{display:none}}
+html[data-theme=light] body{background-color:#fff}
+</style>
+<script>(function(){try{var k='theme',s=localStorage.getItem(k);if(!s)s=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+</head>
+<body>
+<a class=home href="../index.html">← 홈</a>
+<h1>Imaging Intelligence Daily Briefing — 2026-12-15 (화요일)</h1>
+<div class=meta>
+  <div>📅 발행일: 2026-12-15 (화요일) · arXiv+저널 daily (source_mode=new, listing_date=2026-12-15)</div>
+  <div>📚 소스: 5개 추적 카테고리 전부 /new listing이 'Tuesday, 15 December 2026'으로 post_date와 일치함을 확인했고, scripts/fetch_arxiv.py로 /new를 파싱했습니다.</div>
+  <div>🔢 arXiv: new+cross 1,481편 (cs.LG 520 · cs.CV 419 · cs.AI 453 · eess.IV 21 · eess.SP 68, replacements 제외 · arxiv_id YYMM=2612 일치)</div>
+  <div>🔢 저널: Crossref 434건(OpenAlex enrich 38건) + OpenAlex works 40건 · 중복 제거 후 총 스캔 1,687건 → ROI 배정 504건 (29.9%, 범용 ML 논문 비중 때문에 40% 가이드라인 미달)</div>
+</div>
+<h2>📌 오늘의 결론</h2>
+<blockquote>
+오늘은 <strong>"복원 알고리즘이 측정 기하·수차 오차를 직접 떠안는다"</strong>가 CT와 디지털 홀로그래피로 번진 날입니다. 어제는 3D Gaussian splatting에서 카메라 포즈 오차를 복원 변수로 넣는 논문이 모였다면, 오늘은 TorchTomo가 CT의 회전 중심 오프셋과 환자 움직임을 복원 결과의 데이터 일치도만으로 보정하고(회전 중심은 알려진 검출기 이동량을 0.031 bin 이내로 추적), aberration-aware 다초점 디지털 홀로그래피와 self-calibrated DHM 저널 논문이 같은 날 등록됐습니다. 한편 cs.LG 쪽에서는 looped transformer가 6편, world-action model이 5편 나와 "깊이를 늘리는 방법"보다 "내부에서 무슨 일이 벌어지는지 뜯어보는 쪽"으로 연구 질문이 옮겨갔고, 의료 foundation model 평가는 정확도 대신 "스캐너가 바뀌어도 같은 환자가 같은 위험군으로 분류되는가"를 묻기 시작했습니다. Fourier ptychography와 lensless 쪽 신호는 오늘 사실상 없습니다(분류기가 잡은 lensless 2편은 키워드 오탐).
+</blockquote>
+<h2>🔭 주간 동향</h2>
+<p>오늘 2026-12-15 5개 추적 카테고리의 /new listing이 모두 당일(화요일)로 확인됐고, arXiv new+cross는 1,481편(cs.LG 520 · cs.CV 419 · cs.AI 453 · eess.IV 21 · eess.SP 68)입니다. 화요일은 주말에 쌓인 제출이 한꺼번에 공지되는 날이라 월요일(716편)의 두 배 수준이며, 12/1·12/8 화요일과 같은 패턴이라 parser 오류로 보지 않았습니다. 중복 제거 후 arXiv 1,213편과 저널 474건, 총 1,687건 가운데 504건이 ROI 버킷에 배정됐습니다. 다만 배정분의 상당수는 cs.LG·cs.AI 범용 논문이 키워드로 걸린 것이라, 진짜 광학·계산영상 신호는 Phase/Holography 저널 몇 편과 CT·event camera 논문으로 좁혀집니다. 제목에 광학 키워드가 있어도 실제로는 RF 메타표면 빔포밍(eess.SP 3편)이나 천문·음향 홀로그래피인 경우가 많아 이런 논문은 클러스터 근거에서 제외했습니다.</p>
+<h2>🧭 어제와 달라진 점</h2>
+<p>월요일(12/14) daily는 3DGS의 포즈·장착 오차 흡수, Fourier ptychography의 FFT 없는 복원, frozen foundation 위의 얇은 readout이 중심이었습니다. 오늘은 "오차를 복원 안에서 푼다"는 큰 방향이 그대로 이어지되 대상이 카메라 포즈에서 CT 스캔 기하와 홀로그램 수차로 바뀌었습니다. 의료 AI 쪽은 어제의 "얇은 head로 적응" 이야기가 오늘은 "그 적응이 스캐너 변화에서도 위험군을 유지하는가"라는 검증 질문으로 넘어갔고, FP 단일 논문이 이끌던 광학 쪽 목소리는 오늘 약해졌습니다. 따라서 오늘 daily는 어제 cluster를 반복하지 않고 새로 묶었습니다.</p>
+<h2>🧩 오늘의 클러스터 지도</h2>
+<table>
+<thead>
+<tr><th>Cluster</th><th>대표 논문</th><th>왜 중요?</th><th>Confidence</th><th>Lab action</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>측정 기하·수차 오차를 별도 보정 단계가 아니라 미분가능한 순방향 모델 안에서 푸는 흐름이 CT와 홀로그래피로 확장</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.22915" target=_blank>TorchTomo</a> <span class="pill b">IV</span><br>
+    <a href="https://arxiv.org/abs/2612.19146" target=_blank>ViewGuard (희소 view CT)</a> <span class="pill b">CV</span><br>
+    <a href="https://doi.org/10.1016/j.optlaseng.2026.110319" target=_blank>Aberration-aware 미분가능 다초점 DH</a> <span class="pill b">JNL</span><br>
+    <a href="https://doi.org/10.1007/s12596-026-03408-4" target=_blank>Self-calibrated DHM (optical neural field)</a> <span class="pill b">JNL</span>
+  </td>
+  <td>CT는 "회전 중심과 각도를 정확히 안다"는 가정 위에서 재구성했고, 홀로그래피는 수차를 미리 측정해 빼는 방식이 많았습니다. 오늘은 그 가정을 풀어서, 복원 결과가 측정값과 얼마나 일치하는지를 그대로 보정 목적함수로 쓰는 논문이 같이 나왔습니다. TorchTomo는 view별 각도·검출기 이동·선원 거리를 학습 가능한 파라미터로 열고, 회전 중심을 알려진 이동량 0.031 bin 이내로 추적하면서 격자 탐색과 같은 정확도를 2.5~3.5배 빠르게 얻었다고 보고합니다(abstract). ViewGuard는 같은 발상을 신뢰도 평가에 쓰는데, 12 view에서만 AUROC가 0.920→0.922로 거의 오르지 않아 "각도 표본을 바꿔도 증거가 안정적인가"라는 질문 자체가 더 중요해 보입니다. 홀로그래피 저널 두 편은 abstract 없이 제목만 확인돼 방향 신호로만 봅니다. 즉 앞으로는 보정을 따로 하고 복원을 하는 파이프라인보다, 복원과 보정을 한 번에 최적화하는 설계를 기본값으로 비교해야 한다는 뜻입니다.</td>
+  <td>High<br><small>서로 다른 분야(CT·홀로그래피) 4편이 같은 질문. 단 홀로그래피 2편은 abstract 미확인</small></td>
+  <td>랩 FP 데이터에서 LED 위치를 의도적으로 0.5~2픽셀 어긋나게 만든 뒤, TorchTomo식 data-consistency 목적함수로 위치를 복원 변수에 포함했을 때와 사전 보정만 했을 때의 위상 오차를 같은 표로 비교</td>
+</tr>
+<tr>
+  <td><strong>Looped transformer가 '깊이 늘리기' 단계를 지나 내부 상태를 해부하고 고치는 단계로 넘어감</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.20316" target=_blank>ReCoIL</a> <span class="pill b">CL</span><br>
+    <a href="https://arxiv.org/abs/2612.21288" target=_blank>Looped Transformers Share One Feature Space</a> <span class="pill b">LG</span><br>
+    <a href="https://arxiv.org/abs/2612.21667" target=_blank>Dynamics of Channel Dominance</a> <span class="pill b">LG</span><br>
+    <a href="https://arxiv.org/abs/2612.22671" target=_blank>DeltaLoop</a> <span class="pill b">LG</span><br>
+    <a href="https://arxiv.org/abs/2612.21564" target=_blank>LoopDelta</a> <span class="pill b">LG</span>
+  </td>
+  <td>Looped transformer는 같은 층을 여러 번 반복해 파라미터를 늘리지 않고 연산 깊이만 키우는 모델입니다. 예전 논문은 "반복하면 추론이 좋아진다"를 보였는데, 오늘 나온 여섯 편은 반복 안에서 실제로 무슨 일이 일어나는지를 묻습니다. ReCoIL은 모델이 "전제가 빠졌다"고 쓰고도 계속 답을 향해 계산해 버리는 인식-제어 불일치를 이름 붙였고, DeltaLoop은 같은 attention을 반복하면 업데이트가 거의 같은 방향으로 쌓여 norm이 튄다는 점을 짚어 쓰기(write) 제어를 파라미터 0.1% 미만으로 더합니다. Channel Dominance는 특정 채널이 반복마다 어떻게 지배력을 잃는지, LoopDelta는 루프마다 따로 쌓이는 KV cache를 기준점+잔차로 압축하는 비트 배분을 다룹니다. 가중치를 공유해 반복하는 구조는 랩에서 쓰는 deep unfolding(복원 알고리즘을 층으로 펼친 네트워크)과 같은 꼴이라, 이 진단 도구들을 그대로 빌려 올 수 있습니다.</td>
+  <td>High<br><small>서로 다른 6편이 같은 구조의 서로 다른 약점을 다룸. 평가 벤치마크는 아직 제각각</small></td>
+  <td>FP·lensless unrolled 복원 네트워크의 반복 단계별 residual norm과 채널 지배도를 DeltaLoop 진단 방식으로 측정해 norm이 튀는 반복 단계가 있는지 점검</td>
+</tr>
+<tr>
+  <td><strong>World model이 영상 외형 생성에서 3D 구조·상태를 직접 다루는 쪽으로 이동, 자율주행과 로봇에서 동시에</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.20739" target=_blank>EvolveWM</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.21728" target=_blank>AuxGeoWAM</a> <span class="pill b">RO</span><br>
+    <a href="https://arxiv.org/abs/2612.22137" target=_blank>GaLaDrive</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.22613" target=_blank>DriveRSI</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.21326" target=_blank>From Pixels to Structure</a> <span class="pill b">CV</span>
+  </td>
+  <td>World-action model(WAM)은 미래 장면과 행동을 함께 예측하는 모델입니다. 대부분 대형 비디오 생성 모델 위에 만들어져 외형까지 그려야 했는데, 오늘은 외형을 빼고 필요한 구조만 남기는 시도가 다섯 편 나왔습니다. GaLaDrive는 3D 의미 Gaussian 잠재 공간에서 계획하고, AuxGeoWAM은 "깊이가 몇 센티미터만 틀려도 잡기에 실패한다"는 점에서 기하 보조 학습을 넣습니다. EvolveWM은 관측이 끊겨도 세계 상태가 계속 진행되도록 상태 진화를 실행 가능한 규칙으로 분리하고, From Pixels to Structure는 공간 기억을 compact state-space로 압축합니다. 그래서 world model 평가도 영상이 그럴듯한지가 아니라, 상태가 끊겨도 일관적인지와 기하가 맞는지로 옮겨가야 합니다. 랩에는 간접적이지만 "물리 상태를 앞세우고 외형은 나중"이라는 설계가 광학 forward model과 닮았습니다.</td>
+  <td>High<br><small>서로 다른 5편이 외형 대신 구조 상태를 강조. 벤치마크는 자율주행·로봇으로 분산</small></td>
+  <td>랩 3D 복원 실험에서 깊이 오차를 구간별로 키우며 복원 품질이 얼마나 민감한지 곡선으로 그려, AuxGeoWAM의 기하 보조 손실이 이 곡선을 완만하게 만드는지 확인</td>
+</tr>
+<tr>
+  <td><strong>의료 foundation model 평가가 정확도에서 '스캐너·모달리티가 바뀌어도 판단이 같은가'로 이동</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.19138" target=_blank>Same Glass, Different Risk</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.19226" target=_blank>Echo FM 사전등록 점검(EF vs 심실 크기)</a> <span class="pill b">IV</span><br>
+    <a href="https://arxiv.org/abs/2612.19954" target=_blank>Fetal ultrasound FM 표현 비교</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.19146" target=_blank>ViewGuard</a> <span class="pill b">CV</span>
+  </td>
+  <td>의료 AI는 지금까지 AUROC나 C-index 같은 구분 능력으로 foundation model을 비교했습니다. 오늘은 그 숫자가 같아도 환자가 어느 위험군에 들어가는지가 바뀔 수 있다는 점을 보인 논문이 중심입니다. Same Glass는 같은 슬라이드를 다른 스캐너로 다시 스캔하면 13개 FM 중 일부에서 위험군 일치도가 우연 수준(κ=0.00)까지 떨어지는데 C-index 중앙값은 0.01밖에 안 변한다고 보고합니다. Echo 논문은 FM이 박출률을 운동이 아니라 심실 크기에서 읽는 정도를 사전등록 검정으로 재고, 태아 초음파 논문은 18개 FM이 성능은 비슷해도 표현은 부분적으로만 일치한다고(전역 0.41, 국소 0.17) 보였습니다. 정확도가 같다고 같은 근거로 판단한다는 보장이 없으니, 가상 염색·병리 모델을 쓸 때도 정확도 표 옆에 스캐너 변화 후 판단 일치도를 같이 적어야 합니다.</td>
+  <td>High<br><small>서로 다른 장기·모달리티 3편이 같은 형태의 반례. 이식 가능성은 abstract만으로는 제한적</small></td>
+  <td>랩 가상 염색 모델 출력에 서로 다른 스캐너 2종(또는 스캐너 변형 시뮬레이션)을 적용해 같은 슬라이드의 downstream 분류 κ 일치도를 정확도와 같은 표로 보고</td>
+</tr>
+<tr>
+  <td><strong>Gaussian splatting 연구가 화질 경쟁에서 학습 시간·메모리·초기화 비용 경쟁으로 이동</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.21437" target=_blank>Fast4DGS</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.21286" target=_blank>CC-GS</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.21400" target=_blank>Better Starts, Better Splats</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.21270" target=_blank>SensitiveSplat</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.21736" target=_blank>RefSift-GS</a> <span class="pill b">CV</span>
+  </td>
+  <td>3D Gaussian splatting은 이미 화질이 충분히 좋아져서, 오늘은 "얼마나 싸고 빠르게 학습하는가"를 직접 겨냥한 논문이 여러 편 나왔습니다. Fast4DGS는 동적 장면 4DGS 학습을 Adam 대신 구조를 이용한 2차 최적화로 몇 분 안에 끝내려 하고, CC-GS는 수십 GB가 필요한 3DGS 학습을 CPU-GPU 블록 단위로 쪼개 노트북·엣지 GPU에서도 돌리려 합니다. Better Starts는 새로 추가되는 Gaussian이 기존 것과 같은 픽셀 기울기를 공유하는 중복을 줄이고, SensitiveSplat은 feed-forward 예측에서 장면 복잡도에 맞춰 Gaussian 수를 줄입니다. 이 흐름은 랩이 볼륨·light-field 데이터를 Gaussian 표현으로 다루려 할 때 학습 비용이 병목이라는 점을 해소해 주는 방향입니다. 다만 abstract에는 정량 비교가 거의 없어 본문 확인이 필요합니다.</td>
+  <td>Medium<br><small>5편이 같은 병목(학습 비용)을 겨냥. 수치와 비교 baseline은 abstract에서 확인 불가</small></td>
+  <td>Fast4DGS와 CC-GS 코드를 랩 light-field/볼륨 데이터 1세트에서 학습 시간·GPU 메모리·PSNR을 한 표로 비교</td>
+</tr>
+<tr>
+  <td><strong>Event camera 논문이 추적·재구성·오도메트리에서 동시에 '학습 가능한 이벤트 표현'을 전면에 둠</strong></td>
+  <td>
+    <a href="https://arxiv.org/abs/2612.20969" target=_blank>EHR (events+frames 인체 재구성)</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.22313" target=_blank>Event Perturbation Field</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.22628" target=_blank>DEMO (event-inertial odometry)</a> <span class="pill b">CV</span><br>
+    <a href="https://arxiv.org/abs/2612.21950" target=_blank>ELMA</a> <span class="pill b">CV</span>
+  </td>
+  <td>Event camera는 밝기 변화가 생긴 픽셀만 비동기로 기록하는 센서라, 빠른 움직임과 큰 명암비에 강합니다. 문제는 희소하고 비동기인 이벤트를 어떤 표현으로 바꿔 신경망에 넣느냐였고, 그동안은 사람이 설계한 인코딩에 의존했습니다. 오늘 논문들은 이 표현 자체를 과제에 맞춰 학습합니다. Event Perturbation Field는 추적 목적에 맞춘 학습형 이벤트 벡터장을 만들고, DEMO는 정보가 많은 이벤트 patch를 신경망으로 골라 odometry에 넣습니다. EHR은 RGB와 event를 합쳐 머리 mesh 오차를 이벤트 기반 프레임 합성 대비 14%, 선형 보간 대비 44% 줄였다고 보고합니다(abstract). 이 센서가 계산영상의 새 하드웨어 후보라면, 표현을 정해 놓고 쓰는 시대가 끝나고 있다는 신호입니다.</td>
+  <td>Medium<br><small>4편이 같은 방향. 서로 다른 응용이라 같은 평가 축은 없음</small></td>
+  <td>event 표현(학습형 vs 고정 voxel)을 랩이 접근 가능한 event 데이터 하나에서 같은 tracker로 바꿔 끼우는 ablation 설계</td>
+</tr>
+</tbody>
+</table>
+<p><small>보조 클러스터 근거: diffusion/flow RL(FlowPPO·TanPPO·FreeRoll)은 3편이 같은 rollout·정밀도 비용을 다루지만 랩 직접 연관이 약해 표에는 올리지 않고 Skim-only에 두었습니다.</small></p>
+<h2>🔬 도메인 Watch Lens</h2>
+<div class=skim>
+<p>· <strong>Fourier Ptychography</strong>: 0편(버킷의 2편은 원적외선 간섭계 저널과 ISAR 레이더). 어제 Phase-space splatting 이후 후속 신호 없음.</p>
+<p>· <strong>Lensless/Coded</strong>: 분류기가 2편을 잡았지만 음향 relief 역설계와 offline planning 논문으로 키워드 오탐입니다.</p>
+<p>· <strong>Phase/Holography</strong>: 디지털 홀로그래피·QPM 저널 5편 안팎이 클러스터 1의 광학 근거. abstract가 비어 있는 논문이 있어 제목 기준입니다.</p>
+<p>· <strong>Meta-Optics</strong>: 광학 메타표면 저널 약 8편이 있으나 개별 응용(편광 변환·센서·안테나)이라 단일 클러스터로 묶을 공통 질문이 없습니다. eess.SP 3편은 RF 메타표면입니다.</p>
+<p>· <strong>Light-Field/Novel Sensors</strong>: event camera arXiv 4편이 클러스터 5. light-field 저널은 deraining과 디스플레이 각 1편.</p>
+<p>· <strong>Virtual Staining/Pathology</strong>: 병리 FM 스캐너 일치도(Same Glass)가 클러스터 4의 핵심. 나머지 버킷 편수는 범용 ML 오탐이 큽니다.</p>
+</div>
+<h2>📐 arXiv(방법) vs 저널(응용) 대비</h2>
+<p>arXiv는 looped transformer, world-action model, 의료 FM 평가, Gaussian splatting 학습 비용처럼 <strong>방법·평가</strong> 논문이 중심입니다. 저널은 디지털 홀로그래피 정량 분석(AutoAP-DHM, QPM mitophagy), X-ray speckle 위상 복원, 메타표면 편광 홀로그래피처럼 <strong>측정과 응용</strong> 쪽입니다. 같은 단어 "holography"가 저널에서는 광학 홀로그램과 음향·RF·천문으로 갈려 있어 키워드만으로 묶지 않았습니다. 다만 두 쪽 모두 "보정·수차를 복원 모델 안에 넣는다"는 방향에서 만났다는 점이 오늘의 접점입니다.</p>
+<h2>💡 오늘의 인사이트</h2>
+<div class=ins>
+<h3>보정 단계가 복원에 합쳐지는 흐름이 CT·홀로그래피까지 확장</h3>
+<p>예전에는 CT의 회전 중심이나 홀로그램의 수차를 미리 따로 측정해 보정한 뒤 복원했습니다. 오늘 TorchTomo는 각도·검출기 이동·선원 거리를 학습 가능한 변수로 열어 복원의 데이터 일치도만으로 보정과 움직임 복구를 하고, 투영 연산자와 그 adjoint의 dot-test 결함이 약 1e-10으로 기존 도구(약 1e-4)보다 훨씬 작다고 보고합니다. 홀로그래피 저널 두 편도 수차 인식·자기보정을 미분가능 모델에 넣었습니다. 랩에서는 FP의 LED 위치와 홀로그래피의 초점 오차를 사전 보정이 아니라 복원 변수로 넣는 설계의 근거가 됩니다. 어제의 카메라 포즈 흡수와 같은 방향이 두 번째 날 이어진 것이므로 흐름으로 보는 편이 안전합니다.</p>
+<div class=conf-note>Confidence: High · 대표 논문: <a href="https://arxiv.org/abs/2612.22915" target=_blank>TorchTomo</a>, <a href="https://arxiv.org/abs/2612.19146" target=_blank>Acquisition-Consistent Evidence Assessment</a>, <a href="https://doi.org/10.1016/j.optlaseng.2026.110319" target=_blank>Aberration-aware differentiable multi-focus DH</a>, <a href="https://doi.org/10.1007/s12596-026-03408-4" target=_blank>Self-calibrated DHM</a></div>
+</div>
+<div class=ins>
+<h3>의료 foundation model은 정확도가 같아도 스캐너가 바뀌면 같은 환자를 다른 위험군에 넣을 수 있다</h3>
+<p>Same Glass는 같은 슬라이드를 스캐너만 바꿔 다시 스캔하면 일부 FM의 위험군 일치도가 κ=0.00까지 떨어지는데 C-index 중앙값은 0.01밖에 안 변한다고 보고합니다. 타일 수준의 스캐너 편향 점수가 학습 전에 안정한 FM과 불안정한 FM을 가른다(ρ=-0.83)는 점도 실용적입니다. 심초음파 논문은 FM이 박출률을 심실 크기에서 읽는지를 사전등록 검정으로 따졌고, 태아 초음파 논문은 성능이 같아도 표현은 부분적으로만 일치한다고 보였습니다. 랩의 가상 염색·병리 파이프라인도 평가 표에 스캐너·염색 변화 후 일치도를 넣어야 하고, 이것이 이번 주에 바로 할 수 있는 점검입니다.</p>
+<div class=conf-note>Confidence: High · 대표 논문: <a href="https://arxiv.org/abs/2612.19138" target=_blank>Same Glass, Different Risk</a>, <a href="https://arxiv.org/abs/2612.19226" target=_blank>Echo FM 사전등록 검정</a>, <a href="https://arxiv.org/abs/2612.19954" target=_blank>Fetal ultrasound FM convergence</a></div>
+</div>
+<div class=ins>
+<h3>가중치를 공유해 반복하는 구조의 진단 도구가 deep unfolding 복원 네트워크에 그대로 쓰일 수 있다</h3>
+<p>Looped transformer 6편은 반복마다 같은 층을 다시 쓰면 업데이트가 같은 방향으로 겹쳐 norm이 튀고(DeltaLoop), 특정 채널이 지배하다 반복마다 약해지며(Channel Dominance), 모델이 알아챈 사실을 제어에 반영하지 못하는(ReCoIL) 현상을 보였습니다. 랩이 쓰는 unrolled 복원 네트워크도 단계마다 같은 연산을 반복하므로 같은 병리가 있을 가능성이 있습니다. 확인된 것은 transformer 언어모델에서의 관찰뿐이라 이식은 가설 단계입니다.</p>
+<div class=conf-note>Confidence: Medium · 대표 논문: <a href="https://arxiv.org/abs/2612.22671" target=_blank>DeltaLoop</a>, <a href="https://arxiv.org/abs/2612.21667" target=_blank>Dynamics of Channel Dominance</a>, <a href="https://arxiv.org/abs/2612.20316" target=_blank>ReCoIL</a>, <a href="https://arxiv.org/abs/2612.21288" target=_blank>Looped Transformers Share One Feature Space</a></div>
+</div>
+<h2>🔬 추천 연구주제</h2>
+<div class=ins>
+<h3>1. FP LED 위치 오차를 복원 변수에 넣는 TorchTomo식 self-calibration 시뮬레이션</h3>
+<p>TorchTomo가 CT에서 보인 data-consistency 기반 보정이 FP의 LED 위치·간격 오차에도 통하는지 확인합니다. 어제 ProbProj의 포즈 분포 아이디어와 묶어 보는 것도 가능하지만, 오늘 실험 단위는 보정 변수를 열었을 때 위상 오차가 얼마나 줄어드는가 하나입니다.</p>
+<p><small><strong>실행 1주차:</strong> 대상 TorchTomo (arXiv 2612.22915), Phase-space splatting (2612.18597) · 공통 benchmark: 랩 FP 측정 2세트에서 LED 위치를 0.5·1·2픽셀 어긋나게 만든 시뮬레이션 + 사전 보정만 한 baseline · 비교축: 위상 RMSE / 복원 LED 위치 오차 / 수렴 반복 수 · 실패해도 남는 결과: 보정을 열어도 이득이 없으면 '이 조건에서는 사전 보정으로 충분' 부정 결과로 남김</small></p>
+</div>
+<div class=ins>
+<h3>2. 스캐너·염색 변화 후 판단 일치도(κ)를 가상 염색 평가 표에 추가</h3>
+<p>Same Glass가 제안한 '같은 슬라이드를 다른 스캐너로 찍은 두 결과의 위험군 일치도'를 가상 염색 결과의 downstream 분류에 적용합니다. 정확도와 AUROC가 같아도 일치도가 낮으면 임상 사용이 위험하다는 기준을 랩 평가 프로토콜로 만듭니다.</p>
+<p><small><strong>실행 1주차:</strong> 대상 Same Glass (2612.19138), Fetal US FM (2612.19954) · 공통 benchmark: 랩 가상 염색 모델 + 스캐너/염색 변형 시뮬레이션 (원 논문과 같은 LoRA 적응 비교 포함) · 비교축: 정확도·C-index 같은 구분 지표 / 변형 전후 κ 일치도 / tile 수준 스캐너 편향 점수 · 실패해도 남는 결과: 일치도가 낮은 모델 목록 자체가 workshop 수준 부정 결과</small></p>
+</div>
+<div class=ins>
+<h3>3. Unrolled 복원 네트워크 반복 단계의 residual norm·채널 지배도 진단</h3>
+<p>DeltaLoop와 Channel Dominance의 진단을 랩의 가중치 공유 unrolled 네트워크에 적용해, 반복 단계별 업데이트 방향이 겹치거나 norm이 튀는지 봅니다. 문제가 없으면 이 진단이 transformer 밖으로 일반화되지 않는다는 결과로 남습니다.</p>
+<p><small><strong>실행 1주차:</strong> 대상 DeltaLoop (2612.22671), Channel Dominance (2612.21667) · 공통 benchmark: 랩 FP 또는 lensless unrolled 네트워크 1개 + 반복 단계 수 3·6·10 · 비교축: 단계별 update norm / 연속 단계 update 코사인 유사도 / 복원 PSNR · 실패해도 남는 결과: 진단이 안 맞으면 transformer 특유 현상이라는 결론</small></p>
+</div>
+<h2>📊 오늘의 버킷 현황</h2>
+<p><small>막대 너비: Deep Learning Methods(catch-all)를 제외한 버킷 중 최댓값인 Tomography/3D Imaging(63편)을 100%로 정규화. Deep Learning Methods는 100% 고정(라벨엔 실제 편수). 편수에는 범용 ML·타 분야 키워드 오탐이 섞여 있습니다.</small></p>
+<div class=bucket-bar><span class=nm>Fourier Ptychography/Microscopy</span><span class=bar><span class=fill style="width:3%"></span></span><span class=n>2편</span></div>
+<div class=bucket-bar><span class=nm>Lensless/Coded Imaging</span><span class=bar><span class=fill style="width:3%"></span></span><span class=n>2편</span></div>
+<div class=bucket-bar><span class=nm>Phase Imaging/Holography</span><span class=bar><span class=fill style="width:35%"></span></span><span class=n>22편</span></div>
+<div class=bucket-bar><span class=nm>Meta-Optics/Diffractive</span><span class=bar><span class=fill style="width:24%"></span></span><span class=n>15편</span></div>
+<div class=bucket-bar><span class=nm>Light-Field/Novel Sensors</span><span class=bar><span class=fill style="width:14%"></span></span><span class=n>9편</span></div>
+<div class=bucket-bar><span class=nm>Tomography/3D Imaging</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>63편</span></div>
+<div class=bucket-bar><span class=nm>Virtual Staining/Pathology</span><span class=bar><span class=fill style="width:87%"></span></span><span class=n>55편</span></div>
+<div class=bucket-bar><span class=nm>Reconstruction/Inverse Problems</span><span class=bar><span class=fill style="width:67%"></span></span><span class=n>42편</span></div>
+<div class=bucket-bar><span class=nm>Deep Learning Methods</span><span class=bar><span class=fill style="width:100%"></span></span><span class=n>294편</span></div>
+<h2>🗂 버킷별 주요 논문</h2>
+<div class=roi-item><strong><a href="https://doi.org/10.1088/1538-3873/aebdcd" target=_blank>Experimental Demonstration of Double-Fourier Interferometer Imaging for Future Space-based Far-infrared Observatories</a> <span class="pill b">JNL</span></strong> <small>[Fourier Ptychography/Microscopy]</small><br>왜 주요: 이 버킷의 유일한 광학 논문. 간섭계+푸리에 분광기를 결합한 원적외선 이미징 실험 시연이라 FP와 직접 같은 방법은 아니고 aperture synthesis 계열 참고용.</div>
+<div class=roi-item><strong><a href="https://doi.org/10.1016/j.optlaseng.2026.110319" target=_blank>Aberration-aware differentiable multi-focus digital holography for microstructure inspection</a> <span class="pill b">JNL</span></strong> <small>[Phase Imaging/Holography]</small><br>왜 주요: 수차를 미분가능 모델에 넣은 다초점 DH로 오늘 클러스터 1의 광학 쪽 근거. abstract 미확인이라 제목 기준.</div>
+<div class=roi-item><strong><a href="https://doi.org/10.1038/s41598-026-84227-2" target=_blank>Label-free quantitative phase microscopy reveals biphasic biophysical dynamics during DFP-induced mitophagy in HeLa cells</a> <span class="pill b">JNL</span></strong> <small>[Phase Imaging/Holography]</small><br>왜 주요: QPM을 형광 없이 mitophagy 동역학에 쓴 생물 응용. 랩 QPI의 응용 사례.</div>
+<div class=roi-item><strong><a href="https://doi.org/10.1088/1361-6463/aece9f" target=_blank>Single-shot bi-directional phase retrieval in X-ray speckle-based imaging: A CNN approach</a> <span class="pill b">JNL</span></strong> <small>[Phase Imaging/Holography]</small><br>왜 주요: 다중 프레임 speckle tracking을 단일 샷 CNN으로 바꿔 선량과 계산량을 줄이려는 위상 복원.</div>
+<div class=roi-item><strong><a href="https://doi.org/10.1002/lpor.72356" target=_blank>Reciprocal Janus Metasurfaces for Bidirectional Nonorthogonal Polarization Holography</a> <span class="pill b">JNL</span></strong> <small>[Meta-Optics/Diffractive]</small><br>왜 주요: 양방향 편광 다중화 홀로그램을 캐스케이드 실리콘 메타표면으로 구현한 Laser &amp; Photonics Reviews 논문.</div>
+<div class=roi-item><strong><a href="https://doi.org/10.1016/j.matdes.2026.117809" target=_blank>Phase-resolved catenary optics for controlling near-field optical proximity effects in super-resolution imaging</a> <span class="pill b">JNL</span></strong> <small>[Meta-Optics/Diffractive]</small><br>왜 주요: 초해상 이미징에서 근접장 효과를 catenary 광학으로 제어. 제목 기준.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.20969" target=_blank>High-Speed Human Reconstruction with Events and Frames</a> <span class="pill b">CV</span></strong> <small>[Light-Field/Novel Sensors]</small><br>왜 주요: 이 버킷에서 정량 수치가 있는 대표(head mesh 오차 -14%, 선형 보간 대비 -44%), 데이터셋 2종 공개.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.22313" target=_blank>Learning Event Perturbation Field for Continuous Event Stream-Based Object Tracking</a> <span class="pill b">CV</span></strong> <small>[Light-Field/Novel Sensors]</small><br>왜 주요: 과제 적응형 이벤트 표현을 학습한다는 점에서 클러스터 5의 대표.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.22915" target=_blank>TorchTomo: Differentiable Scan Geometry for CT Self-Calibration and Motion Recovery</a> <span class="pill b">IV</span></strong> <small>[Tomography/3D Imaging]</small><br>왜 주요: 오늘 클러스터 1과 must-read. 회전 중심·각도 자기 보정을 복원 일치도만으로.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.19146" target=_blank>Acquisition-Consistent Evidence Assessment for Local Findings in Sparse-View CT</a> <span class="pill b">CV</span></strong> <small>[Tomography/3D Imaging]</small><br>왜 주요: 희소 view CT에서 각도 표본이 바뀌어도 증거가 안정한지 보는 평가.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.21437" target=_blank>Fast4DGS: Optimizing 4D Gaussian Splatting in Minutes</a> <span class="pill b">CV</span></strong> <small>[Tomography/3D Imaging]</small><br>왜 주요: 동적 4DGS 학습을 구조 인식 2차 최적화로 가속하는 클러스터 5 대표.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.19138" target=_blank>Same Glass, Different Risk: Scanner Shift Destabilises Foundation-Model Survival Risk Groups</a> <span class="pill b">CV</span></strong> <small>[Virtual Staining/Pathology]</small><br>왜 주요: 병리 FM의 스캐너 불안정성을 일치도 κ로 드러내 평가축을 바꾼 논문. 가상 염색 평가에 직접 응용.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.19181" target=_blank>A Generalizable Cell Segmentation Foundation Model Enables Cell-resolved Profiling</a> <span class="pill b">CV</span></strong> <small>[Virtual Staining/Pathology]</small><br>왜 주요: 세포 분할 FM을 세포 단위 프로파일링에 쓰는 병리 응용. 제목 기준.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.21616" target=_blank>Beyond Marginal Calibration in Gaussian Inverse Problems for Slice-Wise Reconstruction</a> <span class="pill b">AI</span></strong> <small>[Reconstruction/Inverse Problems]</small><br>왜 주요: slice별 생성 복원이 slice 간 공분산을 틀려 측정값 불확실성을 왜곡한다는 점을 해석적 사후분포로 분리한 논문.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.21223" target=_blank>VP-PINNs: Variable-Projection Physics-Informed Neural Networks for Inverse Problems</a> <span class="pill b">LG</span></strong> <small>[Reconstruction/Inverse Problems]</small><br>왜 주요: PINN 역문제에서 두 변수의 오차가 서로 보상하는 문제를 변수 투영으로 푸는 방법.</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.22671" target=_blank>DeltaLoop: Controlling Residual Writes in Looped Transformers</a> <span class="pill b">LG</span></strong> <small>[Deep Learning Methods]</small><br>왜 주요: Looped transformer의 쓰기 제어로 1.5배 연산 모델과 같은 성능을 보고(abstract).</div>
+<div class=roi-item><strong><a href="https://arxiv.org/abs/2612.19954" target=_blank>Do Foundation Models Converge to the Same Representation of Fetal Ultrasound?</a> <span class="pill b">CV</span></strong> <small>[Deep Learning Methods]</small><br>왜 주요: FM 18개의 표현 수렴 정도를 CKA/CKNNA로 비교.</div>
+<h2>📈 벤치마크 SOTA 추이</h2>
+<p>오늘 abstract에서 확인된 신규 수치는 4건입니다(benchmarks/2026-12-15.json). 모두 각 논문의 자체 비교이며 공통 리더보드 SOTA는 아닙니다.</p>
+<h2>🌟 오늘의 must-read</h2>
+<div class=dd>
+<h3><a href="https://arxiv.org/abs/2612.22915" target=_blank>TorchTomo: Differentiable Scan Geometry for CT Self-Calibration and Motion Recovery</a> <span class="pill b">IV</span></h3>
+<p><strong>왜 A급인가:</strong> CT 재구성이 알고 있다고 가정하는 스캔 기하(회전 중심, view 각도, 검출기·선원 이동)를 학습 가능한 파라미터로 열어, 재구성 결과의 데이터 일치도를 정답 없는 보정 목적함수로 쓰는 PyTorch 라이브러리입니다. 기존에는 forward/back projection과 FBP를 각각 따로 미분한 연구가 있었는데, 이 논문은 투영기, 정확한 adjoint, 역투영, FBP 네 연산자를 모두 열었고 2D 평행·팬·콘빔을 지원합니다. 역투영 기울기가 512 px, 360 view에서 4.15 ms로 기존 도구보다 30~60배 빠르고, 측정한 물체 6개에서 회전 중심이 알려진 이동량을 0.031 bin 이내로 따라가며 격자 탐색과 같은 정확도를 2.5~3.5배 빠르게 얻었다고 보고합니다. 시뮬레이션 움직임에서는 각도 오차를 0.303°에서 0.162°로 거의 절반으로 줄였습니다. [방법전환] [인프라] · Confidence: Medium (abstract 기준).</p>
+<div class=tag>우리 랩 영향</div>
+<p>랩의 FP 복원에서 LED 위치·간격 오차, ODT에서 조명 각도 오차를 같은 방식으로 복원 변수에 넣는 설계의 구체적 참고 구현입니다. 2D만 평가했고 실제 임상 CT가 아닌 측정 물체 6개이므로 3D 일반화는 본문에서 확인해야 합니다.</p>
+</div>
+<div class=dd>
+<h3><a href="https://arxiv.org/abs/2612.19138" target=_blank>Same Glass, Different Risk: Scanner Shift Destabilises Foundation-Model Survival Risk Groups</a> <span class="pill b">CV</span></h3>
+<p><strong>왜 A급인가:</strong> HPV 관련 구인두암 슬라이드를 스캐너 3종(n=303)과 외부 코호트(n=243)에서 다시 스캔해, 같은 환자의 위험군이 스캐너에 따라 바뀌는 정도를 Cohen's κ로 측정한 논문입니다. 기존에는 C-index 같은 구분 능력이나 스캐너 예측 가능성으로 FM의 스캐너 강건성을 쟀지만, 이 논문은 환자가 위험군 경계를 넘는지를 직접 봅니다. 13개 FM에서 attention pooling을 쓰는 일부는 일치도가 우연 수준(κ=0.00)까지 떨어지는데 C-index 중앙값은 0.01밖에 안 변하며, 타일 수준 최근접 이웃 스캐너 편향 점수가 안정한 FM을 학습 전에 가려낸다(ρ=-0.83)고 합니다. 스캐너·염색 변형 시뮬레이션으로 LoRA 적응을 하면 5개 중 3개에서 κ가 0.26~0.35에서 0.74~0.80으로 오르고, 외부 코호트의 5모델 앙상블은 0.41에서 0.83이 됩니다. [평가축] [경고신호] · Confidence: Medium (abstract 기준).</p>
+<div class=tag>우리 랩 영향</div>
+<p>랩 가상 염색 모델의 평가 표에 스캐너 변화 후 판단 일치도를 정식 지표로 넣는 근거입니다. 단일 암 종류·단일 임상 과제 결과이므로 다른 조직과 과제에서의 재현은 확인되지 않았습니다.</p>
+</div>
+<div class=dd>
+<h3><a href="https://arxiv.org/abs/2612.22671" target=_blank>DeltaLoop: Controlling Residual Writes in Looped Transformers</a> <span class="pill b">LG</span></h3>
+<p><strong>왜 A급인가:</strong> 같은 층을 여러 번 반복하는 looped transformer에서, 가중치를 공유한 반복이 서로 거의 같은 방향의 업데이트를 쌓아 norm이 튀고 서로 다른 입력에서도 방향이 겹치는 현상을 짚은 논문입니다. 기존 residual 설계가 어떤 이전 표현을 읽을지는 고를 수 있었지만 쓰는 업데이트의 방향과 크기는 통제하지 못했고, DeltaLoop은 attention context를 정규화하고 이전 반복과 겹치는 부분을 부드럽게 지우며 head별 norm에 조건화한 gate를 둬서 0.1% 미만의 추가 파라미터로 이를 제어합니다. IsoFLOPs 실험에서 표준 looped 모델과 다중 스트림 residual baseline을 일관되게 앞서고 1.5배 연산 표준 looped 모델과 맞먹는다고 보고합니다. [해부분석] [방법전환] · Confidence: Medium (abstract 기준).</p>
+<div class=tag>우리 랩 영향</div>
+<p>가중치 공유 반복이라는 구조가 deep unfolding과 같아서, 랩 unrolled 복원 네트워크에서도 반복 단계 업데이트가 겹치는지 점검해 볼 근거가 됩니다. 언어모델에서만 확인된 현상이라 영상 복원에 같은 문제가 있는지는 별도로 검증해야 합니다.</p>
+</div>
+<h2>⚠️ 리스크·한계 필터</h2>
+<div class=risk>
+<p>[Claim risk] 오늘 수치(κ 0.00·0.74~0.80, TorchTomo 0.031 bin·4.15 ms, EHR 14%·44%)는 모두 abstract 기준이며 본문에서 확인하지 않았습니다. 클러스터 4·5의 Gaussian splatting 논문은 정량 비교가 abstract에 거의 없습니다.</p>
+<p>[Dataset risk] TorchTomo는 2D CT와 측정 물체 6개, ViewGuard는 480개 흉부 사례(held-out 80)이며 24·48 view에서는 개선이 없었습니다. Same Glass는 단일 암종(HPV 구인두암) 코호트입니다.</p>
+<p>[Metric risk] Looped transformer 6편은 각자 다른 모델·진단 지표를 써서 같은 평가축 위의 비교가 아닙니다. 클러스터 2의 High는 "같은 구조의 약점을 따로 다룬 편수" 기준입니다.</p>
+<p>[Deployment risk] CC-GS의 CPU-GPU 파이프라인, Fast4DGS의 "몇 분"은 하드웨어 조건이 abstract에서 확인되지 않습니다.</p>
+<p>[Claim risk] 홀로그래피·metasurface 저널 논문 다수는 abstract가 비어 있어 제목만으로 분류했습니다. 광학 키워드가 걸려도 RF 메타표면(eess.SP 3편)이나 음향·천문 홀로그래피는 랩 ROI 근거에서 제외했습니다.</p>
+</div>
+<h2>🧊 Skim-only 후보</h2>
+<div class=skim>FlowPPO·TanPPO·FreeRoll(diffusion/flow RL의 rollout·정밀도 비용 3편, 클러스터는 되지만 랩 직접 연관은 약함), RF 메타표면 빔포밍 3편(FAS, flexible intelligent metasurface), Phase 버킷에 섞인 천문·양자·플라스몬 논문, 병리 버킷에 섞인 LLM·agent·사회과학 논문(키워드 오탐). 우선순위를 낮출 뿐 가치가 없다는 뜻은 아닙니다.</div>
+<h2>📄 부록 — 전체 ROI 논문 압축 목록</h2>
+<p><small>504건 ROI 배정분 전체를 나열하지 않고, 오늘 클러스터·인사이트·버킷 대표로 읽은 논문을 압축했습니다. 나머지 범용 ML·의료·타 분야 배정분은 키워드 분류 결과이며 직접 검토하지 않았습니다.</small></p>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.22915" target=_blank>TorchTomo</a></strong> <span class=pill>arXiv</span> <small>[Must-read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: CT가 스캔 기하를 안다고 가정해 중심 오프셋·움직임이 이중 경계/블러를 만듦.</li><li>방법: 투영기·adjoint·역투영·FBP 전부에 기하 기울기를 열어 데이터 일치도로 보정.</li><li>근거: 역투영 기울기 4.15 ms(512 px, 360 view), 회전 중심 0.031 bin 이내(abstract).</li><li>주의: 2D 평가만, 3D 확장은 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.19138" target=_blank>Same Glass, Different Risk</a></strong> <span class=pill>arXiv</span> <small>[Must-read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: FM 스캐너 강건성을 구분 능력으로만 재서 위험군 변화가 안 보임.</li><li>방법: 같은 슬라이드 재스캔 후 위험군 κ 일치도로 측정, LoRA 적응으로 개선.</li><li>근거: 일부 FM κ=0.00, 적응 후 0.74~0.80, 외부 앙상블 0.41→0.83(abstract).</li><li>주의: 단일 암종, 임상 과제 한정.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.22671" target=_blank>DeltaLoop</a></strong> <span class=pill>arXiv</span> <small>[Must-read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 가중치 공유 반복이 같은 방향의 업데이트를 쌓아 norm이 튐.</li><li>방법: 쓰기 단계에 정규화·겹침 제거·bounded gate를 더함(추가 파라미터 0.1% 미만).</li><li>근거: IsoFLOPs에서 baseline 대비 우위, 1.5배 연산 모델과 동급(abstract).</li><li>주의: 언어모델 한정.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.19146" target=_blank>ViewGuard (희소 view CT)</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 희소 view CT 아티팩트가 작은 병변처럼 보여도 신뢰도가 높게 나옴.</li><li>방법: 전체 각도와 교차 각도 부분집합 재구성 간의 증거 불일치를 융합.</li><li>근거: 12 view AUROC 0.922 vs 0.920, 24·48 view에서는 개선 없음(abstract).</li><li>주의: 480 사례 계산 연구, 신뢰구간이 0을 포함.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.19226" target=_blank>Echo FM 사전등록 점검</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 박출률은 운동 지표인데 심실 크기에서도 예측 가능해 FM이 어디서 읽는지 불분명.</li><li>방법: 크기를 고정하고 EF 오차 변화를 사전등록 검정.</li><li>근거: PanEcho 부호 오차가 EDV 2배마다 -3.13점, 2,565개 영상(abstract).</li><li>주의: 라벨 노이즈 대조가 필요.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.19954" target=_blank>Fetal US FM 표현 비교</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 성능이 같아도 FM이 같은 표현을 배우는지 모름.</li><li>방법: 18개 FM의 frozen 표현을 CKA·CKNNA로 비교.</li><li>근거: 전역 유사도 0.41, 국소 0.17, 사전학습 데이터와 더 관련(abstract).</li><li>의미: 정확도 표만으로 FM을 고르면 안 된다는 증거.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21437" target=_blank>Fast4DGS</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 4DGS 학습이 Adam 반복 때문에 느림.</li><li>방법: 각 Gaussian의 로컬 Hessian 블록 구조를 이용한 병렬 2차 최적화.</li><li>의미: 동적 장면 학습 비용 병목 해소 시도.</li><li>주의: 속도 수치는 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21286" target=_blank>CC-GS</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 3DGS 학습이 수십 GB GPU 메모리를 요구.</li><li>방법: CPU-GPU 블록 단위 context compositing으로 전체 이미지 손실 유지.</li><li>의미: 엣지·노트북 학습 가능성.</li><li>주의: 메모리 절감 수치는 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21400" target=_blank>Better Starts, Better Splats</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 새 Gaussian이 기존 것과 같은 픽셀 기울기를 공유해 세부를 못 맞춤.</li><li>방법: 초기 위치를 조율해 optimization redundancy를 줄임.</li><li>의미: 학습 효율 클러스터의 보조 근거.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21270" target=_blank>SensitiveSplat</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: feed-forward 3DGS가 view 수에 비례해 Gaussian을 만들어 중복.</li><li>방법: rendering sensitivity와 self distillation으로 수를 조절.</li><li>의미: 저장·렌더링 비용 절감.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21736" target=_blank>RefSift-GS</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 어두운 조명 관측과 정상 노출 참조의 내용 불일치로 참조 전용 물체가 장면에 새겨짐.</li><li>방법: 참조를 선별(sifting)해 공유 Gaussian에 넣음.</li><li>주의: 정량 수치 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.20969" target=_blank>EHR (events+frames)</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 일반 카메라 프레임 사이 시간에 정보가 사라져 빠른 움직임에서 3D 인체 복원이 깨짐.</li><li>방법: event tracker로 RGB keypoint를 전파하고 mesh 기반 contrast maximization으로 다듬음.</li><li>근거: head mesh 오차 -14%/-44%, 관절 오차 -15%/-20%(abstract).</li><li>의미: event 데이터셋 EventHead·eNeRSemble 공개.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.22313" target=_blank>Event Perturbation Field</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 수작업 event 인코딩이 추적 목표와 무관.</li><li>방법: 학습형·적층형 event 벡터장 표현과 transformer tracker.</li><li>근거: 여러 event 벤치마크 SOTA 주장(abstract, 수치는 본문 확인).</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.22628" target=_blank>DEMO (event-inertial odometry)</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: event 데이터가 희소하고 움직임 의존적이라 기존 방법이 불안정.</li><li>방법: 정보가 많은 patch를 고르는 PPN과 multi-factor optimization.</li><li>주의: 수치 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21950" target=_blank>ELMA</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: event 입술 움직임으로 화자 검증이 가능한지, 재생 공격에 얼마나 견디는지 불명확.</li><li>방법: event 기반 화자 검증과 physics-guided 재생 탐지.</li><li>의미: event 센서의 보안 응용.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.20739" target=_blank>EvolveWM</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 비디오 world model이 관측이 끊기면 상태가 멈추거나 모순됨.</li><li>방법: 상태 진화를 실행 가능한 규칙으로 분리하고 외형 생성은 따로.</li><li>의미: 일관성 평가의 기준을 바꾸는 시도.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21728" target=_blank>AuxGeoWAM</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 외형 복원만으로는 gripper·물체의 상대 3D 위치가 제약되지 않음.</li><li>방법: 기하 보조 denoising 손실을 world action model에 추가.</li><li>의미: 깊이 몇 cm 오차가 grasp 실패로 이어지는 점을 직접 겨냥.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.22137" target=_blank>GaLaDrive</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: WAM이 큰 비디오 생성 모델에 의존해 파라미터와 추론 비용이 큼.</li><li>방법: 3D 의미 Gaussian 잠재 공간에서 월드 동역학과 행동을 함께 예측.</li><li>의미: 외형 대신 구조를 쓰는 효율화.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.22613" target=_blank>DriveRSI</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: WAM의 상상이 행동 생성에만 쓰이고 자기개선에 안 쓰임.</li><li>방법: 하나의 WAM으로 recursive self-improvement 프레임워크 구성.</li><li>주의: 수치 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21326" target=_blank>From Pixels to Structure</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: DiT 기반 world model이 공간 기억을 압축하지 못함.</li><li>방법: compact state-space memory를 video world model에 결합.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.20316" target=_blank>ReCoIL</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: looped LM이 전제가 빠졌다고 쓰고도 계속 답을 향해 계산.</li><li>방법: 인식은 국소·제어는 누적 prefix에 분산된다는 recognition-control inertia 분석.</li><li>의미: 반복 구조의 새 실패 유형.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21288" target=_blank>Looped Transformers Share One Feature Space</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 반복마다 SAE를 따로 둬야 하는지, 지운 feature가 복구되는지 불명.</li><li>방법: Ouro-1.4B와 recAMPLIFY에서 SAE를 비교.</li><li>주의: 결과 수치 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21667" target=_blank>Dynamics of Channel Dominance</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 반복 transformer에서 지배 채널이 계산에 어떤 신호인지 모름.</li><li>방법: 6개 looped 체크포인트에서 채널 지배도 추적, 같은 블록이 중앙값 최대 크기를 74% 이상 줄임(abstract).</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21564" target=_blank>LoopDelta</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 루프마다 쌓이는 KV cache가 큼.</li><li>방법: 기준점과 잔차 코덱 사이 비트 배분을 민감도로 결정.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21616" target=_blank>Beyond Marginal Calibration in Gaussian Inverse Problems</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: slice별 생성 복원은 slice 간 공분산 때문에 측정 불확실성이 틀림.</li><li>방법: 해석적 사후분포를 가진 선형 가우시안 문제에서 공분산 구성 5종 비교.</li><li>의미: 3D·다중 slice 복원의 불확실성 평가 기준.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21179" target=_blank>Entropic Deconvolution</a></strong> <span class=pill>arXiv</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: deconvolution이 DFT에 의존.</li><li>방법: 신호·잡음을 상자 안에서 Fermi-Dirac 엔트로피로 공동 복원, 2차 근사에서는 Tikhonov와 일치.</li><li>의미: 랩 복원 baseline 후보. 수치는 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.21223" target=_blank>VP-PINNs</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: PINN 역문제에서 두 변수의 오차가 서로 보상해 손실이 작아도 부정확.</li><li>방법: 변수 투영으로 계수를 최소제곱으로 풀음.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://arxiv.org/abs/2612.19408" target=_blank>Robust and accurate PINNs</a></strong> <span class=pill>arXiv</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: PINN 학습의 안정성.</li><li>방법: Gauss-Newton이 무시하는 곡률로 step과 길이를 보정(DSGNAR 개선).</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1016/j.optlaseng.2026.110319" target=_blank>Aberration-aware differentiable multi-focus DH</a></strong> <span class=pill>JNL</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 다초점 DH에서 수차가 정량 정확도를 떨어뜨림(제목 기준).</li><li>방법: 수차 인식 미분가능 모델.</li><li>주의: abstract 미확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1007/s12596-026-03408-4" target=_blank>Self-calibrated DHM with optical neural fields</a></strong> <span class=pill>JNL</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 살아있는 세포의 체적 이미징에서 보정이 번거로움.</li><li>방법: 회절 물리 제약 optical neural field로 자기보정(제목 기준).</li><li>주의: abstract 미확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.3390/s26247889" target=_blank>AutoAP-DHM</a></strong> <span class=pill>JNL</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 조류 배양에서 대조와 위상 배경이 불균일해 정량 측정이 일관되지 않음.</li><li>방법: amplitude-phase-gradient 융합과 학습 마스크 기반 배경 재피팅.</li><li>의미: DH 정량 표현형 분석.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1038/s41598-026-84227-2" target=_blank>Label-free QPM mitophagy</a></strong> <span class=pill>JNL</span> <small>[Read]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: mitophagy 연구가 형광 probe에 의존해 미토콘드리아 생리를 교란.</li><li>방법: Linnik 간섭계 기반 QPM으로 label-free 측정.</li><li>의미: QPI 생물 응용.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1088/1361-6463/aece9f" target=_blank>Single-shot X-ray speckle phase retrieval</a></strong> <span class=pill>JNL</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: speckle tracking이 다중 프레임이라 선량이 큼.</li><li>방법: 단일 샷 CNN으로 양방향 위상 복원.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1002/lpor.72356" target=_blank>Reciprocal Janus Metasurfaces</a></strong> <span class=pill>JNL</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 국소 Jones 행렬로는 양방향 고차원 다중화 제약.</li><li>방법: 비국소 전파 매개 벡터 회절 연산자로 Janus 메타표면 구현.</li><li>주의: 홀로그램 성능 수치는 본문 확인.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1002/adma.76080" target=_blank>Acoustic Color Holography (metasurface)</a></strong> <span class=pill>JNL</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 다중 주파수 음향 홀로그래피의 정보 표현이 제한됨.</li><li>방법: 하향식 역설계 메타표면으로 RGB 인코딩.</li><li>의미: 음향이라 랩 광학 ROI는 간접.</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1364/prj.610604" target=_blank>NIR-II tomography + photon-counting CT</a></strong> <span class=pill>JNL</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 광학 단층의 침투 깊이 한계.</li><li>방법: NIR-II 다중 스펙트럼과 photon-counting CT 결합(제목 기준).</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1016/j.optlastec.2026.117415" target=_blank>Physics-informed sim-to-real reconstruction for LSCI</a></strong> <span class=pill>JNL</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 산란으로 열화된 laser speckle contrast imaging 복원.</li><li>방법: 물리 정보 sim-to-real 복원(제목 기준).</li></ul>
+</div>
+<div class=roi-item>
+  <strong><a href="https://doi.org/10.1364/optica.604510" target=_blank>Light-field display via SBP reuse</a></strong> <span class=pill>JNL</span> <small>[Skim-only]</small><br>
+  <ul style="margin:.3rem 0 0 1rem;padding:0"><li>문제: 광시야 디스플레이의 공간 대역폭 곱 제약.</li><li>방법: 서브픽셀 광변조로 SBP를 재사용(제목 기준).</li></ul>
+</div>
+<h2>🔗 참고 링크</h2>
+<ul>
+<li><a href="https://arxiv.org/list/cs.LG/new" target=_blank>arXiv cs.LG /new</a></li>
+<li><a href="https://arxiv.org/list/cs.CV/new" target=_blank>arXiv cs.CV /new</a></li>
+<li><a href="https://arxiv.org/list/cs.AI/new" target=_blank>arXiv cs.AI /new</a></li>
+<li><a href="https://arxiv.org/list/eess.IV/new" target=_blank>arXiv eess.IV /new</a></li>
+<li><a href="https://arxiv.org/list/eess.SP/new" target=_blank>arXiv eess.SP /new</a></li>
+<li><a href="../feed.xml" target=_blank>RSS Feed</a></li>
+</ul>
+
+<footer>
+이미징/계산광학 랩 자동 브리핑. arXiv(cs.LG·cs.CV·cs.AI·eess.IV·eess.SP) /new + Crossref/OpenAlex 저널 수집 기반. 대부분 abstract 기준 요약입니다.
+</footer>
+
+<a class=home href="../index.html">← 홈</a>
+
+<button id=themeToggle type=button aria-label="다크 모드 전환">🌙</button>
+<script>(function(){var k='theme',r=document.documentElement,b=document.getElementById('themeToggle');function u(){b.textContent=r.dataset.theme==='dark'?'☀️':'🌙';}u();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme);}catch(e){}u();});})();</script>
+</body>
+</html>

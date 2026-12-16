@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-15",
+  "note": "2026-12-15(화) daily 실행: arXiv /new 1,481편(cs.LG 520, cs.CV 419, cs.AI 453, eess.IV 21, eess.SP 68, new+cross, replacements 제외 · arxiv_id YYMM=2612 일치, cs.CV 1건은 2512 prefix 교차 게시)을 scripts/fetch_arxiv.py로 파싱했다. 저널은 Crossref 9개 쿼리 --days 1 434건(OpenAlex enrich 38건) + OpenAlex works 40건을 수집했고, classify.py가 중복 제거 후 1,687건 중 504건(29.9%)을 배정했다(40% 가이드라인 미달은 cs.LG/cs.AI 범용 논문 비중 때문으로 최근 daily와 유사해 parser 오류로 보지 않음). 화요일은 주말 제출이 모여 공지되어 월요일보다 편수가 크며 12/1·12/8 화요일과 같은 패턴이다. 요약은 /new abstract 기준이며 본문 수치는 확인하지 않았다. 홀로그래피·metasurface 저널 일부는 abstract가 없어 제목 기준으로 분류했다.",
+  "source_listing_date": "2026-12-15",
+  "source_mode": "new",
+  "arxiv_gate": {
+    "checked_categories": [
+      "cs.LG",
+      "cs.CV",
+      "cs.AI",
+      "eess.IV",
+      "eess.SP"
+    ],
+    "listing_date_observed": "2026-12-15",
+    "post_date": "2026-12-15",
+    "action": "5개 카테고리 전부 /new listing이 'Tuesday, 15 December 2026'(post_date와 일치)임을 확인하고 scripts/fetch_arxiv.py로 /new를 파싱했다."
+  },
+  "daily_new_counts": {
+    "by_cat": {
+      "cs.LG": 520,
+      "cs.CV": 419,
+      "cs.AI": 453,
+      "eess.IV": 21,
+      "eess.SP": 68
+    },
+    "scope": "new+cross; replacements excluded",
+    "journal_count": 474
+  },
+  "totals": {
+    "total_scanned": 1687,
+    "selected": 504
+  },
+  "classified": {
+    "total_scanned": 1687,
+    "selected": 504,
+    "by_bucket": {
+      "Fourier Ptychography/Microscopy": 2,
+      "Lensless/Coded Imaging": 2,
+      "Phase Imaging/Holography": 22,
+      "Meta-Optics/Diffractive": 15,
+      "Light-Field/Novel Sensors": 9,
+      "Tomography/3D Imaging": 63,
+      "Virtual Staining/Pathology": 55,
+      "Reconstruction/Inverse Problems": 42,
+      "Deep Learning Methods": 294
+    }
+  },
+  "daily_thesis": "오늘은 \"복원 알고리즘이 측정 기하·수차 오차를 직접 떠안는다\"가 CT와 디지털 홀로그래피로 번진 날입니다. 어제는 3D Gaussian splatting에서 카메라 포즈 오차를 복원 변수로 넣는 논문이 모였다면, 오늘은 TorchTomo가 CT의 회전 중심 오프셋과 환자 움직임을 복원 결과의 데이터 일치도만으로 보정하고(회전 중심은 알려진 검출기 이동량을 0.031 bin 이내로 추적), aberration-aware 다초점 디지털 홀로그래피와 self-calibrated DHM 저널 논문이 같은 날 등록됐습니다. 한편 cs.LG 쪽에서는 looped transformer가 6편, world-action model이 5편 나와 \"깊이를 늘리는 방법\"보다 \"내부에서 무슨 일이 벌어지는지 뜯어보는 쪽\"으로 연구 질문이 옮겨갔고, 의료 foundation model 평가는 정확도 대신 \"스캐너가 바뀌어도 같은 환자가 같은 위험군으로 분류되는가\"를 묻기 시작했습니다. Fourier ptychography와 lensless 쪽 신호는 오늘 사실상 없습니다(분류기가 잡은 lensless 2편은 키워드 오탐)."
+}
