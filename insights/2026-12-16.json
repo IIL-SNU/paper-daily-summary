@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-16",
+  "source_mode": "new",
+  "clusters": [
+    {
+      "cluster": "희소·스트리밍 3D 복원이 기하 prior와 장기 메모리로 제약을 거는 쪽으로 이동",
+      "papers": [
+        {
+          "title": "Tomori",
+          "arxiv": "https://arxiv.org/abs/2612.23843"
+        },
+        {
+          "title": "PivotSplat",
+          "arxiv": "https://arxiv.org/abs/2612.23577"
+        },
+        {
+          "title": "Construct3R",
+          "arxiv": "https://arxiv.org/abs/2612.23658"
+        },
+        {
+          "title": "Invers3R",
+          "arxiv": "https://arxiv.org/abs/2612.23760"
+        }
+      ],
+      "why": "예전 sparse-view·feed-forward 복원은 입력이 부족하면 가능한 해가 너무 많아 결과가 흔들렸습니다. 오늘 Tomori는 X선 CT에서 희소 투영이 거친 저주파 구조만큼은 믿을 만하다는 점을 이용해 굵은 Gaussian 위에 미세 Gaussian을 고정해 가며 세밀화하고, PivotSplat은 frozen foundation model이 예측한 카메라·깊이로 중복 토큰을 병합해 Gaussian 수를 장면에 맞춥니다. Construct3R와 Invers3R는 지나온 관측을 메모리에 쌓아 긴 시퀀스와 스트리밍 입력에서 형상·반사 특성을 갱신합니다. 즉 '입력이 적어도 되는 모델'보다 '어떤 가정으로 해 공간을 줄였는가'를 비교해야 하는 단계입니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "서로 다른 4편, CT·장면·스트리밍으로 입력 조건이 달라도 같은 질문",
+      "lab_action": "랩 sparse-view ODT/CT 시뮬레이션에서 view 수 10·20·40개 조건으로 Tomori식 coarse-to-fine 앵커 Gaussian과 TV·FBP baseline을 같은 투영 데이터로 비교하고, 가는 구조의 보존 정도와 artifact를 따로 기록"
+    },
+    {
+      "cluster": "병리 AI 평가가 슬라이드 전체 정답에서 세포·관찰 단위 증거로 쪼개짐",
+      "papers": [
+        {
+          "title": "IHCBench",
+          "arxiv": "https://arxiv.org/abs/2612.23946"
+        },
+        {
+          "title": "WholeSight (Thinking with WSI)",
+          "arxiv": "https://arxiv.org/abs/2612.24837"
+        },
+        {
+          "title": "FRECKLE (조직→유전자 발현)",
+          "arxiv": "https://arxiv.org/abs/2612.23156"
+        },
+        {
+          "title": "DELVE",
+          "arxiv": "https://arxiv.org/abs/2612.23555"
+        }
+      ],
+      "why": "예전에는 병리 VLM을 이미지 한 장의 정답률로 평가했는데, IHCBench는 그 방식에서는 색 정보만 쓰는 단순 baseline을 거의 못 이긴다는 점을 보여줍니다. 공개 VLM 20개 중 색 baseline을 유의하게 넘은 경우는 25개 평가군 중 3개에 그쳤습니다. WholeSight는 기가픽셀 슬라이드에서 무엇을 다음에 볼지를 모델이 스스로 정하게 했더니 미리 짜 둔 검사 순서보다 6.06점 높았고, DELVE는 모델과 외부 도구가 서로 다른 답을 낼 때 유지·수정·덮어쓰기·기권을 고르게 합니다. 그래서 가상 염색·병리 모델도 '그럴듯한 한 장'이 아니라 세포 단위 근거로 평가해야 한다는 뜻입니다.",
+      "confidence": "High",
+      "confidence_note": "병리 평가·에이전트·유전자 발현 4편이 같은 방향, 수치는 abstract 기준",
+      "lab_action": "랩 가상 염색 결과에 IHCBench와 같은 방식으로 색 히스토그램만 쓰는 baseline을 하나 만들어, 세포 단위 IoD 상관과 양성 세포 수 정확도가 그 baseline을 얼마나 넘는지 표로 비교"
+    },
+    {
+      "cluster": "Looped transformer가 반복마다 쓰는 업데이트의 방향과 연결 구조를 설계하는 단계로 진입",
+      "papers": [
+        {
+          "title": "Graph-Looped Transformer",
+          "arxiv": "https://arxiv.org/abs/2612.23876"
+        },
+        {
+          "title": "Orthogonal Looped Transformer",
+          "arxiv": "https://arxiv.org/abs/2612.24410"
+        },
+        {
+          "title": "HelixLoop",
+          "arxiv": "https://arxiv.org/abs/2612.24497"
+        },
+        {
+          "title": "C-Looped-DiTs",
+          "arxiv": "https://arxiv.org/abs/2612.23492"
+        }
+      ],
+      "why": "같은 층을 여러 번 반복하는 구조는 반복 횟수를 늘리면 비용만 늘고 이득은 금방 줄어드는 것이 약점이었습니다. 오늘 Graph-Looped는 블록을 완전 그래프로 연결해 180M 모델이 1.11B 순차 baseline보다 검증 손실이 낮았다고 하고, Orthogonal Looped는 업데이트를 입력 상태와 직교하게 제한해 4번 반복으로 8번 반복 baseline과 비슷한 perplexity를 내면서 디코딩 처리량을 65~67% 높였습니다. HelixLoop은 반복 종료 지점마다 전환 블록을 둬 완료된 블록의 값을 다시 조절합니다. 즉 '몇 번 반복할까'보다 '반복마다 무엇을 어떻게 덧쓸까'가 설계 변수가 됐습니다.",
+      "confidence": "High",
+      "confidence_note": "같은 구조의 서로 다른 해법 4편 이상(diffusion 변형 포함), 모두 언어모델·생성 모델 실험",
+      "lab_action": "랩의 가중치 공유 unrolled 복원 네트워크에서 반복 단계 수 3·6·10일 때 단계별 업데이트 크기와 연속 단계 업데이트의 코사인 유사도를 측정하고, 직교 제약을 넣은 변형의 PSNR 변화를 비교"
+    },
+    {
+      "cluster": "Label-free 위상·홀로그래피 측정이 형광 표지를 대신해 생물학 정량 지표를 만듦",
+      "papers": [
+        {
+          "title": "QPM mitophagy (HeLa)",
+          "arxiv": "https://doi.org/10.1038/s41598-026-84227-2"
+        },
+        {
+          "title": "홀로그래피 박테리아 nucleoid 모니터링",
+          "arxiv": "https://doi.org/10.1128/aem.01090-26"
+        },
+        {
+          "title": "Regional DAB virtual IHC",
+          "arxiv": "https://doi.org/10.3390/info17121300"
+        }
+      ],
+      "why": "형광 염색은 세포에 약물을 넣어 보는 방식이라 측정 자체가 세포 반응을 바꿀 수 있습니다. 오늘 QPM 논문은 염색한 시료에서 건조 질량과 구형도의 변화 궤적이 달라졌다고 보고해 염색이 결과를 바꿀 수 있음을 직접 보였고, 홀로그래피 논문은 위상 영상을 반전해 형광 같은 대비를 만들어 여러 박테리아 종과 약물 조건에서 nucleoid를 정량했습니다. 반대편에서 virtual IHC 논문은 H&E에서 단백질 염색을 예측할 때 짝지은 절편의 어긋남 때문에 생기는 지도 신호 오류를 줄이려 합니다. 세 편 모두 저널 abstract 기준이라 재현성은 본문에서 확인해야 하지만, 랩이 위상 영상에서 가상 염색으로 가는 경로의 근거로 읽을 만합니다.",
+      "confidence": "Medium",
+      "confidence_note": "서로 다른 응용 3편이 같은 방향이나 모두 저널 abstract 기준, 독립 재현은 미확인",
+      "lab_action": "랩 QPI 데이터 1세트에서 위상 반전 대비(홀로그래피 논문 방식)와 학습형 가상 염색의 nucleoid·핵 영역 Dice를 같은 형광 정답으로 비교하고, 염색한 시료와 아닌 시료의 건조 질량 궤적 차이를 따로 기록"
+    },
+    {
+      "cluster": "LLM·로봇 정책의 실패와 보상 악용을 학습·실행 도중에 미리 잡으려는 시도",
+      "papers": [
+        {
+          "title": "Reward-hacking probe 설계",
+          "arxiv": "https://arxiv.org/abs/2612.23605"
+        },
+        {
+          "title": "Predicting Reward Hacking in RLVR",
+          "arxiv": "https://arxiv.org/abs/2612.24033"
+        },
+        {
+          "title": "Smoke Before Fire (ReSET)",
+          "arxiv": "https://arxiv.org/abs/2612.24820"
+        },
+        {
+          "title": "Runtime Safety Enforcement",
+          "arxiv": "https://arxiv.org/abs/2612.23339"
+        }
+      ],
+      "why": "지금까지 reward hacking이나 정책 실패는 학습이 끝난 뒤 결과를 보고서야 알았습니다. 오늘 probe 연구는 144번의 GRPO 학습에서 내부 활성 drift를 감지하는 probe로 hack 비율을 9.1~38.5%까지 낮출 수 있었지만 그것은 대상 정책의 on-policy 데이터로 훈련한 probe에 한정이라고 밝힙니다. RLVR 논문은 검증기 오류가 체계적이면 confusion matrix 통계만으로는 성능 저하를 예측할 수 없다는 점을 증명했고, ReSET은 frozen VLA의 행동 chunk 변화를 sequential change-point 검정으로 감시해 로봇이 망가지기 전에 개입합니다. 영상 복원에서도 학습 중 학습 신호를 감시한다는 발상이 쓸 수 있는지 보는 수준의 참고입니다.",
+      "confidence": "Medium",
+      "confidence_note": "같은 질문 4편이지만 LLM·로봇 도메인이 달라 직접 비교가 어렵다",
+      "lab_action": "랩의 self-supervised 복원 학습에서 loss가 내려가도 데이터 일치도가 나빠지는 구간이 있는지, 학습 중간 체크포인트마다 측정 일치도·prior 의존도를 기록하는 모니터링 스크립트 1개를 만들어 점검"
+    },
+    {
+      "cluster": "Meta-optics 설계 자유도가 결정화도·twist·적층 쪽으로 넓어지는 흐름",
+      "papers": [
+        {
+          "title": "Crystallinity-multiplexed phase-change metasurface",
+          "arxiv": "https://doi.org/10.1021/acsphotonics.6c02281"
+        },
+        {
+          "title": "Stacking and twisting nonlocal flat optics",
+          "arxiv": "https://doi.org/10.1038/s41377-026-02584-z"
+        },
+        {
+          "title": "Plasmonic metasurface metalens review",
+          "arxiv": "https://doi.org/10.3390/nano16241666"
+        }
+      ],
+      "why": "메타표면은 위상이 두 상태로만 바뀌는 단순한 스위치로 쓰는 경우가 많아 채널 수를 늘리기 어려웠습니다. 오늘 Sb2S3 논문은 결정화도를 연속적으로 바꾸는 것만으로 5개 홀로그램 채널을, 편광과 축 방향 위치까지 합쳐 12개 출력을 만든다고 보고하며 end-to-end 역설계로 채널 간 누화를 줄였습니다. 비국소 평면 광학 논문은 층 간 거리·이동·어긋남·twist를 하나의 틀로 묶었고, plasmonic metalens 리뷰는 흡수·발열·제작 민감도를 따져 실용성을 비판적으로 정리합니다. 랩에서는 이것이 역설계 메타표면 홀로그래피와 계산 영상을 잇는 설계 변수 목록으로 읽힙니다. 다만 abstract에 실험 수치가 거의 없어 Low~Medium으로 봅니다.",
+      "confidence": "Low",
+      "confidence_note": "저널 3편 중 1편은 리뷰, 정량 비교 없음",
+      "lab_action": "Sb2S3 논문의 결정화도 5단계를 실제 가능한 위상 범위로 가정해, 랩 diffractive/holography 역설계 코드에서 채널 수와 누화를 비교하는 시뮬레이션 1개 설정을 만들어 확인"
+    }
+  ],
+  "insights": [
+    {
+      "title": "희소 투영 복원이 '거친 구조는 믿고 세부는 앵커로 세밀화'하는 가정으로 정리되고 있다",
+      "claim": "Tomori는 X선 CT에서 희소 투영이 저주파 구조만큼은 안정적으로 남긴다는 관찰을 쓰는 논문입니다. 굵은 Gaussian 위에 미세 Gaussian을 고정하고 더 넓은 대역의 투영에 대해 단계적으로 세밀화하며, 레벨 간 기하 일관성 제약으로 물리적으로 불가능한 배치를 막습니다. PivotSplat은 같은 질문을 장면 복원에서 풀어 Gaussian 수를 장면 내용에 맞춰 줄이고, Construct3R·Invers3R는 메모리로 긴 입력을 누적합니다. 랩에서는 sparse-view ODT에서 어느 가정이 세부 구조를 지키는지 같은 데이터로 비교해 볼 근거입니다. 수치는 abstract에 거의 없어 본문 확인이 필요합니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "Tomori",
+          "arxiv": "https://arxiv.org/abs/2612.23843"
+        },
+        {
+          "title": "PivotSplat",
+          "arxiv": "https://arxiv.org/abs/2612.23577"
+        },
+        {
+          "title": "Construct3R",
+          "arxiv": "https://arxiv.org/abs/2612.23658"
+        },
+        {
+          "title": "Invers3R",
+          "arxiv": "https://arxiv.org/abs/2612.23760"
+        }
+      ]
+    },
+    {
+      "title": "병리 VLM 평가가 shortcut을 못 걸러내고 있고, 관찰 과정을 학습하는 쪽이 대안으로 나왔다",
+      "claim": "IHCBench는 33,173개 문항, 24,069개 이미지로 면역조직화학 판독을 세포 단위·정량·진단 추론으로 나눈 벤치마크입니다. 20개 공개 VLM이 한 군에서 최대 59.4%, 중앙값 15.6%에 그치고 색 정보만 쓰는 baseline을 유의하게 넘은 경우가 25개 군 중 3개라는 점이 핵심입니다. WholeSight는 반대 방향에서 슬라이드를 직접 탐색하며 학습해 전체 정확도 54.13%로 같은 규모 시스템보다 11.10점 앞섰다고 합니다. 랩의 가상 염색 평가에는 색 히스토그램 baseline과 세포 단위 점수를 넣어야 한다는 의미입니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "IHCBench",
+          "arxiv": "https://arxiv.org/abs/2612.23946"
+        },
+        {
+          "title": "WholeSight",
+          "arxiv": "https://arxiv.org/abs/2612.24837"
+        },
+        {
+          "title": "DELVE",
+          "arxiv": "https://arxiv.org/abs/2612.23555"
+        },
+        {
+          "title": "FRECKLE",
+          "arxiv": "https://arxiv.org/abs/2612.23156"
+        }
+      ]
+    },
+    {
+      "title": "반복 구조는 반복 횟수를 늘리기보다 매 반복의 쓰기 방향을 통제하는 쪽이 효율적이다",
+      "claim": "Graph-Looped는 블록을 완전 그래프로 연결해 같은 토큰 예산에서 검증 손실을 0.14~0.16 nats 낮췄고 180M 모델이 1.11B 순차 baseline보다 좋았다고 보고합니다. Orthogonal Looped는 각 업데이트를 입력 상태와 직교하게 제한해 4번 반복으로 8번 반복 baseline과 비슷한 perplexity를 내면서 디코딩 처리량을 65~67% 높였습니다. 어제 DeltaLoop이 문제를 진단했다면 오늘은 해법이 여러 갈래로 나온 셈입니다. 랩 unrolled 복원 네트워크에 같은 제약을 걸어 볼 수 있지만 지금은 언어모델 실험만 있습니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "Graph-Looped",
+          "arxiv": "https://arxiv.org/abs/2612.23876"
+        },
+        {
+          "title": "Orthogonal Looped",
+          "arxiv": "https://arxiv.org/abs/2612.24410"
+        },
+        {
+          "title": "HelixLoop",
+          "arxiv": "https://arxiv.org/abs/2612.24497"
+        },
+        {
+          "title": "C-Looped-DiTs",
+          "arxiv": "https://arxiv.org/abs/2612.23492"
+        }
+      ]
+    }
+  ],
+  "research_topics": [
+    {
+      "title": "Tomori식 coarse-to-fine 앵커 Gaussian을 sparse-view ODT에 적용해 view 수 한계 측정",
+      "claim": "Tomori가 X선 CT에서 쓴 '희소 투영이 남기는 저주파 구조를 앵커로 세부를 세밀화'하는 설계가 광학 회절 단층(ODT)의 제한된 조명 각도에서도 통하는지 확인합니다. 오늘의 실험 단위는 view 수를 줄였을 때 세부 구조가 얼마나 남는가 하나입니다.",
+      "protocol": "대상: Tomori(2612.23843), PivotSplat(2612.23577) · 공통 benchmark: 랩 ODT 시뮬레이션 팬텀 1종, 조명 각도 10·20·40개 · 비교축: PSNR / 가는 구조 보존(윤곽 일치도) / 학습 시간 · 실패해도 남는 결과: 앵커 방식이 ODT에서 이득이 없다는 조건별 부정 결과 표(Tomori 코드 공개 여부는 확인 필요)",
+      "supporting_papers": [
+        {
+          "title": "Tomori",
+          "arxiv": "https://arxiv.org/abs/2612.23843"
+        },
+        {
+          "title": "PivotSplat",
+          "arxiv": "https://arxiv.org/abs/2612.23577"
+        }
+      ]
+    },
+    {
+      "title": "가상 염색 평가에 색 히스토그램 baseline과 세포 단위 IoD 상관 도입",
+      "claim": "IHCBench가 보인 것처럼 whole-image 평가에서는 색 정보만 써도 점수가 나옵니다. 랩의 가상 염색·virtual IHC 결과에 같은 control을 만들어, 모델이 실제 세포 단위 정보를 쓰는지 가려내는 평가 프로토콜을 만듭니다.",
+      "protocol": "대상: IHCBench(2612.23946), Regional DAB(10.3390/info17121300) · 공통 benchmark: 랩 H&E→IHC 쌍 데이터 1세트 + HER2 공개 데이터 · 비교축: 색 히스토그램 baseline 대비 향상 / 세포 단위 IoD 상관 / 양성 세포 수 오차 · 실패해도 남는 결과: 현 지표가 shortcut에 취약하다는 점검 결과 자체가 workshop 수준",
+      "supporting_papers": [
+        {
+          "title": "IHCBench",
+          "arxiv": "https://arxiv.org/abs/2612.23946"
+        }
+      ]
+    },
+    {
+      "title": "위상 반전 대비(홀로그래피)와 학습형 가상 염색의 nucleoid·핵 영역 정량 비교",
+      "claim": "박테리아 holography 논문의 '위상 영상을 반전해 형광 같은 대비를 만드는' 방법이 학습형 가상 염색과 비교해 어디까지 정량적으로 맞는지 확인합니다. 학습 없이 물리 기반으로 얻는 baseline이 어디서 무너지는지가 핵심입니다.",
+      "protocol": "대상: 박테리아 holography(10.1128/aem.01090-26), QPM mitophagy(10.1038/s41598-026-84227-2) · 공통 benchmark: 랩 QPI 위상 영상 + 형광 짝 1세트 · 비교축: 형광 정답 대비 Dice / 핵 크기 오차 / 염색 유무에 따른 건조 질량 궤적 차이 · 실패해도 남는 결과: 반전 baseline의 실패 조건 목록",
+      "supporting_papers": [
+        {
+          "title": "박테리아 holography",
+          "arxiv": "https://doi.org/10.1128/aem.01090-26"
+        }
+      ]
+    }
+  ],
+  "phylogeny_tags": []
+}
