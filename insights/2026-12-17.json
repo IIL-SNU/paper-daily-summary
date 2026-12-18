@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-17",
+  "source_mode": "new",
+  "clusters": [
+    {
+      "cluster": "Event camera가 추적·주행 데이터셋·추론 학습·구조광 측정까지 '측정 도구'로 쓰이기 시작",
+      "papers": [
+        {
+          "title": "MITE",
+          "arxiv": "https://arxiv.org/abs/2612.25667"
+        },
+        {
+          "title": "SPECTRA",
+          "arxiv": "https://arxiv.org/abs/2612.26043"
+        },
+        {
+          "title": "EventReasoner",
+          "arxiv": "https://arxiv.org/abs/2612.26759"
+        },
+        {
+          "title": "Unrolling the shutter in 3D",
+          "arxiv": "https://arxiv.org/abs/2612.26218"
+        }
+      ],
+      "why": "예전 event camera 논문은 일반 카메라가 못 찍는 빠른 장면을 추적하는 알고리즘 하나를 보여주는 경우가 많았습니다. 오늘은 MITE가 event와 패치 밝기 기울기 사이의 상호정보량으로 추적 손실을 다시 짜서 비딥러닝 방법을 크게 앞섰다고 하고, SPECTRA는 stereo event 카메라 두 대·RGB·LiDAR를 묶은 26개 주행 시퀀스(event 257억 개)를 공개합니다. EventReasoner는 event만 봐야 풀리는 질문 2만 4천 개로 GRPO 강화학습을 돌려 검증 정확도를 19.10%에서 32.00%로 올렸고, 구조광 논문은 움직이는 물체를 event 스트림으로 스캔 중 시간까지 분해합니다. 즉 이 센서를 '새 입력 형식'이 아니라 데이터셋·평가·측정 설계까지 갖춘 도구로 보는 단계입니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "서로 다른 4편, 추적·데이터·추론·3D 측정으로 용도가 달라도 같은 센서 특성을 씀",
+      "lab_action": "랩 고속 구조광·위상 스캔에서 시료가 스캔 중 움직이는 조건(이동 속도 3단계)을 시뮬레이션하고, 프레임 카메라 재구성과 event 스트림 재구성(Unrolling the shutter 방식)을 같은 정답 대비 정합 오차로 비교"
+    },
+    {
+      "cluster": "역문제 prior가 '측정 연산자가 바뀌거나 분포가 어긋날 때'를 학습 단계에서 직접 다룸",
+      "papers": [
+        {
+          "title": "RAMP (Realigning Generative Priors)",
+          "arxiv": "https://arxiv.org/abs/2612.25626"
+        },
+        {
+          "title": "Geometry-Conditioned Post-Training",
+          "arxiv": "https://arxiv.org/abs/2612.25473"
+        },
+        {
+          "title": "Generalised Deep Null Space Networks",
+          "arxiv": "https://arxiv.org/abs/2612.26611"
+        },
+        {
+          "title": "Neural Posterior Inference (Bayesian-Informed Losses)",
+          "arxiv": "https://arxiv.org/abs/2612.25367"
+        }
+      ],
+      "why": "사전학습한 diffusion prior는 학습 데이터와 복원하려는 이미지의 분포가 같다고 가정하고, 측정 연산자가 바뀌면 샘플링을 처음부터 다시 돌리는 경우가 많았습니다. RAMP는 목표 분포에서 얻은 소수의 측정만으로 이미 있는 prior를 오프라인에서 다시 맞추고, Geometry-Conditioned Post-Training은 알려진 측정 기하를 네트워크 연산과 감독 배분에 직접 넣어 한 모델을 여러 연산자에 재사용하게 합니다. Deep Null Space 논문은 90% 압축 single-pixel imaging과 4배 가속 MRI에서 연산자가 바뀌는 zero-shot 조건에도 Moore-Penrose 기준선보다 낫다고 하고, Bayesian-Informed Losses는 정답 영상 없이 posterior 평균과 공분산을 학습해 1024×1024에서 반복 해법보다 최대 1000배 빠르다고 합니다. 그래서 '좋은 prior 하나'보다 '측정 조건이 어긋났을 때 prior를 어떻게 고치는가'를 비교해야 합니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "서로 다른 4편이 같은 질문(prior와 측정의 불일치)을 다른 방식으로 풂, 수치는 모두 저자 자체 평가",
+      "lab_action": "랩 Fourier ptychography·ODT 시뮬레이션에서 자연영상 pretrained diffusion prior를 쓰고, 측정 수 5·20·100개로 RAMP식 measurement-space 재정렬 전후의 PSNR과 prior 편향(없는 구조가 생기는 정도)을 표로 비교"
+    },
+    {
+      "cluster": "저광량·간섭 측정의 노이즈를 물리 모델로 먼저 깔고 학습시키는 방식이 현미경·홀로그래피·RAW까지 확산",
+      "papers": [
+        {
+          "title": "Low-COSDD",
+          "arxiv": "https://arxiv.org/abs/2612.26863"
+        },
+        {
+          "title": "Phase2Patch (Laser Doppler Holography)",
+          "arxiv": "https://arxiv.org/abs/2612.27019"
+        },
+        {
+          "title": "RAPID (RAW noise synthesis)",
+          "arxiv": "https://arxiv.org/abs/2612.25853"
+        },
+        {
+          "title": "PID-SIM (구조광 현미경)",
+          "arxiv": "https://doi.org/10.1063/5.0347853"
+        }
+      ],
+      "why": "비지도 denoising은 노이즈를 가우시안처럼 연속적인 값으로 가정하는 경우가 많았는데, Low-COSDD는 광자가 거의 없어 픽셀값이 몇 개의 이산값에 몰리는 저광량 현미경에서는 이 가정이 결과를 망친다고 보고 discretised logistic 분포로 바꿉니다. RAPID는 물리 기반 노이즈를 출발점으로 두고 flow matching이 실제 센서 노이즈까지의 차이만 배워 적은 샘플링 단계로 RAW 노이즈를 합성하고, Phase2Patch는 37 kHz로 찍는 망막·맥락막 Laser Doppler Holography 영상에서 심장 박동의 준주기성을 학습 신호로 씁니다. 저널의 PID-SIM은 형광 영상에서 물리적으로 일관된 SIM 원시 영상을 합성해 광자 부족·프레임 감소 조건의 불안정한 역문제를 안정시킵니다. 즉 '노이즈 제거 네트워크를 키우기'보다 '측정이 만들어지는 방식을 먼저 학습에 알려주기'가 공통 방향입니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "형광 현미경·간섭 홀로그래피·RAW 센서·SIM 4편, 서로 다른 측정이 같은 설계 원칙",
+      "lab_action": "랩 저광량 QPI 또는 FPM 원시 프레임을 광자 수 3단계로 줄여 Gaussian 노이즈 모델 / discretised logistic(Low-COSDD) / 물리 초기화 합성(RAPID) 세 가지로 학습시킨 denoiser의 위상 오차를 비교"
+    },
+    {
+      "cluster": "의료 foundation model의 약점이 언어 shortcut·교란 개념·집단 이동으로 쪼개져 측정됨",
+      "papers": [
+        {
+          "title": "Do Words Outweigh Visual Evidence? (pathology VLM)",
+          "arxiv": "https://arxiv.org/abs/2612.25499"
+        },
+        {
+          "title": "CIFT (Radiology foundation model)",
+          "arxiv": "https://arxiv.org/abs/2612.26318"
+        },
+        {
+          "title": "Cross-Population Transfer (mammography)",
+          "arxiv": "https://arxiv.org/abs/2612.26307"
+        },
+        {
+          "title": "Fairness across Breast Density",
+          "arxiv": "https://arxiv.org/abs/2612.26175"
+        },
+        {
+          "title": "Detect and Mask (H&E artifact)",
+          "arxiv": "https://arxiv.org/abs/2612.25650"
+        }
+      ],
+      "why": "어제 IHCBench가 병리 VLM 점수가 색 정보만으로도 나온다는 점을 보였다면, 오늘은 같은 문제를 더 세분해서 잰 논문이 줄줄이 나왔습니다. 병리 VLM 5종은 이미지를 추가해도 예측의 62.6~76.4%가 그대로였고, 텍스트만으로 틀린 답을 낸 뒤에는 그 답을 고치기보다 유지하는 비율이 50.6~74.2%였다고 합니다. CIFT는 흉부 X선 222개 과제 중 214개에서 교란 개념(예: 흉관을 기흉의 증거로 쓰는 것)에 대한 의존을 줄였고, 유방 촬영 두 편은 유방 밀도가 높을수록 성능이 떨어지고 모델이 다른 인구집단으로 옮겨질 때 특징이 달라진다고 보여줍니다. Detect and Mask는 슬라이드 얼룩·접힘 같은 artifact를 재학습 없이 가리는 보정 단계를 제안합니다. 그래서 가상 염색 모델도 평균 점수보다 '무엇에 기대는지, 어떤 집단·artifact에서 무너지는지'를 따로 재야 합니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "병리·흉부·유방 촬영 5편이 같은 평가 방향, 수치는 모두 abstract 기준",
+      "lab_action": "랩 가상 염색(H&E→IHC) 모델에서 입력 H&E를 다른 슬라이드의 것으로 바꿔 넣는 control과 artifact 포함 타일(접힘·기포)만 모은 평가셋을 만들어, 출력 변화율과 세포 단위 IoD 상관 하락폭을 기록"
+    },
+    {
+      "cluster": "Looped 모델이 '한 번 더 돌면 한 단계 더 추론'이라는 가정을 버리고 추론 비용을 줄이는 쪽으로",
+      "papers": [
+        {
+          "title": "Do Loops Count as Reasoning Steps?",
+          "arxiv": "https://arxiv.org/abs/2612.25599"
+        },
+        {
+          "title": "LoopFlash",
+          "arxiv": "https://arxiv.org/abs/2612.26350"
+        },
+        {
+          "title": "Trading Loops for Layers",
+          "arxiv": "https://arxiv.org/abs/2612.26865"
+        },
+        {
+          "title": "Structural Limits of Parallel Search in Continuous CoT",
+          "arxiv": "https://arxiv.org/abs/2612.26327"
+        }
+      ],
+      "why": "어제는 looped transformer의 반복마다 쓰는 업데이트를 어떻게 설계할지가 중심이었다면, 오늘은 반복 자체가 실제로 무슨 일을 하는지와 그 비용을 어떻게 줄이는지로 질문이 넘어갔습니다. 사전학습된 looped 언어모델을 뜯어본 논문은 반복이 추론 한 단계에 대응하지 않고, 대부분(42~68%의 토큰) 이미 맞힌 후보의 확률만 더 올릴 뿐이며, 같은 계산량이면 chain of thought를 늘리는 편이 더 낫다고 보고합니다. LoopFlash는 얕은 반복으로 여러 토큰을 미리 예측하고 전체 깊이로 검증해 greedy 대비 5.56~13.24배, Trading Loops for Layers는 반복을 untied 층으로 펴서 feed-forward 학생으로 증류합니다. 구조 이론 논문은 단일 벡터 연속 추론의 병렬 탐색에 용량 한계(d/ln n 정도)가 있다고 증명합니다. 그래서 반복 횟수를 늘리는 설계보다 '반복이 어디서 이득을 내는지'를 먼저 재야 합니다(abstract 기준).",
+      "confidence": "Medium",
+      "confidence_note": "4편이 같은 방향이나 전부 언어모델 실험이고 3편은 서로 다른 모델 기준",
+      "lab_action": "랩 가중치 공유 unrolled 복원망에서 반복 단계 3·6·10별로 직전 단계 대비 출력 변화량과 PSNR 증가분을 기록해 '늘린 반복이 실제로 개선하는 단계'를 찾고, 그 단계 수만큼 untied 층으로 편 모델과 같은 파라미터 수에서 비교"
+    },
+    {
+      "cluster": "3DGS가 렌더링 속도·저장 용량·편집·X선 투영까지 시스템 최적화 대상이 됨",
+      "papers": [
+        {
+          "title": "Ω-GS",
+          "arxiv": "https://arxiv.org/abs/2612.26984"
+        },
+        {
+          "title": "GXSplat (X-ray CBCT)",
+          "arxiv": "https://arxiv.org/abs/2612.27041"
+        },
+        {
+          "title": "Panoramic 3DGS Compression",
+          "arxiv": "https://arxiv.org/abs/2612.25493"
+        },
+        {
+          "title": "PuzzleGS",
+          "arxiv": "https://arxiv.org/abs/2612.26152"
+        }
+      ],
+      "why": "3DGS는 복원 품질과 렌더링 속도를 보여주는 데서 한 걸음 더 나가, 이제 어디가 병목인지를 따져 고치는 논문들이 나왔습니다. Ω-GS는 primitive마다 시야 방향 gate를 둬 안 보이는 방향에서는 투영 전에 건너뛰고, 8K 기준 평균 1.50배 빠르면서 PSNR도 높였다고 합니다. GXSplat은 X선은 순서에 무관한 감쇠라 깊이 정렬이 필요 없다는 점을 이용해 R²-Gaussian의 정렬을 없애는 식으로 CBCT 순방향 투영을 빠르게 만듭니다(앞 두 최적화는 무손실이라고 명시). 파노라마 3DGS 압축은 SH 차수 배분을 rate-distortion으로 다시 정하고, PuzzleGS는 Gaussian의 색을 texture atlas로 모아 텍스처 편집을 가능하게 합니다. 즉 3DGS를 광학 측정(X선 투영)의 순방향 모델로 쓸 때 필요한 속도·저장·편집 문제가 같은 날 한꺼번에 나왔습니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "서로 다른 4편, 목적(속도·저장·편집·X선)은 다르지만 모두 3DGS 구조 자체를 손봄",
+      "lab_action": "랩 sparse-view tomography 시뮬레이션에서 GXSplat처럼 깊이 정렬을 뺀 순방향 투영과 정렬 포함 버전의 투영 오차·속도를 같은 Gaussian 수(5만·20만)로 비교하고, 투영 개수별 재구성 PSNR을 같이 기록"
+    }
+  ],
+  "insights": [
+    {
+      "title": "저광량·간섭 측정에서는 네트워크를 키우기 전에 노이즈의 물리를 먼저 맞추는 쪽이 이득을 낸다",
+      "claim": "Low-COSDD는 광자가 거의 없는 현미경 영상에서 픽셀값이 검출 하한 가까이의 이산값에 몰리는데도 기존 noise model이 연속 가우시안을 가정한다는 점을 문제로 짚고, discretised logistic 분포로 바꿔 COSDD와 PPN2V 두 denoiser에서 더 나은 결과를 냈다고 보고합니다. RAPID는 물리 노이즈를 출발점으로 두고 flow matching이 실제 센서와의 차이만 배워 적은 단계로 RAW 노이즈를 합성하고, PID-SIM은 형광 영상에서 물리적으로 일관된 SIM 원시 데이터를 만들어 짝지은 학습 데이터 부족을 우회합니다. 예전에는 '깨끗한 정답과 노이즈 영상 쌍'을 얼마나 모으느냐가 병목이었는데, 이제는 측정이 만들어지는 과정을 학습에 먼저 주입하는 쪽으로 가고 있습니다. 랩 저광량 QPI·FPM 데이터에서 노이즈 모델 가정을 바꿔 비교해 볼 근거입니다. 수치는 abstract에 거의 없어 본문 확인이 필요합니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "Low-COSDD",
+          "arxiv": "https://arxiv.org/abs/2612.26863"
+        },
+        {
+          "title": "RAPID",
+          "arxiv": "https://arxiv.org/abs/2612.25853"
+        },
+        {
+          "title": "Phase2Patch",
+          "arxiv": "https://arxiv.org/abs/2612.27019"
+        },
+        {
+          "title": "PID-SIM",
+          "arxiv": "https://doi.org/10.1063/5.0347853"
+        }
+      ]
+    },
+    {
+      "title": "생성 prior를 쓰는 복원은 '좋은 prior'보다 '측정이 어긋났을 때 prior를 고치는 방법'이 경쟁 지점이 되고 있다",
+      "claim": "RAMP는 사전학습한 prior의 분포가 복원하려는 영상과 다를 때 목표 분포의 소수 측정만으로 prior를 오프라인에서 다시 맞춥니다. Geometry-Conditioned Post-Training은 알려진 측정 기하를 네트워크 연산에 넣어 한 모델을 여러 연산자에 재사용하고, Deep Null Space 논문은 90% 압축 single-pixel imaging에서 연산자가 바뀌어도 데이터 일치를 보장하면서 기준선보다 나은 결과를 냈다고 합니다. Bayesian-Informed Losses는 정답 영상이 필요 없고 반복 해법 대비 최대 1000배 빠르다고 주장합니다. 이 넷은 모두 '측정 조건이 학습 때와 다르다'는 현실을 전제로 설계했다는 점이 같습니다. 랩에서는 자연영상 prior를 FPM·ODT에 쓸 때 소수 측정으로 재정렬하는 방식을 먼저 시험해 볼 가치가 있습니다. 모두 저자 자체 평가라 독립 재현은 확인되지 않았습니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "RAMP",
+          "arxiv": "https://arxiv.org/abs/2612.25626"
+        },
+        {
+          "title": "Geometry-Conditioned Post-Training",
+          "arxiv": "https://arxiv.org/abs/2612.25473"
+        },
+        {
+          "title": "Generalised Deep Null Space Networks",
+          "arxiv": "https://arxiv.org/abs/2612.26611"
+        },
+        {
+          "title": "Neural Posterior Inference",
+          "arxiv": "https://arxiv.org/abs/2612.25367"
+        }
+      ]
+    },
+    {
+      "title": "의료 foundation model의 평균 정확도가 비슷해도 무엇에 기대는지와 어느 집단에서 무너지는지는 크게 다르다",
+      "claim": "병리 VLM 5종 실험은 이미지를 추가해도 예측의 62.6~76.4%가 바뀌지 않고, 내부 층에서도 텍스트만으로 낸 추측과 연결된 단어가 계속 활성화된다는 '표현 관성'을 보여줍니다. CIFT는 흉부 X선 222개 과제 중 214개에서 교란 개념 의존을 줄였고, 유방 촬영 두 편은 밀도가 높을수록 성능이 떨어지고 단일 집단 안에서는 비슷하던 모델이 인구집단을 옮기면 갈린다고 합니다. 어제 IHCBench의 색 baseline 문제와 이어지지만, 오늘은 병리에서 방사선·유방 촬영까지 넓어졌고 평가 단위도 '정답률'에서 '의존 대상과 집단별 하락폭'으로 구체화됐습니다. 랩 가상 염색 모델도 입력을 바꿔 넣는 control과 집단·artifact별 평가를 정식 지표로 넣을 근거입니다. VLM 평가와 생성 모델 평가는 다르므로 지표를 옮겨야 합니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "Do Words Outweigh Visual Evidence?",
+          "arxiv": "https://arxiv.org/abs/2612.25499"
+        },
+        {
+          "title": "CIFT",
+          "arxiv": "https://arxiv.org/abs/2612.26318"
+        },
+        {
+          "title": "Cross-Population Transfer",
+          "arxiv": "https://arxiv.org/abs/2612.26307"
+        },
+        {
+          "title": "Fairness across Breast Density",
+          "arxiv": "https://arxiv.org/abs/2612.26175"
+        }
+      ]
+    }
+  ],
+  "research_topics": [
+    {
+      "title": "RAMP식 measurement-space 재정렬을 랩 FPM·ODT용 diffusion prior에 적용해 소수 측정에서의 prior 편향 측정",
+      "claim": "자연영상으로 사전학습한 diffusion prior를 랩의 위상·단층 영상에 그대로 쓰면 분포가 어긋나는데, RAMP가 보인 '소수의 측정만으로 prior를 오프라인 재정렬'하는 방식이 광학 측정에서도 통하는지 확인합니다. 오늘의 실험 단위는 측정 개수를 줄였을 때 prior의 편향이 얼마나 줄어드는가 하나입니다.",
+      "protocol": "대상: RAMP(2612.25626), Geometry-Conditioned Post-Training(2612.25473) · 공통 benchmark: 랩 ODT 또는 FPM 시뮬레이션 팬텀 1종, 측정 개수 5·20·100 · 비교축: PSNR / prior가 만든 없는 구조의 비율 / 재정렬 시간 · 실패해도 남는 결과: 측정 수별로 재정렬이 이득이 없는 조건을 정리한 부정 결과 표(코드 공개 여부는 확인 필요)",
+      "supporting_papers": [
+        {
+          "title": "RAMP",
+          "arxiv": "https://arxiv.org/abs/2612.25626"
+        },
+        {
+          "title": "Geometry-Conditioned Post-Training",
+          "arxiv": "https://arxiv.org/abs/2612.25473"
+        }
+      ]
+    },
+    {
+      "title": "저광량 QPI·FPM 원시 프레임에서 노이즈 모델 3종(가우시안·discretised logistic·물리 초기화 합성) 비교",
+      "claim": "Low-COSDD와 RAPID는 각각 '노이즈 분포의 형태'와 '노이즈 합성의 출발점'을 바꿉니다. 랩 저광량 원시 프레임에서 두 가정이 실제로 위상 오차를 줄이는지, 광자 수가 어느 지점 아래에서 차이가 커지는지를 한 표로 봅니다.",
+      "protocol": "대상: Low-COSDD(2612.26863), RAPID(2612.25853), PID-SIM(10.1063/5.0347853) · 공통 benchmark: 랩 QPI 또는 FPM 원시 프레임 1세트를 광자 수 3단계로 줄인 것 · 비교축: 위상 오차 / PSNR / 노이즈 합성 시간 · 실패해도 남는 결과: 광자 수별로 어느 노이즈 가정이 무너지는지의 경계 표(RAPID 코드 공개 여부는 확인 필요)",
+      "supporting_papers": [
+        {
+          "title": "Low-COSDD",
+          "arxiv": "https://arxiv.org/abs/2612.26863"
+        },
+        {
+          "title": "RAPID",
+          "arxiv": "https://arxiv.org/abs/2612.25853"
+        }
+      ]
+    },
+    {
+      "title": "가상 염색 평가에 '입력 교체 control'과 artifact 평가셋 도입",
+      "claim": "병리 VLM 논문이 이미지를 넣어도 예측이 바뀌지 않는다는 점을 보인 것처럼, 가상 염색 생성 모델도 입력 H&E를 다른 슬라이드의 것으로 바꿨을 때 출력이 얼마나 달라지는지를 재면 모델이 입력을 실제로 쓰는지 알 수 있습니다. Detect and Mask의 artifact 분류를 평가 쪽에 재사용합니다.",
+      "protocol": "대상: Do Words Outweigh Visual Evidence?(2612.25499), Detect and Mask(2612.25650), CIFT(2612.26318) · 공통 benchmark: 랩 H&E→IHC 쌍 데이터 1세트 + artifact(접힘·기포) 타일 모음 · 비교축: 입력 교체 시 출력 변화율 / artifact 타일에서의 세포 단위 IoD 상관 하락 / 색 히스토그램 baseline 대비 향상 · 실패해도 남는 결과: 현 지표가 입력 의존을 못 잡는다는 점검 결과(VLM 평가와 생성 모델 평가가 달라 지표 이전이 필요)",
+      "supporting_papers": [
+        {
+          "title": "Do Words Outweigh Visual Evidence?",
+          "arxiv": "https://arxiv.org/abs/2612.25499"
+        },
+        {
+          "title": "Detect and Mask",
+          "arxiv": "https://arxiv.org/abs/2612.25650"
+        }
+      ]
+    }
+  ],
+  "phylogeny_tags": []
+}
