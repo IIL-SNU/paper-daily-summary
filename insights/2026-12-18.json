@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-18",
+  "source_mode": "new",
+  "clusters": [
+    {
+      "cluster": "World model이 '영상을 그럴듯하게 그리는 모델'에서 '계획에 바로 쓰는 예측기'로 다듬어지는 중",
+      "papers": [
+        {
+          "title": "PALM (multiple shooting)",
+          "arxiv": "https://arxiv.org/abs/2612.27954"
+        },
+        {
+          "title": "Control-Aware Tokenization",
+          "arxiv": "https://arxiv.org/abs/2612.28335"
+        },
+        {
+          "title": "SURVEYOR",
+          "arxiv": "https://arxiv.org/abs/2612.28989"
+        },
+        {
+          "title": "DualWM",
+          "arxiv": "https://arxiv.org/abs/2612.29191"
+        },
+        {
+          "title": "SwiftWAM",
+          "arxiv": "https://arxiv.org/abs/2612.29342"
+        }
+      ],
+      "why": "예전 world model 논문은 미래 프레임을 얼마나 잘 그리는지를 주로 겨뤘습니다. 오늘은 예측 모델 자체보다 그 예측으로 계획을 세울 때 생기는 병목을 하나씩 건드렸습니다. PALM은 잠재 상태를 최적화 변수로 따로 두어 단일 rollout의 오차 누적과 local minimum을 피하려 하고, Control-Aware Tokenization은 프레임 복원용으로만 학습한 autoencoder를 행동 조건 예측 손실로 다시 맞췄더니 로봇 팔·천·밧줄 push에서 rollout이 좋아졌다고 합니다(정적 프레임 복원은 오히려 덜 정확). SURVEYOR는 PushT 가장 먼 목표에서 search 기반 executor의 성공률을 10% 미만에서 92% 초과로 올렸다고 하고, DualWM은 계획용 feature 예측과 영상 생성을 한 네트워크에서 하며 DROID에서 계획 모션 오차를 4.3 cm에서 2.6 cm로 줄였다고 보고합니다. 그래서 world model 평가는 '영상 품질'과 함께 '계획 성공률과 지연시간'을 같이 봐야 합니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "서로 다른 5편, 토크나이저·플래너·구조까지 병목이 달라도 같은 목표(계획에 쓸 수 있는 예측)",
+      "lab_action": "랩 Fourier ptychography 시뮬레이터에서 '다음에 켤 LED 조명 패턴 순서 정하기'를 계획 문제로 놓고, 단일 rollout 최적화와 PALM식 multiple shooting을 같은 조명 수(예: 25·49·81개)에서 비교해 최종 복원 PSNR과 계획 시간을 기록"
+    },
+    {
+      "cluster": "Looped·cache 기반 diffusion 가속이 '어느 step에 계산을 몰아줄지' 예산 배분 문제로 정리됨",
+      "papers": [
+        {
+          "title": "GenLoop",
+          "arxiv": "https://arxiv.org/abs/2612.28061"
+        },
+        {
+          "title": "OptLoop",
+          "arxiv": "https://arxiv.org/abs/2612.28420"
+        },
+        {
+          "title": "PACE",
+          "arxiv": "https://arxiv.org/abs/2612.29356"
+        },
+        {
+          "title": "How Much Can Loops Replace Parameters?",
+          "arxiv": "https://arxiv.org/abs/2612.29078"
+        }
+      ],
+      "why": "diffusion 모델을 빠르게 만드는 방법은 step 수를 줄이거나 중간 feature를 재사용하는 식으로 따로따로 나왔습니다. 오늘은 같은 질문, 즉 한정된 계산을 어느 step과 어느 loop에 쓸지를 서로 다른 각도에서 묻는 논문이 같이 나왔습니다. GenLoop은 video DiT의 loop 깊이를 생성 상태에 따라 라우팅 정책이 정하게 하고, OptLoop은 12개 prompt만 profile해서 step 건너뛰기와 loop 횟수를 동적계획법으로 한 번에 정해 GenEval에서 풀 depth와 같은 품질을 4.1배 빠르게 냈다고 합니다. PACE는 feature cache에서 계산을 남겨둘 step을 Fourier 위상이 급하게 바뀌는 구간에 모아야 구조가 안 깨진다고 주장하고, 이론 논문은 반복(loop)이 저장 파라미터를 얼마나 대신할 수 있는지의 상한을 수식으로 보입니다. 어제 looped 논문이 언어모델의 '반복이 추론인가'를 따졌다면 오늘은 영상·이미지 생성에서 '반복을 어디에 쓰나'로 질문이 바뀐 겁니다(abstract 기준).",
+      "confidence": "Medium",
+      "confidence_note": "4편이 같은 질문을 풀지만 PACE·OptLoop은 서로 다른 backbone에서 따로 평가되고 이론 논문은 실험이 없음",
+      "lab_action": "랩 계산 홀로그래피나 ODT용 diffusion 복원기에 OptLoop식 오프라인 스케줄(prompt 대신 측정 12개로 profile)을 적용해, 풀 step 대비 step 수를 4·8·16으로 줄였을 때 위상 오차와 지연시간을 한 표로 정리"
+    },
+    {
+      "cluster": "Event camera·spiking 연구가 '추적·검출 정확도'와 '전력·회로 비용'이라는 두 갈래로 나뉨",
+      "papers": [
+        {
+          "title": "TORVIC",
+          "arxiv": "https://arxiv.org/abs/2612.27560"
+        },
+        {
+          "title": "TraCE",
+          "arxiv": "https://arxiv.org/abs/2612.28083"
+        },
+        {
+          "title": "SpikeRWKV",
+          "arxiv": "https://arxiv.org/abs/2612.28671"
+        },
+        {
+          "title": "SpikeVLM (Spike-guided Distillation)",
+          "arxiv": "https://arxiv.org/abs/2612.28168"
+        },
+        {
+          "title": "Memristive Pixel-CNN",
+          "arxiv": "https://arxiv.org/abs/2612.28361"
+        }
+      ],
+      "why": "어제는 event camera가 추적·데이터셋·추론·구조광 측정의 도구로 넓어지는 모습이었다면, 오늘은 같은 센서 계열이 정확도를 올리는 쪽과 계산 비용을 낮추는 쪽으로 갈라졌습니다. TORVIC은 CAD 모델만 아는 새 물체의 6자유도 추적에서 RGB와 event를 합쳐 Event6D 기준 ADD-S AUC 71.3으로 가장 강한 passive event 기준선보다 16.4점 높고 추적 실패가 56% 줄었다고 하며, TraCE는 event를 궤적으로 이어 EV-UAV에서 IoU 89.61%(차선책보다 10.59%p 높음)를 냈다고 합니다. 반면 SpikeRWKV와 SpikeVLM은 정확도보다 spiking 신경망으로 같은 일을 에너지 적게 하는 구조를 다루고, memristive Pixel-CNN은 아날로그 회로로 생성 모델을 엣지 센서 옆에서 돌리는 설계를 냅니다. 그래서 event 센서를 도입할 때는 정확도 지표와 별도로 전력·회로 제약을 같이 정해야 합니다(abstract 기준).",
+      "confidence": "Medium",
+      "confidence_note": "5편이지만 정확도 쪽(2편)과 저전력 쪽(3편)이 서로 다른 평가축이고 회로 논문은 시뮬레이션 설계",
+      "lab_action": "랩이 event 센서를 쓸 때를 가정해, 같은 빠른 이동 시료 시퀀스에서 TORVIC식 RGB+event 융합과 event 단독(TORVIC-E) 추적 오차를 이동 속도 3단계로 비교하고, 같은 입력으로 SpikeRWKV 계열 backbone의 연산량을 따로 적어 정확도-에너지 표를 만듦"
+    },
+    {
+      "cluster": "의료 영상 모델의 '점수 좋음'과 '쓸 수 있음' 사이 간극이 recall·생리 지표·코호트 이동으로 재어짐",
+      "papers": [
+        {
+          "title": "Point Taken, Nuclei Missed (Ki67 VLM)",
+          "arxiv": "https://arxiv.org/abs/2612.28369"
+        },
+        {
+          "title": "DynaSPECT-Bench",
+          "arxiv": "https://arxiv.org/abs/2612.27796"
+        },
+        {
+          "title": "Cross-Cohort Generalization (AD MRI)",
+          "arxiv": "https://arxiv.org/abs/2612.28298"
+        },
+        {
+          "title": "When the target is still in the input",
+          "arxiv": "https://arxiv.org/abs/2612.29120"
+        },
+        {
+          "title": "Cellpose QC (H&E)",
+          "arxiv": "https://arxiv.org/abs/2612.27563"
+        }
+      ],
+      "why": "어제는 병리·흉부·유방 모델이 무엇에 기대는지를 쪼개 쟀다면, 오늘은 같은 모델이 실제로 쓸 만한 출력을 내는지를 다른 지표로 쟀습니다. Ki67 논문은 VLM 5종이 염색 양성·음성 구분은 잘해도(WeVisOne-VL-2B가 위치를 찾은 핵의 97%를 맞게 분류) 핵을 많이 놓치고 핵 수가 늘수록 recall이 더 떨어진다고 하며, DynaSPECT-Bench는 영상 NMSE를 50% 이상 줄인 denoiser 7종이 실제 심근 시간-활성도 곡선에서는 원본 저계수 영상보다 나빴다고 보여줍니다. Alzheimer MRI 논문은 코호트가 foundation model feature에서 잘 갈릴수록(평균 AUC 0.83) 다른 코호트 성능이 떨어진다고 하고(평균 0.09 하락), 마스킹 사전학습 논문은 해부학 기반 과제(장기 분류·전립선 분할)에서는 손상을 더 얹어도 frozen feature가 좋아지지 않았다고 하고, Cellpose QC 논문은 H&E 핵 분할 마스크의 오류를 걸러내 남은 핵 중 오류 비율을 21.9%에서 6.2%로 낮췄다고 합니다. 그래서 가상 염색·QPI 복원 모델도 PSNR이나 SSIM만이 아니라 세포 단위 recall과 다운스트림 정량값으로 따로 평가해야 합니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "의료 서로 다른 5개 modality(병리·SPECT·MRI·CT·H&E)에서 같은 방향의 평가 결과, 수치는 논문별 자체 평가",
+      "lab_action": "랩 가상 염색 모델 출력에 대해 PSNR/SSIM과 별도로 세포(핵) 단위 recall과 염색 강도 합계(IoD) 상관을 계산하고, 노이즈 수준을 3단계로 올린 입력에서 두 지표가 반대로 움직이는 조건이 있는지 표로 확인"
+    },
+    {
+      "cluster": "3D Gaussian Splatting이 학습 시스템·압축·편집·수술 영상까지 쪼개져 각자 병목을 풂",
+      "papers": [
+        {
+          "title": "Graft",
+          "arxiv": "https://arxiv.org/abs/2612.28181"
+        },
+        {
+          "title": "Triplane Video Compression for 4D GS",
+          "arxiv": "https://arxiv.org/abs/2612.27421"
+        },
+        {
+          "title": "EndoChrono",
+          "arxiv": "https://arxiv.org/abs/2612.29123"
+        },
+        {
+          "title": "ShapeFlow",
+          "arxiv": "https://arxiv.org/abs/2612.28722"
+        },
+        {
+          "title": "MoWorld-1.5",
+          "arxiv": "https://arxiv.org/abs/2612.27264"
+        }
+      ],
+      "why": "3DGS 논문은 렌더링 품질 하나를 겨루던 단계에서, 이제는 어느 부분이 막히는지에 따라 시스템·표현·응용으로 갈라지고 있습니다. Graft는 appearance 파라미터를 host 메모리로 내리는 학습에서 GPU가 노는 시간(GS-Scale 기준 79.8%)을 줄이려고 view당 gradient를 48개에서 6개 FP32 값으로 줄이고 업데이트를 겹쳐 실행해, 39.4M Gaussian 장면까지 처리량을 3.27배·1.87배 올렸다고 합니다. 4D GS 압축 논문은 triplane 투영 좌표를 밀집 영역에 맞게 바꾸는 lookup table을 쓰고, EndoChrono는 Gaussian마다 생성 시각을 고정해 호흡·조작으로 변형되는 내시경 영상의 이전 상태를 보존합니다. ShapeFlow는 변형 물체에서 표면 topology와 시간 대응을 유지하는 mesh를 복원하고, MoWorld-1.5는 생성한 관측을 곧바로 explicit 3D 복원으로 이어 유지되는 공간 표현을 만듭니다. 그래서 랩 계산영상 쪽 3D 복원도 '렌더링 PSNR'보다 메모리·압축률·시간 일관성을 어디서 얻는지를 함께 비교해야 합니다(abstract 기준).",
+      "confidence": "Medium",
+      "confidence_note": "5편이 같은 표현을 쓰지만 병목이 서로 달라 평가 지표를 합칠 수 없음, 수치는 자체 평가",
+      "lab_action": "랩 ODT·광학 단층 데이터의 Gaussian 표현 복원에서 Graft식 gradient 압축을 적용한 학습과 기본 학습을 Gaussian 수 1M·10M·30M에서 비교해 학습 시간·GPU 메모리·복원 PSNR을 기록"
+    },
+    {
+      "cluster": "홀로그래피·간섭 측정이 '실시간·장치 옆 추론'으로 내려오는 신호는 약하지만 같은 날 겹침",
+      "papers": [
+        {
+          "title": "Holo-former",
+          "arxiv": "https://arxiv.org/abs/2612.28516"
+        },
+        {
+          "title": "Interference-fringe 3D (U-Net++)",
+          "arxiv": "https://arxiv.org/abs/2612.28306"
+        },
+        {
+          "title": "Texture imaging (angle-sensitive meta-pixels)",
+          "arxiv": "https://doi.org/10.1186/s43593-026-00142-z"
+        }
+      ],
+      "why": "계산광학 코어 신호는 오늘도 적어서 이 행은 확신보다 관찰에 가깝습니다. 그래도 Holo-former는 carrier grating 없이 phase-only 홀로그램을 만드는 0.87M 파라미터·4.95 GMACs 모델로 SSIM 0.9286을 냈고 Jetson 엣지에서 약 12 fps로 동작한다고 하며, 간섭 무늬 논문은 단일 노출 2D 단층 영상의 fringe 검출을 U-Net++ 분할로 바꿔 규칙 기반 방법보다 높이 오차 RMSE가 작다고 합니다(규칙 기반은 더 넓은 영역을 커버하는 상보 관계). 저널의 texture imaging은 meta-pixel로 입사광의 각도 분포를 읽어 '텍스처'라는 새 측정량을 얻자는 제안입니다. 즉 홀로그램 생성, 간섭 신호 해석, 센서 단 광학이 각각 '복잡한 후처리를 줄이고 장치 가까이에서 처리'하는 쪽입니다. 반복 확인이 필요해 Confidence는 낮춰 둡니다(abstract 기준).",
+      "confidence": "Low",
+      "confidence_note": "3편이고 서로 다른 응용(디스플레이·산업 검사·센서)이라 같은 비교축이 아직 없음",
+      "lab_action": "랩 CGH 데이터에서 Holo-former의 'carrier grating 없는 학습' 방식을 재현해, 동일 SLM 해상도에서 기존 반복 최적화(Gerchberg–Saxton류)와 SSIM·지연시간·위상 아티팩트(고주파 격자 무늬)를 비교"
+    }
+  ],
+  "insights": [
+    {
+      "title": "계산을 키우는 대신 '어디에 쓸지'를 정하는 논문이 world model·diffusion 양쪽에서 같은 날 나왔다",
+      "claim": "SURVEYOR는 먼 목표를 하위 목표로 쪼갤지를 고정 일정이 아니라 world model의 latent 예측이 일치하는지로 판단하고, CoWM은 지연시간 예산에 맞춰 예측·선택·정제 세 모드 중 고르게 합니다. diffusion 쪽에서는 OptLoop이 step 건너뛰기와 loop 횟수를 동적계획법으로 한 번에 정해 풀 depth와 같은 GenEval 품질을 4.1배 빠르게 냈다고 하고, GenLoop은 생성 상태에 따라 loop 깊이를 라우팅하며, PACE는 cache에서 계산을 남길 step을 Fourier 위상이 급변하는 구간에 모읍니다. 예전에는 모델을 줄이거나 step을 일괄적으로 줄이는 방식이 많았는데, 이제는 어느 순간의 계산이 결과를 좌우하는지를 먼저 재고 거기에 몰아주는 방식이 비교 대상이 되었다는 뜻입니다. 랩 diffusion 복원기의 지연시간을 줄일 때도 step 수를 균일하게 줄이기 전에 위상 오차가 커지는 구간을 먼저 찾아볼 근거입니다. 수치는 모두 저자 자체 평가이며 backbone이 달라 서로 비교할 수 없습니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "SURVEYOR",
+          "arxiv": "https://arxiv.org/abs/2612.28989"
+        },
+        {
+          "title": "CoWM",
+          "arxiv": "https://arxiv.org/abs/2612.28519"
+        },
+        {
+          "title": "OptLoop",
+          "arxiv": "https://arxiv.org/abs/2612.28420"
+        },
+        {
+          "title": "GenLoop",
+          "arxiv": "https://arxiv.org/abs/2612.28061"
+        },
+        {
+          "title": "PACE",
+          "arxiv": "https://arxiv.org/abs/2612.29356"
+        }
+      ]
+    },
+    {
+      "title": "의료 영상 모델은 평균 점수가 좋아도 recall, 생리 정량값, 코호트 이동에서 따로 무너질 수 있다",
+      "claim": "Ki67 논문은 VLM이 찾은 핵의 97%를 염색 양성·음성으로 맞게 분류하지만 핵을 놓치는 비율이 커서 핵 수가 늘수록 recall이 떨어진다고 하고, DynaSPECT-Bench는 영상 NMSE를 50% 이상 줄인 denoiser 7종이 실제 심근 시간-활성도 곡선과 K1에서는 처리 안 한 저계수 영상보다 나빴다고 보입니다. Alzheimer MRI 논문은 코호트가 foundation model feature에서 쉽게 구분될수록 다른 코호트 AUC가 떨어진다고 합니다(평균 0.09 하락). 즉 이미지가 좋아 보이는 것과 다운스트림 정량값이 맞는 것은 다른 문제이고, 어제 '무엇에 기대는가'를 잰 흐름이 오늘은 '쓸 수 있는 출력인가'로 이어졌습니다. 랩 복원·가상 염색 모델 평가에 세포 단위 recall과 정량값 오차를 PSNR 옆에 넣을 근거입니다. 모두 abstract 기준이며 데이터·지표가 달라 수치끼리 합칠 수 없습니다.",
+      "confidence": "High",
+      "papers": [
+        {
+          "title": "Ki67 VLM",
+          "arxiv": "https://arxiv.org/abs/2612.28369"
+        },
+        {
+          "title": "DynaSPECT-Bench",
+          "arxiv": "https://arxiv.org/abs/2612.27796"
+        },
+        {
+          "title": "Cross-Cohort AD MRI",
+          "arxiv": "https://arxiv.org/abs/2612.28298"
+        },
+        {
+          "title": "Masked pretraining corruptions",
+          "arxiv": "https://arxiv.org/abs/2612.29120"
+        }
+      ]
+    },
+    {
+      "title": "계산광학 코어에서는 계산을 장치 가까이로 내려 후처리를 줄이는 시도가 약하게 보인다",
+      "claim": "Holo-former는 carrier grating과 공간 필터 없이 phase-only 홀로그램을 만드는 0.87M 파라미터 모델로 Jetson 엣지에서 약 12 fps를 보고합니다. 간섭 무늬 논문은 단일 노출 단층 영상의 fringe 검출을 분할 문제로 바꿔 높이 RMSE를 줄였지만 규칙 기반이 더 넓게 커버하는 상보 관계이고, 저널 texture imaging은 meta-pixel로 입사광의 각도 분포를 직접 읽자는 제안입니다. 아직 3편이고 평가가 서로 달라 흐름이라 부르긴 이르며, scanning light-field 현미경의 각도 인코딩 정보량을 재는 Optics Express 논문은 abstract가 비어 제목만 확인했습니다. 다음 daily에서 같은 방향이 이어지는지 보면서 Confidence를 Low로 둡니다.",
+      "confidence": "Low",
+      "papers": [
+        {
+          "title": "Holo-former",
+          "arxiv": "https://arxiv.org/abs/2612.28516"
+        },
+        {
+          "title": "Interference-fringe 3D",
+          "arxiv": "https://arxiv.org/abs/2612.28306"
+        },
+        {
+          "title": "Texture imaging",
+          "arxiv": "https://doi.org/10.1186/s43593-026-00142-z"
+        }
+      ]
+    }
+  ],
+  "research_topics": [
+    {
+      "title": "Diffusion 복원기의 step·loop 예산을 OptLoop식 오프라인 스케줄로 정하는 실험",
+      "claim": "OptLoop은 12개 prompt만 profile해서 step 건너뛰기와 loop 횟수의 조합을 정적 lookup table로 미리 정합니다. 랩의 위상·단층 복원용 diffusion에서도 풀 step 대비 같은 품질을 더 적은 계산으로 낼 수 있는지, 그리고 PACE가 말한 'Fourier 위상이 급변하는 구간'이 복원 오류가 커지는 구간과 겹치는지 확인합니다.",
+      "protocol": "대상: OptLoop(2612.28420), PACE(2612.29356) · 공통 benchmark: 랩 ODT 또는 FPM 시뮬레이션 팬텀 1종, step 수 4·8·16 · 비교축: 위상 오차 / 지연시간 / 건너뛴 step의 위치별 오차 · 실패해도 남는 결과: step을 균일하게 줄이는 방법이 충분한 조건을 정리한 negative result 표(코드 공개 여부는 확인 필요)",
+      "supporting_papers": [
+        {
+          "title": "OptLoop",
+          "arxiv": "https://arxiv.org/abs/2612.28420"
+        },
+        {
+          "title": "PACE",
+          "arxiv": "https://arxiv.org/abs/2612.29356"
+        }
+      ]
+    },
+    {
+      "title": "가상 염색·복원 모델의 평가를 PSNR에서 세포 단위 recall과 정량값 오차로 넓히기",
+      "claim": "Ki67 논문이 VLM의 약점을 핵 수가 늘 때의 recall로, DynaSPECT-Bench가 denoiser의 약점을 생리 정량값으로 드러낸 방식을 랩 평가에 옮깁니다. 이미지 점수가 같아도 세포 수 세기나 IoD 같은 정량값이 달라지는 조건이 있는지가 오늘의 실험 단위입니다.",
+      "protocol": "대상: Ki67 VLM(2612.28369), DynaSPECT-Bench(2612.27796), Cellpose QC(2612.27563) · 공통 benchmark: 랩 H&E→IHC 쌍 데이터 1세트에 노이즈 3단계 · 비교축: PSNR·SSIM / 핵 단위 recall / IoD 상관 · 실패해도 남는 결과: 두 지표가 같이 움직이면 PSNR로 충분하다는 확인 표",
+      "supporting_papers": [
+        {
+          "title": "Ki67 VLM",
+          "arxiv": "https://arxiv.org/abs/2612.28369"
+        },
+        {
+          "title": "DynaSPECT-Bench",
+          "arxiv": "https://arxiv.org/abs/2612.27796"
+        },
+        {
+          "title": "Cellpose QC",
+          "arxiv": "https://arxiv.org/abs/2612.27563"
+        }
+      ]
+    },
+    {
+      "title": "Carrier grating 없이 학습한 CGH 네트워크(Holo-former)의 재현과 지연시간 측정",
+      "claim": "Holo-former가 반복 최적화나 grating 필터 없이 0.87M 모델로 12 fps를 냈다고 하므로, 랩 SLM 조건에서 같은 방식이 위상 아티팩트를 실제로 줄이는지 확인합니다. 광학 효율을 희생하지 않고 실시간 생성이 되는가가 핵심 질문입니다.",
+      "protocol": "대상: Holo-former(2612.28516) · 공통 benchmark: 랩 SLM 해상도의 이미지 20장 · 비교축: SSIM / 고주파 위상 아티팩트 정도 / 프레임률 · 실패해도 남는 결과: 시뮬레이션과 실측의 간극을 정리한 노트(코드 공개 여부는 확인 필요)",
+      "supporting_papers": [
+        {
+          "title": "Holo-former",
+          "arxiv": "https://arxiv.org/abs/2612.28516"
+        }
+      ]
+    }
+  ],
+  "phylogeny_tags": []
+}

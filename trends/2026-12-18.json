@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-18",
+  "note": "2026-12-18(금) daily 실행(토요일 12/19에 Calendar Audit로 누락분 복구): 5개 카테고리 /new listing이 모두 'Friday, 18 December 2026'으로 post_date와 일치함을 확인하고 scripts/fetch_arxiv.py로 /new 882편(cs.LG 295, cs.CV 222, cs.AI 326, eess.IV 15, eess.SP 24, new+cross, replacements 제외 · 카테고리 중복 게재 포함, 고유 706편 · arxiv_id YYMM=2612)을 파싱했다. 저널은 Crossref 9개 쿼리 --days 1(일부 429 rate limit 후 재시도)과 OpenAlex enrich·works 23건을 수집했고, classify.py가 중복 제거 후 1,052건 중 283건(26.9%)을 배정했다(40% 가이드라인 미달은 cs.LG/cs.AI 범용 논문 비중 때문으로 최근 daily와 유사해 parser 오류로 보지 않음). 요약은 /new abstract 기준이며 본문 수치는 확인하지 않았다. 일부 저널(scanning light-field, 적응광학 리뷰 등)은 abstract가 없어 제목 기준으로 분류했다.",
+  "source_listing_date": "2026-12-18",
+  "source_mode": "new",
+  "arxiv_gate": {
+    "checked_categories": [
+      "cs.LG",
+      "cs.CV",
+      "cs.AI",
+      "eess.IV",
+      "eess.SP"
+    ],
+    "listing_date_observed": "2026-12-18",
+    "post_date": "2026-12-18",
+    "action": "5개 카테고리 전부 /new listing이 'Friday, 18 December 2026'(post_date와 일치)임을 확인하고 scripts/fetch_arxiv.py로 /new를 파싱했다."
+  },
+  "daily_new_counts": {
+    "by_cat": {
+      "cs.LG": 295,
+      "cs.CV": 222,
+      "cs.AI": 326,
+      "eess.IV": 15,
+      "eess.SP": 24
+    },
+    "scope": "new+cross; replacements excluded",
+    "journal_count": 346
+  },
+  "totals": {
+    "total_scanned": 1052,
+    "selected": 283
+  },
+  "classified": {
+    "total_scanned": 1052,
+    "selected": 283,
+    "by_bucket": {
+      "Fourier Ptychography/Microscopy": 1,
+      "Lensless/Coded Imaging": 0,
+      "Phase Imaging/Holography": 10,
+      "Meta-Optics/Diffractive": 3,
+      "Light-Field/Novel Sensors": 7,
+      "Tomography/3D Imaging": 42,
+      "Virtual Staining/Pathology": 34,
+      "Reconstruction/Inverse Problems": 27,
+      "Deep Learning Methods": 159
+    }
+  },
+  "daily_thesis": "오늘은 \"모델을 더 키우기보다, 주어진 계산을 어디에 쓸지를 정하는\" 논문이 서로 다른 분야에서 같은 날 나온 날입니다. world model에서는 SURVEYOR가 목표를 쪼갤지 말지를 예측 latent 자체로 판단하고, CoWM은 지연시간 예산에 따라 세 가지 실행 모드를 고르게 했습니다. diffusion에서는 OptLoop과 GenLoop이 step 건너뛰기와 loop 횟수를 배분했고, PACE는 feature cache에서 계산을 남겨둘 step을 위상 변화 구간에 몰아줍니다. 어제는 측정이 만들어지는 물리를 학습에 먼저 넣는 흐름과 의료 foundation model의 의존성 해부가 중심이었는데, 오늘은 의료 쪽에서도 '점수가 좋은가'가 아니라 'recall·생리 지표·코호트 이동에서도 쓸 만한가'로 질문이 한 단계 옮겨 갔습니다. 한편 Fourier ptychography·lensless 쪽 arXiv 신호는 이번에도 없고, 광학 신호는 Holo-former와 저널 몇 편으로 좁혀집니다."
+}
