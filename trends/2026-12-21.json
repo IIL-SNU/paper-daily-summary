@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "note": "2026-12-21(월) weekly 전용 실행(mode=weekly)이 지난주(12/14~12/18) 회고를 생성하며 만든 파일. 당일 daily 실행(14:00 KST)이 arXiv/저널 수집분을 이 파일에 병합한다. 이 시점에는 daily 필드(source_mode, daily_new_counts 등)가 없다. | 2026-12-21(월) daily 실행: 5개 카테고리 /new listing이 모두 'Friday, 18 December 2026'으로 post_date보다 앞서 arXiv는 발행하지 않고(규칙 2.1), Crossref 9개 쿼리(--days 3 수집 후 created≥12/19만 사용)와 OpenAlex works로 journal-only 잠정 daily를 발행했다. classify.py가 288건 중 81건을 배정(28.1%). 일부 저널은 abstract가 비어 제목 기준이다. arXiv /pastweek에 2026-12-21가 생기면 Backfill로 덮어써 업그레이드한다.",
+  "note": "2026-12-21(월) weekly 전용 실행(mode=weekly)이 지난주(12/14~12/18) 회고를 생성하며 만든 파일. | 2026-12-21(월) journal-only 잠정 daily를 arXiv /pastweek 'Mon, 21 Dec 2026' 섹션이 생겨 Backfill로 덮어써 완성본으로 업그레이드했다. title/subject 기반 backfill(/pastweek에 abstract 없음). arXiv 770편(LG 264·CV 200·AI 268·IV 10·SP 28)은 표시 편수와 파싱 편수가 일치했고, 저널은 Crossref 9개 쿼리(--days 3, created≥12/19)+OpenAlex works/enrich 292건. classify.py가 922건 중 146건을 배정(15.8%)했으며 제목 기반이라 abstract 기반 날보다 비율이 낮다.",
   "weekly_retrospective_context": {
     "iso_week": "2026-51",
     "week_start": "2026-12-14",
@@ -32,48 +32,36 @@
     }
   },
   "source_listing_date": "2026-12-21",
-  "source_mode": "journal-only",
-  "arxiv_gate": {
-    "checked_categories": [
-      "cs.LG",
-      "cs.CV",
-      "cs.AI",
-      "eess.IV",
-      "eess.SP"
-    ],
-    "listing_date_observed": "2026-12-18",
-    "post_date": "2026-12-21",
-    "action": "5개 카테고리 /new가 Friday 18 December 2026으로 post_date보다 앞서 arXiv 섹션은 발행하지 않고 저널만으로 journal-only daily 발행"
-  },
+  "source_mode": "pastweek-date-section",
   "daily_new_counts": {
     "by_cat": {
-      "cs.LG": 0,
-      "cs.CV": 0,
-      "cs.AI": 0,
-      "eess.IV": 0,
-      "eess.SP": 0
+      "cs.LG": 264,
+      "cs.CV": 200,
+      "cs.AI": 268,
+      "eess.IV": 10,
+      "eess.SP": 28
     },
     "scope": "new+cross; replacements excluded",
-    "journal_count": 288
+    "journal_count": 292
   },
   "totals": {
-    "total_scanned": 288,
-    "selected": 81
+    "total_scanned": 922,
+    "selected": 146
   },
   "classified": {
-    "total_scanned": 288,
-    "selected": 81,
+    "total_scanned": 922,
+    "selected": 146,
     "by_bucket": {
       "Fourier Ptychography/Microscopy": 2,
       "Lensless/Coded Imaging": 1,
       "Phase Imaging/Holography": 6,
-      "Meta-Optics/Diffractive": 7,
-      "Light-Field/Novel Sensors": 2,
-      "Tomography/3D Imaging": 21,
-      "Virtual Staining/Pathology": 13,
-      "Reconstruction/Inverse Problems": 6,
-      "Deep Learning Methods": 23
+      "Meta-Optics/Diffractive": 9,
+      "Light-Field/Novel Sensors": 3,
+      "Tomography/3D Imaging": 30,
+      "Virtual Staining/Pathology": 14,
+      "Reconstruction/Inverse Problems": 11,
+      "Deep Learning Methods": 70
     }
   },
-  "daily_thesis": "이번 일요일 밤~월요일 아침에는 arXiv 5개 카테고리 /new가 아직 금요일(12/18) listing에 머물러 있어 arXiv는 발행하지 않고, 주말에 등록된 저널만으로 잠정 daily를 냅니다. 저널 쪽 신호는 위상·파면 복원이 '이상적인 가정'을 하나씩 떼어내는 흐름, BIC 공명이 실제 소자 설계로 내려오는 흐름, 수중 영상 복원이 물리 열화식을 네트워크에 넣는 흐름으로 읽혔습니다. 금요일 daily가 모델 계산 예산 배분이 중심이었다면 오늘은 계산 방식보다 물리 모델을 어디까지 믿고 어디서 깨는지가 중심이고, 우리 랩이 볼 곳은 Fourier ptychography와 위상 복원의 가정 완화 논문입니다."
+  "daily_thesis": "오늘(12/21) arXiv 월요일 listing에서 눈에 띄는 건 서로 다른 센서의 역문제 복원 논문이 정답 영상 대신 측정식 자체를 학습과 복원의 기준으로 삼는 쪽으로 동시에 모였다는 점입니다. 예전에는 CT·MRI·초음파 복원을 정답 쌍으로 학습해 PSNR로 겨뤘다면, 이제는 측정을 얼마나 일관되게 재현하는지를 같이 묻기 시작한 셈이고, 위상 복원에서는 얇은 시료·완전한 측정 같은 가정을 떼어내는 논문이 저널과 arXiv에서 같이 나왔습니다. 금요일 daily가 world model·diffusion의 계산 예산 배분이 중심이었다면 오늘은 물리·측정 모델을 어디까지 믿을지가 중심이고, 우리 랩은 Fourier ptychography·위상 복원의 가정 완화 논문과 측정 일관성 복원 평가를 먼저 보면 됩니다. 단, arXiv 쪽은 /pastweek 기반이라 abstract 없이 제목·분야로 읽은 결과입니다."
 }
