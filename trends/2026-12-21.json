@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "note": "2026-12-21(월) weekly 전용 실행(mode=weekly)이 지난주(12/14~12/18) 회고를 생성하며 만든 파일. 당일 daily 실행(14:00 KST)이 arXiv/저널 수집분을 이 파일에 병합한다. 이 시점에는 daily 필드(source_mode, daily_new_counts 등)가 없다.",
+  "note": "2026-12-21(월) weekly 전용 실행(mode=weekly)이 지난주(12/14~12/18) 회고를 생성하며 만든 파일. 당일 daily 실행(14:00 KST)이 arXiv/저널 수집분을 이 파일에 병합한다. 이 시점에는 daily 필드(source_mode, daily_new_counts 등)가 없다. | 2026-12-21(월) daily 실행: 5개 카테고리 /new listing이 모두 'Friday, 18 December 2026'으로 post_date보다 앞서 arXiv는 발행하지 않고(규칙 2.1), Crossref 9개 쿼리(--days 3 수집 후 created≥12/19만 사용)와 OpenAlex works로 journal-only 잠정 daily를 발행했다. classify.py가 288건 중 81건을 배정(28.1%). 일부 저널은 abstract가 비어 제목 기준이다. arXiv /pastweek에 2026-12-21가 생기면 Backfill로 덮어써 업그레이드한다.",
   "weekly_retrospective_context": {
     "iso_week": "2026-51",
     "week_start": "2026-12-14",
@@ -30,5 +30,50 @@
       "Reconstruction/Inverse Problems": 166,
       "Deep Learning Methods": 860
     }
-  }
+  },
+  "source_listing_date": "2026-12-21",
+  "source_mode": "journal-only",
+  "arxiv_gate": {
+    "checked_categories": [
+      "cs.LG",
+      "cs.CV",
+      "cs.AI",
+      "eess.IV",
+      "eess.SP"
+    ],
+    "listing_date_observed": "2026-12-18",
+    "post_date": "2026-12-21",
+    "action": "5개 카테고리 /new가 Friday 18 December 2026으로 post_date보다 앞서 arXiv 섹션은 발행하지 않고 저널만으로 journal-only daily 발행"
+  },
+  "daily_new_counts": {
+    "by_cat": {
+      "cs.LG": 0,
+      "cs.CV": 0,
+      "cs.AI": 0,
+      "eess.IV": 0,
+      "eess.SP": 0
+    },
+    "scope": "new+cross; replacements excluded",
+    "journal_count": 288
+  },
+  "totals": {
+    "total_scanned": 288,
+    "selected": 81
+  },
+  "classified": {
+    "total_scanned": 288,
+    "selected": 81,
+    "by_bucket": {
+      "Fourier Ptychography/Microscopy": 2,
+      "Lensless/Coded Imaging": 1,
+      "Phase Imaging/Holography": 6,
+      "Meta-Optics/Diffractive": 7,
+      "Light-Field/Novel Sensors": 2,
+      "Tomography/3D Imaging": 21,
+      "Virtual Staining/Pathology": 13,
+      "Reconstruction/Inverse Problems": 6,
+      "Deep Learning Methods": 23
+    }
+  },
+  "daily_thesis": "이번 일요일 밤~월요일 아침에는 arXiv 5개 카테고리 /new가 아직 금요일(12/18) listing에 머물러 있어 arXiv는 발행하지 않고, 주말에 등록된 저널만으로 잠정 daily를 냅니다. 저널 쪽 신호는 위상·파면 복원이 '이상적인 가정'을 하나씩 떼어내는 흐름, BIC 공명이 실제 소자 설계로 내려오는 흐름, 수중 영상 복원이 물리 열화식을 네트워크에 넣는 흐름으로 읽혔습니다. 금요일 daily가 모델 계산 예산 배분이 중심이었다면 오늘은 계산 방식보다 물리 모델을 어디까지 믿고 어디서 깨는지가 중심이고, 우리 랩이 볼 곳은 Fourier ptychography와 위상 복원의 가정 완화 논문입니다."
 }
