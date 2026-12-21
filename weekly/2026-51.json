@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-21",
+  "iso_week": "2026-51",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-18",
+  "weekly_thesis": "지난주는 ‘복원이 측정의 불완전함을 사전 보정이 아니라 복원 변수로 흡수한다’는 설계와 ‘의료·병리 평가가 평균 점수에서 무엇에 기대고 어디서 무너지는가로 옮겨 간다’는 흐름이 서로 다른 분야에서 날마다 반복된 한 주였고, 주 초반(월·화)에는 3DGS·CT·홀로그래피에서 오차를 복원 안으로 넣는 방법 자체가, 주 후반(목·금)에는 looped 구조와 diffusion·3DGS의 계산 예산과 이미지 품질 대 정량값의 괴리를 재는 쪽이 중심이 되며 질문이 ‘더 잘 복원하기’에서 ‘어디에 계산과 신뢰를 쓸지’로 바뀌었습니다. 랩 핵심 ROI인 Fourier Ptychography(주간 9편)·Lensless(5편)는 공백이 이어졌지만 월요일 Phase-space splatting 한 편이 FP 쪽 실질 신호였습니다.",
+  "hot_vs_cold": {
+    "hot": [
+      {
+        "cluster": "복원이 측정 오차를 변수로 흡수하는 설계가 포즈 → CT 기하·수차 → 노이즈 물리·연산자 불일치로 나흘 이어짐",
+        "why": "월요일 ProbProj·RigSplat·Phase-space splatting, 화요일 TorchTomo와 홀로그래피 저널 2편, 수요일 Tomori의 coarse-to-fine 앵커, 목요일 Low-COSDD·RAMP가 서로 다른 분야에서 ‘측정 장치의 불완전함을 복원 문제의 일부로 둔다’는 같은 설계를 되풀이했습니다. 랩 FP·홀로그래피 복원에 바로 이식할 수 있는 흐름입니다.",
+        "papers": [
+          "https://arxiv.org/abs/2612.18122",
+          "https://arxiv.org/abs/2612.18597",
+          "https://arxiv.org/abs/2612.22915",
+          "https://arxiv.org/abs/2612.25626"
+        ]
+      },
+      {
+        "cluster": "의료·병리 AI 평가가 ‘평균 점수’에서 ‘무엇에 기대고 어디서 무너지는가’로 닷새 연속 이동",
+        "why": "월~금 매일 다른 방식(label-free 성능 추정, 스캐너 이동 후 위험군 일치도, shortcut baseline, 언어 의존, 생리 정량값)으로 같은 질문이 나왔습니다. 지난 weekly 예측 2가 가장 선명하게 적중한 축입니다.",
+        "papers": [
+          "https://arxiv.org/abs/2612.19138",
+          "https://arxiv.org/abs/2612.23946",
+          "https://arxiv.org/abs/2612.25499",
+          "https://arxiv.org/abs/2612.27796"
+        ]
+      },
+      {
+        "cluster": "Looped 구조와 diffusion 가속이 진단 → 설계 → 예산 배분 순서로 같은 질문을 풀어감",
+        "why": "화요일 DeltaLoop이 반복 병리를 진단하고, 수요일 Orthogonal Looped가 쓰기 방향을 묶었으며, 금요일 OptLoop·GenLoop·PACE가 step·loop·cache 예산 배분으로 확장해 ‘계산을 키우기보다 어디에 쓸지 정하기’가 언어모델과 diffusion 양쪽의 경쟁 지점이 됐습니다.",
+        "papers": [
+          "https://arxiv.org/abs/2612.22671",
+          "https://arxiv.org/abs/2612.24410",
+          "https://arxiv.org/abs/2612.28420",
+          "https://arxiv.org/abs/2612.29356"
+        ]
+      }
+    ],
+    "cold": [
+      {
+        "cluster": "Fourier Ptychography·Lensless — 닷새 합산 9편·5편, 공백 지속 (단 월요일 Phase-space splatting 1편이 예외)",
+        "why": "FP 버킷은 닷새 합산 9편, Lensless/Coded는 5편이고 daily 요약도 ‘분류기가 잡은 편은 키워드 오탐’을 여러 번 반복했습니다. 진짜 FP 신호는 월요일 Phase-space splatting 한 편뿐이라, 지난 weekly가 Watch-only로 둔 공백은 이어졌지만 ‘완전한 무신호’는 아니었습니다."
+      },
+      {
+        "cluster": "월요일에만 떴던 frozen foundation model 위 얇은 readout head 방식",
+        "why": "월요일 SQuARe·RegLAMP·Segmento·DecJEPA 네 편이 backbone 재학습 없이 얇은 head만 붙이는 방식을 보였지만 화요일 이후에는 의료 foundation model 논의가 ‘붙이기’가 아니라 ‘평가’로 옮겨 가 다시 대표 클러스터에 오르지 않았습니다."
+      },
+      {
+        "cluster": "WSI 파이프라인 단계별 신규 방법(분할·정합·전처리)과 feed-forward 3D 신뢰도 논의",
+        "why": "지난주 weekly가 뜨겁다고 본 두 축은 이번 주 daily 클러스터 표에 새로 오르지 않았습니다. 병리는 ‘단계별 방법’ 대신 평가(IHCBench, Same Glass)로, 3D는 신뢰도 대신 비용·시스템(Fast4DGS, Ω-GS)으로 질문이 바뀌었습니다."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "cluster": "복원이 측정의 불완전함(카메라 포즈·CT 기하·수차·노이즈 물리·연산자 불일치)을 사전 보정이 아니라 복원 변수로 흡수",
+      "papers": [
+        {
+          "title": "ProbProj: Probabilistic Projection for Adaptive Camera Optimization in Gaussian Splatting",
+          "arxiv": "https://arxiv.org/abs/2612.18122",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Phase-space splatting: Fourier-transform-free Fourier ptychography with Gabor atoms",
+          "arxiv": "https://arxiv.org/abs/2612.18597",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "TorchTomo: Differentiable Scan Geometry for CT Self-Calibration and Motion Recovery",
+          "arxiv": "https://arxiv.org/abs/2612.22915",
+          "importance_tags": [
+            "[방법전환]",
+            "[인프라]"
+          ]
+        },
+        {
+          "title": "Aberration-aware differentiable multi-focus digital holography for microstructure inspection",
+          "arxiv": "https://doi.org/10.1016/j.optlaseng.2026.110319",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "RAMP: Realigning Generative Priors for Mismatched Inverse Problems",
+          "arxiv": "https://arxiv.org/abs/2612.25626",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "예전에는 카메라 포즈, CT 회전 중심, 홀로그램 수차를 미리 따로 재서 맞춘 다음 복원을 돌렸고, 그 보정이 틀리면 복원도 같이 틀렸습니다. 지난주는 월요일 ProbProj·RigSplat이 포즈·장착 오차를 splat 안에서 같이 풀고, 화요일 TorchTomo와 홀로그래피 저널 두 편(수차 인식, 자기보정)이 CT 기하와 파면 수차를 복원의 데이터 일치도로 보정했으며, 수요일 Tomori가 믿을 수 있는 거친 구조를 앵커로 쓰고, 목요일 RAMP·Geometry-Conditioned Post-Training이 측정 연산자가 바뀌어도 prior를 다시 맞추는 쪽으로 이어졌습니다. 측정 장치가 완벽하다는 가정을 버리고 ‘오차까지 복원 문제의 일부로 둔다’는 같은 설계가 닷새 중 나흘 나온 셈이고, 랩의 FP·홀로그래피에서는 LED 위치와 초점 오차를 고정 보정값이 아니라 학습 변수로 열어 볼 근거입니다. Phase-space splatting이 FP 순방향 모델에서 FFT를 없애 2048² 해상도에서 2.6배 빠르고 메모리 7.5배 절감을 보고한 점은 랩 핵심 ROI에 가장 직접 닿는 수치입니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "월·화·수·목 나흘, 서로 다른 저자군 8편 이상 + 광학 저널 2편이 같은 설계 방향 (수치는 abstract 기준)",
+      "lab_action": "랩 FP 측정 2~3세트(512²·1024²·2048²)에서 Phase-space splatting과 FFT 기반 반복 복원을 재구성 시간·GPU 메모리·위상 오차로 비교하고, TorchTomo·ProbProj처럼 LED 위치 오차를 학습 변수로 연 버전을 같은 표에 추가"
+    },
+    {
+      "cluster": "의료·병리 AI 평가가 ‘점수가 높은가’에서 ‘무엇에 기대고 어디서 무너지는가’로 닷새 연속 이동",
+      "papers": [
+        {
+          "title": "Towards reliable label-free performance estimation under distribution shift",
+          "arxiv": "https://arxiv.org/abs/2612.18660",
+          "importance_tags": [
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "Same Glass, Different Risk: Scanner Shift Destabilises Foundation-Model Survival Risk Groups",
+          "arxiv": "https://arxiv.org/abs/2612.19138",
+          "importance_tags": [
+            "[경고신호]",
+            "[평가축]"
+          ]
+        },
+        {
+          "title": "IHCBench: A Benchmark of Immunohistochemistry Reading, Scoring and Panel Reasoning for Generative Vision-Language Models",
+          "arxiv": "https://arxiv.org/abs/2612.23946",
+          "importance_tags": [
+            "[평가축]",
+            "[인프라]"
+          ]
+        },
+        {
+          "title": "Do Words Outweigh Visual Evidence? Probing Inside Pathology VLMs",
+          "arxiv": "https://arxiv.org/abs/2612.25499",
+          "importance_tags": [
+            "[해부분석]"
+          ]
+        },
+        {
+          "title": "Beyond Visual Denoising: A Physiology-Grounded Benchmark for Low-Count Dynamic SPECT (DynaSPECT-Bench)",
+          "arxiv": "https://arxiv.org/abs/2612.27796",
+          "importance_tags": [
+            "[평가축]",
+            "[경고신호]"
+          ]
+        }
+      ],
+      "why": "지난주 의료·병리 쪽 평가는 날마다 다른 방식으로 ‘평균 점수’를 의심했습니다. 월요일에는 정답 라벨 없이 배포 후 성능을 추정하는 방법이, 화요일 Same Glass는 같은 슬라이드를 스캐너만 바꿔 다시 찍으면 일부 foundation model의 위험군 일치도가 κ=0.00까지 떨어지는데도 C-index 중앙값은 0.01만 변했다는 점이, 수요일 IHCBench는 공개 VLM 20개가 25개 군 중 3군에서만 색 정보만 쓰는 단순 baseline을 넘었다는 점이 나왔습니다. 목요일에는 병리 VLM이 이미지를 추가해도 예측의 62.6~76.4%가 안 바뀐다는 결과가, 금요일 DynaSPECT-Bench는 영상 NMSE를 50% 이상 줄인 denoiser 7종이 실제 심근 시간-활성도 곡선에서는 처리 안 한 영상보다 나빴다는 결과가 이어졌습니다. 이미지가 좋아 보이는 것과 그 이미지에서 뽑은 정량값이 맞는 것은 다른 문제라는 뜻이고, 랩 복원·가상 염색 모델도 SSIM·PSNR만으로는 검증이 끝나지 않는다는 기준이 생겼습니다.",
+      "confidence": "High",
+      "confidence_note": "월~금 5일 연속, 병리·초음파·SPECT·MRI·흉부 X선 등 서로 다른 modality와 저자군 15편 이상 (수치는 abstract 기준, 데이터·지표가 달라 합산 불가)",
+      "lab_action": "랩 가상 염색 결과 1세트를 SSIM·PSNR, 색 히스토그램 baseline(IHCBench), 세포 단위 recall·정량값 오차(Ki67·DynaSPECT-Bench), 스캐너/염색 변경 후 판단 일치도 κ(Same Glass) 네 축으로 다시 채점하고 모델 순위가 얼마나 갈라지는지 표로 정리"
+    },
+    {
+      "cluster": "반복 구조(looped)와 가속 연구가 ‘반복을 더 돌리기’에서 ‘계산을 어디에 쓸지 정하기’로 진단→설계→예산 배분 순서로 진행",
+      "papers": [
+        {
+          "title": "DeltaLoop: Controlling Residual Writes in Looped Transformers",
+          "arxiv": "https://arxiv.org/abs/2612.22671",
+          "importance_tags": [
+            "[해부분석]"
+          ]
+        },
+        {
+          "title": "Orthogonal Looped Transformer",
+          "arxiv": "https://arxiv.org/abs/2612.24410",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Do Loops Count as Reasoning Steps?",
+          "arxiv": "https://arxiv.org/abs/2612.25599",
+          "importance_tags": [
+            "[해부분석]",
+            "[경고신호]"
+          ]
+        },
+        {
+          "title": "OptLoop: Joint Step-and-Loop Allocation for Looped Diffusion Transformers",
+          "arxiv": "https://arxiv.org/abs/2612.28420",
+          "importance_tags": [
+            "[방법전환]",
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "PACE (phase-aware feature cache for diffusion)",
+          "arxiv": "https://arxiv.org/abs/2612.29356",
+          "importance_tags": [
+            "[실사용전환]"
+          ]
+        }
+      ],
+      "why": "Looped transformer(같은 층을 여러 번 되풀이해 깊이를 흉내 내는 구조)는 화요일 DeltaLoop·Channel Dominance가 ‘반복마다 같은 방향으로 업데이트가 겹쳐 norm이 튀고 채널 하나가 지배한다’는 병리를 진단했고, 수요일 Graph-Looped·Orthogonal Looped가 쓰기 방향을 직교로 묶거나 블록을 연결해 4번 반복으로 8번 반복 baseline과 비슷한 perplexity를 내는 설계로 응답했습니다. 목요일에는 ‘한 번 더 돌면 한 단계 더 추론’이라는 가정 자체를 되묻는 논문이 나왔고, 금요일에는 OptLoop·GenLoop·PACE가 diffusion에서 step 건너뛰기와 loop 횟수, feature cache를 어디에 몰아줄지 예산 배분 문제로 바꿨습니다. 즉 모델을 키우는 대신 같은 계산을 어디에 쓰느냐가 경쟁 지점이 됐다는 뜻이고, 랩 unrolled 복원 네트워크가 단계마다 같은 연산을 반복하는 구조라 같은 진단과 예산 배분을 그대로 시험해 볼 수 있습니다(언어모델·diffusion 결과라 복원 네트워크에서의 재현은 미확인).",
+      "confidence": "High",
+      "confidence_note": "화·수·목·금 나흘 연속, looped LM과 looped diffusion 포함 서로 다른 저자군 12편 이상 (복원 네트워크 직접 증거는 없음)",
+      "lab_action": "랩 deep unfolding 복원 네트워크의 반복 단계별 residual norm과 채널 지배도를 DeltaLoop 방식으로 측정하고, OptLoop식 오프라인 step 예산 스케줄과 비교해 같은 PSNR에 필요한 반복 횟수를 표로 정리"
+    },
+    {
+      "cluster": "이벤트 카메라가 추적·데이터셋·질문응답·구조광 측정의 도구가 되고, 정확도와 저전력으로 평가축이 갈림",
+      "papers": [
+        {
+          "title": "High-Speed Human Reconstruction with Events and Frames",
+          "arxiv": "https://arxiv.org/abs/2612.20969",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "MITE: Mutual Information Tracking with Event Cameras",
+          "arxiv": "https://arxiv.org/abs/2612.25667",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "EventReasoner",
+          "arxiv": "https://arxiv.org/abs/2612.26759",
+          "importance_tags": [
+            "[데이터전환]"
+          ]
+        },
+        {
+          "title": "Unrolling the shutter in 3D: Efficient 4D measurements of moving objects with stereo event cameras and structured illumination",
+          "arxiv": "https://arxiv.org/abs/2612.26218",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "TORVIC: Passive 6-DoF Tracking of Novel Objects Under Fast Motion with RGB and Events",
+          "arxiv": "https://arxiv.org/abs/2612.27560",
+          "importance_tags": [
+            "[실사용전환]"
+          ]
+        }
+      ],
+      "why": "이벤트 카메라(밝기가 변한 픽셀만 비동기로 알리는 센서)는 지난주 화·목·금 사흘 올라왔습니다. 화요일에는 이벤트와 프레임을 합친 인체 복원·추적·오도메트리가 ‘학습 가능한 이벤트 표현’을 전면에 뒀고, 목요일에는 MITE(추적), SPECTRA(26개 주행 시퀀스·이벤트 257억 개 공개), EventReasoner(24K 질문으로 검증 정확도 19.10%→32.00%), 구조광 4D 측정이 같은 센서를 각기 다른 용도의 도구로 썼습니다. 금요일에는 TORVIC이 새 물체 6자유도 추적 실패를 56% 줄였다고 보고했지만 SpikeRWKV·SpikeVLM은 정확도 대신 전력을 다뤄, 이 센서를 도입할 때는 정확도 지표와 별도로 전력·회로 제약을 같이 정해야 한다는 점이 분명해졌습니다. 지난주 weekly가 ‘과제 결과 기준 평가’로 정착하는지를 물었는데, 정착이라기보다 용도별로 넓어지고 평가축이 둘로 갈린 쪽에 가깝습니다(abstract 기준).",
+      "confidence": "Medium",
+      "confidence_note": "3일 등장, 서로 다른 12편 안팎이지만 정확도 쪽과 저전력 쪽의 평가축이 달라 한 방향으로 묶기에는 이르다",
+      "lab_action": "랩 고속 이동 시료 시퀀스에서 이동 속도 3단계로 RGB 단독·event 단독·RGB+event 융합 추적 오차를 TORVIC식으로 비교하고, 같은 조건의 소비 전력 추정치를 한 표에 넣어 정확도·전력을 동시에 평가"
+    },
+    {
+      "cluster": "3D Gaussian splatting 경쟁이 화질에서 학습 시간·메모리·압축·시스템 최적화로 이동하고, X선 투영까지 같은 최적화 틀이 번짐",
+      "papers": [
+        {
+          "title": "Fast4DGS: Optimizing 4D Gaussian Splatting in Minutes",
+          "arxiv": "https://arxiv.org/abs/2612.21437",
+          "importance_tags": [
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Ω-GS: Learned Directional Culling for 3D Gaussian Splatting",
+          "arxiv": "https://arxiv.org/abs/2612.26984",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "GXSplat: High performance GPU accelerated 3DGS-based X-ray imaging",
+          "arxiv": "https://arxiv.org/abs/2612.27041",
+          "importance_tags": [
+            "[방법전환]",
+            "[인프라]"
+          ]
+        },
+        {
+          "title": "Graft: Scaling Gaussian Splatting Training through Gradient Factorization",
+          "arxiv": "https://arxiv.org/abs/2612.28181",
+          "importance_tags": [
+            "[인프라]"
+          ]
+        }
+      ],
+      "why": "Gaussian splatting(장면을 수많은 3D 가우시안으로 표현해 빠르게 그리는 방식)은 화요일 Fast4DGS·CC-GS가 학습 시간과 메모리·초기화 비용을, 목요일 Ω-GS(8K 평균 1.50배 속도, PSNR 0.50 dB 상승)와 GXSplat(X선 감쇠가 순서 무관이라는 점으로 깊이 정렬을 없애 CBCT 순방향 투영을 가속), 금요일 Graft·Triplane Video Compression·EndoChrono가 학습 시스템·압축·수술 영상을 각각 다뤘습니다. 지난 weekly가 3DGS를 ‘측정 물리를 품은 solver’로 읽었다면, 이번 주는 그 solver가 실제로 쓰이려면 빨라지고 가벼워져야 한다는 비용 문제로 옮겨 갔다는 뜻입니다. 랩 입장에서는 3DGS 계열을 FP·단층 복원에 얹기 전에 학습 시간과 메모리를 같은 표로 재야 한다는 기준이 생겼습니다(abstract 기준).",
+      "confidence": "High",
+      "confidence_note": "화·목·금 사흘, 서로 다른 저자군 9편 이상이 같은 비용 축 (벤치마크가 달라 수치 비교는 불가)",
+      "lab_action": "GXSplat의 정렬 없는 X선 투영과 Phase-space splatting을 랩 단층·FP 데이터 1세트에서 같은 GPU 조건으로 돌려 재구성 시간·최대 메모리·정확도를 비교"
+    },
+    {
+      "cluster": "저널 쪽 계산광학 코어: label-free 위상·홀로그래피가 생물 정량 지표를 만들고, 메타광학 설계 자유도가 넓어짐",
+      "papers": [
+        {
+          "title": "Label-free quantitative phase microscopy reveals biphasic biophysical dynamics during DFP-induced mitophagy (HeLa)",
+          "arxiv": "https://doi.org/10.1038/s41598-026-84227-2",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Label-free monitoring of nucleoid dynamics of bacteria for drug screening using holography",
+          "arxiv": "https://doi.org/10.1128/aem.01090-26",
+          "importance_tags": [
+            "[실사용전환]"
+          ]
+        },
+        {
+          "title": "Self-calibrated DHM with optical neural fields",
+          "arxiv": "https://doi.org/10.1007/s12596-026-03408-4",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Crystallinity-Multiplexed Phase-Change Metasurfaces for Reconfigurable and High-Capacity Holography",
+          "arxiv": "https://doi.org/10.1021/acsphotonics.6c02281",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        },
+        {
+          "title": "Stacking and twisting for multidimensional nonlocal flat optics",
+          "arxiv": "https://doi.org/10.1038/s41377-026-02584-z",
+          "importance_tags": [
+            "[방법전환]"
+          ]
+        }
+      ],
+      "why": "저널 쪽에서는 화요일 디지털 홀로그래피 두 편(수차 인식, 자기보정)과 수요일 QPM(양적 위상 현미경) mitophagy·박테리아 nucleoid 모니터링이 염색 없이 건조 질량·nucleoid 점유율 같은 정량 지표를 만들었고, 수요일 위상 변화 메타표면과 twist·적층 비국소 평면 광학, 목요일 metalens 3편(가변 초점·EDOF 역설계·하이브리드 색수차 보정)이 설계 자유도를 넓혔습니다. 위상 영상이 ‘찍기’에서 ‘생물학적으로 의미 있는 숫자를 내는 것’으로, 메타광학이 ‘소자’에서 ‘재구성 가능한 설계 공간’으로 넘어가고 있다는 뜻입니다. 이 정량 지표를 가상 염색 평가(위 병리 클러스터)에서 쓰는 세포 단위 기준과 맞대 보면 라벨프리 위상 → 가상 염색 연결 고리를 검증할 수 있습니다. 다만 metalens 일부는 abstract가 비어 제목 기준으로만 확인했습니다.",
+      "confidence": "Medium",
+      "confidence_note": "수·목·금 저널 8편 이상이 같은 방향이지만 abstract가 빈 논문이 섞여 있고 수치 주장은 본문 확인 필요",
+      "lab_action": "랩 QPI 위상 영상에서 건조 질량 같은 정량값을 같은 시료 반복 촬영 변동계수로 재고, 가상 염색 결과의 세포 단위 점수와 상관을 표로 만들어 두 측정의 일치 여부를 확인"
+    }
+  ],
+  "predictions": [
+    {
+      "title": "복원·가상 염색 논문 자체의 평가가 PSNR·SSIM을 넘어 downstream 지표로 들어오는가",
+      "claim": "지난주 의료·병리 모델 평가에서 시작된 ‘점수 너머’ 기준이 복원·가상 염색·초해상 논문의 핵심 기여로 옮겨 오는지 확인합니다.",
+      "rationale": "월~금 닷새 연속 이어진 의료 평가 흐름의 관성과, 금요일 DynaSPECT-Bench가 복원(denoising)에서 같은 지적을 낸 점을 함께 본 판정입니다.",
+      "hit_condition": "공지된 날의 절반 이상에서 복원·가상 염색·초해상 논문이 세포 단위 recall, 생리/정량값 오차, 스캐너·도메인 이동 후 일치도 같은 downstream 지표를 핵심 기여로 내세운다",
+      "miss_condition": "공지된 날의 절반 이상에서 복원·염색 논문이 PSNR·SSIM·FID 같은 이미지 유사도 지표만으로 우위를 주장한다"
+    },
+    {
+      "title": "측정 오차를 복원 변수로 푸는 설계가 FP·QPI·홀로그래피·렌즈리스 arXiv 논문으로 오는가",
+      "claim": "지난주 CT·장면 복원에서 확인된 ‘보정 단계를 복원에 합친다’는 설계가 랩 핵심 광학 계산 영상 arXiv 논문에서도 나타나는지 확인합니다.",
+      "rationale": "지난주 광학 계산 영상 쪽 이 설계는 arXiv에서는 Phase-space splatting 한 편, 홀로그래피는 저널 2편이었고, FP·Lensless는 두 주 연속 공백이어서 확산 여부가 불확실합니다.",
+      "hit_condition": "공지된 날 중 1일 이상에서 FP·QPI·홀로그래피·렌즈리스 arXiv 논문이 LED 위치·초점·수차·PSF 오차를 복원 변수나 자기보정으로 푸는 것을 핵심 기여로 내세운다",
+      "miss_condition": "공지된 날 내내 해당 버킷 논문이 키워드 오탐이거나 오차를 고정 보정값으로만 다룬다"
+    },
+    {
+      "title": "‘계산 예산 배분’ 흐름이 언어모델을 넘어 복원·영상 생성 논문으로 오는가",
+      "claim": "지난주 looped transformer와 diffusion 가속에서 나온 step·loop·cache 예산 배분 설계가 영상 복원이나 의료 영상 생성 쪽으로 번지는지 확인합니다.",
+      "rationale": "금요일 OptLoop·GenLoop·PACE가 이미 diffusion 쪽으로 번졌지만 복원·의료 영상 직접 증거는 아직 없습니다.",
+      "hit_condition": "공지된 날 중 2일 이상에서 step·loop·cache·early-exit 예산 배분 논문이 나오고, 그중 1편 이상이 복원·초해상·의료 영상 과제에서 품질 대비 비용을 보고한다",
+      "miss_condition": "예산 배분 논문이 언어모델·일반 이미지 생성에만 머물고 복원·의료 영상 과제 보고가 0편이다"
+    }
+  ],
+  "prediction_review": [
+    {
+      "title": "이벤트 카메라가 “1차 채널”을 넘어 과제 결과 기준 평가로 정착하는가",
+      "label": "✅",
+      "reason": "적중 조건은 ‘5일 중 2일 이상 등장’과 ‘1편 이상이 지연시간·주행/추적 성공률 같은 과제 단위 평가를 핵심 기여’였습니다. 화·목·금 사흘 등장했고, 금요일 TORVIC이 새 물체 6자유도 추적 실패를 56% 줄였다고, TraCE가 EV-UAV 검출 IoU 89.61%를 보고해 과제 단위 평가 조건을 채웠습니다. 다만 ‘정착’이라기보다 용도가 넓어지고 평가축이 정확도와 저전력으로 갈렸다는 단서가 붙고, 모두 abstract 기준입니다."
+    },
+    {
+      "title": "의료·병리 AI의 ‘정확도 이후’ 평가(보정·OOD·벤치마크 감사)가 계속 이어지는가",
+      "label": "✅",
+      "reason": "적중 조건은 ‘5일 중 3일 이상에서 보정·불확실성·OOD·환각 탐지·벤치마크 점검을 핵심 기여’였는데 월~금 5일 모두 해당 논문이 대표 클러스터로 올랐습니다(label-free 성능 추정·abstention, 스캐너 일치도, IHCBench, 병리 VLM 언어 의존, DynaSPECT-Bench). 빗나감 조건(단일 정확도 보고로 회귀)은 성립하지 않았습니다."
+    },
+    {
+      "title": "Gaussian splatting이 측정 forward model을 안에 품는 방향이 FP·홀로그래피·현미경까지 오는가",
+      "label": "✅",
+      "reason": "적중 조건은 ‘1일 이상에서 3DGS/NeRF 계열 논문이 현미경·홀로그래피·ptychography 등 광학 측정 모델을 forward model로 내장’이었습니다. 월요일 Phase-space splatting이 FP 순방향 모델을 Gabor atom splatting으로 쓰고 FFT를 없앴습니다. 다만 RGB 3DGS가 아니라 Gabor atom 표현이고 한 편뿐이라 넓게 번졌다고 보기는 이르며, 수치는 abstract 기준입니다."
+    }
+  ],
+  "themes": [
+    {
+      "title": "복원이 측정의 불완전함을 사전 보정이 아니라 변수로 흡수 — 포즈에서 CT 기하·수차, 노이즈 물리, 연산자 불일치까지",
+      "summary": "월요일 카메라 포즈·장착 오차(ProbProj·RigSplat), 화요일 CT 기하와 홀로그램 수차(TorchTomo·저널 2편), 목요일 측정 연산자가 바뀐 상황의 prior 재정렬(RAMP)과 저광량 노이즈 모델(Low-COSDD)이 같은 설계를 되풀이했습니다. 이 설계가 FP·홀로그래피에서 LED 위치와 초점 오차를 변수로 여는 실험으로 이어지는지가 다음 주 관찰점입니다. 지금은 CT·장면 복원에서 확인된 단계라 광학 계산 영상에서의 이득은 아직 가설입니다.",
+      "confidence": "High"
+    },
+    {
+      "title": "의료·병리 AI 평가는 ‘점수가 높은가’에서 ‘무엇에 기대고 어디서 무너지는가’로 — 닷새 연속",
+      "summary": "스캐너를 바꾸면 위험군이 달라지고(Same Glass), 색 baseline을 못 넘으며(IHCBench), 이미지를 더해도 예측이 안 바뀌고(병리 VLM), 이미지가 좋아져도 생리 정량값은 나빠졌습니다(DynaSPECT-Bench). 평균 점수 하나로는 모델이 실제 일을 하는지 알 수 없다는 점이 분야를 가리지 않고 반복됐으니, 다음 주에는 이 기준이 복원·가상 염색 논문 자체의 평가 표로 들어오는지를 봅니다.",
+      "confidence": "High"
+    },
+    {
+      "title": "계산을 키우기보다 어디에 쓸지 정한다 — looped 구조 진단·설계, diffusion 예산 배분, 3DGS 비용 최적화",
+      "summary": "looped transformer는 진단(화)에서 설계(수), 의미 의심(목), diffusion 예산 배분(금)으로 갔고 3DGS는 화질에서 학습 시간·메모리·압축으로 경쟁 축이 이동했습니다. 이벤트 카메라도 정확도와 전력이라는 두 비용 축으로 갈렸습니다. 이 흐름이 랩 unrolled 복원 네트워크와 FP·단층 복원의 비용 평가로 넘어오는지가 다음 주의 관건입니다.",
+      "confidence": "High"
+    }
+  ],
+  "top5": [
+    {
+      "title": "TorchTomo: Differentiable Scan Geometry for CT Self-Calibration and Motion Recovery",
+      "arxiv": "https://arxiv.org/abs/2612.22915",
+      "tag": "[방법전환] [인프라]",
+      "why": "각도·검출기 이동·선원 거리를 학습 가능한 변수로 열어 복원의 데이터 일치도만으로 보정과 움직임 복구를 하고, 회전 중심은 알려진 검출기 이동량을 0.031 bin 이내로 추적했다고 보고합니다. 지난주 ‘측정 오차를 복원이 흡수한다’는 축을 가장 구체적인 수치로 보여주고 랩 FP LED 위치 보정에 바로 옮겨볼 수 있어 Top 5에 올렸습니다(abstract 기준)."
+    },
+    {
+      "title": "Phase-space splatting: Fourier-transform-free Fourier ptychography with Gabor atoms",
+      "arxiv": "https://arxiv.org/abs/2612.18597",
+      "tag": "[방법전환] [실사용전환]",
+      "why": "FP 순방향 모델에서 FFT를 없애 2048² 해상도에서 2.6배 빠르고 메모리 7.5배 절감이라고 보고합니다. 닷새 합산 FP 9편이라는 공백 속에서 랩 핵심 ROI에 직접 닿은 유일한 논문이어서 Top 5에 올렸고, 위상 정확도가 유지되는지는 본문 확인이 필요합니다[Claim risk]."
+    },
+    {
+      "title": "Same Glass, Different Risk: Scanner Shift Destabilises Foundation-Model Survival Risk Groups",
+      "arxiv": "https://arxiv.org/abs/2612.19138",
+      "tag": "[경고신호] [평가축]",
+      "why": "같은 슬라이드를 스캐너만 바꿔 다시 스캔하면 일부 foundation model의 위험군 일치도가 κ=0.00까지 떨어지는데 C-index는 중앙값 0.01만 변했다고 합니다. 평균 성능 지표가 이 불안정을 가린다는 점을 숫자로 보였고, 타일 수준 편향 점수가 학습 전에 안정한 모델을 가른다(ρ=-0.83)는 점이 실용적이어서 Top 5입니다(abstract 기준)."
+    },
+    {
+      "title": "IHCBench: A Benchmark of Immunohistochemistry Reading, Scoring and Panel Reasoning for Generative Vision-Language Models",
+      "arxiv": "https://arxiv.org/abs/2612.23946",
+      "tag": "[평가축] [인프라] [표준후보]",
+      "why": "33,173개 문항·24,069개 이미지로 면역조직화학 판독을 세포 단위·정량·진단 추론으로 나눴고, 공개 VLM 20개가 25개 군 중 3군에서만 색 정보만 쓰는 baseline을 유의하게 넘었다고 보고합니다. 가상 염색·병리 평가에 ‘색 히스토그램 baseline을 먼저 넘는가’라는 기준을 세워 후속 논문이 쓸 만한 benchmark라 Top 5입니다."
+    },
+    {
+      "title": "Beyond Visual Denoising: A Physiology-Grounded Benchmark for Low-Count Dynamic SPECT (DynaSPECT-Bench)",
+      "arxiv": "https://arxiv.org/abs/2612.27796",
+      "tag": "[평가축] [경고신호]",
+      "why": "영상 NMSE를 50% 이상 줄인 denoiser 7종이 실제 심근 시간-활성도 곡선과 K1 같은 생리 지표에서는 처리 안 한 저계수 영상보다 나빴다고 보입니다. 복원 영상이 좋아 보이는 것과 거기서 뽑은 정량값이 맞는 것이 다르다는 점을 복원 쪽에서 직접 보여줘 랩 복원 평가 기준에 연결되어 Top 5입니다(abstract 기준)."
+    }
+  ],
+  "next_week_actions": [
+    {
+      "title": "Phase-space splatting을 FFT 기반 FP 복원과 비교하고 LED 위치 오차를 학습 변수로 연 버전을 추가",
+      "action": "랩 FP 측정 2~3세트(512²·1024²·2048²)에서 Phase-space splatting과 FFT 기반 반복 복원을 같은 GPU 조건으로 돌려 재구성 시간·최대 메모리·위상 오차·atom 수별 수렴 곡선을 재고, TorchTomo·ProbProj처럼 LED 위치 오차를 학습 변수로 둔 버전을 같은 표에 넣습니다.",
+      "expected_output": "속도·메모리·위상 오차 비교표와 LED 위치 오차 크기(3단계)별 고정 보정 vs 변수화 비교, 실패 조건 정리"
+    },
+    {
+      "title": "랩 가상 염색·복원 결과를 네 축(유사도·색 baseline·세포 단위 recall·스캐너/염색 이동 일치도)으로 재채점",
+      "action": "랩 가상 염색 결과 1세트를 SSIM·PSNR, IHCBench식 색 히스토그램 baseline, Ki67 논문식 세포 단위 recall·정량값 오차, Same Glass식 스캐너·염색 변경 후 판단 일치도(κ)로 각각 채점하고 모델 순위가 얼마나 갈라지는지 확인합니다.",
+      "expected_output": "모델×4축 점수표와 순위 불일치 사례 3건"
+    },
+    {
+      "title": "랩 unrolled 복원 네트워크의 반복 단계 진단과 step 예산 스케줄 비교",
+      "action": "랩 deep unfolding 복원 네트워크의 단계별 residual norm과 채널 지배도를 DeltaLoop·Channel Dominance 방식으로 측정하고, OptLoop식 오프라인 step 예산 스케줄과 균등 반복을 같은 PSNR 기준으로 비교합니다.",
+      "expected_output": "단계별 norm·지배도 그래프와 같은 PSNR에 필요한 반복 횟수 비교표(언어모델 결과가 복원에서 재현되는지 여부 포함)"
+    }
+  ]
+}
