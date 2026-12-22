@@ -1,0 +1,297 @@
+{
+ "date": "2026-12-22",
+ "source_mode": "journal-only",
+ "clusters": [
+  {
+   "cluster": "복원 결과가 매끈해 보여도 국소 신호가 살아 있는지를 따로 시험하기 시작",
+   "papers": [
+    {
+     "title": "Controlled local-perturbation tests of denoising in a LiNiO2 EELS spectrum image",
+     "doi": "https://doi.org/10.1186/s42649-026-00158-2",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Covariance-Gated Three-Stage Non-Local Bayes Denoising with a Noise-Conditioned Residual U-Net",
+     "doi": "https://doi.org/10.3390/jimaging12120664",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "The influence of iterative reconstruction-induced noise texture on computed tomography radiomics feature reproducibility: a computational phantom study",
+     "doi": "https://doi.org/10.1007/s12553-026-01113-7",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "노이즈 제거는 보통 결과가 얼마나 깨끗한지나 PSNR로 평가합니다. 그런데 EELS 논문은 픽셀 하나에 알고 있는 크기의 신호를 일부러 넣어 보니, 가장 매끈한 rank-4 PCA·NMF 복원이 그 신호를 약 12%만 남겼다고 보고합니다(Gaussian·Savitzky–Golay 필터는 94–99%). 그러니 '보기 좋은 복원'과 '믿을 수 있는 복원'을 따로 채점해야 합니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편이 복원 처리의 부작용·검증을 다루지만 측정 대상이 서로 다르고, CT 논문은 제목 기준입니다.",
+   "lab_action": "랩의 디노이징·복원 모델 출력에 위치와 세기를 아는 작은 위상·강도 섭동을 주입하고, 처리 전후 증분 회수율을 PSNR 옆 열에 적는 표를 만든다."
+  },
+  {
+   "cluster": "디지털 홀로그래피가 한 장의 상 복원을 넘어 3D 위치·부피 정보를 뽑는 도구로 쓰임",
+   "papers": [
+    {
+     "title": "Computer Vision System Using Digital Holography and Convolutional Neural Networks to Identify Images of Particles in a Matrix Medium",
+     "doi": "https://doi.org/10.3390/s26248082",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Incoherent holographic lattice light-sheet microscopy for low-signal volumetric imaging",
+     "doi": "https://doi.org/10.1007/s00340-026-08765-3",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Physics-consistent self-supervised learning framework with multiple regularization constraints for 3D multi-particle reconstruction in digital holography",
+     "doi": "https://doi.org/10.1364/ao.620022",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "TILH-Net: Topology-Informed Learning for Holographic Phase Unwrapping via Hierarchical Graph Inference",
+     "doi": "https://doi.org/10.1364/ao.618815",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "홀로그램은 다시 초점을 맞춰 깊이를 계산할 수 있다는 것이 장점인데, 이번 논문들은 그 장점을 결함의 3D 좌표, 다중 입자 위치, 시료를 움직이지 않는 부피 영상에 씁니다. 동시에 한계도 숫자로 나옵니다. 비간섭성 홀로그래픽 light-sheet 논문은 비드에서는 폭 0.395 μm로 기존 검출과 비슷했지만, 조직에서는 볼륨 하나만으로 선명한 상이 나오지 않았다고 적었습니다.",
+   "confidence": "Medium",
+   "confidence_note": "4편 중 abstract가 확인되는 것은 2편이고, 나머지 2편은 제목 기준입니다.",
+   "lab_action": "랩 inline 홀로그램에서 광량을 4단계로 낮추며 3D 위치 오차와 twin-image 잔여량을 함께 재고, U-Net 후처리와 물리 기반 반복 복원을 같은 표에서 비교한다."
+  },
+  {
+   "cluster": "메타표면 한 장(또는 같은 적층)에 파장·편광 채널을 여러 개 담는 설계",
+   "papers": [
+    {
+     "title": "Planar Pixelated Near-Infrared Metasurface Filter Array for Multispectral Imaging Applications",
+     "doi": "https://doi.org/10.1021/acsphotonics.6c02610",
+     "importance_tags": [
+      "[실사용전환]",
+      "[통합정리]"
+     ]
+    },
+    {
+     "title": "Hybrid DBR–Metasurface Photonics for Spectral Filter Arrays: In-Plane Channel Selection at a Common Cavity Thickness",
+     "doi": "https://doi.org/10.3390/photonics13121213",
+     "importance_tags": [
+      "[실사용전환]",
+      "[통합정리]"
+     ]
+    },
+    {
+     "title": "Optically Transparent Spin‐Decoupled Metasurface for Full‐Space Wavefront Manipulation",
+     "doi": "https://doi.org/10.1002/admt.71580",
+     "importance_tags": [
+      "[실사용전환]",
+      "[통합정리]"
+     ]
+    },
+    {
+     "title": "Chiral Spin‑Decoupled Modular Metasurface for Multidimensional Holographic Encryption",
+     "doi": "https://doi.org/10.1364/ol.622621",
+     "importance_tags": [
+      "[실사용전환]",
+      "[통합정리]"
+     ]
+    }
+   ],
+   "why": "예전 스펙트럼 필터 어레이는 채널마다 두께를 달리해야 해서 공정 횟수가 늘었습니다. ACS Photonics 논문은 적층 두께를 그대로 두고 Si 나노기둥 폭만 바꿔 근적외 16채널을 만들었고, DBR–메타표면 리뷰는 이 방식을 정리하면서 아직 빠진 측정값까지 짚습니다. 즉 채널 수를 늘리는 비용이 공정에서 설계와 보정 알고리즘 쪽으로 옮겨갑니다.",
+   "confidence": "Medium",
+   "confidence_note": "4편이 다중 채널화를 다루지만 대역이 근적외와 그 밖의 대역으로 섞여 있고, 1편은 리뷰, 1편은 제목 기준입니다.",
+   "lab_action": "16채널 전송 스펙트럼 모양의 sensing matrix를 시뮬레이션하고, 픽셀 크기별 crosstalk를 넣었을 때 snapshot 분광 복원 오차가 얼마나 커지는지 ablation한다."
+  },
+  {
+   "cluster": "전기·전도도 단층영상의 적은 측정 역문제를 학습 복원으로 푸는 흐름",
+   "papers": [
+    {
+     "title": "Geometry-Aware Voltage Representation Enhancement and Reconstruction for Sparse-Measurement Electrical Impedance Tomography",
+     "doi": "https://doi.org/10.1109/jiot.2026.3765761",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Joint inversion of electrical resistivity tomography and induced polarization data using deep learning",
+     "doi": "https://doi.org/10.1002/nsg.70105",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Electrical Capacitance Tomography Image Reconstruction of Cryogenic Two-phase Flow Based on Deep Neural Networks",
+     "doi": "https://doi.org/10.3724/cst-20260001",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "전극 몇 개로 잰 전압만으로 내부 분포를 그리는 문제는 해가 여러 개라 반복 최적화가 느리고 흔들립니다. 이번 논문들은 그 자리를 신경망으로 채우는데, ERT-IP 논문은 두 물성 사이의 물리 관계를 손실에 넣어 검증 R²가 10%p 이상 올랐다고 보고합니다. 광학이 아니어도 '적은 측정 + 물리 결합 항'이라는 구조는 ODT 복원과 같습니다.",
+   "confidence": "Low",
+   "confidence_note": "3편 중 abstract가 있는 것은 ERT-IP 1편이고, 응용 분야가 서로 다릅니다.",
+   "lab_action": "ODT missing-cone 시뮬레이션에서 굴절률과 흡수를 함께 복원할 때, 두 값의 결합 손실을 켠 경우와 끈 경우의 오차를 측정 각도 수별로 비교한다."
+  },
+  {
+   "cluster": "복원 알고리즘 전에 '무엇을 어떻게 측정할지'를 설계 변수로 다룸",
+   "papers": [
+    {
+     "title": "Motion as an encoding dimension in computational imaging",
+     "doi": "https://doi.org/10.1038/s41377-026-02608-8",
+     "importance_tags": [
+      "[문제정의]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Deep-learning-assisted subwavelength single-shot phase imaging based on a quantitative lensless design rule",
+     "doi": "https://doi.org/10.1364/oe.616459",
+     "importance_tags": [
+      "[문제정의]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Memory efficient Fresnel diffraction from an interpolated wavefront to a limited ROI using matrix multiplication",
+     "doi": "https://doi.org/10.1364/ao.622563",
+     "importance_tags": [
+      "[문제정의]",
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "움직임은 보통 영상을 망치는 방해 요소로 봤는데, Light: Science & Applications 글은 움직임을 관측하고 모델링할 수 있으면 시야를 넓히는 인코딩 축이 된다고 정리합니다. lensless 단일 촬영 위상 영상의 정량 설계 규칙(제목 기준)도 같이 나와, 복원망을 키우기 전에 측정 조건부터 정하자는 관점으로 읽힙니다.",
+   "confidence": "Low",
+   "confidence_note": "3편이 묶이는 강도는 약합니다. 1편은 짧은 관점 논문이고 2편은 제목만 확인했습니다.",
+   "lab_action": "랩 ptychography·lensless 셋업에서 시료 이동량을 알려진 값·추정값 두 조건으로 넣고, 이동 추정 오차 대비 위상 복원 오차 곡선을 그린다."
+  }
+ ],
+ "insights": [
+  {
+   "title": "디노이징은 '얼마나 깨끗한가'와 '무엇을 지웠나'를 따로 재야 합니다",
+   "claim": "EELS 섭동 시험에서 rank-4 복원은 주입한 L2 증분의 약 12%만 남겼고, rank를 16으로 올리면 약 78%가 남지만 신호를 넣지 않은 픽셀의 반응도 커졌습니다. 즉 rank 하나로는 양쪽을 동시에 만족시키기 어렵습니다. 랩의 위상·형광 복원에도 같은 주입 시험을 넣으면, 평균 지표에 안 잡히는 실패를 미리 볼 수 있습니다.",
+   "confidence": "Medium — 근거가 뚜렷한 것은 spectrum image 1개를 쓴 논문 1편이라 일반화는 확인이 필요합니다.",
+   "papers": [
+    {
+     "title": "Controlled local-perturbation tests of denoising in a LiNiO2 EELS spectrum image",
+     "doi": "https://doi.org/10.1186/s42649-026-00158-2",
+     "importance_tags": [
+      "[평가축]"
+     ]
+    },
+    {
+     "title": "Covariance-Gated Three-Stage Non-Local Bayes Denoising with a Noise-Conditioned Residual U-Net",
+     "doi": "https://doi.org/10.3390/jimaging12120664",
+     "importance_tags": [
+      "[평가축]"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "홀로그래피의 3D 장점은 광량 예산까지 같이 적어야 비교가 됩니다",
+   "claim": "비간섭성 홀로그래픽 light-sheet는 픽셀·프레임당 광전자 3–7개 조건에서 비드는 잘 복원했지만 조직의 fringe visibility는 3–6%에 그쳤고 칼슘 신호는 재지 않았습니다. 그래서 홀로그래픽 부피 영상은 해상도 숫자만 보지 말고 광량, 누적 볼륨 수, 시료 종류를 함께 적어 비교해야 합니다.",
+   "confidence": "Medium — 홀로그래피 4편 중 정량 근거는 2편입니다.",
+   "papers": [
+    {
+     "title": "Incoherent holographic lattice light-sheet microscopy for low-signal volumetric imaging",
+     "doi": "https://doi.org/10.1007/s00340-026-08765-3",
+     "importance_tags": [
+      "[평가축]"
+     ]
+    },
+    {
+     "title": "Computer Vision System Using Digital Holography and Convolutional Neural Networks to Identify Images of Particles in a Matrix Medium",
+     "doi": "https://doi.org/10.3390/s26248082",
+     "importance_tags": [
+      "[평가축]"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "스펙트럼 필터 어레이는 공정 단순화의 대가를 보정에서 치를 가능성이 큽니다",
+   "claim": "공통 적층 16채널 어레이는 에탄올 농도 예측에서 R² 0.981을 보고했지만, 대표 6채널만 세 픽셀 크기에서 확인했고 작은 픽셀의 응답 회복은 유한 크기 시뮬레이션으로 본 경향입니다. 랩에서 쓴다면 픽셀 크기별 실측 응답을 sensing matrix에 넣었을 때 복원이 버티는지가 먼저입니다.",
+   "confidence": "Low — 소자 실측 논문은 1편입니다.",
+   "papers": [
+    {
+     "title": "Planar Pixelated Near-Infrared Metasurface Filter Array for Multispectral Imaging Applications",
+     "doi": "https://doi.org/10.1021/acsphotonics.6c02610",
+     "importance_tags": [
+      "[평가축]"
+     ]
+    },
+    {
+     "title": "Hybrid DBR–Metasurface Photonics for Spectral Filter Arrays: In-Plane Channel Selection at a Common Cavity Thickness",
+     "doi": "https://doi.org/10.3390/photonics13121213",
+     "importance_tags": [
+      "[평가축]"
+     ]
+    }
+   ]
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "위상 복원 모델용 '섭동 회수율' 지표 만들기",
+   "claim": "알려진 작은 위상 bump를 측정 단계에서 주입하고 복원 뒤 남는 양을 재면, PSNR이 같은 모델도 갈릴 수 있습니다.",
+   "plan": "1주차: 랩 시뮬레이션 100장에 크기 3단계·대비 3단계 섭동 주입. 비교축은 PSNR, 증분 회수율, 비표적 최대 반응. 실패해도 모델별 검출 한계표가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Controlled local-perturbation tests of denoising in a LiNiO2 EELS spectrum image",
+     "doi": "https://doi.org/10.1186/s42649-026-00158-2"
+    },
+    {
+     "title": "Covariance-Gated Three-Stage Non-Local Bayes Denoising with a Noise-Conditioned Residual U-Net",
+     "doi": "https://doi.org/10.3390/jimaging12120664"
+    }
+   ]
+  },
+  {
+   "title": "저광량 inline 홀로그램 3D localization 한계 측정",
+   "claim": "학습 후처리가 낮은 광량에서도 3D 좌표를 지키는지, 아니면 그럴듯한 점을 만들어 내는지를 나눠 봅니다.",
+   "plan": "1주차: 광량 4단계 합성 홀로그램에서 U-Net과 반복 복원을 비교. 지표는 위치 오차, 누락률, 거짓 검출률. 실패해도 광량별 한계 곡선이 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Computer Vision System Using Digital Holography and Convolutional Neural Networks to Identify Images of Particles in a Matrix Medium",
+     "doi": "https://doi.org/10.3390/s26248082"
+    },
+    {
+     "title": "Incoherent holographic lattice light-sheet microscopy for low-signal volumetric imaging",
+     "doi": "https://doi.org/10.1007/s00340-026-08765-3"
+    }
+   ]
+  },
+  {
+   "title": "픽셀 크기가 다른 메타표면 필터 어레이의 snapshot 분광 복원",
+   "claim": "필터 응답이 픽셀 크기에 따라 달라지면 보정 행렬 하나로는 부족할 수 있습니다.",
+   "plan": "1주차: 16채널 합성 응답에 crosstalk 3단계를 넣고 선형 복원과 학습 복원 비교. 실패해도 허용 crosstalk 범위가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Planar Pixelated Near-Infrared Metasurface Filter Array for Multispectral Imaging Applications",
+     "doi": "https://doi.org/10.1021/acsphotonics.6c02610"
+    },
+    {
+     "title": "Hybrid DBR–Metasurface Photonics for Spectral Filter Arrays: In-Plane Channel Selection at a Common Cavity Thickness",
+     "doi": "https://doi.org/10.3390/photonics13121213"
+    }
+   ]
+  }
+ ],
+ "phylogeny_tags": []
+}
