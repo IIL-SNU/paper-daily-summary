@@ -1,10 +1,34 @@
 {
  "date": "2026-12-22",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
   {
-   "cluster": "복원 결과가 매끈해 보여도 국소 신호가 살아 있는지를 따로 시험하기 시작",
+   "cluster": "복원·생성 결과가 점수는 좋아도 내용이 틀리는 경우를 따로 잡아내는 평가",
    "papers": [
+    {
+     "title": "Nuclear Density in Virtual H&E Staining from Femtosecond Stimulated Raman Microscopy",
+     "doi": "https://doi.org/10.1021/cbmi.6c00244",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Pixel-Space Flow Matching for Optical Inverse Problems: Dehazing and PSF-Guided Fluorescence Restoration",
+     "arxiv": "https://arxiv.org/abs/2612.34029",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Closer is not always better: evaluating latent predictions for video world models",
+     "arxiv": "https://arxiv.org/abs/2612.35131",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
     {
      "title": "Controlled local-perturbation tests of denoising in a LiNiO2 EELS spectrum image",
      "doi": "https://doi.org/10.1186/s42649-026-00158-2",
@@ -12,283 +36,350 @@
       "[평가축]",
       "[경고신호]"
      ]
+    }
+   ],
+   "why": "가상 염색 저널 논문에서 표준 CycleGAN은 그럴듯한 H&E 영상과 대략 맞는 전체 핵 수를 냈지만, 패치별 핵 수와 실제 조직의 상관은 0.12에 그쳤습니다. 형광 복원 논문에서는 Fourier 데이터 일관성을 매 step 넣으면 edge 지표는 좋아지는데 PSNR·SSIM은 나빠지고 cutoff 밖 정보는 여전히 0 근처였습니다. 즉 \"보기 좋다\"와 \"실제 내용이 남았다\"를 다른 시험으로 재야 합니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저자군 4편이 영상 복원·가상 염색·영상 예측에서 같은 문제를 보입니다. 다만 모두 abstract 기준입니다.",
+   "lab_action": "랩 가상 염색·위상 복원 출력에 50 μm 창 단위 핵 수(또는 입자 수) 상관, 섭동 회수율, cutoff 밖 FRC를 PSNR 옆 열로 추가해 기존 모델 3개를 다시 채점한다."
+  },
+  {
+   "cluster": "PSF·조명을 광학 쪽에서 부호화해 한 장에 더 많은 정보를 담는 현미경",
+   "papers": [
+    {
+     "title": "Snapshot 3D Fluorescence Microscopy by PSF Engineering",
+     "arxiv": "https://arxiv.org/abs/2612.32532",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
     },
     {
-     "title": "Covariance-Gated Three-Stage Non-Local Bayes Denoising with a Noise-Conditioned Residual U-Net",
-     "doi": "https://doi.org/10.3390/jimaging12120664",
+     "title": "Single-Shot Super-Resolution Imaging Enabled by Metasurface-Based Vectorial Light Illumination",
+     "doi": "https://doi.org/10.1002/lpor.72388",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Lensless Multimode-Fiber Microendoscopy Resolves Nuclear Morphology in Vivo",
+     "doi": "https://doi.org/10.1002/advs.78995",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "부피 영상은 z를 훑고, 초해상 SIM은 위상을 옮겨 가며 여러 장 찍어야 해서 느리고 광독성이 컸습니다. genZ는 PSF를 설계해 1~2장에서 16면을 복원하고, 메타표면 SIM은 위상이 다른 줄무늬 여러 개를 한 번의 노출에 담습니다. 시간 순서로 받던 정보를 광학 부호화로 옮기고, 대신 복원이 그 부호를 정확히 풀어야 하는 구조입니다.",
+   "confidence": "Medium",
+   "confidence_note": "방향이 같은 3편이지만 lensless fiber 논문은 주사 방식이라 연결이 느슨하고, 공통 benchmark는 없습니다.",
+   "lab_action": "랩 미분 가능 광학 모델에서 Tetrapod 대비 end-to-end phase mask를 학습해, 광자 수 4단계와 시료 2종 교차 조건에서 축 방향 오차를 비교한다."
+  },
+  {
+   "cluster": "측정 연산자를 복원망과 분리해 명시적으로 학습·투입",
+   "papers": [
+    {
+     "title": "Learning Hierarchical Matrix Operators for Spatially-Varying Deconvolution",
+     "arxiv": "https://arxiv.org/abs/2612.35469",
+     "importance_tags": [
+      "[방법전환]",
+      "[해부분석]"
+     ]
+    },
+    {
+     "title": "KFiD: Kernel Field-Informed Generative Image Deblurring",
+     "arxiv": "https://arxiv.org/abs/2612.32548",
+     "importance_tags": [
+      "[방법전환]",
+      "[해부분석]"
+     ]
+    },
+    {
+     "title": "HyperSense-GS: Sensor Aware Spectral-Angular Gaussian Splatting for Hyperspectral Novel View Synthesis",
+     "arxiv": "https://arxiv.org/abs/2612.32626",
+     "importance_tags": [
+      "[방법전환]",
+      "[해부분석]"
+     ]
+    },
+    {
+     "title": "Pixel-Space Flow Matching for Optical Inverse Problems: Dehazing and PSF-Guided Fluorescence Restoration",
+     "arxiv": "https://arxiv.org/abs/2612.34029",
+     "importance_tags": [
+      "[방법전환]",
+      "[해부분석]"
+     ]
+    }
+   ],
+   "why": "지금까지 흔한 방식은 열화와 복원을 한 신경망이 통째로 배우는 것이어서, 광학계가 바뀌면 다시 학습해야 했습니다. H-matrix 논문은 화면 위치마다 다른 PSF를 압축된 선형 연산자로 배워 고전 solver나 diffusion prior에 그대로 끼우고, KFiD는 픽셀별 blur kernel 지도를 따로 조건으로 넣어 사람이 들여다보고 고칠 수 있게 합니다. 무엇이 틀렸는지를 연산자와 prior 중 어느 쪽에서 찾을지가 분명해집니다.",
+   "confidence": "Medium",
+   "confidence_note": "4편이 연산자를 따로 두지만 대상(렌즈 deconvolution, 사진 deblur, 분광 센서, 현미경)이 다르고 H-matrix의 실측은 렌즈 촬영에 한정됩니다.",
+   "lab_action": "랩 metalens·lensless 실측 pair로 H-matrix와 patch별 PSF convolution을 학습해, 파라미터 수·forward 시간·재투영 오차를 같은 표에 놓는다."
+  },
+  {
+   "cluster": "단층영상이 \"측정을 다 모은 뒤 한 번에 복원\"이라는 전제를 벗어나는 시도",
+   "papers": [
+    {
+     "title": "Reconstruct as It Arrives: Additive Fusion for Anytime Tomographic Imaging",
+     "arxiv": "https://arxiv.org/abs/2612.32616",
+     "importance_tags": [
+      "[문제정의]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Automated crystal orientation tomography reveals buried grains and 3D twin architectures in dense polycrystals",
+     "arxiv": "https://arxiv.org/abs/2612.34973",
+     "importance_tags": [
+      "[문제정의]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "DeepGrasp: An All-in-One Deep Learning Reconstruction Framework for Highly Accelerated Time-Resolved 4D Radial MRI",
+     "arxiv": "https://arxiv.org/abs/2612.31532",
+     "importance_tags": [
+      "[문제정의]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "HiLo-CBCT-LTR Dataset: A Comprehensive High- and Low Dose Cone Beam CT Phantom Dataset for Learned Tomographic Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.34808",
+     "importance_tags": [
+      "[문제정의]",
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "기존 학습 복원은 전체 측정이 다 있어야 입력을 만들 수 있었습니다. Additive canvas는 도착한 패킷만으로 영상을 만들고 더 올수록 좋아지게 하며, ACOM tomography는 2D로 먼저 색인한 뒤 쌓지 않고 4D-STEM 회절 원자료에서 3D 결정 방위를 바로 풉니다. 중간 산출물을 거치며 버리던 정보를 줄이는 쪽입니다.",
+   "confidence": "Low",
+   "confidence_note": "4편의 공통점은 측정 영역에서 직접 다룬다는 정도이고, 응용(광음향·전자현미경·MRI·CBCT)이 모두 다릅니다.",
+   "lab_action": "ODT 시뮬레이션에서 조명 각도를 임의 순서·임의 누락으로 넣고, 각도별 기여를 더하는 canvas 복원과 U-Net 후처리의 도착 비율–오차 곡선을 비교한다."
+  },
+  {
+   "cluster": "3D Gaussian splatting이 화질 경쟁에서 \"어디까지 믿고 얼마나 줄일 수 있나\"로",
+   "papers": [
+    {
+     "title": "GaugeLock-GS: Certifying and Pricing Geometric Tolerances in Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.32745",
      "importance_tags": [
       "[평가축]",
-      "[경고신호]"
+      "[실사용전환]"
      ]
     },
     {
-     "title": "The influence of iterative reconstruction-induced noise texture on computed tomography radiomics feature reproducibility: a computational phantom study",
-     "doi": "https://doi.org/10.1007/s12553-026-01113-7",
+     "title": "DUET: Separating Predictive Error and Observation Support in Dynamic Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.34987",
      "importance_tags": [
       "[평가축]",
-      "[경고신호]"
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Spend Bits Where the Renderer Looks: Observability-Guided Rate-Distortion Optimization for Dynamic Gaussian Splatting Compression",
+     "arxiv": "https://arxiv.org/abs/2612.32499",
+     "importance_tags": [
+      "[평가축]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "CodecSplat: Exploiting Video-Coding References for Online Dynamic Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.35100",
+     "importance_tags": [
+      "[평가축]",
+      "[실사용전환]"
      ]
     }
    ],
-   "why": "노이즈 제거는 보통 결과가 얼마나 깨끗한지나 PSNR로 평가합니다. 그런데 EELS 논문은 픽셀 하나에 알고 있는 크기의 신호를 일부러 넣어 보니, 가장 매끈한 rank-4 PCA·NMF 복원이 그 신호를 약 12%만 남겼다고 보고합니다(Gaussian·Savitzky–Golay 필터는 94–99%). 그러니 '보기 좋은 복원'과 '믿을 수 있는 복원'을 따로 채점해야 합니다.",
+   "why": "렌더링 PSNR만 올리면 된다고 보던 흐름에서, 그 대가를 따로 재기 시작했습니다. GaugeLock-GS는 중심점을 자유롭게 두면 PSNR은 0.65 dB 오르지만 형상 오차가 크게 늘어난다고 재고, DUET은 \"틀릴 것 같은 곳\"과 \"관측이 부족한 곳\"이 다른 지도라고 보입니다. 3D 결과를 계측에 쓰려면 화질 외에 형상·근거·용량을 따로 보고해야 합니다.",
    "confidence": "Medium",
-   "confidence_note": "3편이 복원 처리의 부작용·검증을 다루지만 측정 대상이 서로 다르고, CT 논문은 제목 기준입니다.",
-   "lab_action": "랩의 디노이징·복원 모델 출력에 위치와 세기를 아는 작은 위상·강도 섭동을 주입하고, 처리 전후 증분 회수율을 PSNR 옆 열에 적는 표를 만든다."
+   "confidence_note": "4편이 서로 다른 평가축을 다루며, 공통 benchmark로 겹치는 것은 일부(N3DV)입니다.",
+   "lab_action": "light field·다시점 현미경 3DGS 복원에 anchor 반경 3단계를 걸어 PSNR, 기준 형상 대비 거리, 관측 지원 점수를 함께 보고한다."
   },
   {
-   "cluster": "디지털 홀로그래피가 한 장의 상 복원을 넘어 3D 위치·부피 정보를 뽑는 도구로 쓰임",
+   "cluster": "World model은 latent 오차가 작아도 맞게 예측한 것이 아닐 수 있다는 점검",
    "papers": [
     {
-     "title": "Computer Vision System Using Digital Holography and Convolutional Neural Networks to Identify Images of Particles in a Matrix Medium",
-     "doi": "https://doi.org/10.3390/s26248082",
+     "title": "Closer is not always better: evaluating latent predictions for video world models",
+     "arxiv": "https://arxiv.org/abs/2612.35131",
      "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
+      "[평가축]",
+      "[해부분석]"
      ]
     },
     {
-     "title": "Incoherent holographic lattice light-sheet microscopy for low-signal volumetric imaging",
-     "doi": "https://doi.org/10.1007/s00340-026-08765-3",
+     "title": "How World Models Misjudge Actions: A Case Study of LeWM",
+     "arxiv": "https://arxiv.org/abs/2612.32755",
      "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
+      "[평가축]",
+      "[해부분석]"
      ]
     },
     {
-     "title": "Physics-consistent self-supervised learning framework with multiple regularization constraints for 3D multi-particle reconstruction in digital holography",
-     "doi": "https://doi.org/10.1364/ao.620022",
+     "title": "Mind the Space: Benchmarking Spatial State Evolution in Video World Models",
+     "arxiv": "https://arxiv.org/abs/2612.32905",
      "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
+      "[평가축]",
+      "[해부분석]"
      ]
     },
     {
-     "title": "TILH-Net: Topology-Informed Learning for Holographic Phase Unwrapping via Hierarchical Graph Inference",
-     "doi": "https://doi.org/10.1364/ao.618815",
+     "title": "Do World Models Simulate Time Internally?",
+     "arxiv": "https://arxiv.org/abs/2612.35304",
      "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
+      "[평가축]",
+      "[해부분석]"
      ]
     }
    ],
-   "why": "홀로그램은 다시 초점을 맞춰 깊이를 계산할 수 있다는 것이 장점인데, 이번 논문들은 그 장점을 결함의 3D 좌표, 다중 입자 위치, 시료를 움직이지 않는 부피 영상에 씁니다. 동시에 한계도 숫자로 나옵니다. 비간섭성 홀로그래픽 light-sheet 논문은 비드에서는 폭 0.395 μm로 기존 검출과 비슷했지만, 조직에서는 볼륨 하나만으로 선명한 상이 나오지 않았다고 적었습니다.",
-   "confidence": "Medium",
-   "confidence_note": "4편 중 abstract가 확인되는 것은 2편이고, 나머지 2편은 제목 기준입니다.",
-   "lab_action": "랩 inline 홀로그램에서 광량을 4단계로 낮추며 3D 위치 오차와 twin-image 잔여량을 함께 재고, U-Net 후처리와 물리 기반 반복 복원을 같은 표에서 비교한다."
-  },
-  {
-   "cluster": "메타표면 한 장(또는 같은 적층)에 파장·편광 채널을 여러 개 담는 설계",
-   "papers": [
-    {
-     "title": "Planar Pixelated Near-Infrared Metasurface Filter Array for Multispectral Imaging Applications",
-     "doi": "https://doi.org/10.1021/acsphotonics.6c02610",
-     "importance_tags": [
-      "[실사용전환]",
-      "[통합정리]"
-     ]
-    },
-    {
-     "title": "Hybrid DBR–Metasurface Photonics for Spectral Filter Arrays: In-Plane Channel Selection at a Common Cavity Thickness",
-     "doi": "https://doi.org/10.3390/photonics13121213",
-     "importance_tags": [
-      "[실사용전환]",
-      "[통합정리]"
-     ]
-    },
-    {
-     "title": "Optically Transparent Spin‐Decoupled Metasurface for Full‐Space Wavefront Manipulation",
-     "doi": "https://doi.org/10.1002/admt.71580",
-     "importance_tags": [
-      "[실사용전환]",
-      "[통합정리]"
-     ]
-    },
-    {
-     "title": "Chiral Spin‑Decoupled Modular Metasurface for Multidimensional Holographic Encryption",
-     "doi": "https://doi.org/10.1364/ol.622621",
-     "importance_tags": [
-      "[실사용전환]",
-      "[통합정리]"
-     ]
-    }
-   ],
-   "why": "예전 스펙트럼 필터 어레이는 채널마다 두께를 달리해야 해서 공정 횟수가 늘었습니다. ACS Photonics 논문은 적층 두께를 그대로 두고 Si 나노기둥 폭만 바꿔 근적외 16채널을 만들었고, DBR–메타표면 리뷰는 이 방식을 정리하면서 아직 빠진 측정값까지 짚습니다. 즉 채널 수를 늘리는 비용이 공정에서 설계와 보정 알고리즘 쪽으로 옮겨갑니다.",
-   "confidence": "Medium",
-   "confidence_note": "4편이 다중 채널화를 다루지만 대역이 근적외와 그 밖의 대역으로 섞여 있고, 1편은 리뷰, 1편은 제목 기준입니다.",
-   "lab_action": "16채널 전송 스펙트럼 모양의 sensing matrix를 시뮬레이션하고, 픽셀 크기별 crosstalk를 넣었을 때 snapshot 분광 복원 오차가 얼마나 커지는지 ablation한다."
-  },
-  {
-   "cluster": "전기·전도도 단층영상의 적은 측정 역문제를 학습 복원으로 푸는 흐름",
-   "papers": [
-    {
-     "title": "Geometry-Aware Voltage Representation Enhancement and Reconstruction for Sparse-Measurement Electrical Impedance Tomography",
-     "doi": "https://doi.org/10.1109/jiot.2026.3765761",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Joint inversion of electrical resistivity tomography and induced polarization data using deep learning",
-     "doi": "https://doi.org/10.1002/nsg.70105",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Electrical Capacitance Tomography Image Reconstruction of Cryogenic Two-phase Flow Based on Deep Neural Networks",
-     "doi": "https://doi.org/10.3724/cst-20260001",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    }
-   ],
-   "why": "전극 몇 개로 잰 전압만으로 내부 분포를 그리는 문제는 해가 여러 개라 반복 최적화가 느리고 흔들립니다. 이번 논문들은 그 자리를 신경망으로 채우는데, ERT-IP 논문은 두 물성 사이의 물리 관계를 손실에 넣어 검증 R²가 10%p 이상 올랐다고 보고합니다. 광학이 아니어도 '적은 측정 + 물리 결합 항'이라는 구조는 ODT 복원과 같습니다.",
-   "confidence": "Low",
-   "confidence_note": "3편 중 abstract가 있는 것은 ERT-IP 1편이고, 응용 분야가 서로 다릅니다.",
-   "lab_action": "ODT missing-cone 시뮬레이션에서 굴절률과 흡수를 함께 복원할 때, 두 값의 결합 손실을 켠 경우와 끈 경우의 오차를 측정 각도 수별로 비교한다."
-  },
-  {
-   "cluster": "복원 알고리즘 전에 '무엇을 어떻게 측정할지'를 설계 변수로 다룸",
-   "papers": [
-    {
-     "title": "Motion as an encoding dimension in computational imaging",
-     "doi": "https://doi.org/10.1038/s41377-026-02608-8",
-     "importance_tags": [
-      "[문제정의]",
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Deep-learning-assisted subwavelength single-shot phase imaging based on a quantitative lensless design rule",
-     "doi": "https://doi.org/10.1364/oe.616459",
-     "importance_tags": [
-      "[문제정의]",
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Memory efficient Fresnel diffraction from an interpolated wavefront to a limited ROI using matrix multiplication",
-     "doi": "https://doi.org/10.1364/ao.622563",
-     "importance_tags": [
-      "[문제정의]",
-      "[방법전환]"
-     ]
-    }
-   ],
-   "why": "움직임은 보통 영상을 망치는 방해 요소로 봤는데, Light: Science & Applications 글은 움직임을 관측하고 모델링할 수 있으면 시야를 넓히는 인코딩 축이 된다고 정리합니다. lensless 단일 촬영 위상 영상의 정량 설계 규칙(제목 기준)도 같이 나와, 복원망을 키우기 전에 측정 조건부터 정하자는 관점으로 읽힙니다.",
-   "confidence": "Low",
-   "confidence_note": "3편이 묶이는 강도는 약합니다. 1편은 짧은 관점 논문이고 2편은 제목만 확인했습니다.",
-   "lab_action": "랩 ptychography·lensless 셋업에서 시료 이동량을 알려진 값·추정값 두 조건으로 넣고, 이동 추정 오차 대비 위상 복원 오차 곡선을 그린다."
+   "why": "예측 오차나 종합 점수가 낮으면 좋은 world model로 봤습니다. 그런데 V-JEPA 2 분석에서는 모든 영상에 똑같은 상수를 내는 것과 학습 오차가 거의 같았고(0.77 대 0.76), 후보 구분 정확도에서만 9.9%와 87.1%로 갈렸습니다. 그러니 상수 기준선과 \"시점·행동을 구분할 수 있는가\" 시험을 같이 붙여야 합니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저자군 4편이 latent 예측·계획·생성 영상에서 같은 간극을 보고합니다.",
+   "lab_action": "랩의 시계열 현미경 예측 모델에 \"직전 프레임 복사\"와 \"평균 상수\" 기준선을 넣고, horizon 식별 정확도를 MSE와 함께 보고한다."
   }
  ],
  "insights": [
   {
-   "title": "디노이징은 '얼마나 깨끗한가'와 '무엇을 지웠나'를 따로 재야 합니다",
-   "claim": "EELS 섭동 시험에서 rank-4 복원은 주입한 L2 증분의 약 12%만 남겼고, rank를 16으로 올리면 약 78%가 남지만 신호를 넣지 않은 픽셀의 반응도 커졌습니다. 즉 rank 하나로는 양쪽을 동시에 만족시키기 어렵습니다. 랩의 위상·형광 복원에도 같은 주입 시험을 넣으면, 평균 지표에 안 잡히는 실패를 미리 볼 수 있습니다.",
-   "confidence": "Medium — 근거가 뚜렷한 것은 spectrum image 1개를 쓴 논문 1편이라 일반화는 확인이 필요합니다.",
+   "title": "가상 염색은 \"진짜 같은가\"와 \"핵이 제자리에 있는가\"가 다른 문제였습니다",
+   "claim": "SRS 영상을 H&E로 바꾸는 논문에서 표준 CycleGAN의 국소 핵 수 상관은 0.12였고, 50 μm 영역의 핵 수를 비교하는 손실을 넣자 0.64까지 올랐습니다. 그래도 밀집 조직은 여전히 적게 셉니다. 어긋난 연속 절편처럼 픽셀 정답이 없어도 통계 단위 감독과 평가가 가능하다는 점이 우리에게 바로 쓸모 있습니다.",
+   "confidence": "Medium",
    "papers": [
     {
-     "title": "Controlled local-perturbation tests of denoising in a LiNiO2 EELS spectrum image",
-     "doi": "https://doi.org/10.1186/s42649-026-00158-2",
-     "importance_tags": [
-      "[평가축]"
-     ]
+     "title": "Nuclear Density in Virtual H&E Staining from Femtosecond Stimulated Raman Microscopy",
+     "doi": "https://doi.org/10.1021/cbmi.6c00244",
+     "importance_tags": []
     },
     {
-     "title": "Covariance-Gated Three-Stage Non-Local Bayes Denoising with a Noise-Conditioned Residual U-Net",
-     "doi": "https://doi.org/10.3390/jimaging12120664",
-     "importance_tags": [
-      "[평가축]"
-     ]
+     "title": "HistoDelta: Forecasting Serial Histology by Learning Only What Changes",
+     "arxiv": "https://arxiv.org/abs/2612.31846",
+     "importance_tags": []
+    },
+    {
+     "title": "LUMINA: Auditable Spatial Registration and Landmark Refinement for Multimodal Human Tissue Microarrays",
+     "arxiv": "https://arxiv.org/abs/2612.34031",
+     "importance_tags": []
     }
    ]
   },
   {
-   "title": "홀로그래피의 3D 장점은 광량 예산까지 같이 적어야 비교가 됩니다",
-   "claim": "비간섭성 홀로그래픽 light-sheet는 픽셀·프레임당 광전자 3–7개 조건에서 비드는 잘 복원했지만 조직의 fringe visibility는 3–6%에 그쳤고 칼슘 신호는 재지 않았습니다. 그래서 홀로그래픽 부피 영상은 해상도 숫자만 보지 말고 광량, 누적 볼륨 수, 시료 종류를 함께 적어 비교해야 합니다.",
-   "confidence": "Medium — 홀로그래피 4편 중 정량 근거는 2편입니다.",
+   "title": "데이터 일관성을 더 자주 넣는다고 복원이 좋아지지는 않았습니다",
+   "claim": "형광 복원에서 Fourier 업데이트를 step마다 끼우면 cutoff 밖 스펙트럼 오차는 줄지만 PSNR·SSIM·LPIPS가 모두 나빠졌고, FRC는 cutoff 너머에서 0 근처에 머물렀습니다. 안개 제거에서는 고전 dark-channel prior가 평균 PSNR 1위였습니다. 물리 제약을 넣었다는 사실만으로 점수를 주지 말고, 어느 주파수 대역에서 실제 정보가 늘었는지를 봐야 합니다.",
+   "confidence": "Medium",
    "papers": [
     {
-     "title": "Incoherent holographic lattice light-sheet microscopy for low-signal volumetric imaging",
-     "doi": "https://doi.org/10.1007/s00340-026-08765-3",
-     "importance_tags": [
-      "[평가축]"
-     ]
+     "title": "Pixel-Space Flow Matching for Optical Inverse Problems: Dehazing and PSF-Guided Fluorescence Restoration",
+     "arxiv": "https://arxiv.org/abs/2612.34029",
+     "importance_tags": []
     },
     {
-     "title": "Computer Vision System Using Digital Holography and Convolutional Neural Networks to Identify Images of Particles in a Matrix Medium",
-     "doi": "https://doi.org/10.3390/s26248082",
-     "importance_tags": [
-      "[평가축]"
-     ]
+     "title": "On the Evaluation of Blind Super-Resolution: What Lies Behind Superior Results?",
+     "arxiv": "https://arxiv.org/abs/2612.34233",
+     "importance_tags": []
+    },
+    {
+     "title": "SegESR: Segmentation Enhanced Super-Resolution via Structurally Guided Diffusion",
+     "arxiv": "https://arxiv.org/abs/2612.34731",
+     "importance_tags": []
     }
    ]
   },
   {
-   "title": "스펙트럼 필터 어레이는 공정 단순화의 대가를 보정에서 치를 가능성이 큽니다",
-   "claim": "공통 적층 16채널 어레이는 에탄올 농도 예측에서 R² 0.981을 보고했지만, 대표 6채널만 세 픽셀 크기에서 확인했고 작은 픽셀의 응답 회복은 유한 크기 시뮬레이션으로 본 경향입니다. 랩에서 쓴다면 픽셀 크기별 실측 응답을 sensing matrix에 넣었을 때 복원이 버티는지가 먼저입니다.",
-   "confidence": "Low — 소자 실측 논문은 1편입니다.",
+   "title": "PSF 설계와 복원망을 함께 배우는 snapshot 3D가 실측 데이터까지 갖췄습니다",
+   "claim": "genZ는 PSF 부호화 영상과 주사 z-stack의 대규모 실측 pair를 공개한다고 밝히고, 실험 PSF로 다시 전파하는 제약을 걸어 1~2장에서 16면을 복원합니다. 학습한 phase mask는 시뮬레이션에서 Tetrapod보다 나았는데, 실물 mask로 확인한 결과인지는 abstract에 없습니다. 랩의 PSF engineering과 가장 직접 겹치는 논문이라 원문 확인이 먼저입니다.",
+   "confidence": "Medium",
    "papers": [
     {
-     "title": "Planar Pixelated Near-Infrared Metasurface Filter Array for Multispectral Imaging Applications",
-     "doi": "https://doi.org/10.1021/acsphotonics.6c02610",
-     "importance_tags": [
-      "[평가축]"
-     ]
+     "title": "Snapshot 3D Fluorescence Microscopy by PSF Engineering",
+     "arxiv": "https://arxiv.org/abs/2612.32532",
+     "importance_tags": []
     },
     {
-     "title": "Hybrid DBR–Metasurface Photonics for Spectral Filter Arrays: In-Plane Channel Selection at a Common Cavity Thickness",
-     "doi": "https://doi.org/10.3390/photonics13121213",
-     "importance_tags": [
-      "[평가축]"
-     ]
+     "title": "Single-Shot Super-Resolution Imaging Enabled by Metasurface-Based Vectorial Light Illumination",
+     "doi": "https://doi.org/10.1002/lpor.72388",
+     "importance_tags": []
+    },
+    {
+     "title": "Learning Hierarchical Matrix Operators for Spatially-Varying Deconvolution",
+     "arxiv": "https://arxiv.org/abs/2612.35469",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "World model 점수는 상수 기준선부터 이겨야 의미가 있습니다",
+   "claim": "같은 latent 오차여도 후보를 구분하는 능력이 크게 달랐고, 가장 오차가 낮은 추정이 attentive probe에서는 최하위(정확도 38%→5%)였습니다. LeWM 분석에서도 예측 결과로 점수를 매길 때보다 실제 도착 상태로 매길 때 후보 순위가 더 정확했습니다. 영상 예측을 쓰는 연구라면 평가 상대를 먼저 정해야 합니다.",
+   "confidence": "High",
+   "papers": [
+    {
+     "title": "Closer is not always better: evaluating latent predictions for video world models",
+     "arxiv": "https://arxiv.org/abs/2612.35131",
+     "importance_tags": []
+    },
+    {
+     "title": "How World Models Misjudge Actions: A Case Study of LeWM",
+     "arxiv": "https://arxiv.org/abs/2612.32755",
+     "importance_tags": []
+    },
+    {
+     "title": "Mind the Space: Benchmarking Spatial State Evolution in Video World Models",
+     "arxiv": "https://arxiv.org/abs/2612.32905",
+     "importance_tags": []
     }
    ]
   }
  ],
  "research_topics": [
   {
-   "title": "위상 복원 모델용 '섭동 회수율' 지표 만들기",
-   "claim": "알려진 작은 위상 bump를 측정 단계에서 주입하고 복원 뒤 남는 양을 재면, PSNR이 같은 모델도 갈릴 수 있습니다.",
-   "plan": "1주차: 랩 시뮬레이션 100장에 크기 3단계·대비 3단계 섭동 주입. 비교축은 PSNR, 증분 회수율, 비표적 최대 반응. 실패해도 모델별 검출 한계표가 남습니다.",
+   "title": "가상 염색·복원 평가에 \"영역 단위 개수 상관\" 도입",
+   "claim": "픽셀 정합이 안 되는 데이터에서도 조직 내용 보존을 잴 수 있는지 확인합니다.",
+   "week1": "1주차: 랩 label-free/H&E pair 1세트에서 nuclear segmentation을 돌리고, 25·50·100 μm 창별 핵 수 상관과 PSNR·FID를 비교. 비교축은 기존 CycleGAN 대 개수 손실 추가. 실패해도 창 크기별 정합 오차 한계표가 남습니다.",
    "supporting_papers": [
+    {
+     "title": "Nuclear Density in Virtual H&E Staining from Femtosecond Stimulated Raman Microscopy",
+     "doi": "https://doi.org/10.1021/cbmi.6c00244",
+     "importance_tags": []
+    },
+    {
+     "title": "LUMINA: Auditable Spatial Registration and Landmark Refinement for Multimodal Human Tissue Microarrays",
+     "arxiv": "https://arxiv.org/abs/2612.34031",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "PSF-부호화 1장 대 2장(표준+부호화) 부피 복원 ablation",
+   "claim": "genZ의 주장 중 어디까지가 광학 부호화 덕이고 어디까지가 학습 prior 덕인지 나눕니다.",
+   "week1": "1주차: 형광 비드·미토콘드리아 시뮬레이션에서 표준 PSF 1장, 부호화 PSF 1장, 두 장 동시 조건을 같은 U-Net으로 비교. 지표는 면별 PSNR, 축 방향 위치 오차, 학습에 없던 구조에서의 거짓 구조 비율. 실패해도 깊이별 정보 한계 곡선이 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Snapshot 3D Fluorescence Microscopy by PSF Engineering",
+     "arxiv": "https://arxiv.org/abs/2612.32532",
+     "importance_tags": []
+    },
+    {
+     "title": "Learning Hierarchical Matrix Operators for Spatially-Varying Deconvolution",
+     "arxiv": "https://arxiv.org/abs/2612.35469",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "확산·flow 복원의 cutoff 너머 \"세부\"가 진짜인지 판정하는 벤치",
+   "claim": "생성 prior가 만든 고주파를 측정 근거가 있는 것과 없는 것으로 나눕니다.",
+   "week1": "1주차: 알려진 pupil로 흐린 confocal 100장에서 per-step 일관성, 최종 1회 투영, 결정적 baseline을 비교. 지표는 대역별 FRC, 섭동 회수율, 거짓 edge 비율. 실패해도 지표끼리 순위가 갈리는 조건표가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Pixel-Space Flow Matching for Optical Inverse Problems: Dehazing and PSF-Guided Fluorescence Restoration",
+     "arxiv": "https://arxiv.org/abs/2612.34029",
+     "importance_tags": []
+    },
     {
      "title": "Controlled local-perturbation tests of denoising in a LiNiO2 EELS spectrum image",
-     "doi": "https://doi.org/10.1186/s42649-026-00158-2"
-    },
-    {
-     "title": "Covariance-Gated Three-Stage Non-Local Bayes Denoising with a Noise-Conditioned Residual U-Net",
-     "doi": "https://doi.org/10.3390/jimaging12120664"
-    }
-   ]
-  },
-  {
-   "title": "저광량 inline 홀로그램 3D localization 한계 측정",
-   "claim": "학습 후처리가 낮은 광량에서도 3D 좌표를 지키는지, 아니면 그럴듯한 점을 만들어 내는지를 나눠 봅니다.",
-   "plan": "1주차: 광량 4단계 합성 홀로그램에서 U-Net과 반복 복원을 비교. 지표는 위치 오차, 누락률, 거짓 검출률. 실패해도 광량별 한계 곡선이 남습니다.",
-   "supporting_papers": [
-    {
-     "title": "Computer Vision System Using Digital Holography and Convolutional Neural Networks to Identify Images of Particles in a Matrix Medium",
-     "doi": "https://doi.org/10.3390/s26248082"
-    },
-    {
-     "title": "Incoherent holographic lattice light-sheet microscopy for low-signal volumetric imaging",
-     "doi": "https://doi.org/10.1007/s00340-026-08765-3"
-    }
-   ]
-  },
-  {
-   "title": "픽셀 크기가 다른 메타표면 필터 어레이의 snapshot 분광 복원",
-   "claim": "필터 응답이 픽셀 크기에 따라 달라지면 보정 행렬 하나로는 부족할 수 있습니다.",
-   "plan": "1주차: 16채널 합성 응답에 crosstalk 3단계를 넣고 선형 복원과 학습 복원 비교. 실패해도 허용 crosstalk 범위가 남습니다.",
-   "supporting_papers": [
-    {
-     "title": "Planar Pixelated Near-Infrared Metasurface Filter Array for Multispectral Imaging Applications",
-     "doi": "https://doi.org/10.1021/acsphotonics.6c02610"
-    },
-    {
-     "title": "Hybrid DBR–Metasurface Photonics for Spectral Filter Arrays: In-Plane Channel Selection at a Common Cavity Thickness",
-     "doi": "https://doi.org/10.3390/photonics13121213"
+     "doi": "https://doi.org/10.1186/s42649-026-00158-2",
+     "importance_tags": []
     }
    ]
   }
