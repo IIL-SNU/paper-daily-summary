@@ -1,0 +1,263 @@
+{
+ "date": "2026-12-23",
+ "source_mode": "journal-only",
+ "clusters": [
+  {
+   "cluster": "역추론 결과가 하나로 정해지는지, 모델이 무엇을 보고 답했는지를 따로 확인",
+   "papers": [
+    {
+     "title": "Addressing Structural Ambiguity in Grazing-Incidence Diffraction via Probabilistic Neural Matching",
+     "doi": "https://doi.org/10.1088/2632-2153/aed287",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "GFSR-Net: Guided Focus via Segment-Wise Relevance Network for interpretable deep learning in medical imaging",
+     "doi": "https://doi.org/10.1186/s12880-026-03182-6",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Siamese deep learning for automated patient-mismatch discrimination in follow-up pelvic radiographs",
+     "doi": "https://doi.org/10.1186/s13244-026-02556-2",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "회절 무늬나 영상에서 답을 하나 내놓는 것과 그 답을 믿을 수 있는 것은 다릅니다. GID 회절 논문은 실험·모사 데이터로, 봉우리가 많고 단일 상인 경우 같은 조건이 아니면 구조가 유일하게 정해지지 않는 일이 대부분이라고 보고합니다. 그래서 정답 하나를 예측하는 대신 후보에 확률을 매겨 맞춰 보는 방식을 씁니다. 골반 X선 동일인 판별은 외부 검증에서 판독의 대비 비열등성을 입증하지 못한 점까지 적었습니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편 모두 abstract가 있지만 분야가 회절, 의료영상 분류, 환자 확인으로 서로 다릅니다.",
+   "lab_action": "랩 위상 복원에서 초기값을 20개 바꿔 돌려 측정 잔차가 비슷한데 위상이 다른 해의 비율을 재고, 조명 각도 수를 줄이면서 그 비율이 어떻게 느는지 표로 만든다."
+  },
+  {
+   "cluster": "간섭·위상 측정을 온도, 산란, 결함 같은 비접촉 계측값으로 바꾸는 응용",
+   "papers": [
+    {
+     "title": "Exploration of liquid temperature distribution based on Moiré deflection tomography",
+     "doi": "https://doi.org/10.1088/1402-4896/aed265",
+     "importance_tags": [
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Terahertz Radiation Scattering by Size-Dependent Grains: Time-Domain Spectroscopy vs Digital Terahertz Holography",
+     "doi": "https://doi.org/10.1021/acsomega.6c10993",
+     "importance_tags": [
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "OPTIMIZATION OF DIGITAL HOLOGRAPHY WITH DEEP LEARNING FOR NON-DESTRUCTIVE DEFECT DETECTION IN PHOTOVOLTAIC CELLS",
+     "doi": "https://doi.org/10.55766/sujst14105",
+     "importance_tags": [
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Multi-directional shearing interferometric microscopy based on phase-manipulating Fresnel lenses for quantitative phase imaging",
+     "doi": "https://doi.org/10.1016/j.optlastec.2026.117511",
+     "importance_tags": [
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "위상 영상의 쓸모를 \"상이 잘 보이는가\"가 아니라 \"원하는 물리량이 얼마나 맞게 나오는가\"로 보는 쪽입니다. Moiré 편향 단층 논문은 액체 온도를 광학적으로 뽑아 열전대·냉각 모델과 비교했고, 모델 비교의 평균 절대 차이가 0.219°C였습니다. THz 논문은 설탕 입자 크기에 따라 산란이 달라지는 것을 분광과 디지털 홀로그래피로 함께 봤습니다.",
+   "confidence": "Medium",
+   "confidence_note": "4편 중 abstract가 확인되는 것은 3편이고, 시료와 파장 대역이 제각각입니다.",
+   "lab_action": "랩 QPI 셋업에서 온도를 아는 물 시료를 가열·냉각하며 굴절률 환산 온도와 기준 온도계의 차이를 재고, 오차를 위상 노이즈와 환산식 몫으로 나눈다."
+  },
+  {
+   "cluster": "분광기 대신 광학 채널 몇 개와 신경망 복호로 스펙트럼 정보를 읽음",
+   "papers": [
+    {
+     "title": "Compact refractive-index sensing via a quasi-BIC metasurface and four-channel spectral encoding",
+     "doi": "https://doi.org/10.1088/2040-8986/aed23b",
+     "importance_tags": [
+      "[방법전환]",
+      "[위험보류]"
+     ]
+    },
+    {
+     "title": "Spectral Response Design and Joint Reconstruction for Stripe-Based Snapshot Multispectral Imaging",
+     "doi": "https://doi.org/10.1016/j.optcom.2026.134130",
+     "importance_tags": [
+      "[방법전환]",
+      "[위험보류]"
+     ]
+    },
+    {
+     "title": "Information-Theoretic Characterization of Encoding Capacity in Thermally Tunable GaN Terahertz Metasurfaces",
+     "doi": "https://doi.org/10.1364/ao.625805",
+     "importance_tags": [
+      "[방법전환]",
+      "[위험보류]"
+     ]
+    }
+   ],
+   "why": "예전에는 분광기로 공명 파장을 먼저 찾고 거기서 값을 계산했습니다. quasi-BIC 센서 논문은 2×2 superpixel의 세기 4개만 읽어 신경망이 굴절률을 바로 예측하게 했습니다. 장치는 작아지지만, 근거는 FDTD 시뮬레이션이라 제작 오차와 노이즈에서 버티는지는 아직 모릅니다(굴절률 9개 값 평가, 평균 절대 오차 0.01403 RIU).",
+   "confidence": "Low",
+   "confidence_note": "abstract로 확인한 것은 1편이고, 2편은 제목 기준이며 실측 근거가 없습니다.",
+   "lab_action": "4·9·16채널 필터 응답에 제작 두께 오차와 센서 노이즈를 넣어, 학습 때 없던 굴절률 구간에서 신경망 복호와 선형 복호의 오차를 비교한다."
+  },
+  {
+   "cluster": "DMD·위상 변조기·회절 소자로 파면을 직접 조형해 산란과 빔 문제를 다룸",
+   "papers": [
+    {
+     "title": "Binary wavefront correction for deep tissue imaging using an epi-detected SHG guidestar",
+     "doi": "https://doi.org/10.1117/1.jbo.31.12.126503",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "A robust hybrid framework for phase-only beam shaping combining physics-driven deep learning with modified Gerchberg-Saxton algorithm",
+     "doi": "https://doi.org/10.1364/ao.612647",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Optical Pattern Classification with a Single Pinhole-Based Diffractive Element Trained without Iterative Optical Propagation Simulation",
+     "doi": "https://doi.org/10.1364/oe.617923",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Restricted Modulation Freedom Enhances Noise Robustness in Coherent Diffractive Optical Networks",
+     "doi": "https://doi.org/10.1016/j.optcom.2026.134141",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "계산으로 나중에 고치는 대신 광학 단계에서 파면을 바꿔 두는 방향입니다. JBO 논문은 DMD의 이진 패턴을 유전 알고리즘으로 최적화해, 산란이 심한 뼈 115 μm 아래의 형광 표지 세포를 영상화했습니다. 나머지는 빔 성형과 회절 분류 소자의 설계를 쉽게 만들거나 노이즈에 강하게 하려는 논문으로 보입니다(제목 기준).",
+   "confidence": "Low",
+   "confidence_note": "abstract로 확인한 것은 1편이고, 3편은 제목만 봤습니다.",
+   "lab_action": "산란 매질 뒤 초점 최적화를 시뮬레이션해, 이진 진폭 변조와 위상 변조에서 segment 수·sparsity별 초점 강화비와 필요한 측정 횟수를 비교한다."
+  },
+  {
+   "cluster": "적은 시점과 움직임이 있는 광음향·형광·OCT 3D 복원",
+   "papers": [
+    {
+     "title": "UPIK-Net: Kalman filtering and learned fusion for sparse-view photoacoustic tomography",
+     "doi": "https://doi.org/10.1364/boe.615191",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "STeP-DFMT: A spatiotemporal projection framework for tumor localization and pharmacokinetic parameter estimation in dynamic fluorescence molecular tomography",
+     "doi": "https://doi.org/10.1016/j.optlaseng.2026.110340",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "High-throughput 3D registration for motion artifact correction and multi-volume reconstruction in retinal optical coherence tomography",
+     "doi": "https://doi.org/10.1364/boe.622699",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "단층영상은 시점이 적거나 시료가 움직이면 복원이 무너집니다. 오늘 제목들은 그 빈틈을 Kalman 필터와 학습 융합, 시공간 투영, 3D 정합으로 메우려 합니다. 세 편 모두 abstract가 없어 성능 주장은 확인하지 못했고, 방향만 참고할 수 있습니다.",
+   "confidence": "Low",
+   "confidence_note": "3편 모두 제목 기준입니다.",
+   "lab_action": "sparse-view 단층 시뮬레이션에서 시점 수 3단계와 프레임 간 움직임 2단계를 조합해, 정합 후 복원과 시간축 필터를 함께 쓴 복원의 오차를 비교한다."
+  }
+ ],
+ "insights": [
+  {
+   "title": "복원 모델을 평가하기 전에 해가 하나인지부터 확인해야 합니다",
+   "claim": "GID 논문은 손실이 큰 측정에서 구조를 유일하게 식별하는 것은 예외에 가깝고, 그래서 데이터베이스 후보를 확률로 맞추는 방식이 맞다고 주장합니다. 랩의 위상 복원이나 ODT도 측정이 부족하면 같은 문제를 겪습니다. 평균 PSNR이 좋아도 잔차가 같은 다른 해가 있다면 그 결과는 prior가 고른 것이므로, 해의 퍼짐을 함께 보고해야 합니다.",
+   "confidence": "Medium",
+   "papers": [
+    {
+     "title": "Addressing Structural Ambiguity in Grazing-Incidence Diffraction via Probabilistic Neural Matching",
+     "doi": "https://doi.org/10.1088/2632-2153/aed287"
+    },
+    {
+     "title": "GFSR-Net: Guided Focus via Segment-Wise Relevance Network for interpretable deep learning in medical imaging",
+     "doi": "https://doi.org/10.1186/s12880-026-03182-6"
+    }
+   ]
+  },
+  {
+   "title": "채널 수를 줄인 분광 센서는 학습 범위 밖 성능이 관건입니다",
+   "claim": "quasi-BIC 센서는 굴절률 1.30–1.40 구간에서 절대 오차 0.005 RIU 미만을, 전체 1.0–1.8 RIU의 9개 값에서는 평균 0.01403 RIU를 보고합니다. 모두 시뮬레이션이고 학습 샘플 간격에 정확도가 좌우된다고 적었습니다. 랩에서 비슷한 encoder–decoder를 설계한다면 보정 샘플을 얼마나 촘촘히 찍어야 하는지가 비용이 됩니다.",
+   "confidence": "Low",
+   "papers": [
+    {
+     "title": "Compact refractive-index sensing via a quasi-BIC metasurface and four-channel spectral encoding",
+     "doi": "https://doi.org/10.1088/2040-8986/aed23b"
+    },
+    {
+     "title": "Spectral Response Design and Joint Reconstruction for Stripe-Based Snapshot Multispectral Imaging",
+     "doi": "https://doi.org/10.1016/j.optcom.2026.134130"
+    }
+   ]
+  },
+  {
+   "title": "산란 보정은 변조 소자의 자유도를 다 쓰는 것이 항상 최선은 아니었습니다",
+   "claim": "JBO 논문은 뼈 안에서 SHG 신호를 guidestar로 삼아 DMD 패턴을 최적화했고, segment sparsity를 약 20%까지 높였을 때 산란 보정이 좋아졌다고 보고합니다. 세기 증가는 GFP 2.04, SHG 채널 11.73입니다. 랩의 파면 보정에서도 켜는 segment 비율을 고정값으로 두지 말고 탐색 변수에 넣어 볼 만합니다.",
+   "confidence": "Low",
+   "papers": [
+    {
+     "title": "Binary wavefront correction for deep tissue imaging using an epi-detected SHG guidestar",
+     "doi": "https://doi.org/10.1117/1.jbo.31.12.126503"
+    }
+   ]
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "위상 복원의 \"해 다양성\" 지표 만들기",
+   "claim": "같은 측정을 설명하는 위상이 여러 개인지를 수치로 보면, 어떤 획득 조건에서 복원망이 데이터를 따르고 어디서 prior를 지어내는지 나눌 수 있습니다.",
+   "week1": "랩 ptychography 시뮬레이션에서 overlap 3단계와 광량 3단계를 두고 초기값 20개로 복원. 비교축은 측정 잔차, 해 사이 위상 분산, 참값 대비 오차. 실패해도 조건별 식별 가능성 지도가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Addressing Structural Ambiguity in Grazing-Incidence Diffraction via Probabilistic Neural Matching",
+     "doi": "https://doi.org/10.1088/2632-2153/aed287"
+    }
+   ]
+  },
+  {
+   "title": "채널 수와 보정 샘플 간격에 따른 분광 encoder 복원 한계",
+   "claim": "몇 채널부터, 보정 샘플 간격이 얼마일 때부터 신경망 복호가 선형 방법보다 나은지 확인합니다.",
+   "week1": "4·9·16채널 합성 응답에 노이즈 3단계를 넣고 보간 구간과 외삽 구간을 나눠 평가. 실패해도 필요한 보정 샘플 수의 하한이 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Compact refractive-index sensing via a quasi-BIC metasurface and four-channel spectral encoding",
+     "doi": "https://doi.org/10.1088/2040-8986/aed23b"
+    },
+    {
+     "title": "Spectral Response Design and Joint Reconstruction for Stripe-Based Snapshot Multispectral Imaging",
+     "doi": "https://doi.org/10.1016/j.optcom.2026.134130"
+    }
+   ]
+  },
+  {
+   "title": "희소 DMD 패턴을 쓰는 산란 보정 최적화 재현",
+   "claim": "켜는 segment 비율이 초점 강화비와 최적화 속도에 주는 영향을 분리해 봅니다.",
+   "week1": "전송행렬 시뮬레이션에서 sparsity 5·10·20·50%를 비교. 지표는 강화비, 측정 횟수, 노이즈 내성. 실패해도 최적 비율이 산란 강도에 의존하는지 확인됩니다.",
+   "supporting_papers": [
+    {
+     "title": "Binary wavefront correction for deep tissue imaging using an epi-detected SHG guidestar",
+     "doi": "https://doi.org/10.1117/1.jbo.31.12.126503"
+    }
+   ]
+  }
+ ],
+ "phylogeny_tags": []
+}
