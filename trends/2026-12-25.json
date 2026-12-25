@@ -1,49 +1,37 @@
 {
  "date": "2026-12-25",
  "source_listing_date": "2026-12-25",
- "source_mode": "journal-only",
- "note": "2026-12-25(금) 실행에서 5개 카테고리 /new listing이 모두 2026-12-24라 arXiv 섹션 없이 Crossref(9개 쿼리, --days 1)+OpenAlex enrich/works 저널만으로 발행. /pastweek에는 eess.IV·eess.SP에만 12/25 섹션이 있음. 스캔 434건 중 86건(19.8%) 배정(40% 점검 기준 미만). OpenAlex works 1개 쿼리 429 실패. 잠정판이며 /pastweek에 날짜 섹션이 생기면 Backfill로 업그레이드.",
- "arxiv_gate": {
-  "checked_categories": [
-   "cs.LG",
-   "cs.CV",
-   "cs.AI",
-   "eess.IV",
-   "eess.SP"
-  ],
-  "listing_date_observed": "2026-12-24",
-  "post_date": "2026-12-25",
-  "action": "arXiv 섹션 미발행, journal-only 발행"
- },
+ "source_mode": "new",
+ "note": "오전 journal-only 잠정판을 arXiv 12/25 공개 후 덮어써 업그레이드(backfill 요청). post_date가 /new listing_date와 같아 /new를 사용했고, ID 집합은 /pastweek 12/25 섹션과 일치. 배정률은 런북 점검 기준 40% 미만. 저널 재수집, OpenAlex enrich 25/426, works 쿼리 2개 429 실패.",
  "daily_new_counts": {
   "by_cat": {
-   "cs.LG": 0,
-   "cs.CV": 0,
-   "cs.AI": 0,
-   "eess.IV": 0,
-   "eess.SP": 0
+   "cs.LG": 177,
+   "cs.CV": 153,
+   "cs.AI": 240,
+   "eess.IV": 12,
+   "eess.SP": 22
   },
   "scope": "new+cross; replacements excluded",
-  "journal_count": 434
+  "journal_count": 426
  },
  "totals": {
-  "total_scanned": 434,
-  "selected": 86
+  "total_scanned": 928,
+  "selected": 239
  },
  "classified": {
-  "total_scanned": 434,
-  "selected": 86,
+  "total_scanned": 928,
+  "selected": 239,
   "by_bucket": {
-   "Fourier Ptychography/Microscopy": 2,
+   "Fourier Ptychography/Microscopy": 6,
    "Lensless/Coded Imaging": 0,
-   "Phase Imaging/Holography": 7,
-   "Meta-Optics/Diffractive": 11,
-   "Light-Field/Novel Sensors": 1,
-   "Tomography/3D Imaging": 32,
-   "Virtual Staining/Pathology": 18,
-   "Reconstruction/Inverse Problems": 2,
-   "Deep Learning Methods": 13
+   "Phase Imaging/Holography": 9,
+   "Meta-Optics/Diffractive": 12,
+   "Light-Field/Novel Sensors": 4,
+   "Tomography/3D Imaging": 45,
+   "Virtual Staining/Pathology": 40,
+   "Reconstruction/Inverse Problems": 20,
+   "Deep Learning Methods": 103
   }
  },
- "daily_thesis": "arXiv 12월 25일 listing이 없어 저널만으로 만든 잠정판입니다. 오늘 가장 건질 만한 건 Fourier ptychography에서 LED 위치 보정이 손실함수를 바꾸는 것보다 훨씬 크게 작용했다는 결과라, 랩에서는 복원 알고리즘을 손보기 전에 장비 보정이 얼마나 남아 있는지부터 재 보는 게 좋겠습니다."
+ "daily_thesis": "12월 25일 arXiv에서는 물리 모델 기반 복원을 버리지 않고 빠르고 믿을 수 있게 만드는 논문이 눈에 띕니다. 랩에서는 디지털 홀로그래피 반복 복원을 kHz로 돌린 논문과, 대리 모델의 출력 오차가 작아도 파라미터 추정은 틀릴 수 있다고 짚은 논문을 먼저 읽으면 좋겠습니다."
 }

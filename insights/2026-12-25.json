@@ -1,156 +1,239 @@
 {
  "date": "2026-12-25",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
   {
-   "cluster": "측정에서 잃는 정보를 장비 보정과 복원이 나눠 맡기",
+   "cluster": "반복 복원은 유지하되 몇 번 안에 끝내기",
    "papers": [
     {
-     "title": "Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration",
-     "doi": "https://doi.org/10.3390/photonics0004746178",
+     "title": "Fast Wavefront Sensing using Digital Holography",
+     "arxiv": "https://arxiv.org/abs/2612.40190",
      "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
+      "[실사용전환]",
+      "[방법전환]"
      ]
     },
     {
-     "title": "Refractive-like planar optics enabling wide-field high-resolution single-lens computational imaging",
-     "doi": "https://doi.org/10.1364/prj.608968",
+     "title": "Greedy Learning to Optimize for PET Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.40072",
      "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
+      "[실사용전환]",
+      "[방법전환]"
      ]
     },
     {
-     "title": "Spectral Amplification–Compensation for Stable Reconstruction in Highly Scattering Media",
-     "doi": "https://doi.org/10.1002/adom.72225",
+     "title": "Variable Bregman proximal gradient algorithms and applications",
+     "arxiv": "https://arxiv.org/abs/2612.40860",
      "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
+      "[실사용전환]",
+      "[방법전환]"
      ]
     }
    ],
-   "why": "FP 논문은 LED 배치 6개 파라미터를 함께 추정하면 평균 PSNR이 4.227 dB 오른다고, 단일 렌즈 카메라 논문은 평면 광학과 복원망을 함께 설계해 넓은 시야를 얻었다고, 산란 형광현미경 논문은 고주파 성분을 먼저 키운 뒤 복원했다고 보고합니다. 셋 다 복원망 하나로 해결하지 않고 측정 단계에서 손댈 부분을 먼저 정합니다.",
+   "why": "예전에는 물리 모델 기반 반복 복원은 정확하지만 느려서 실시간에는 신경망 한 번 추론을 쓰는 쪽을 떠올렸습니다. 오늘 디지털 홀로그래피 논문은 초기값 재활용과 GPU 처리로 측정당 반복을 1~2회로 줄였고, PET 논문은 반복마다의 preconditioner만 학습해 필요한 epoch를 2~5배 줄였습니다. 물리 모델을 버리지 않고도 속도를 얻는 길이 있다는 뜻입니다.",
    "confidence": "Medium",
-   "confidence_note": "3편 모두 abstract 수치가 있지만 광학계와 평가지표가 달라 직접 비교는 안 됩니다.",
-   "lab_action": "랩 FP 데이터에서 LED 위치 보정 on/off와 손실함수 3종을 2×3 ablation 표로 만들어 어느 쪽 이득이 큰지 잰다."
+   "confidence_note": "저자군이 다른 3편이며 2편은 실행 시간 수치가 있고 대상 문제는 서로 다릅니다.",
+   "lab_action": "랩 FP·홀로그래피 반복 복원에 이전 프레임 초기값(warm start)을 넣고, 목표 오차까지의 반복 횟수와 ms를 frame rate별로 기록한다."
   },
   {
-   "cluster": "출력이 그럴듯해도 믿을 범위는 따로 재기",
+   "cluster": "평균 오차가 낮아도 알고 싶은 파라미터는 틀릴 수 있음",
    "papers": [
     {
-     "title": "An Exemplar-Pair Algorithm for Label-Free Calibrated Uncertainty in Zero-Shot Microscopy Denoising",
-     "doi": "https://doi.org/10.3390/a0004785503",
+     "title": "Fisher-Informed Neural Operators for PDE-Constrained Inversion",
+     "arxiv": "https://arxiv.org/abs/2612.41307",
      "importance_tags": [
       "[평가축]",
-      "[경고신호]"
+      "[방법전환]"
      ]
     },
     {
-     "title": "Synthetic Data in Medical Imaging: Beyond Realism Toward Fit-for-Purpose Evaluation",
-     "doi": "https://doi.org/10.1093/bjr/tqag309",
+     "title": "Diffusion Waltz: MCMC Posterior Sampling with Diffusion Priors in Three Steps",
+     "arxiv": "https://arxiv.org/abs/2612.40150",
      "importance_tags": [
       "[평가축]",
-      "[경고신호]"
+      "[방법전환]"
      ]
     },
     {
-     "title": "Democratising advanced high-throughput imaging via cross-instrument deep learning-enabled modality transfer",
-     "doi": "https://doi.org/10.1111/jmi.70224",
+     "title": "Stochastic variance reduction methods for bilevel learning in inverse problems",
+     "arxiv": "https://arxiv.org/abs/2612.40397",
      "importance_tags": [
       "[평가축]",
-      "[경고신호]"
+      "[방법전환]"
      ]
     }
    ],
-   "why": "불확실도 보정 논문은 처음 보는 현미경에서 90% 구간의 coverage 오차(구간이 실제 정답을 담는 비율이 90%에서 벗어난 정도)가 0.22–0.28이었다가 추가 프레임으로 0.02–0.03이 됐다고 합니다. 합성 의료영상 논평은 사실적으로 보이는 것만으로는 쓸모가 증명되지 않는다고 씁니다. wide-field를 confocal처럼 바꾸는 논문은 abstract에 SSIM/PSNR을 내세우므로, 이 두 관점으로 다시 볼 대상입니다.",
+   "why": "신경망 대리 모델(느린 수치 해석기를 흉내 내는 모델)은 출력 L2 오차가 작으면 좋다고 보기 쉽습니다. FINO 논문은 그런 모델로도 파라미터 추정은 크게 틀릴 수 있다고 보고, 측정이 파라미터에 민감한 방향의 미분을 함께 맞춥니다. diffusion posterior 표본 추출과 정규화 세기 학습 논문까지 보면, 평가는 영상 오차 하나가 아니라 추정값과 불확실도를 따로 봐야 합니다.",
    "confidence": "Medium",
-   "confidence_note": "같은 평가 문제를 다루지만 정량 근거는 1편이 가장 강하고 1편은 논평입니다.",
-   "lab_action": "랩 denoising·modality transfer 결과에 반복 촬영 평균을 기준으로 한 90% 구간 coverage를 새 열로 추가하고, 학습에 쓰지 않은 현미경에서 다시 잰다."
+   "confidence_note": "서로 다른 3편이지만 FINO만 대리 모델의 추정 실패를 직접 쟀습니다.",
+   "lab_action": "랩 forward model 대리망 하나에 대해 출력 L2 오차와 굴절률 추정 RMSE를 같은 표에 놓고, Fisher 방향 미분 학습 on/off를 비교한다."
   },
   {
-   "cluster": "적은 데이터로 광학 영상 모델을 새 조건에 맞추기",
+   "cluster": "촬영 조건이 바뀌어도 한 모델이 버티게 만들기",
    "papers": [
     {
-     "title": "Efficient Domain Adaptation of DINOv2 for Retinal Optical Coherence Tomography Using Limited Self-Supervised Data",
-     "doi": "https://doi.org/10.3390/biomedicines0004567437",
-     "importance_tags": [
-      "[데이터전환]"
-     ]
-    },
-    {
-     "title": "Passive Non-Line-of-Sight Imaging with Arbitrary Scene Condition and Detection Pattern",
-     "doi": "https://doi.org/10.3390/s0004660247",
-     "importance_tags": [
-      "[데이터전환]"
-     ]
-    }
-   ],
-   "why": "망막 OCT 논문은 일반 영상용 DINOv2를 라벨 없는 OCT 약 47k장으로 이어 학습해 외부 평가셋 macro-F1이 0.666에서 0.765로 올랐다고 합니다. 수동 비가시선 영상(벽에 반사된 빛으로 가려진 장면을 복원) 논문은 학습 영상 3,000장으로 SSIM 0.8302를 보고합니다. 처음부터 크게 학습하기 전에 옮겨 쓰는 방법을 먼저 시험할 만합니다.",
-   "confidence": "Low",
-   "confidence_note": "2편이고 과제(분류와 복원)가 다릅니다.",
-   "lab_action": "랩 복원 모델을 일반 영상 사전학습 상태에서 시료 100·300·1,000장으로 이어 학습해, 처음부터 학습한 모델과의 곡선을 그린다."
-  },
-  {
-   "cluster": "제작 공정과 릴리프 깊이가 회절광학 성능을 정하는 지점",
-   "papers": [
-    {
-     "title": "High-Transmission Mid-Infrared Gold Metasurface Filters Enabled by Film Processing",
-     "doi": "https://doi.org/10.1002/adom.72235",
+     "title": "NeuRadon: A Three-Stage Neural Operator for Multi-Geometry Sparse-View CT Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.40511",
      "importance_tags": [
       "[방법전환]",
+      "[표준후보]"
+     ]
+    },
+    {
+     "title": "Acquisition-Physics-Defined Joint-Embedding Multi-View Learning for 3D Computed Tomography",
+     "arxiv": "https://arxiv.org/abs/2612.41174",
+     "importance_tags": [
+      "[방법전환]",
+      "[표준후보]"
+     ]
+    },
+    {
+     "title": "Equilibrium Adaptation of Foundation Models for MRI Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.39993",
+     "importance_tags": [
+      "[방법전환]",
+      "[표준후보]"
+     ]
+    }
+   ],
+   "why": "CT와 MRI 논문들이 장비 조건이 달라지는 상황을 설계 안에 넣었습니다. NeuRadon은 scan 기하를 입력으로 받아 학습에 없던 기하에서도 동작한다고 하고, CT-JEM은 재구성 방식 차이로 자기지도 학습의 view를 만들고, LEAF-MRI는 측정 연산자를 지키며 foundation model을 조금만 학습합니다. 랩에서는 조명·광학계가 바뀔 때의 성능 하락을 따로 재야 한다는 뜻입니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 저자군 3편이며 공통 benchmark는 없습니다.",
+   "lab_action": "랩 복원망에 조명 각도·NA를 조건 입력으로 주는 판과 안 주는 판을 학습해, 학습에 없던 광학 설정 3개에서 PSNR 하락폭을 비교한다."
+  },
+  {
+   "cluster": "foundation model 점수에서 지름길과 적응 효과 나눠 보기",
+   "papers": [
+    {
+     "title": "Should You Train Your Surgical VFM? An Empirical Study of Freezing, Finetuning, and In-Domain Pretraining",
+     "arxiv": "https://arxiv.org/abs/2612.40294",
+     "importance_tags": [
+      "[경고신호]",
+      "[평가축]"
+     ]
+    },
+    {
+     "title": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+     "arxiv": "https://arxiv.org/abs/2612.40841",
+     "importance_tags": [
+      "[경고신호]",
+      "[평가축]"
+     ]
+    },
+    {
+     "title": "Signal or Spurious? The Diagnostic Trade-off of Debiasing Medical Vision Foundation Models",
+     "arxiv": "https://arxiv.org/abs/2612.41059",
+     "importance_tags": [
+      "[경고신호]",
+      "[평가축]"
+     ]
+    }
+   ],
+   "why": "큰 사전학습 모델의 점수가 높아도 어디서 온 점수인지는 따로 확인해야 합니다. 수술 영상 논문은 decoder를 충분히 주면 상위 backbone은 얼려 쓰는 편이 3.4~13.4 mIoU 높았고, 유방촬영 논문은 embedding에서 병변보다 출처 데이터셋이 더 쉽게 읽혔습니다. 나이·성별 제거 논문은 성능 하락이 지름길인지 실제 생물학 신호인지 가르는 검정을 제안합니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 저자군 3편, 여러 backbone·데이터셋에서 확인했지만 과제가 다릅니다.",
+   "lab_action": "랩 현미경 데이터에 frozen·finetune을 같은 decoder로 돌리고, embedding에서 촬영일·장비를 맞히는 linear probe 정확도를 함께 보고한다."
+  },
+  {
+   "cluster": "H&E 옆에 염색·분자 정답을 붙여 학습하기",
+   "papers": [
+    {
+     "title": "H&E Meets IHC: A Registered Breast Cancer Dataset and Correspondence-Guided Multi-Stain Learning",
+     "arxiv": "https://arxiv.org/abs/2612.41145",
+     "importance_tags": [
+      "[데이터전환]",
       "[인프라]"
      ]
     },
     {
-     "title": "Synthesis of binary-phase computer-generated holograms without substrate etching for optical testing and micromachining applications",
-     "doi": "https://doi.org/10.1364/jot.93.000273",
+     "title": "Towards Image-Oriented Supervision via Gene Expression Deconvolution",
+     "arxiv": "https://arxiv.org/abs/2612.40632",
      "importance_tags": [
-      "[방법전환]",
+      "[데이터전환]",
       "[인프라]"
      ]
     },
-    {
-     "title": "Diffraction efficiency of surface-relief phase holograms",
-     "doi": "https://doi.org/10.1364/jot.93.000279",
-     "importance_tags": [
-      "[방법전환]",
-      "[인프라]"
-     ]
-    }
-   ],
-   "why": "메타표면 필터는 금 박막을 700°C에서 열처리하자 상대 투과율이 76.7%에서 90.7%로 올랐고, 표면 릴리프 홀로그램은 깊이가 파장의 0.3배를 넘으면 최대 효율이 높은 회절 차수로 옮겨 갔습니다. 다층 코팅으로 이진 CGH(계산으로 만든 홀로그램)를 만드는 논문도 식각 깊이 균일도를 다룹니다. 설계 시뮬레이션에 재료와 깊이 오차를 넣지 않으면 시제품 성능이 달라질 수 있습니다.",
-   "confidence": "Medium",
-   "confidence_note": "3편 모두 abstract가 있지만 파장대와 소자가 다릅니다.",
-   "lab_action": "랩 회절소자 설계 1개를 골라 릴리프 깊이 ±10%와 재료 흡수를 바꾼 rigorous(FEM/RCWA) 해석으로 효율 민감도 표를 만든다."
-  },
-  {
-   "cluster": "짝이 정확히 맞지 않는 데이터로 가상 IHC 만들기",
-   "papers": [
     {
      "title": "Semi-supervised Virtual IHC Staining via Pseudo-label Guided Contrastive Learning on Inconsistently Paired Training Data",
      "doi": "https://doi.org/10.1109/jbhi.2026.3767672",
      "importance_tags": [
       "[데이터전환]",
-      "[위험보류]"
-     ]
-    },
-    {
-     "title": "Breaking Fidelity Bottleneck in Virtual Restaining via Tissue-Feature-Aware Reference Matching",
-     "doi": "https://doi.org/10.1109/jbhi.2026.3767562",
-     "importance_tags": [
-      "[데이터전환]",
-      "[위험보류]"
+      "[인프라]"
      ]
     }
    ],
-   "why": "두 논문 제목은 각각 일관되지 않게 짝지어진 데이터의 pseudo-label 대조학습과, 조직 특징을 고려한 reference 매칭을 내겁니다. 가상 염색의 걸림돌이 연속 절편처럼 위치가 어긋난 정답 영상이라는 쪽으로 읽히지만, abstract가 없어 방법과 성능은 확인하지 못했습니다.",
-   "confidence": "Low",
-   "confidence_note": "2편 모두 제목 기준입니다.",
-   "lab_action": "두 논문 원문에서 정합 방식과 환자 단위 분할 여부를 확인해, 랩 H&E–IHC 데이터의 정합 오차 측정 항목을 정한다."
+   "why": "H&E 영상만으로 진단 표지를 맞히는 대신, 같은 조직의 다른 측정을 정답이나 보조 입력으로 씁니다. TRIAD-BC는 H&E·Ki-67·p53 슬라이드를 정합한 253개 검체를 공개해 macro F1 76.9(가장 강한 비교 모델 72.1)를 보고했고, 다른 논문은 spatial transcriptomics를 약한 정답으로 써서 세포 종류 비율을 예측합니다. 가상 IHC 논문(제목 기준)까지 보면 정합 품질이 학습 데이터의 핵심 조건입니다.",
+   "confidence": "Medium",
+   "confidence_note": "arXiv 2편은 abstract 근거가 있고 저널 1편은 제목만 확인했습니다.",
+   "lab_action": "TRIAD-BC 공개 여부를 확인하고, 랩 가상 염색 평가에 픽셀 지표 외에 뒤 단계 표지 분류 F1과 정합 오차를 추가한다."
+  },
+  {
+   "cluster": "3D Gaussian splatting의 저장량과 primitive 수 줄이기",
+   "papers": [
+    {
+     "title": "C$^3$Splat: Causal Cross-View Compression for Feed-Forward 3D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.41138",
+     "importance_tags": [
+      "[실사용전환]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Adaptive Multi-Primitive Splatting for 3D Scene Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.40857",
+     "importance_tags": [
+      "[실사용전환]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Compact and Unified Feed-Forward 4D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.40687",
+     "importance_tags": [
+      "[실사용전환]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "SpecGS: Frequency-Spatial Support Coupled Gaussian Splatting for Memory-Efficient Large-Scale Scene Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.39900",
+     "importance_tags": [
+      "[실사용전환]",
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "3D Gaussian splatting(장면을 작은 3D 타원체의 모음으로 표현하는 방법)의 관심이 화질에서 비용으로도 넓어집니다. C³Splat은 view 사이 중복을 이용해 같은 화질에서 전송량을 21.26% 줄였고, 4DGS 논문은 필요한 곳에만 새 Gaussian을 만들어 93~95% 적게 썼습니다. AMPS와 SpecGS도 지역마다 표현 용량을 다르게 배분합니다.",
+   "confidence": "Medium",
+   "confidence_note": "서로 다른 저자군 4편이며 지표와 데이터셋이 다릅니다.",
+   "lab_action": "랩 3D 복원 장면 하나에서 Gaussian 수·저장 용량·PSNR·학습 시간을 함께 기록하고, 고정 예산에서 배분 방식 2개를 비교한다."
   }
  ],
  "insights": [
+  {
+   "title": "홀로그래피 반복 복원도 kHz로 갈 수 있다는 근거가 나왔습니다",
+   "claim": "Fast DH-MBIR은 난류를 통과한 파면을 디지털 홀로그래피로 재는 복원에서, 측정당 수백~수천 번 필요하던 반복을 1~2번으로 줄이고 NVIDIA RTX 6000 Ada에서 최대 20 kHz 처리 속도를 보고합니다. 합성 데이터와 실험 데이터를 모두 썼습니다. 랩의 시간 연속 측정에도 통할지는 프레임 사이 변화가 얼마나 작은지에 달려 있을 것 같습니다.",
+   "confidence": "Medium — 실험 데이터가 있는 단일 논문이며 abstract 기준입니다.",
+   "papers": [
+    {
+     "title": "Fast Wavefront Sensing using Digital Holography",
+     "arxiv": "https://arxiv.org/abs/2612.40190",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "대리 forward model은 역문제에 넣어 보고 평가해야 합니다",
+   "claim": "FINO는 Fisher 정보(측정이 파라미터에 얼마나 민감한지 나타내는 양)의 주요 방향에서 모델의 미분까지 맞춥니다. Re=100 Navier–Stokes에서 L2로만 학습한 FNO보다 파라미터 RMSE를 42.8% 줄였다고 합니다. 광학 역문제에 옮긴 결과는 없어서 랩에서 직접 확인해야 합니다.",
+   "confidence": "Medium — 7개 역문제 실험이 있지만 광학 실험은 아닙니다.",
+   "papers": [
+    {
+     "title": "Fisher-Informed Neural Operators for PDE-Constrained Inversion",
+     "arxiv": "https://arxiv.org/abs/2612.41307",
+     "importance_tags": []
+    }
+   ]
+  },
   {
    "title": "FP는 손실함수보다 조명 기하 보정을 먼저 확인할 만합니다",
    "claim": "시뮬레이션(최대 2,000 photon, 잡음 5회)에서 방향 가중 shearlet 손실의 이득은 0.55–0.59 dB였고, LED 위치 보정의 이득은 4.227 dB, 위상 RMSE는 0.8329에서 0.1157 rad였습니다. 이 수치는 넣어 준 위치 오차 크기에 따라 달라지므로 그대로 일반화하면 안 되지만, 랩 장비의 실제 위치 오차를 재 두면 어디에 시간을 쓸지 정할 수 있습니다.",
@@ -164,25 +247,18 @@
    ]
   },
   {
-   "title": "처음 보는 현미경에서는 denoiser의 오차 막대를 다시 맞춰야 합니다",
-   "claim": "같은 시야를 몇 장 더 찍어 평균은 독립 목표값으로, 흩어진 정도는 잡음 추정으로 써서 정답 영상 없이 구간을 보정합니다. 실패한 확증 연구는 멀리 떨어진 색 바랜 reference 때문이었다고 적었으니, 광표백이나 drift가 있는 시료에서는 reference 선택이 조건이 됩니다.",
-   "confidence": "Medium — 7개 데이터셋 결과지만 단일 논문입니다.",
+   "title": "장비 GUI를 바깥에서 조작하는 agent는 측정값 검증이 같이 필요합니다",
+   "claim": "KVM(화면과 키보드·마우스만 연결하는 장치) 방식 agent는 Micro-Manager 등 3개 프로그램의 단순 작업 459개에서 최고 모델 기준 90% 이상 성공했다고 합니다. 반면 SkydivetoLab 논문에서는 현미경 소프트웨어가 16번의 scan 모두에 만점을 줬지만 요청한 전압을 쓴 것은 4번뿐이었습니다. 랩 자동화에서는 화면상 성공과 실제 촬영 설정을 따로 확인해야 합니다.",
+   "confidence": "Medium — 2편이며 모두 초기 평가나 시뮬레이션 중심입니다.",
    "papers": [
     {
-     "title": "An Exemplar-Pair Algorithm for Label-Free Calibrated Uncertainty in Zero-Shot Microscopy Denoising",
-     "doi": "https://doi.org/10.3390/a0004785503",
+     "title": "How Can Existing Lab Instruments Become Self-Driving? A First Look at KVM-Based Computer-Use Agents",
+     "arxiv": "https://arxiv.org/abs/2612.40874",
      "importance_tags": []
-    }
-   ]
-  },
-  {
-   "title": "단일 렌즈 광각 카메라는 광학 구조와 복원을 함께 최적화하는 쪽이 구체화됐습니다",
-   "claim": "Refractive-like planar optics라는 두꺼운 Fresnel형 평면 광학에 differentiable ray tracing과 Wiener 보조 복원망을 묶어, 67.8° 시야·4,200만 화소·F/2 시제품을 보였다고 합니다. 광효율과 회절 손실, PSF 보정이 거리와 조명에 얼마나 민감한지는 본문에서 봐야 합니다.",
-   "confidence": "Medium — 시뮬레이션과 실험을 함께 보고했지만 abstract 기준입니다.",
-   "papers": [
+    },
     {
-     "title": "Refractive-like planar optics enabling wide-field high-resolution single-lens computational imaging",
-     "doi": "https://doi.org/10.1364/prj.608968",
+     "title": "SkydivetoLab: From Screen Actions to Robot Motion and Scientific Measurements",
+     "arxiv": "https://arxiv.org/abs/2612.40507",
      "importance_tags": []
     }
    ]
@@ -190,42 +266,42 @@
  ],
  "research_topics": [
   {
-   "title": "FP 오차 예산표: 보정 대 알고리즘",
+   "title": "홀로그래피·FP 반복 복원의 실시간화",
+   "claim": "느린 물리 기반 복원이 시간 연속 측정에서 얼마나 빨라지는지 확인합니다.",
+   "protocol": "랩 time-lapse 또는 시뮬레이션 1종에서 cold start·warm start·surrogate update를 비교. 비교축은 위상 RMSE, 반복 횟수, ms/frame. 실패해도 프레임 간 변화량별 속도 표가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Fast Wavefront Sensing using Digital Holography",
+     "arxiv": "https://arxiv.org/abs/2612.40190",
+     "importance_tags": []
+    },
+    {
+     "title": "Greedy Learning to Optimize for PET Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.40072",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "Fisher 방향을 맞춘 광학 대리 모델",
+   "claim": "출력 오차가 작은 대리 모델이 굴절률 추정에도 쓸 만한지 검증합니다.",
+   "protocol": "2D 산란 시뮬레이션 하나로 L2 학습 FNO와 미분 감독 FNO를 학습. 비교축은 출력 L2, 추정 RMSE, 학습 비용. 실패해도 대리 모델을 쓸 수 있는 조건 범위가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Fisher-Informed Neural Operators for PDE-Constrained Inversion",
+     "arxiv": "https://arxiv.org/abs/2612.41307",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "FP 오차 예산표: 장비 보정 대 알고리즘",
    "claim": "복원 오차 중 장비 파라미터가 차지하는 몫을 알면 개선 순서를 정할 수 있습니다.",
    "protocol": "LED 위치·pupil·잡음을 하나씩 켠 시뮬레이션과 해상도 타깃 실측. 비교축은 위상 RMSE, 분해능, 계산 시간. 실패해도 장비 보정 점검표가 남습니다.",
    "supporting_papers": [
     {
      "title": "Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration",
      "doi": "https://doi.org/10.3390/photonics0004746178",
-     "importance_tags": []
-    }
-   ]
-  },
-  {
-   "title": "정답 없는 불확실도 보정을 위상·형광 복원에 옮기기",
-   "claim": "반복 촬영만으로 구간을 맞출 수 있으면 생물 시료에서도 신뢰 범위를 보고할 수 있습니다.",
-   "protocol": "랩 시료 1종을 시야당 8프레임 촬영, 1·2·4프레임 보정의 coverage를 비교. drift 정합 전후도 기록. 실패해도 잡음 모델 측정값이 남습니다.",
-   "supporting_papers": [
-    {
-     "title": "An Exemplar-Pair Algorithm for Label-Free Calibrated Uncertainty in Zero-Shot Microscopy Denoising",
-     "doi": "https://doi.org/10.3390/a0004785503",
-     "importance_tags": []
-    }
-   ]
-  },
-  {
-   "title": "회절소자 제작 오차를 end-to-end 설계에 넣기",
-   "claim": "설계 때 깊이·재료 오차를 흔들어 두면 시제품 성능 저하를 줄일 수 있는지 확인합니다.",
-   "protocol": "평면 광학 1장 설계에 깊이 오차를 무작위로 넣은 경우와 안 넣은 경우를 비교. 비교축은 PSF Strehl, 회절 효율, 복원 PSNR. 실패해도 민감도 표가 남습니다.",
-   "supporting_papers": [
-    {
-     "title": "Refractive-like planar optics enabling wide-field high-resolution single-lens computational imaging",
-     "doi": "https://doi.org/10.1364/prj.608968",
-     "importance_tags": []
-    },
-    {
-     "title": "Diffraction efficiency of surface-relief phase holograms",
-     "doi": "https://doi.org/10.1364/jot.93.000279",
      "importance_tags": []
     }
    ]
