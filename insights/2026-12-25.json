@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-25",
+ "source_mode": "journal-only",
+ "clusters": [
+  {
+   "cluster": "측정에서 잃는 정보를 장비 보정과 복원이 나눠 맡기",
+   "papers": [
+    {
+     "title": "Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration",
+     "doi": "https://doi.org/10.3390/photonics0004746178",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Refractive-like planar optics enabling wide-field high-resolution single-lens computational imaging",
+     "doi": "https://doi.org/10.1364/prj.608968",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Spectral Amplification–Compensation for Stable Reconstruction in Highly Scattering Media",
+     "doi": "https://doi.org/10.1002/adom.72225",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "FP 논문은 LED 배치 6개 파라미터를 함께 추정하면 평균 PSNR이 4.227 dB 오른다고, 단일 렌즈 카메라 논문은 평면 광학과 복원망을 함께 설계해 넓은 시야를 얻었다고, 산란 형광현미경 논문은 고주파 성분을 먼저 키운 뒤 복원했다고 보고합니다. 셋 다 복원망 하나로 해결하지 않고 측정 단계에서 손댈 부분을 먼저 정합니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편 모두 abstract 수치가 있지만 광학계와 평가지표가 달라 직접 비교는 안 됩니다.",
+   "lab_action": "랩 FP 데이터에서 LED 위치 보정 on/off와 손실함수 3종을 2×3 ablation 표로 만들어 어느 쪽 이득이 큰지 잰다."
+  },
+  {
+   "cluster": "출력이 그럴듯해도 믿을 범위는 따로 재기",
+   "papers": [
+    {
+     "title": "An Exemplar-Pair Algorithm for Label-Free Calibrated Uncertainty in Zero-Shot Microscopy Denoising",
+     "doi": "https://doi.org/10.3390/a0004785503",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Synthetic Data in Medical Imaging: Beyond Realism Toward Fit-for-Purpose Evaluation",
+     "doi": "https://doi.org/10.1093/bjr/tqag309",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Democratising advanced high-throughput imaging via cross-instrument deep learning-enabled modality transfer",
+     "doi": "https://doi.org/10.1111/jmi.70224",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "불확실도 보정 논문은 처음 보는 현미경에서 90% 구간의 coverage 오차(구간이 실제 정답을 담는 비율이 90%에서 벗어난 정도)가 0.22–0.28이었다가 추가 프레임으로 0.02–0.03이 됐다고 합니다. 합성 의료영상 논평은 사실적으로 보이는 것만으로는 쓸모가 증명되지 않는다고 씁니다. wide-field를 confocal처럼 바꾸는 논문은 abstract에 SSIM/PSNR을 내세우므로, 이 두 관점으로 다시 볼 대상입니다.",
+   "confidence": "Medium",
+   "confidence_note": "같은 평가 문제를 다루지만 정량 근거는 1편이 가장 강하고 1편은 논평입니다.",
+   "lab_action": "랩 denoising·modality transfer 결과에 반복 촬영 평균을 기준으로 한 90% 구간 coverage를 새 열로 추가하고, 학습에 쓰지 않은 현미경에서 다시 잰다."
+  },
+  {
+   "cluster": "적은 데이터로 광학 영상 모델을 새 조건에 맞추기",
+   "papers": [
+    {
+     "title": "Efficient Domain Adaptation of DINOv2 for Retinal Optical Coherence Tomography Using Limited Self-Supervised Data",
+     "doi": "https://doi.org/10.3390/biomedicines0004567437",
+     "importance_tags": [
+      "[데이터전환]"
+     ]
+    },
+    {
+     "title": "Passive Non-Line-of-Sight Imaging with Arbitrary Scene Condition and Detection Pattern",
+     "doi": "https://doi.org/10.3390/s0004660247",
+     "importance_tags": [
+      "[데이터전환]"
+     ]
+    }
+   ],
+   "why": "망막 OCT 논문은 일반 영상용 DINOv2를 라벨 없는 OCT 약 47k장으로 이어 학습해 외부 평가셋 macro-F1이 0.666에서 0.765로 올랐다고 합니다. 수동 비가시선 영상(벽에 반사된 빛으로 가려진 장면을 복원) 논문은 학습 영상 3,000장으로 SSIM 0.8302를 보고합니다. 처음부터 크게 학습하기 전에 옮겨 쓰는 방법을 먼저 시험할 만합니다.",
+   "confidence": "Low",
+   "confidence_note": "2편이고 과제(분류와 복원)가 다릅니다.",
+   "lab_action": "랩 복원 모델을 일반 영상 사전학습 상태에서 시료 100·300·1,000장으로 이어 학습해, 처음부터 학습한 모델과의 곡선을 그린다."
+  },
+  {
+   "cluster": "제작 공정과 릴리프 깊이가 회절광학 성능을 정하는 지점",
+   "papers": [
+    {
+     "title": "High-Transmission Mid-Infrared Gold Metasurface Filters Enabled by Film Processing",
+     "doi": "https://doi.org/10.1002/adom.72235",
+     "importance_tags": [
+      "[방법전환]",
+      "[인프라]"
+     ]
+    },
+    {
+     "title": "Synthesis of binary-phase computer-generated holograms without substrate etching for optical testing and micromachining applications",
+     "doi": "https://doi.org/10.1364/jot.93.000273",
+     "importance_tags": [
+      "[방법전환]",
+      "[인프라]"
+     ]
+    },
+    {
+     "title": "Diffraction efficiency of surface-relief phase holograms",
+     "doi": "https://doi.org/10.1364/jot.93.000279",
+     "importance_tags": [
+      "[방법전환]",
+      "[인프라]"
+     ]
+    }
+   ],
+   "why": "메타표면 필터는 금 박막을 700°C에서 열처리하자 상대 투과율이 76.7%에서 90.7%로 올랐고, 표면 릴리프 홀로그램은 깊이가 파장의 0.3배를 넘으면 최대 효율이 높은 회절 차수로 옮겨 갔습니다. 다층 코팅으로 이진 CGH(계산으로 만든 홀로그램)를 만드는 논문도 식각 깊이 균일도를 다룹니다. 설계 시뮬레이션에 재료와 깊이 오차를 넣지 않으면 시제품 성능이 달라질 수 있습니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편 모두 abstract가 있지만 파장대와 소자가 다릅니다.",
+   "lab_action": "랩 회절소자 설계 1개를 골라 릴리프 깊이 ±10%와 재료 흡수를 바꾼 rigorous(FEM/RCWA) 해석으로 효율 민감도 표를 만든다."
+  },
+  {
+   "cluster": "짝이 정확히 맞지 않는 데이터로 가상 IHC 만들기",
+   "papers": [
+    {
+     "title": "Semi-supervised Virtual IHC Staining via Pseudo-label Guided Contrastive Learning on Inconsistently Paired Training Data",
+     "doi": "https://doi.org/10.1109/jbhi.2026.3767672",
+     "importance_tags": [
+      "[데이터전환]",
+      "[위험보류]"
+     ]
+    },
+    {
+     "title": "Breaking Fidelity Bottleneck in Virtual Restaining via Tissue-Feature-Aware Reference Matching",
+     "doi": "https://doi.org/10.1109/jbhi.2026.3767562",
+     "importance_tags": [
+      "[데이터전환]",
+      "[위험보류]"
+     ]
+    }
+   ],
+   "why": "두 논문 제목은 각각 일관되지 않게 짝지어진 데이터의 pseudo-label 대조학습과, 조직 특징을 고려한 reference 매칭을 내겁니다. 가상 염색의 걸림돌이 연속 절편처럼 위치가 어긋난 정답 영상이라는 쪽으로 읽히지만, abstract가 없어 방법과 성능은 확인하지 못했습니다.",
+   "confidence": "Low",
+   "confidence_note": "2편 모두 제목 기준입니다.",
+   "lab_action": "두 논문 원문에서 정합 방식과 환자 단위 분할 여부를 확인해, 랩 H&E–IHC 데이터의 정합 오차 측정 항목을 정한다."
+  }
+ ],
+ "insights": [
+  {
+   "title": "FP는 손실함수보다 조명 기하 보정을 먼저 확인할 만합니다",
+   "claim": "시뮬레이션(최대 2,000 photon, 잡음 5회)에서 방향 가중 shearlet 손실의 이득은 0.55–0.59 dB였고, LED 위치 보정의 이득은 4.227 dB, 위상 RMSE는 0.8329에서 0.1157 rad였습니다. 이 수치는 넣어 준 위치 오차 크기에 따라 달라지므로 그대로 일반화하면 안 되지만, 랩 장비의 실제 위치 오차를 재 두면 어디에 시간을 쓸지 정할 수 있습니다.",
+   "confidence": "Medium — 직접 근거 1편, abstract 수치 기준입니다.",
+   "papers": [
+    {
+     "title": "Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration",
+     "doi": "https://doi.org/10.3390/photonics0004746178",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "처음 보는 현미경에서는 denoiser의 오차 막대를 다시 맞춰야 합니다",
+   "claim": "같은 시야를 몇 장 더 찍어 평균은 독립 목표값으로, 흩어진 정도는 잡음 추정으로 써서 정답 영상 없이 구간을 보정합니다. 실패한 확증 연구는 멀리 떨어진 색 바랜 reference 때문이었다고 적었으니, 광표백이나 drift가 있는 시료에서는 reference 선택이 조건이 됩니다.",
+   "confidence": "Medium — 7개 데이터셋 결과지만 단일 논문입니다.",
+   "papers": [
+    {
+     "title": "An Exemplar-Pair Algorithm for Label-Free Calibrated Uncertainty in Zero-Shot Microscopy Denoising",
+     "doi": "https://doi.org/10.3390/a0004785503",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "단일 렌즈 광각 카메라는 광학 구조와 복원을 함께 최적화하는 쪽이 구체화됐습니다",
+   "claim": "Refractive-like planar optics라는 두꺼운 Fresnel형 평면 광학에 differentiable ray tracing과 Wiener 보조 복원망을 묶어, 67.8° 시야·4,200만 화소·F/2 시제품을 보였다고 합니다. 광효율과 회절 손실, PSF 보정이 거리와 조명에 얼마나 민감한지는 본문에서 봐야 합니다.",
+   "confidence": "Medium — 시뮬레이션과 실험을 함께 보고했지만 abstract 기준입니다.",
+   "papers": [
+    {
+     "title": "Refractive-like planar optics enabling wide-field high-resolution single-lens computational imaging",
+     "doi": "https://doi.org/10.1364/prj.608968",
+     "importance_tags": []
+    }
+   ]
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "FP 오차 예산표: 보정 대 알고리즘",
+   "claim": "복원 오차 중 장비 파라미터가 차지하는 몫을 알면 개선 순서를 정할 수 있습니다.",
+   "protocol": "LED 위치·pupil·잡음을 하나씩 켠 시뮬레이션과 해상도 타깃 실측. 비교축은 위상 RMSE, 분해능, 계산 시간. 실패해도 장비 보정 점검표가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration",
+     "doi": "https://doi.org/10.3390/photonics0004746178",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "정답 없는 불확실도 보정을 위상·형광 복원에 옮기기",
+   "claim": "반복 촬영만으로 구간을 맞출 수 있으면 생물 시료에서도 신뢰 범위를 보고할 수 있습니다.",
+   "protocol": "랩 시료 1종을 시야당 8프레임 촬영, 1·2·4프레임 보정의 coverage를 비교. drift 정합 전후도 기록. 실패해도 잡음 모델 측정값이 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "An Exemplar-Pair Algorithm for Label-Free Calibrated Uncertainty in Zero-Shot Microscopy Denoising",
+     "doi": "https://doi.org/10.3390/a0004785503",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "회절소자 제작 오차를 end-to-end 설계에 넣기",
+   "claim": "설계 때 깊이·재료 오차를 흔들어 두면 시제품 성능 저하를 줄일 수 있는지 확인합니다.",
+   "protocol": "평면 광학 1장 설계에 깊이 오차를 무작위로 넣은 경우와 안 넣은 경우를 비교. 비교축은 PSF Strehl, 회절 효율, 복원 PSNR. 실패해도 민감도 표가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Refractive-like planar optics enabling wide-field high-resolution single-lens computational imaging",
+     "doi": "https://doi.org/10.1364/prj.608968",
+     "importance_tags": []
+    },
+    {
+     "title": "Diffraction efficiency of surface-relief phase holograms",
+     "doi": "https://doi.org/10.1364/jot.93.000279",
+     "importance_tags": []
+    }
+   ]
+  }
+ ]
+}
