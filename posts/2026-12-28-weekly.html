@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang=ko>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Weekly Retrospective — 2026-W52</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:1rem 1.5rem;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.7;color:#1a1a1a;font-size:15px;word-break:keep-all}
+h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+h2{font-size:1.1rem;margin-top:2rem;color:#2a2a6e;padding-bottom:.3rem;border-bottom:1px solid #e0e0f0}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #ccc;padding:.5rem .8rem;vertical-align:top}
+th{background:#f0f0f8;font-size:.85rem}
+td{font-size:.88rem}
+blockquote{border-left:4px solid #2a2a6e;padding:.5rem 1rem;margin:1rem 0;background:#f8f8ff}
+.theme-card{border:1px solid #e0e0ff;border-radius:8px;padding:1rem;margin:.8rem 0;background:#f8f8ff}
+.theme-card h3{margin:0 0 .5rem;font-size:1rem;color:#2a2a6e}
+a{color:#2a2a6e}
+.home{display:inline-block;padding:.4rem .9rem;background:#f3f4f6;border:1px solid #d1d5db;border-radius:6px;font-size:.875rem;color:#374151;text-decoration:none;margin:.5rem 0}
+.home:hover{background:#e9ecef}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:8px;background:#fef3c7;color:#854d0e;border:1px solid #fde68a;margin-left:4px}
+.hot-cold{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.hot-box{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:.9rem 1.1rem}
+.cold-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:.9rem 1.1rem}
+.hot-box h3{margin:0 0 .5rem;color:#7f1d1d;font-size:.95rem}
+.cold-box h3{margin:0 0 .5rem;color:#1e3a8a;font-size:.95rem}
+.hot-box ul,.cold-box ul{margin:.4rem 0;padding-left:1.2rem;font-size:.88rem}
+.dd{background:#fefce8;border:1px solid #fde047;border-radius:10px;padding:1.1rem 1.3rem;margin:1rem 0}
+.dd h3{margin:0 0 .5rem;color:#713f12;font-size:1rem}
+.action-card{border:1px solid #d1fae5;border-radius:8px;padding:.9rem 1.1rem;margin:.8rem 0;background:#f0fdf4}
+.action-card h3{margin:0 0 .4rem;font-size:.95rem;color:#14532d}
+.pred-card{border:1px solid #e0e7ff;border-radius:8px;padding:.9rem 1.1rem;margin:.8rem 0;background:#eef2ff}
+.pred-card h3{margin:0 0 .4rem;font-size:.95rem;color:#3730a3}
+.pred-card .cond{font-size:.82rem;color:#4338ca;margin:.3rem 0}
+.meta{font-size:.85rem;color:#475569;background:#f6f8fa;border-left:3px solid #7c3aed;border-radius:4px;padding:.6rem 1rem;margin:.8rem 0}
+ul.plain{padding-left:1.3rem}
+ul.plain li{margin:.3rem 0;font-size:.9rem}
+.review-hit{color:#166534;font-weight:700}
+.review-partial{color:#92400e;font-weight:700}
+.review-miss{color:#7f1d1d;font-weight:700}
+.review-pending{color:#475569;font-weight:700}
+
+</style>
+<style id=dark-theme>
+html[data-theme=dark] body{background:#0d1117;color:#c9d1d9}
+html[data-theme=dark] .container{background:#161b22;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] h4{color:#e6edf3}
+html[data-theme=dark] a{color:#58a6ff}
+html[data-theme=dark] hr{border-color:#30363d}
+html[data-theme=dark] .lead,html[data-theme=dark] .cats,html[data-theme=dark] .sub,html[data-theme=dark] .footer,html[data-theme=dark] .conf-note,html[data-theme=dark] small,html[data-theme=dark] .entry .d,html[data-theme=dark] .entry .s,html[data-theme=dark] .br .nm,html[data-theme=dark] .bucket-bar .nm{color:#8b949e}
+html[data-theme=dark] .entry,html[data-theme=dark] .entry .t{color:#e6edf3}
+/* neutral light surfaces -> dark slate */
+html[data-theme=dark] .meta,html[data-theme=dark] .home,html[data-theme=dark] .skim,html[data-theme=dark] .roi-item,html[data-theme=dark] .tc,html[data-theme=dark] blockquote,html[data-theme=dark] .thesis,html[data-theme=dark] th,html[data-theme=dark] table.cl th,html[data-theme=dark] .entry,html[data-theme=dark] pre,html[data-theme=dark] code{background:#1c2330;border-color:#30363d;color:#c9d1d9}
+html[data-theme=dark] .home:hover,html[data-theme=dark] .entry:hover{background:#222b3a;border-color:#3d4759}
+html[data-theme=dark] table,html[data-theme=dark] th,html[data-theme=dark] td{border-color:#30363d}
+html[data-theme=dark] .br .bar,html[data-theme=dark] .bucket-bar .bar{background:#21304a}
+/* semantic tinted boxes -> dark tint + readable accent text */
+html[data-theme=dark] .ins,html[data-theme=dark] .action-card{background:#13241b;border-color:#1f3b2a}
+html[data-theme=dark] .hot,html[data-theme=dark] .hot-box{background:#291719;border-color:#4a2327}
+html[data-theme=dark] .cold,html[data-theme=dark] .cold-box,html[data-theme=dark] .pred-card{background:#15212f;border-color:#243a52}
+html[data-theme=dark] .dd,html[data-theme=dark] .theme-card{background:#272110;border-color:#473c14}
+html[data-theme=dark] .risk{background:#271d10;border-color:#473414}
+html[data-theme=dark] .pill{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .tag{background:#272110;color:#fcd34d;border-color:#473c14}
+html[data-theme=dark] .pill.a{background:#291719;color:#fca5a5;border-color:#4a2327}
+html[data-theme=dark] .pill.b{background:#15212f;color:#93c5fd;border-color:#243a52}
+html[data-theme=dark] .entry.wk{background:#272110;border-color:#5c4d1a}
+/* floating toggle button */
+#themeToggle{position:fixed;top:14px;right:14px;z-index:99;width:38px;height:38px;border-radius:50%;border:1px solid #d0d7de;background:#fff;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s}
+#themeToggle:hover{transform:scale(1.08)}
+html[data-theme=dark] #themeToggle{background:#21262d;border-color:#30363d;color:#e6edf3}
+@media print{#themeToggle{display:none}}
+html[data-theme=light] body{background-color:#fff}
+</style>
+<script>(function(){try{var k='theme',s=localStorage.getItem(k);if(!s)s=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+</head>
+<body>
+
+<a class=home href="../index.html">← 홈</a>
+
+<h1>Imaging Intelligence Weekly Retrospective — 2026-12-28 (Week 52)</h1>
+<div class=meta>
+  <div>발행: 2026-12-28 (월) &nbsp;|&nbsp; 검토 기간: 2026-12-21 ~ 12-25 (Mon–Fri)</div>
+  <div>지난주 arXiv 신규/교차 4,518편 (cs.LG 1,494 · cs.CV 1,200 · cs.AI 1,608 · eess.IV 63 · eess.SP 153, new+cross) + 저널 2,086건(일별 수집 합산, 중복 가능) &nbsp;|&nbsp; 월~금 daily briefing 5편 기반. 12/21·12/23은 /pastweek 기반(12/21은 제목·분야만 확인). 주간 클러스터 표 6행</div>
+</div>
+<h2>🗓 Executive Summary</h2>
+<ul class=plain>
+  <li>지난주는 ‘점수가 좋다’와 ‘알고 싶은 것을 실제로 알게 됐다’를 따로 확인하기 시작한 주로 기억하면 됩니다. 가상 염색의 핵 수, 내시경 3D의 접촉 판별, 대리 모델의 파라미터 추정, 촬영 코드의 물성 정보에서 같은 어긋남이 나왔습니다.</li>
+  <li>광학 쪽에서는 조명·PSF·LED 위치를 복원의 상수가 아니라 설계하거나 함께 풀 대상으로 다뤘습니다. 저널 Fourier ptychography(FP) 시뮬레이션에서는 LED 위치 보정의 이득(4.227 dB)이 손실함수 변경(0.55~0.59 dB)보다 훨씬 컸습니다(abstract 기준).</li>
+  <li>지난 weekly의 세 예측은 적중 1개, 부분 적중 2개입니다. 측정 오차를 변수로 푸는 설계는 광학 쪽으로 왔지만, ‘점수 너머’ 평가와 계산 예산 배분은 복원 논문 전반으로 퍼졌다고 말하기 이릅니다.</li>
+</ul>
+<blockquote>
+<strong>Weekly Thesis.</strong> 지난주는 복원 논문의 질문이 ‘영상이 얼마나 좋아 보이는가’에서 ‘측정이 무엇을 정해 주고, 그 결과로 원하는 양을 맞힐 수 있는가’로 옮겨 간 한 주였습니다. 주 초반(월·화)에는 측정식과 PSF를 복원 안에 넣는 방법과 결과 내용을 다시 세는 평가가 중심이었고, 후반(목·금)에는 아예 촬영 코드를 알고 싶은 물성에 맞추고, 대리 모델과 반복 복원을 실제로 쓸 수 있는지(추정 정확도, 처리 속도)를 따지는 쪽이 앞으로 나왔습니다.
+</blockquote>
+<h2>🔭 주간 동향</h2>
+<p>지난주 가장 뜨거웠던 건 ‘점수는 좋은데 내용이 틀린’ 경우를 잡아내는 일이었습니다. 화요일에는 가상 H&E 염색에서 표준 CycleGAN의 패치별 핵 수 상관이 0.12에 그쳤고, 수요일에는 깊이·자세 점수가 거의 같은 내시경 3D 모델들이 접촉 판별에서는 AUC 0.86~0.95로 갈렸으며, 금요일에는 출력 오차가 작은 대리 모델도 파라미터는 크게 틀릴 수 있다는 FINO가 나왔습니다. 이제는 PSNR 같은 평균 점수 옆에 그 영상으로 하려던 일(세기, 판별, 추정)의 오차를 같이 적어야 한다는 뜻입니다. 광학 쪽에서는 PSF 부호화 snapshot 3D(genZ), 물성 정보를 기준으로 고른 노출 코드, 조명까지 함께 추정하는 X선 holotomography가 이어져 ‘어떻게 찍을지’가 복원만큼 중요한 설계 대상이 됐습니다(모두 abstract 기준).</p>
+<p>반대로 식은 쪽도 있습니다. 월·화에 대표 클러스터였던 world model(미래 장면을 예측하는 모델) 평가 논의는 수요일부터 클러스터 표에서 빠졌고, 월요일 수중 영상 복원 묶음도 다시 나오지 않았습니다. 지지난주에 뜨거웠던 looped transformer(같은 층을 반복해 쓰는 구조)는 지난주 daily 대표 클러스터에 한 번도 오르지 않았습니다. 분류기 기준 편수는 FP 13편, Lensless 10편으로 직전 주(9편·5편)보다 늘었지만 저널과 키워드 오탐이 섞인 수치라, 랩 핵심 주제가 살아났다고 읽기는 어렵습니다. arXiv new+cross는 4,518편으로 직전 주(4,644편)보다 2.7% 적었습니다.</p>
+<p>다음 주(12/28~1/1) 관찰 포인트는 세 가지입니다. 첫째, 복원 논문이 영상 유사도 말고 알고 싶은 양의 추정 오차를 핵심 결과로 내는지입니다. 둘째, LED 위치·PSF·조명 추정이 X선과 저널을 넘어 가시광 arXiv 논문으로 오는지입니다. 셋째, warm start나 학습 preconditioner처럼 물리 기반 반복 복원을 몇 번 안에 끝내는 흐름이 이어지는지입니다. 연말연시라 arXiv 공지 일정이 평소와 다를 수 있어 예측은 ‘공지된 날’을 기준으로 판정합니다.</p>
+<h2>⚖️ Hot vs Cold</h2>
+<div class=hot-cold>
+  <div class=hot-box>
+    <h3>⬆ 가속 클러스터</h3>
+    <ul>
+<li><strong>평균 점수와 실제 과제 결과의 어긋남</strong><br>가상 염색(핵 수), 내시경 3D(접촉 판별), 대리 모델(파라미터 추정)처럼 서로 다른 분야가 같은 실패를 각자의 숫자로 보였습니다. 평가표를 바꾸라는 요구라서 랩 결과에도 바로 적용됩니다.</li>
+<li><strong>촬영 설계를 알고 싶은 양에 맞추기</strong><br>화요일 genZ는 PSF를, 목요일 coded exposure 논문은 노출 코드를 복원 목표에 맞췄습니다. 복원망을 키우기 전에 센서 앞에서 무엇을 남길지 정하자는 쪽이라 랩의 coded illumination·PSF engineering과 직접 겹칩니다.</li>
+<li><strong>측정 연산자·조명·기하를 드러내 놓고 푸는 복원</strong><br>측정 likelihood 학습(월), 위치별 PSF 연산자(화), 조명 추정(수), LED 위치 자기보정(금)으로 거의 매일 이어졌습니다. 광학계가 바뀔 때 어디를 고쳐야 하는지가 분명해집니다.</li>
+    </ul>
+  </div>
+  <div class=cold-box>
+    <h3>⬇ 감속 클러스터</h3>
+    <ul>
+<li><strong>World model 평가</strong><br>월·화에는 High confidence 클러스터였지만 수·목·금 daily 클러스터 표에는 오르지 않았습니다. 상수 기준선을 먼저 이겨야 한다는 화요일의 지적은 랩 시계열 예측에도 남겨 둘 만합니다.</li>
+<li><strong>Looped transformer와 diffusion 가속</strong><br>직전 주 마지막까지 뜨거웠던 축인데 지난주 대표 클러스터에는 없었습니다. 계산 예산 이야기는 반복 복원의 속도(DH, PET)라는 다른 모습으로만 남았습니다.</li>
+<li><strong>수중 영상 복원과 event camera</strong><br>수중 복원은 월요일 하루, event camera는 수요일 하루였습니다. event camera는 직전 주 사흘 등장에 비해 눈에 덜 띄었습니다.</li>
+    </ul>
+  </div>
+</div>
+<h2>🧩 주간 클러스터 표</h2>
+<table>
+<thead><tr>
+  <th>Cluster</th>
+  <th>대표 논문</th>
+  <th>왜 중요?</th>
+  <th>Confidence</th>
+  <th>Lab action</th>
+</tr></thead>
+<tbody>
+<tr>
+  <td><strong>평균 점수와 실제 내용·과제 결과를 따로 재는 평가</strong></td>
+  <td><a href="https://doi.org/10.1021/cbmi.6c00244" target=_blank>Nuclear Density in Virtual H&amp;E Staining from Femtosecond Stimulated Raman Microscopy</a><br><a href="https://arxiv.org/abs/2612.37408" target=_blank>CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</a><br><a href="https://arxiv.org/abs/2612.41307" target=_blank>Fisher-Informed Neural Operators for PDE-Constrained Inversion</a><br><a href="https://arxiv.org/abs/2612.34029" target=_blank>Pixel-Space Flow Matching for Optical Inverse Problems: Dehazing and PSF-Guided Fluorescence Restoration</a></td>
+  <td>예전에는 PSNR이나 깊이 오차, 출력 L2 오차가 낮으면 잘 됐다고 봤습니다. 지난주에는 그럴듯한 H&E가 국소 핵 수 상관 0.12에 그치고, 거의 같은 깊이 점수의 3D 모델이 접촉 판별에서 AUC 0.86~0.95로 갈리고, 출력이 잘 맞는 대리 모델이 파라미터는 크게 틀리는 사례가 나왔습니다. 형광 복원에서 데이터 일관성을 매 step 넣어도 PSNR·SSIM은 나빠지고 cutoff 밖 정보가 늘지 않았다는 결과까지 보면, 영상 점수와 ‘그 영상으로 알아내려던 것’은 따로 시험해야 합니다.</td>
+  <td>High<br><small>화·수·금, 서로 다른 저자군 4편이 각자 정량 비교를 제시 (abstract 기준, 지표가 달라 합산 불가)</small></td>
+  <td>랩 가상 염색·위상 복원 모델 3개를 PSNR, 50 μm 창 단위 핵(입자) 수 상관, cutoff 밖 FRC, 굴절률 추정 RMSE 네 열로 다시 채점하고 순위가 뒤바뀌는 사례를 기록</td>
+</tr>
+<tr>
+  <td><strong>측정 연산자·조명·LED 기하를 드러내 놓고 학습하거나 함께 추정</strong></td>
+  <td><a href="https://arxiv.org/abs/2612.30943" target=_blank>Measurement Plug-and-Play likelihood</a><br><a href="https://arxiv.org/abs/2612.35469" target=_blank>Learning Hierarchical Matrix Operators for Spatially-Varying Deconvolution</a><br><a href="https://arxiv.org/abs/2612.37088" target=_blank>X-Ray Holotomography with Probe Estimation using Implicit Neural Representations</a><br><a href="https://doi.org/10.3390/photonics0004746178" target=_blank>Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration</a></td>
+  <td>지금까지 흔한 방식은 광학계 설정값을 정답으로 믿거나, 열화와 복원을 신경망 하나가 통째로 배우는 것이었습니다. 지난주에는 측정 likelihood(측정값이 나올 확률 모델), 위치마다 다른 PSF 연산자, X선 조명, LED 위치를 각각 따로 꺼내 학습하거나 복원과 함께 풀었습니다. 그러면 결과가 나쁠 때 광학 모델이 틀린 건지 prior(영상에 대한 사전 가정)가 약한 건지 나눠 볼 수 있고, 장비가 바뀌어도 고칠 부분이 좁아집니다.</td>
+  <td>High<br><small>월·화·수·금 나흘, 저자군 4곳 이상 (월요일 논문은 제목 기준, FP는 저널 1편)</small></td>
+  <td>랩 FP 데이터에 고정 LED 좌표, 6-parameter 기하 자기보정, pupil 동시 갱신 세 판을 돌려 위상 RMSE·분해능·계산 시간을 한 표에 기록</td>
+</tr>
+<tr>
+  <td><strong>촬영 코드와 PSF를 알고 싶은 양에 맞춰 설계</strong></td>
+  <td><a href="https://arxiv.org/abs/2612.32532" target=_blank>Snapshot 3D Fluorescence Microscopy by PSF Engineering</a><br><a href="https://arxiv.org/abs/2612.39460" target=_blank>When Image-Optimal Measurements Discard Physics: Separation and Optimal Coded Exposures</a><br><a href="https://arxiv.org/abs/2612.38406" target=_blank>Lensless Live: Real-Time Imaging with an Off-the-Shelf Camera</a></td>
+  <td>기존에는 보기 좋은 영상을 먼저 얻고 거기서 원하는 값을 뽑았습니다. 지난주에는 PSF를 깊이 정보에 맞춰 부호화해 1~2장에서 16면을 복원했고, 영상 화질에 최적인 측정이 물성 정보는 거의 버릴 수 있다는 계산이 나왔으며, 렌즈리스 카메라는 복원 연산 73 ms의 실제 동작을 보였습니다. 즉 광학 설계의 목적함수를 ‘영상 오차’로 고정할지부터 다시 정해야 합니다.</td>
+  <td>Medium<br><small>화·목 이틀, 서로 다른 저자군 3편이며 공통 benchmark는 없음</small></td>
+  <td>랩 coded-illumination 시뮬레이션에서 PSNR 최적 패턴과 굴절률 추정의 Fisher 정보(추정 가능한 정밀도) 최적 패턴을 같은 광자 수로 비교하고, 참값을 모르는 순차 설계 판을 추가</td>
+</tr>
+<tr>
+  <td><strong>물리 기반 반복 복원을 버리지 않고 재사용 가능하고 빠르게</strong></td>
+  <td><a href="https://arxiv.org/abs/2612.39524" target=_blank>Variational Imaging with Total Deep Variation: A Foundational Regularizer for Inverse Problems</a><br><a href="https://arxiv.org/abs/2612.40190" target=_blank>Fast Wavefront Sensing using Digital Holography</a><br><a href="https://arxiv.org/abs/2612.40072" target=_blank>Greedy Learning to Optimize for PET Reconstruction</a></td>
+  <td>정확하지만 느린 반복 복원 대신 신경망 한 번 추론을 떠올리기 쉬웠습니다. 지난주 후반에는 잡음 제거만으로 배운 정규화기를 data term만 바꿔 여러 역문제에 쓰고, 디지털 홀로그래피는 상태 재활용으로 측정당 반복을 1~2회로, PET은 preconditioner 학습으로 epoch를 2~5배 줄였습니다. 속도와 재사용성을 얻으려고 물리 모델을 포기할 필요는 없을 수 있다는 뜻입니다.</td>
+  <td>Medium<br><small>목·금 이틀, 저자군이 다른 3편이며 대상 문제가 서로 달라 직접 비교 불가</small></td>
+  <td>랩 FP·홀로그래피 반복 복원에 이전 프레임 warm start와 잡음 제거 정규화기를 각각 넣어, 목표 위상 오차까지의 반복 횟수와 ms를 frame rate별로 기록</td>
+</tr>
+<tr>
+  <td><strong>병리·의료 foundation model의 점수가 어디서 오는지 분해</strong></td>
+  <td><a href="https://arxiv.org/abs/2612.36881" target=_blank>Temporal stability limits of AI-based pathology: A longitudinal stress test of Gleason grading models</a><br><a href="https://arxiv.org/abs/2612.37928" target=_blank>Do Foundation Encoders Reduce Annotation Needed for Organelle Segmentation in Volume EM?</a><br><a href="https://arxiv.org/abs/2612.40841" target=_blank>When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging</a><br><a href="https://arxiv.org/abs/2612.40294" target=_blank>Should You Train Your Surgical VFM? An Empirical Study of Freezing, Finetuning, and In-Domain Pretraining</a></td>
+  <td>큰 사전학습 모델이면 라벨이 덜 들고 도메인 변화에도 버틴다고 기대해 왔습니다. 지난주에는 같은 조직을 1년간 반복 스캔하자 표현에 촬영 시점 흔적이 남았고, 얼린 encoder는 라벨이 적을 때 nnU-Net보다 못했으며, 유방촬영 embedding에서는 병변보다 출처 데이터셋이 더 쉽게 읽혔습니다. 그러니 점수를 볼 때 적응 방식과 장비·날짜 흔적을 같이 확인해야 합니다. 다만 수술 영상에서는 decoder가 충분하면 얼려 쓰는 편이 높아, 결론은 과제마다 다릅니다.</td>
+  <td>High<br><small>수·목·금 사흘, 병리·전자현미경·유방촬영·수술 영상의 서로 다른 저자군 4편</small></td>
+  <td>랩 세포 영상 분할을 frozen·LoRA·nnU-Net × 라벨 5/25/100%로 돌리고, embedding에서 촬영일·장비를 맞히는 linear probe 정확도를 같은 표에 추가</td>
+</tr>
+<tr>
+  <td><strong>3D Gaussian splatting의 시간·용량·형상 신뢰도 따지기</strong></td>
+  <td><a href="https://arxiv.org/abs/2612.29510" target=_blank>InstantGS (subsecond training)</a><br><a href="https://arxiv.org/abs/2612.32745" target=_blank>GaugeLock-GS: Certifying and Pricing Geometric Tolerances in Gaussian Splatting</a><br><a href="https://arxiv.org/abs/2612.41138" target=_blank>C³Splat: Causal Cross-View Compression for Feed-Forward 3D Gaussian Splatting</a></td>
+  <td>3D Gaussian splatting(장면을 작은 3D 타원체 모음으로 표현하는 방법)은 렌더링 화질 경쟁으로 시작했습니다. 지난주에는 초 단위 학습과 저장량 감축(C³Splat은 같은 화질에서 전송량 21.26% 감소)에 더해, 화질을 올리면 형상 오차가 커질 수 있다는 점검(GaugeLock-GS)이 나왔습니다. 3D 결과를 계측에 쓰려면 화질, 형상 오차, 비용을 나눠 보고해야 합니다.</td>
+  <td>Medium<br><small>월·화·목·금에 관련 묶음이 있었지만 벤치마크가 제각각이고 일부는 제목 기준</small></td>
+  <td>랩 3D 복원 장면 하나에서 시간 예산 1·10·60초별로 PSNR, 기준 형상과의 거리, Gaussian 수, 저장 용량을 함께 기록</td>
+</tr>
+</tbody>
+</table>
+<p><small>각 행은 지난주 daily에 실린 2편 이상의 논문을 묶었습니다. 별도 표기가 없으면 daily briefing의 abstract 기준 요약을 따르며 본문은 확인하지 않았습니다.</small></p>
+<h2>📐 arXiv vs 저널 키워드</h2>
+<table>
+<thead><tr><th>채널</th><th>지난주 주요 키워드</th></tr></thead>
+<tbody>
+<tr><td><strong>공통</strong></td><td>‘측정 조건을 드러내 놓고 푼다’가 겹칩니다. arXiv의 holotomography 조명 추정과 저널 FP의 LED 기하 자기보정이 같은 설계이고, 가상 염색의 정합·핵 수 문제는 저널(핵 수 손실, 가상 IHC)과 arXiv(TRIAD-BC 다중 염색 정합)에서 함께 보였습니다.</td></tr>
+<tr><td><strong>arXiv 전용 (방법)</strong></td><td>학습 정규화기(TDV), Fisher 방향 대리 모델, 측정 likelihood 학습, foundation model 지름길 점검, 3D Gaussian splatting 압축</td></tr>
+<tr><td><strong>저널 전용 (광학 응용)</strong></td><td>메타표면 벡터 조명 single-shot 초해상, lensless multimode fiber 내시경, ptychography의 단일 산란 근사 확장, shearlet FP, 메타표면 편광 영상</td></tr>
+<tr><td><strong>같은 단어, 다른 맥락</strong></td><td>“physics-informed”는 arXiv에서는 PDE 대리 모델과 단층 복원의 방정식 제약을, 저널 영상 복원에서는 색 감쇠 같은 열화식을 네트워크에 넣는 것을 뜻했습니다. “calibration”도 광학에서는 LED·PSF 보정, ML에서는 확신도 보정이라 섞어 읽으면 안 됩니다.</td></tr>
+</tbody>
+</table>
+<h2>🔥 주간 Top 5</h2>
+<ol>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.39460" target=_blank>When Image-Optimal Measurements Discard Physics: Separation and Optimal Coded Exposures</a></strong>
+  <span class=tag>[문제정의] [방법전환]</span><br>
+  영상 화질에 최적인 측정이 물성 정보의 K/N 미만만 남길 수 있다고 식으로 보이고, 시뮬레이션에서는 6번의 read-out으로 46%(영상 6 frame은 0.06%)를 남겼습니다. 광학 설계의 목적함수를 무엇으로 둘지를 정면으로 물어서 골랐고, 참값에서 code를 설계한 조건이라는 점은 조심해야 합니다.
+</li>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.41307" target=_blank>Fisher-Informed Neural Operators for PDE-Constrained Inversion</a></strong>
+  <span class=tag>[평가축] [방법전환]</span><br>
+  대리 모델이 출력 L2 오차는 작아도 파라미터 추정은 틀릴 수 있다고 보이고, Fisher 방향 미분을 함께 맞춰 Re=100 Navier–Stokes에서 파라미터 RMSE를 42.8% 줄였다고 합니다. 지난주 ‘점수와 목적의 어긋남’을 역문제에서 가장 직접 보여 줘서 골랐습니다. 광학 산란 문제 결과는 아직 없습니다.
+</li>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.32532" target=_blank>Snapshot 3D Fluorescence Microscopy by PSF Engineering</a></strong>
+  <span class=tag>[방법전환] [인프라]</span><br>
+  PSF를 부호화한 1~2장에서 16면 z-stack을 복원하고 실측 pair 데이터까지 내놓는다고 합니다. 랩의 PSF engineering·snapshot 3D와 가장 가깝게 겹쳐서 골랐고, end-to-end phase mask의 우위는 아직 시뮬레이션 결과입니다.
+</li>
+<li>
+  <strong><a href="https://doi.org/10.1021/cbmi.6c00244" target=_blank>Nuclear Density in Virtual H&amp;E Staining from Femtosecond Stimulated Raman Microscopy</a></strong>
+  <span class=tag>[경고신호] [평가축]</span><br>
+  표준 CycleGAN의 50 μm 영역 핵 수 상관 0.12가 핵 수 손실로 0.64까지 올랐습니다. 가상 염색을 믿어도 되는지 확인하는 구체적인 방법이라서 골랐지만, 밀집 조직은 여전히 적게 셉니다.
+</li>
+<li>
+  <strong><a href="https://arxiv.org/abs/2612.37088" target=_blank>X-Ray Holotomography with Probe Estimation using Implicit Neural Representations</a></strong>
+  <span class=tag>[방법전환] [실사용전환]</span><br>
+  위상 복원과 단층 복원을 좌표 신경망 하나로 합치고 조명까지 추정하며, 3D 부피 메모리를 95% 넘게 줄였다고 합니다. 지난 weekly 예측 2를 적중시킨 근거이자 랩 위상·단층 복원에 옮길 설계라서 골랐습니다.
+</li>
+</ol>
+<h2>🌟 Weekly Deep-Dive — 지난주의 대표 논문</h2>
+<div class=dd>
+  <h3>Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration <span class=tag>[해부분석] [방법전환]</span></h3>
+  <p><em>왜 주간 대표인가</em>: 지난주의 두 질문, ‘광학 조건을 함께 풀 것인가’와 ‘좋아진 점수가 어디서 왔는가’를 한 논문 안에서 나눠 쟀습니다. 잔차 가중(알고리즘)의 몫과 LED 기하 보정(장비)의 몫을 따로 실험했고, daily must-read에는 오르지 않았지만, 랩 핵심 주제인 FP를 직접 다뤄 주간 대표로 골랐습니다. 새 원리를 여는 논문이라기보다 우선순위를 정해 주는 논문입니다.</p>
+  <p><strong>무엇을 했나</strong>: FP(조명 각도를 바꿔 찍은 영상들로 고해상도 복소 영상을 계산하는 현미경)에서 방향별 가중치를 준 shearlet 진폭 잔차와 6-parameter LED 기하 자기보정을 결합했습니다. 물체와 조명 기하를 번갈아 갱신하고, 실측 데이터에서는 pupil도 갱신합니다.</p>
+  <p><strong>숫자</strong>: 최대 2,000 photon, 잡음 5회 시뮬레이션에서 가중 shearlet 손실은 wavelet 손실보다 평균 진폭 PSNR이 0.586 dB, 균일 shearlet보다 0.553 dB 높았습니다. 기하 보정을 켜면 PSNR이 4.227 dB 오르고 위상 RMSE가 0.8329에서 0.1157 rad로 줄었습니다. 실측 해상도 타깃에서는 학습 진폭 NRMSE가 0.754에서 0.191로 감소했습니다(모두 abstract 기준).</p>
+  <p><strong>랩 관련성</strong>: 새 손실이나 복원망을 설계하기 전에 장비의 LED 위치 오차가 얼마인지 재는 것이 먼저일 수 있습니다. 같은 분해 실험을 랩 장비 조건에서 반복하면 다음 투자를 어디에 할지 정할 수 있습니다.</p>
+  <p><strong>주의</strong>: 4.227 dB는 시뮬레이션에 넣어 준 위치 오차 크기에 달려 있습니다[Claim risk]. 실측의 NRMSE는 최적화에 쓴 데이터에 대한 적합도라 복원 정확도의 증거로 보기 어렵고, 혈구·조직 결과는 정성 예시입니다[Metric risk].</p>
+  <p>원문 링크: <a href="https://doi.org/10.3390/photonics0004746178" target=_blank>Fourier Ptychographic Microscopy Reconstruction with Directionally Weighted Shearlet Residuals and LED Geometry Self-Calibration</a></p>
+</div>
+<h2>🧭 주간 테마 3개</h2>
+<div class=theme-card>
+  <h3>1. 평균 점수 옆에 ‘하려던 일’의 오차를 붙인다</h3>
+  <p>가상 염색은 핵 수를, 내시경 3D는 접촉 여부를, 대리 모델은 파라미터를 다시 재 보니 평균 점수가 가리던 차이가 드러났습니다. 이는 모델 순위가 평가 열 하나에 따라 바뀔 수 있다는 의미입니다. 다음 주에는 복원 논문 스스로 이런 지표를 핵심 결과로 내는지 봅니다.</p>
+  <p><em>Confidence: High</em></p>
+</div>
+<div class=theme-card>
+  <h3>2. 조명·PSF·LED 위치는 상수가 아니라 설계하고 추정할 대상</h3>
+  <p>genZ는 PSF를, coded exposure 논문은 노출 코드를 설계했고, holotomography와 FP 논문은 조명과 LED 위치를 복원과 함께 풀었습니다. 복원망을 키우기 전에 광학 모델의 오차를 먼저 재는 편이 이득일 수 있습니다. 다음 주에는 가시광 QPI·렌즈리스에서도 같은 설계가 나오는지 확인합니다.</p>
+  <p><em>Confidence: Medium</em></p>
+</div>
+<div class=theme-card>
+  <h3>3. 물리 모델 기반 복원은 남기고, 느린 부분만 학습하거나 재활용한다</h3>
+  <p>학습 정규화기 재사용(TDV), 상태 재활용(DH), preconditioner 학습(PET)이 주 후반에 모였습니다. 반복 복원이 실시간에 못 쓴다는 전제를 다시 확인할 때입니다. 다만 이틀짜리 신호라 다음 주 반복 여부가 중요합니다.</p>
+  <p><em>Confidence: Medium</em></p>
+</div>
+<h2>🪞 지난 예측 채점 (W51 → W52)</h2>
+<div class=pred-card>
+  <h3><span class=review-partial>◐</span> 복원·가상 염색 논문의 평가가 PSNR·SSIM을 넘어 downstream 지표로 들어오는가</h3>
+  <p>적중 조건은 공지된 날의 절반 이상(5일 중 3일)이었습니다. 화요일 핵 수 상관, 목요일 가상 다중 염색의 뒤 단계 분류 평가는 분명하고, 수요일 CARE3R의 접촉 판별은 수술 3D 복원이라 복원·염색·초해상 범위로 넣을지 애매합니다. daily 요약 범위에서는 ‘늘었지만 대세는 아니다’가 정확합니다.</p>
+</div>
+<div class=pred-card>
+  <h3><span class=review-hit>✅</span> 측정 오차를 복원 변수로 푸는 설계가 FP·QPI·홀로그래피·렌즈리스 arXiv 논문으로 오는가</h3>
+  <p>수요일 X-Ray Holotomography 논문이 조명을 forward model에 넣어 함께 추정했습니다. 조건(1일 이상)을 채웁니다. 다만 X선 조건이고 가시광 FP의 LED 위치 보정은 금요일 저널 논문 쪽이라 arXiv 조건에는 넣지 않았습니다.</p>
+</div>
+<div class=pred-card>
+  <h3><span class=review-partial>◐</span> 계산 예산 배분 흐름이 복원·영상 생성 논문으로 오는가</h3>
+  <p>목요일 CacheFlow(step 증류와 feature cache 결합, 영상 생성)가 있었고, 금요일 DH·PET이 복원에서 반복 횟수 절감을 비용과 함께 보고했습니다. 하지만 예측에 적은 step·loop·cache·early-exit 배분 설계가 복원 과제에서 품질 대비 비용을 보인 사례는 daily 요약에서 확인하지 못했습니다.</p>
+</div>
+<h2>🔮 다음주 예측</h2>
+<div class=pred-card>
+  <h3>1. 복원 평가에 ‘알고 싶은 양의 추정 오차’가 계속 들어오는가</h3>
+  <p>지난주의 점수·목적 어긋남이 일회성인지 확인합니다.</p>
+  <div class=cond>✅ 적중 조건: 공지된 날 중 2일 이상에서 복원·가상 염색·대리 모델 논문이 개수·파라미터·과제 판별 오차를 핵심 결과로 제시한다</div>
+  <div class=cond>✗ 빗나감 조건: 그런 논문이 1일 이하이고 나머지는 PSNR·SSIM·L2만으로 우위를 주장한다</div>
+</div>
+<div class=pred-card>
+  <h3>2. 조명·PSF·기하 추정이 가시광 계산영상 arXiv 논문으로 오는가</h3>
+  <p>지난주 arXiv 근거는 X선 holotomography였습니다. 랩에 더 가까운 가시광에서도 나오는지 봅니다.</p>
+  <div class=cond>✅ 적중 조건: 공지된 날 중 1일 이상에서 가시광 FP·QPI·홀로그래피·렌즈리스 arXiv 논문이 LED 위치·PSF·조명·수차를 복원과 함께 추정하거나 설계한다</div>
+  <div class=cond>✗ 빗나감 조건: 해당 버킷 논문이 없거나 광학 설정을 모두 고정 보정값으로 둔다</div>
+</div>
+<div class=pred-card>
+  <h3>3. 물리 기반 반복 복원의 가속이 이어지는가</h3>
+  <p>warm start, 학습 preconditioner, 재사용 정규화기 흐름의 지속 여부입니다.</p>
+  <div class=cond>✅ 적중 조건: 공지된 날 중 2일 이상에서 반복 횟수나 실행 시간 감소를 수치로 낸 물리 기반 복원 논문이 나온다</div>
+  <div class=cond>✗ 빗나감 조건: 그런 논문이 1일 이하이거나 신경망 one-shot 대체만 나온다</div>
+</div>
+<h2>🧪 다음 주 1주 실행안</h2>
+<div class=action-card>
+  <h3>1. FP 오차 예산표: 장비 보정 대 손실함수</h3>
+  <p>랩 FP 시뮬레이터에서 LED 위치 오차 3단계와 광자 수 3단계를 교차해, 고정 좌표·6-parameter 자기보정 × wavelet·shearlet 손실 4가지 조합을 돌립니다. 실측 해상도 타깃 1세트로 분해능을 확인합니다.</p>
+  <p><em>기대 산출물: 조합별 위상 RMSE·계산 시간 표와, 랩 장비의 실제 LED 위치 오차 추정치</em></p>
+</div>
+<div class=action-card>
+  <h3>2. 복원·가상 염색 모델 재채점</h3>
+  <p>기존 checkpoint 3개를 PSNR, 창 단위 핵 수 상관, cutoff 밖 FRC, 빈 입력 대조군으로 다시 평가합니다.</p>
+  <p><em>기대 산출물: 모델×4축 점수표와 순위가 뒤바뀌는 사례 3건</em></p>
+</div>
+<div class=action-card>
+  <h3>3. 목적 기반 coded illumination 첫 ablation</h3>
+  <p>굴절률 하나만 미지수인 toy 문제에서 PSNR 최적·random·Fisher 최적 패턴을 같은 광자 수로 비교하고, 참값 대신 추정값으로 설계하는 순차 판을 넣습니다.</p>
+  <p><em>기대 산출물: 패턴별 추정 RMSE 곡선과 참값 의존도 정리</em></p>
+</div>
+<h2>🧊 Skim-only / Watch-only 흐름</h2>
+<ul class=plain>
+<li><strong>[Watch-only] 회절 광학 앞단 표현 학습(pre-sensor computing)</strong> — 월요일 제목 기준 논문 1편이라 Low입니다. abstract가 확인되면 meta-optics 설계 목표로 다시 봅니다.</li>
+<li><strong>[Watch-only] 정답 없는 불확실도 보정 (zero-shot 현미경 denoising)</strong> — 금요일 저널 1편입니다. 정답 없이 오차 막대를 검증하는 방법이라 랩 평가에 쓸 수 있는지 지켜봅니다.</li>
+<li><strong>[Watch-only] 현미경·장비 GUI를 조작하는 agent</strong> — 금요일 신호입니다. 소프트웨어가 성공으로 표시해도 실제 촬영 설정이 틀릴 수 있어, 자동화에 쓰려면 설정값 검증이 필요합니다.</li>
+</ul>
+<h2>🎧 주간 오디오</h2>
+<p>TTS 환경 미연결 — 이번 주도 텍스트 리포트만 제공합니다.</p>
+<h2>🔗 참고 링크</h2>
+<ul class=plain>
+  <li><a href="../posts/2026-12-21.html">2026-12-21 Daily Briefing (월)</a></li>
+  <li><a href="../posts/2026-12-22.html">2026-12-22 Daily Briefing (화)</a></li>
+  <li><a href="../posts/2026-12-23.html">2026-12-23 Daily Briefing (수)</a></li>
+  <li><a href="../posts/2026-12-24.html">2026-12-24 Daily Briefing (목)</a></li>
+  <li><a href="../posts/2026-12-25.html">2026-12-25 Daily Briefing (금)</a></li>
+  <li><a href="../posts/2026-12-21-weekly.html">2026-W51 Weekly Retrospective</a></li>
+  <li><a href="../feed.xml">RSS Feed</a></li>
+</ul>
+<footer>
+  <p>📚 입력: 2026-12-21~12-25 daily briefing 5편 · 저장된 daily 산출물(abstract 기준 요약)을 바탕으로 했고 일부 논문은 abstract를 다시 확인했습니다. 본문 수치는 확인하지 않았습니다.</p>
+  <p>📡 <a href="../feed.xml">RSS /feed.xml</a></p>
+</footer>
+
+<a class=home href="../index.html">← 홈</a>
+
+
+<button id=themeToggle type=button aria-label="다크 모드 전환">🌙</button>
+<script>(function(){var k='theme',r=document.documentElement,b=document.getElementById('themeToggle');function u(){b.textContent=r.dataset.theme==='dark'?'☀️':'🌙';}u();b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme);}catch(e){}u();});})();</script>
+</body>
+</html>
