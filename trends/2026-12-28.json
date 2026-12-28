@@ -1,34 +1,79 @@
 {
-  "date": "2026-12-28",
-  "note": "2026-12-28(월) weekly 전용 실행(mode=weekly)이 지난주(12/21~12/25) 회고를 생성하며 만든 파일. 당일 daily 실행(14:00 KST)이 arXiv/저널 수집분을 이 파일에 병합한다. 이 시점에는 daily 필드(source_mode, daily_new_counts 등)가 없다.",
-  "weekly_retrospective_context": {
-    "iso_week": "2026-52",
-    "week_start": "2026-12-21",
-    "week_end": "2026-12-25",
-    "weekly_new_counts_sum": {
-      "by_cat": {
-        "cs.LG": 1494,
-        "cs.CV": 1200,
-        "cs.AI": 1608,
-        "eess.IV": 63,
-        "eess.SP": 153
-      },
-      "scope": "sum of Mon-Fri 2026-12-21~2026-12-25 daily_new_counts.by_cat (new+cross; replacements excluded; source_mode new or pastweek-date-section)"
-    },
-    "weekly_totals": {
-      "total_scanned": 5751,
-      "selected": 1519
-    },
-    "weekly_classified_by_bucket": {
-      "Fourier Ptychography/Microscopy": 13,
-      "Lensless/Coded Imaging": 10,
-      "Phase Imaging/Holography": 54,
-      "Meta-Optics/Diffractive": 61,
-      "Light-Field/Novel Sensors": 29,
-      "Tomography/3D Imaging": 274,
-      "Virtual Staining/Pathology": 160,
-      "Reconstruction/Inverse Problems": 150,
-      "Deep Learning Methods": 768
-    }
+ "date": "2026-12-28",
+ "note": "2026-12-28(월) weekly 전용 실행(mode=weekly)이 지난주(12/21~12/25) 회고를 생성하며 만든 파일. 당일 daily 실행(14:00 KST)이 arXiv/저널 수집분을 이 파일에 병합한다. 이 시점에는 daily 필드(source_mode, daily_new_counts 등)가 없다. | 2026-12-28(월) daily 실행: 5개 카테고리 /new listing이 모두 'Friday, 25 December 2026'으로 post_date보다 앞서 arXiv는 발행하지 않고(규칙 2.1), Crossref 9개 쿼리와 OpenAlex works를 --days 3으로 수집해 created≥12/26이며 12/24·12/25 브리핑에 없던 DOI만 사용한 journal-only 잠정 daily를 발행했다. 297건 중 82건 배정(27.6%, 40% 점검 기준 미만). arXiv /pastweek에 2026-12-28 섹션이 생기면 Backfill로 업그레이드한다.",
+ "weekly_retrospective_context": {
+  "iso_week": "2026-52",
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-25",
+  "weekly_new_counts_sum": {
+   "by_cat": {
+    "cs.LG": 1494,
+    "cs.CV": 1200,
+    "cs.AI": 1608,
+    "eess.IV": 63,
+    "eess.SP": 153
+   },
+   "scope": "sum of Mon-Fri 2026-12-21~2026-12-25 daily_new_counts.by_cat (new+cross; replacements excluded; source_mode new or pastweek-date-section)"
+  },
+  "weekly_totals": {
+   "total_scanned": 5751,
+   "selected": 1519
+  },
+  "weekly_classified_by_bucket": {
+   "Fourier Ptychography/Microscopy": 13,
+   "Lensless/Coded Imaging": 10,
+   "Phase Imaging/Holography": 54,
+   "Meta-Optics/Diffractive": 61,
+   "Light-Field/Novel Sensors": 29,
+   "Tomography/3D Imaging": 274,
+   "Virtual Staining/Pathology": 160,
+   "Reconstruction/Inverse Problems": 150,
+   "Deep Learning Methods": 768
   }
+ },
+ "source_listing_date": "2026-12-28",
+ "source_mode": "journal-only",
+ "arxiv_gate": {
+  "checked_categories": [
+   "cs.LG",
+   "cs.CV",
+   "cs.AI",
+   "eess.IV",
+   "eess.SP"
+  ],
+  "listing_date_observed": "2026-12-25",
+  "post_date": "2026-12-28",
+  "action": "arXiv 섹션 미발행, journal-only 발행"
+ },
+ "daily_new_counts": {
+  "by_cat": {
+   "cs.LG": 0,
+   "cs.CV": 0,
+   "cs.AI": 0,
+   "eess.IV": 0,
+   "eess.SP": 0
+  },
+  "scope": "new+cross; replacements excluded",
+  "journal_count": 297
+ },
+ "totals": {
+  "total_scanned": 297,
+  "selected": 82
+ },
+ "classified": {
+  "total_scanned": 297,
+  "selected": 82,
+  "by_bucket": {
+   "Fourier Ptychography/Microscopy": 1,
+   "Lensless/Coded Imaging": 0,
+   "Phase Imaging/Holography": 3,
+   "Meta-Optics/Diffractive": 8,
+   "Light-Field/Novel Sensors": 2,
+   "Tomography/3D Imaging": 32,
+   "Virtual Staining/Pathology": 11,
+   "Reconstruction/Inverse Problems": 7,
+   "Deep Learning Methods": 18
+  }
+ },
+ "daily_thesis": "arXiv가 아직 12월 25일 listing이라 저널만으로 만든 잠정판입니다. 오늘 가장 눈에 띄는 건 한 병원에서 잘 되던 영상 품질 경고 장치가 다른 병원에서는 무작위 수준으로 떨어진 결과라, 랩에서도 복원 모델뿐 아니라 ‘믿어도 되는지’를 알려 주는 지표를 새 장비에서 따로 시험해야 합니다."
 }

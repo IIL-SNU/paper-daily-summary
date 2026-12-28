@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-28",
+ "source_mode": "journal-only",
+ "clusters": [
+  {
+   "cluster": "믿을 만하다는 신호를 다른 병원·다른 조건에서 다시 확인하기",
+   "papers": [
+    {
+     "title": "External Validation of an Optical-Metric Reliability Gate for Detecting Instrument Segmentation Failure in Endoscopic Spine Surgery",
+     "doi": "https://doi.org/10.3390/opt0004726230",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "HemaMorph-Seg: Structure-Aware Cell Instance Segmentation Under Exhaustive and Partial-Positive Annotation Conditions",
+     "doi": "https://doi.org/10.3390/diagnostics0004762720",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "TrustPath: A Multi-Agent Evidence-Guided Framework for Explainable and Reliable Histopathological Cancer Diagnosis",
+     "doi": "https://doi.org/10.55385/kastamonujes.2033024",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "내시경 수술 영상에서 선명도 같은 광학 지표로 ‘이 분할은 틀렸을 수 있다’를 알려 주던 장치는 만든 병원 안에서는 무작위보다 나았지만, 외부 병원에서는 AUROC 0.42로 쓸모가 없었습니다. 세포 분할 논문은 병합 오류를 줄인 대신 분리 오류가 늘었다고 함께 적었고, TrustPath는 공개 benchmark 안의 보정 지표를 보고합니다. 신뢰 지표도 모델처럼 새 장비에서 다시 시험해야 한다는 뜻입니다.",
+   "confidence": "Medium",
+   "confidence_note": "외부 병원에서 직접 시험한 것은 1편이고, 나머지 2편은 내부 평가입니다.",
+   "lab_action": "랩 복원 결과의 품질 경고 지표(선명도·residual·앙상블 분산)를 장비 A에서 고정한 뒤 장비 B에서 risk-coverage 곡선을 다시 그린다."
+  },
+  {
+   "cluster": "사전 제약을 얼마나 세게 걸지, 살리려는 신호에 맞춰 정하기",
+   "papers": [
+    {
+     "title": "Measurement‐Derived Support and Recursive Feedback in Coupled Volumetric and Phase Reconstruction for Coherent Imaging",
+     "doi": "https://doi.org/10.1002/andp.70351",
+     "importance_tags": [
+      "[방법전환]",
+      "[평가축]"
+     ]
+    },
+    {
+     "title": "Denoising of dynamic CT images using an enhanced HYPR method",
+     "doi": "https://doi.org/10.1002/acm2.70968",
+     "importance_tags": [
+      "[방법전환]",
+      "[평가축]"
+     ]
+    },
+    {
+     "title": "Accelerated Neuromelanin‐Sensitive MRI at 3.0 and 5.0 T: Protocol Optimization and Quantitative Feasibility Using AI ‐Assisted Compressed Sensing and Deep Learning Reconstruction",
+     "doi": "https://doi.org/10.1002/jmri.70664",
+     "importance_tags": [
+      "[방법전환]",
+      "[평가축]"
+     ]
+    }
+   ],
+   "why": "coherent imaging 논문에서는 물체가 있을 법한 영역(support)을 계속 고치면 PSNR이 0.52 dB 올랐지만, 고정해 두면 약한 구조의 오차가 12.8–18.1% 더 작았습니다. 동적 CT 잡음 제거와 가속 MRI 논문도 영상 품질 지표와 함께 관류값이나 작은 뇌 구조의 정량값을 확인합니다. 평균 점수 하나로 설정을 고르면 작고 약한 신호를 잃을 수 있다는 얘기입니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편 모두 abstract 수치가 있지만 영상 방식이 다르고, support 결과는 합성 데이터 중심입니다.",
+   "lab_action": "랩 위상 복원에서 support 고정·감쇠 갱신·완전 갱신을 비교하되, 전체 PSNR 옆에 최대값의 15% 이하인 약한 구조의 RMSE를 따로 적는다."
+  },
+  {
+   "cluster": "어려운 신호는 계산 전에 광학 구조로 읽기 쉽게 바꾸기",
+   "papers": [
+    {
+     "title": "Optical–Computational Synergy in Open‐Top Backscattering Microscopy Enables Label‐Free Imaging of Intercellular Networks and Organelle Dynamics",
+     "doi": "https://doi.org/10.1002/smtd.71327",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "An Imaging‐Based Metasurface Test Strip With Gradient Nanostructures for Label‐Free Biosensing",
+     "doi": "https://doi.org/10.1002/smtd.71317",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Mid-infrared Photothermal Microscopy in Practice: Molecular Insights across Scientific Frontiers",
+     "doi": "https://doi.org/10.1021/cbmi.6c00178",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "LION-OBS는 고리 모양 후방산란 조명으로 강한 배경광을 빼고 여러 노출을 합쳐 염색 없는 가는 돌기를 봅니다. 메타표면 test strip은 나노기둥 지름을 점점 바꿔, 분광기로 읽던 미세한 파장 이동을 카메라의 위치 이동으로 바꿉니다. 복원망을 키우기 전에 검출기에 어떤 형태로 신호가 들어오게 할지를 먼저 설계하는 접근입니다.",
+   "confidence": "Medium",
+   "confidence_note": "실험 논문 2편과 review 1편이며 측정 대상이 서로 다릅니다.",
+   "lab_action": "랩 label-free 시료 1종에서 명시야·암시야형 고리 조명을 같은 노출 예산으로 찍고, 대비 대 잡음비와 복원 오차를 표로 비교한다."
+  },
+  {
+   "cluster": "지연시간 안에 계산을 끝내기: 예측 제어와 줄인 forward model",
+   "papers": [
+    {
+     "title": "Deep-learning-based reconstruction coupled with reinforcement learning for adaptive optics in LEO optical links",
+     "doi": "https://doi.org/10.1117/1.oe.65.12.128106",
+     "importance_tags": [
+      "[실사용전환]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "GPU-accelerated adaptive randomized QB decomposition for transmission cross-coefficient kernel extraction in inverse lithography",
+     "doi": "https://doi.org/10.1117/1.jmm.25.4.043202",
+     "importance_tags": [
+      "[실사용전환]",
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "저궤도 위성 광통신용 적응광학 시뮬레이션에서 CNN 파면 복원과 예측 제어를 2 kHz로 묶자 4 kHz 적분 제어기보다 결합 효율이 좋았습니다. 역리소그래피 논문은 영상 형성 계산에서 필요한 성분 수를 오차 기준에 맞춰 자동으로 고르고, 수차를 빼면 오차가 50.7% 늘었다고 보고합니다. 빠르게 만들되 물리 항 중 무엇을 남길지 숫자로 정하는 흐름입니다.",
+   "confidence": "Medium",
+   "confidence_note": "2편이며 적응광학은 시뮬레이션, 리소그래피 검증은 Zemax 시뮬레이션 기준입니다.",
+   "lab_action": "랩 홀로그래피 forward model의 mode 수를 오차 허용치 3단계로 줄여, 수차 항 유무별 위상 RMSE와 ms/frame을 잰다."
+  },
+  {
+   "cluster": "메타표면·회절광학의 설계 목표를 밝기 너머로 넓히기",
+   "papers": [
+    {
+     "title": "Dispersion-engineered vectorial meta-holography via full-Stokes optimization",
+     "doi": "https://doi.org/10.1117/1.ap.9.2.026005",
+     "importance_tags": [
+      "[방법전환]",
+      "[문제정의]"
+     ]
+    },
+    {
+     "title": "Wavelength-dependent Spatial Localization of Electric and Magnetic Fields in a TiO2 Nano-Slot Metasurface Formed by High-Voltage Anodization",
+     "doi": "https://doi.org/10.1021/acsomega.6c09729",
+     "importance_tags": [
+      "[방법전환]",
+      "[문제정의]"
+     ]
+    },
+    {
+     "title": "Active Intensity Control of Terahertz Plasmonic Vortices Using Graphene-Integrated Metasurfaces",
+     "doi": "https://doi.org/10.63313/ajet.9087",
+     "importance_tags": [
+      "[방법전환]",
+      "[문제정의]"
+     ]
+    }
+   ],
+   "why": "기존 파장·편광 다중 홀로그램 설계는 주로 채널별 밝기 영상을 맞췄는데, full-Stokes 최적화 논문은 위치마다의 편광 상태 자체를 목표로 넣고 실험으로 세 파장의 영상을 보였습니다. 다른 두 편은 전기장과 자기장이 모이는 위치, 테라헤르츠 소용돌이의 세기를 조절하는 소자를 다룹니다. 설계할 때 무엇을 손실함수에 넣느냐가 소자가 할 수 있는 일을 정합니다.",
+   "confidence": "Low",
+   "confidence_note": "실험까지 있는 근거는 1편이 가장 강하고, THz 논문은 시뮬레이션만 있습니다.",
+   "lab_action": "랩 회절소자 end-to-end 설계 1개에 편광 항을 추가한 손실과 밝기만 쓰는 손실을 비교해, 편광 오차와 회절 효율 표를 만든다."
+  }
+ ],
+ "insights": [
+  {
+   "title": "품질 경고 장치는 병원이 바뀌면 처음부터 다시 검증해야 합니다",
+   "claim": "척추 내시경 수술도구 분할에서 광학 지표 11개로 만든 경고 장치는 내부에서는 위험-적용범위 곡선 면적(AURC, 낮을수록 좋음)이 0.042로 무작위 0.054보다 나았습니다. 외부 병원에서는 0.048로 무작위 0.046과 차이가 없었고, 엔트로피나 앙상블 불일치는 0.022였습니다. 광학 지표만으로 두 병원이 AUROC 0.99로 구분됐으니, 지표가 실패가 아니라 장비 차이를 읽고 있었을 가능성을 의심할 만합니다. 원인은 저자들도 장비 수준 데이터가 없어 확정하지 못했습니다.",
+   "confidence": "Medium — 환자 단위로 나눈 외부 검증이지만 단일 논문입니다.",
+   "papers": [
+    {
+     "title": "External Validation of an Optical-Metric Reliability Gate for Detecting Instrument Segmentation Failure in Endoscopic Spine Surgery",
+     "doi": "https://doi.org/10.3390/opt0004726230",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "support 갱신은 ‘좋은 PSNR’과 ‘약한 구조 보존’ 사이의 선택입니다",
+   "claim": "여러 장의 복소 측정에서 3차원 물체와 프레임별 위상 오차를 같이 푸는 문제에서, 저주파 위주 샘플링에서는 감쇠 갱신이 PSNR을 0.52 dB 올렸습니다. 반면 고정 support는 약한 특징의 영역 RMSE를 12.8–18.1% 낮추는 대신 배경 잔여물이 더 남았습니다. 랩에서도 무엇을 보려는 실험인지 정한 뒤 제약 강도를 고르는 게 맞겠습니다.",
+   "confidence": "Medium — 합성 236건 기반의 단일 논문입니다.",
+   "papers": [
+    {
+     "title": "Measurement‐Derived Support and Recursive Feedback in Coupled Volumetric and Phase Reconstruction for Coherent Imaging",
+     "doi": "https://doi.org/10.1002/andp.70351",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "적응광학에서는 루프를 두 배 빠르게 하는 것보다 예측을 넣는 편이 나을 수 있습니다",
+   "claim": "30도 고도 시뮬레이션에서 CNN 복원과 모델 기반 강화학습 예측 제어를 2 kHz로 돌리면 단일모드 광섬유 결합이 중앙값 −3.58 dB로, 같은 속도의 적분 제어기 −6.19 dB보다 좋았고 4 kHz 적분 제어기도 모든 고도에서 앞섰습니다. 다만 실제 지상국 실험이 아닌 end-to-end 시뮬레이션이라, 계산 지연과 정렬 오차를 넣은 결과를 더 봐야 합니다.",
+   "confidence": "Medium — 학습에 쓰지 않은 난류 profile로 확인했지만 시뮬레이션입니다.",
+   "papers": [
+    {
+     "title": "Deep-learning-based reconstruction coupled with reinforcement learning for adaptive optics in LEO optical links",
+     "doi": "https://doi.org/10.1117/1.oe.65.12.128106",
+     "importance_tags": []
+    }
+   ]
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "장비를 바꿔도 버티는 복원 품질 경고 만들기",
+   "claim": "정답 영상 없이 실패를 골라내는 지표가 새 장비에서도 작동하는지 확인합니다.",
+   "protocol": "장비 2대(또는 조명 조건 2개)에서 같은 시료를 촬영합니다. 측정 residual·앙상블 분산·선명도 지표를 A에서 임계값까지 고정하고 B에서 AURC를 비교합니다. 실패해도 어떤 지표가 장비를 타는지 목록이 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "External Validation of an Optical-Metric Reliability Gate for Detecting Instrument Segmentation Failure in Endoscopic Spine Surgery",
+     "doi": "https://doi.org/10.3390/opt0004726230",
+     "importance_tags": []
+    },
+    {
+     "title": "HemaMorph-Seg: Structure-Aware Cell Instance Segmentation Under Exhaustive and Partial-Positive Annotation Conditions",
+     "doi": "https://doi.org/10.3390/diagnostics0004762720",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "support·정규화 강도를 과제별로 고르는 규칙",
+   "claim": "약한 구조가 중요한 시료와 배경 억제가 중요한 시료에서 최적 설정이 다른지 봅니다.",
+   "protocol": "세기 15%·30%·100% 특징을 가진 위상 시뮬레이션을 만들고 고정·감쇠·완전 갱신을 비교합니다. 비교축은 PSNR, 약한 특징 RMSE, 배경 잔차. 실패해도 설정별 선택표가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Measurement‐Derived Support and Recursive Feedback in Coupled Volumetric and Phase Reconstruction for Coherent Imaging",
+     "doi": "https://doi.org/10.1002/andp.70351",
+     "importance_tags": []
+    }
+   ]
+  },
+  {
+   "title": "파면 센싱과 예측 제어를 현미경 적응광학에 옮기기",
+   "claim": "시료 drift나 생체 움직임에서 다음 프레임의 수차를 예측하는 것이 도움이 되는지 확인합니다.",
+   "protocol": "Zernike 계수 시계열 시뮬레이션에서 적분 제어, 선형 예측, 작은 CNN 예측을 같은 지연 1·2프레임 조건으로 비교합니다. 비교축은 잔여 파면 RMS와 Strehl. 실패해도 지연 대비 성능 곡선이 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Deep-learning-based reconstruction coupled with reinforcement learning for adaptive optics in LEO optical links",
+     "doi": "https://doi.org/10.1117/1.oe.65.12.128106",
+     "importance_tags": []
+    }
+   ]
+  }
+ ]
+}
