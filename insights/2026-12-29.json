@@ -1,9 +1,138 @@
 {
  "date": "2026-12-29",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
   {
-   "cluster": "파면을 간단한 장치로, 넓은 조건에서 재기",
+   "cluster": "영상 점수가 올라도 병변 지표는 따로 움직인다",
+   "papers": [
+    {
+     "title": "Validation of MRI-Free Diffusion Priors for Low-Count Brain PET Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.42095",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Learning Priors for Data-Efficient Low-Count PET Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.42115",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "A task-based framework for evaluating low-contrast lesion detectability in simulated wide-cone helical head CT",
+     "arxiv": "https://arxiv.org/abs/2612.42375",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "PSNR 같은 영상 전체 점수가 좋으면 복원이 좋아졌다고 읽기 쉽습니다. 뇌 PET diffusion 논문은 16개 표본 평균이 PSNR을 1.1~1.9 dB 올렸지만 병변 대비는 방법에 따라 최대 12%p 떨어졌고, head CT 논문은 전체를 합친 검출 점수가 올라도 같은 위치끼리 비교하면 검출 지표가 5.90에서 4.69로 낮아진 사례를 보였습니다. 점수가 어디서 올랐는지 나눠 봐야 한다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 3편이 병변·과제 지표를 따로 쟀고 모두 초록에 수치가 있습니다(시뮬레이션 기준).",
+   "lab_action": "랩 위상 복원 평가에 전체 PSNR과 함께 작은 구조 ROI의 대비 회복률과 배경 편차를 같은 표로 보고한다."
+  },
+  {
+   "cluster": "가상 염색·분자 예측이 ‘본 것’과 ‘채운 것’ 가르기",
+   "papers": [
+    {
+     "title": "What a virtual stain reads from the specimen and what it fills in from training",
+     "arxiv": "https://arxiv.org/abs/2612.41721",
+     "importance_tags": [
+      "[평가축]",
+      "[해부분석]"
+     ]
+    },
+    {
+     "title": "Seeing Is Not Knowing: Evaluating the Fidelity of Spatial Gene Expression Prediction from Histopathology Images",
+     "arxiv": "https://arxiv.org/abs/2612.43174",
+     "importance_tags": [
+      "[평가축]",
+      "[해부분석]"
+     ]
+    },
+    {
+     "title": "From Stains to RGB: Revisiting Rendering for Cell Painting Generation",
+     "arxiv": "https://arxiv.org/abs/2612.42877",
+     "importance_tags": [
+      "[평가축]",
+      "[해부분석]"
+     ]
+    }
+   ],
+   "why": "그럴듯한 염색 영상이나 높은 상관계수는 시료에서 읽은 정보라는 증거가 아닙니다. 가상 염색 논문은 외곽선만으로도 액틴 염색의 밝은 테두리가 예측되고, 다른 표본에서는 껍질 대 중심 비율을 2~5배 과장했다고 보고합니다. 유전자 발현 논문은 조직 구역 평균만 맞혀도 Pearson 상관 0.90이 가능함을 수식으로 보였습니다. 평가에 ‘다른 것이 다르게 나오는가’를 넣어야 합니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저자군 3편이며 모두 기존 점수가 놓치는 실패를 직접 짚었습니다.",
+   "lab_action": "랩 virtual staining 모델에 입력 가림 실험(외곽선만/저해상 질감/전체)을 돌리고, 측정값이 다른 시료군의 정량 비율 오차를 함께 표로 만든다."
+  },
+  {
+   "cluster": "역문제 prior를 다루기 쉬운 형태로 바꾸기",
+   "papers": [
+    {
+     "title": "Trainable Symmetric Stochastic Denoisers for Convergent Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.45010",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Decoupled Annealing of Image and Operator with Diffusion Models for Blind Deconvolution",
+     "arxiv": "https://arxiv.org/abs/2612.41802",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Listwise Preference Optimization for Diffusion Model-based Limited-angle CT Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.41621",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "학습된 denoiser나 diffusion prior를 그대로 꽂으면 반복이 수렴하는지, 어디서 온 영상인지 말하기 어렵습니다. 한 논문은 스펙트럼을 분석할 수 있는 선형 denoiser를 학습해 비선형 방식과 같거나 나은 결과를 보고했고, blind deconvolution 논문은 영상과 blur kernel의 noise schedule을 따로 둡니다. limited-angle CT 논문은 정답 영상 없이 투영 일치도로 적응합니다. prior를 키우기보다 제어할 손잡이를 만드는 쪽입니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편이 같은 방향이지만 과제와 비교군이 달라 직접 비교는 어렵습니다.",
+   "lab_action": "랩 deblurring·FP 코드에 선형 대칭 denoiser와 DRUNet을 같은 반복식으로 꽂아, 반복 200회까지의 잔차 곡선과 최종 PSNR을 비교한다."
+  },
+  {
+   "cluster": "측정의 물리 구조를 입력과 광학계에 먼저 반영하기",
+   "papers": [
+    {
+     "title": "SPLICE-Ptycho: Saturation-Aware Partitioned Lag-Intensity Correlation Encoding for Ptychographic Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.44864",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "OpticSense: Optical Compressive Encoding for Efficient Visual Sensing",
+     "arxiv": "https://arxiv.org/abs/2612.43035",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation",
+     "doi": "https://doi.org/10.1109/tci.2026.3768627",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "회절 패턴을 보통 영상처럼 한 가지 밝기 눈금으로 넣으면 약한 고각 산란이 묻힙니다. SPLICE-Ptycho는 산란각 대역별로 gain과 포화를 따로 배우고, OpticSense는 광검출 전에 광학 encoder로 정보를 줄여 센서 데이터를 20배 적게 읽습니다. single-pixel 샘플링 논문(제목 기준)까지 보면, 복원망을 키우기 전에 무엇을 어떻게 받아들일지를 설계하는 흐름입니다.",
+   "confidence": "Medium",
+   "confidence_note": "2편은 초록 수치가 있고 1편은 제목 기준입니다. 장치 조건이 서로 다릅니다.",
+   "lab_action": "FP 원시 영상에 단일 log 정규화와 주파수 대역별 gain 입력을 같은 U-Net에 넣고, 조명 광자 수 100·10·2%에서 위상 RMSE를 비교한다."
+  },
+  {
+   "cluster": "파면 센서가 버티는 범위를 넓히기",
    "papers": [
     {
      "title": "Differential Double Blind Fourier Holography",
@@ -28,229 +157,136 @@
       "[방법전환]",
       "[실사용전환]"
      ]
-    },
-    {
-     "title": "Zero-shot quantitative phase imaging from coded wavefront measurements using optical flow networks",
-     "doi": "https://doi.org/10.1364/oe.622462",
-     "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
-     ]
     }
    ],
-   "why": "파면 센싱은 보통 전용 간섭계를 두거나 무거운 반복 계산을 돌려야 했습니다. diff-DBFH는 동공면을 살짝 가린 영상 두 장과 선형 계산으로 파면을 추정하고 광학 벤치에서도 보였습니다. 나머지 세 편은 제목상 큰 위상 범위, 빠진 Shack–Hartmann 점, 학습 데이터 없는 위상 영상을 겨냥합니다. 같은 문제를 서로 다른 고장 조건에서 푸는 셈입니다.",
+   "why": "파면 센싱은 전용 간섭계나 무거운 반복 계산에 기대기 쉬웠습니다. 오전 저널판에서 고른 diff-DBFH는 초점면 영상 두 장과 선형 계산으로 파면을 추정해 광학 벤치에서 보였고, 다른 두 편은 제목상 큰 위상 범위와 빠진 Shack–Hartmann 점을 겨냥합니다. 평균 오차보다 어느 조건에서 무너지는지가 비교 기준이 됩니다.",
    "confidence": "Medium",
-   "confidence_note": "초록을 확인한 것은 diff-DBFH 1편이고 3편은 제목 기준입니다.",
-   "lab_action": "랩 위상 복원 코드에 Zernike 진폭을 0.5~5 rad로, sub-spot 결손률을 0~30%로 바꾼 시뮬레이션 격자를 만들어 실패 경계를 그린다."
+   "confidence_note": "초록을 확인한 것은 diff-DBFH 1편이고 2편은 제목 기준입니다(저널).",
+   "lab_action": "Zernike 진폭 0.5~5 rad와 sub-spot 결손률 0~30% 격자에서 랩 위상 복원 코드의 실패 경계를 그린다."
   },
   {
-   "cluster": "측정의 비이상성을 복원식 안에 직접 적기",
+   "cluster": "3D Gaussian을 배포 예산과 계측 기준에 맞추기",
    "papers": [
     {
-     "title": "Conjugate Gradient Unrolling for Non-Diagonal Data Fidelity in PSF-Aware CASSI Reconstruction",
-     "doi": "https://doi.org/10.1109/tci.2026.3768629",
+     "title": "SPARSE: Training-Free Splat Pruning And Merging with Ray and Spatial Error Bounds",
+     "arxiv": "https://arxiv.org/abs/2612.45159",
      "importance_tags": [
-      "[방법전환]"
+      "[실사용전환]",
+      "[평가축]"
      ]
     },
     {
-     "title": "Federated Multi-Observation Image Deblurring via Consensus ADMM with Partial Overlapping Views",
-     "doi": "https://doi.org/10.4208/csiam-am.26-249818",
+     "title": "MERIT-GS: Measured Rate Allocation over Importance Tiers for Post-Training 3D Gaussian Splatting Compression",
+     "arxiv": "https://arxiv.org/abs/2612.42563",
      "importance_tags": [
-      "[방법전환]"
+      "[실사용전환]",
+      "[평가축]"
      ]
     },
     {
-     "title": "Ultrasound‐Based Spatiotemporal Monitoring of Coagulation and Thrombolysis via Speed‐of‐Sound Shift Imaging",
-     "doi": "https://doi.org/10.1002/adhm.72147",
+     "title": "How Small a Change Can We Trust in the Dark? Differential Gaussian Splatting for Deformation Monitoring",
+     "arxiv": "https://arxiv.org/abs/2612.42733",
      "importance_tags": [
-      "[방법전환]"
+      "[실사용전환]",
+      "[평가축]"
      ]
     }
    ],
-   "why": "PSF를 무시하고 복원하면 오차를 네트워크가 뒤에서 떠안게 됩니다. CASSI 논문은 제목상 PSF 때문에 대각이 아닌 데이터 항을 conjugate gradient로 펼쳐 풀고, FedDeblur는 각자 가진 blur 영상을 모으지 않고 consensus ADMM으로 합칩니다. DSI는 초음파 프레임 변위에서 음속 변화를 정규화 역문제로 복원합니다. 무엇이 어긋나는지를 식에 적는 쪽입니다.",
+   "why": "3D Gaussian splatting(3D 장면을 작은 타원체 수백만 개로 표현하는 방법)은 화질 경쟁에서 용량과 측정 신뢰도 문제로 넘어가고 있습니다. SPARSE는 재학습 없이 10%만 남겨도 기존 무학습 방법보다 1.1~1.6 dB 높고, MERIT-GS는 0.2 dB 손실에서 22.2 MB를 보고합니다. Diff-GS는 변화가 없는 재방문으로 검출 문턱을 먼저 보정합니다.",
    "confidence": "Medium",
-   "confidence_note": "방향은 같지만 분야가 서로 다르고 CASSI 논문은 제목 기준입니다.",
-   "lab_action": "snapshot 시스템에서 PSF 포함/미포함 forward model을 같은 unrolled 망에 넣고, PSF 폭을 늘리며 PSNR과 분광 오차를 비교한다."
-  },
-  {
-   "cluster": "적게 재는 대신 무엇을 잴지 설계하기",
-   "papers": [
-    {
-     "title": "Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation",
-     "doi": "https://doi.org/10.1109/tci.2026.3768627",
-     "importance_tags": [
-      "[데이터전환]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "Image reconstruction and object classification using deep learning in NMF-based single-pixel imaging",
-     "doi": "https://doi.org/10.1016/j.optlaseng.2026.110359",
-     "importance_tags": [
-      "[데이터전환]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "3D imaging and sparse-view reconstruction methods for terahertz computed tomography of large-curvature objects",
-     "doi": "https://doi.org/10.1364/oe.623469",
-     "importance_tags": [
-      "[데이터전환]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "Respiratory-gated total-body positron emission tomography: the feasibility of fast imaging",
-     "doi": "https://doi.org/10.1093/bjr/tqag308",
-     "importance_tags": [
-      "[데이터전환]",
-      "[실사용전환]"
-     ]
-    }
-   ],
-   "why": "측정 수를 줄일 때 복원망만 키우면 처음에 버린 정보는 돌아오지 않습니다. single-pixel 영상의 이진 샘플링 패턴을 bilevel 최적화로 배우는 논문, NMF 패턴 논문, 테라헤르츠 CT의 sparse-view 복원이 같은 날 나왔습니다. 전신 PET에서는 2분 호흡 게이팅과 10분 게이팅의 병변 정량값에 유의한 차이가 없었습니다.",
-   "confidence": "Medium",
-   "confidence_note": "4편이 측정 예산을 다루지만 3편은 제목 기준이거나 초록이 없습니다.",
-   "lab_action": "single-pixel/coded illumination 실험에서 랜덤, Hadamard, 학습 이진 패턴을 같은 광자 예산으로 놓고 샘플링 비율 5·10·25%의 오차를 표로 만든다."
-  },
-  {
-   "cluster": "학습이 채운 정보와 측정이 뒷받침하는 정보 가르기",
-   "papers": [
-    {
-     "title": "Deep Learning for Structured Illumination Microscopy Reconstruction: An Information-Recovery Perspective",
-     "doi": "https://doi.org/10.3390/e0004706684",
-     "importance_tags": [
-      "[평가축]",
-      "[경고신호]"
-     ]
-    },
-    {
-     "title": "Multi‐Pattern Graphene Metasurface Terahertz Absorber for Multi‐Gas Analysis: A Two‐Channel Theoretical Framework and an Identifiability Study",
-     "doi": "https://doi.org/10.1002/adts.70628",
-     "importance_tags": [
-      "[평가축]",
-      "[경고신호]"
-     ]
-    }
-   ],
-   "why": "점수가 높아도 측정에 없는 구조를 그려 냈다면 현미경 결과로 쓰기 어렵습니다. SIM 종설은 91편을 훑고 raw 데이터·보정 정보 공개, 장비 간 검증, 불확실도를 요구합니다. 그래핀 메타표면 시뮬레이션은 정적 스펙트럼이 7종 기체 중 독립 채널 2개만 담는다는 rank 분석을 내놨습니다. 오늘 두 편 모두 망보다 측정의 정보량을 먼저 따집니다.",
-   "confidence": "Low",
-   "confidence_note": "종설 1편과 시뮬레이션 1편이라 신호만 확인한 수준입니다.",
-   "lab_action": "SIM 또는 위상 복원 forward operator의 null space 성분을 분리해, 망 출력 중 측정과 무관한 에너지 비율을 함께 보고한다."
-  },
-  {
-   "cluster": "정답 라벨과 대조를 다른 광학 측정에서 빌리기",
-   "papers": [
-    {
-     "title": "Fluorescence microscopy as a source of automatic annotations for training neural network models for cell segmentation in bright-field microscopy",
-     "doi": "https://doi.org/10.83906/eos.2026.05.63857.73-25",
-     "importance_tags": [
-      "[데이터전환]"
-     ]
-    },
-    {
-     "title": "Optical contrast of conventional histological stains revealed by multimodal nonlinear microscopy",
-     "doi": "https://doi.org/10.1364/boe.619107",
-     "importance_tags": [
-      "[데이터전환]"
-     ]
-    }
-   ],
-   "why": "손으로 라벨을 그리는 대신 같은 시료를 다른 방식으로 찍어 기준을 만드는 흐름입니다. 내피세포 논문은 Hoechst 형광 영상에서 얻은 마스크로 명시야 분할망을 학습합니다. 비선형 현미경 논문은 제목상 기존 조직 염색이 다중모드 영상에서 어떤 대조를 내는지 보여 줍니다. 가상 염색의 학습 쌍을 설계할 때 참고할 만합니다.",
-   "confidence": "Low",
-   "confidence_note": "2편이고 비선형 현미경 논문은 제목 기준입니다.",
-   "lab_action": "형광-명시야 동시 촬영 소량 세트로 자동 라벨과 수동 라벨의 세포 수·Dice 차이를 먼저 재고 나서 학습에 쓴다."
+   "confidence_note": "서로 다른 3편이지만 용량과 변화 검출로 평가축이 다릅니다.",
+   "lab_action": "랩 3D 복원 결과에 primitive 100·30·10%별 PSNR과, 변화 없는 반복 촬영에서의 깊이 흔들림(검출 문턱)을 함께 기록한다."
   }
  ],
  "insights": [
   {
-   "title": "파면 센서는 평균 오차보다 작동 범위로 비교하기",
-   "claim": "diff-DBFH, BeZeL, 결손 sub-spot 논문은 모두 ‘어떤 장치와 조건에서 파면을 잴 수 있는가’를 다룹니다. diff-DBFH는 두 장의 영상과 작은 진폭 섭동만으로 기존 dOTF와 비교했고, 나머지 둘은 제목에 큰 dynamic range와 결손을 내걸었습니다. 랩에서는 새 방법을 볼 때 RMS 오차 하나 말고, 어느 위상 크기와 잡음에서 무너지는지를 곡선으로 받아야 합니다.",
-   "confidence": "Medium",
+   "title": "가상 염색은 점수보다 ‘다른 시료를 다르게 읽는가’로 검증해야 합니다",
+   "claim": "가상 염색(염색 안 한 영상에서 염색 영상을 예측하는 방법) 논문이 입력 정보를 단계적으로 되살리며 모델을 따로 학습했습니다. 핵 염색은 내부 질감을 넣으면 좋아졌지만 액틴은 외곽선만으로 대표 패턴이 나왔습니다. 액틴 중심부가 상대적으로 밝은 마우스 표본에서는 비율을 2~5배 과장했는데 기존 점수는 이 오차를 거의 놓쳤습니다. 랩의 label-free 정량에도 같은 시험이 필요합니다.",
    "papers": [
     {
-     "title": "Differential Double Blind Fourier Holography",
-     "doi": "https://doi.org/10.1117/1.jatis.12.4.049003"
+     "title": "What a virtual stain reads from the specimen and what it fills in from training",
+     "arxiv": "https://arxiv.org/abs/2612.41721"
     },
     {
-     "title": "BeZeL: Bessel-encoded Zernike learning pipeline enabling phase retrieval over a large dynamic range",
-     "doi": "https://doi.org/10.1364/oe.622212"
-    },
-    {
-     "title": "Learning based wavefront estimation for Shack–Hartmann sensors under missing sub-spots: A particle swarm optimization labeling strategy",
-     "doi": "https://doi.org/10.1364/optcon.623573"
+     "title": "Seeing Is Not Knowing: Evaluating the Fidelity of Spatial Gene Expression Prediction from Histopathology Images",
+     "arxiv": "https://arxiv.org/abs/2612.43174"
     }
-   ]
+   ],
+   "confidence": "High — 직접 실험과 수식 분석이 같은 방향이며 초록 기준입니다."
   },
   {
-   "title": "SIM 학습 복원은 ‘측정이 받쳐 주는 해상도’를 따로 보고해야 한다",
-   "claim": "SIM 종설은 end-to-end 방식이 학습 데이터에 크게 의존하고, 시료 측정에 없는 구조(hallucination)를 만들 수 있다고 정리합니다. 빠른 추론과 신뢰성이 맞바꿈이 되는 지점입니다. 우리 결과에도 학습 prior가 채운 부분을 표시하는 항목을 넣는 게 좋겠습니다.",
-   "confidence": "Medium",
+   "title": "diffusion 복원의 불확실도는 병변 안에서 따로 확인해야 합니다",
+   "claim": "뇌 PET에서 diffusion posterior 표본 하나는 기존 MLEM을 넘지 못했고 16개 평균이 넘었습니다. 그런데 전체 뇌 voxel의 90%를 덮도록 맞춘 불확실도 구간이, 가장 낮은 선량에서는 병변 voxel의 29~50%에서 참값을 놓쳤습니다. 위상 영상에서도 표본 분산을 신뢰 지도로 쓰려면 관심 구조 안에서 따로 검증해야 합니다.",
    "papers": [
     {
-     "title": "Deep Learning for Structured Illumination Microscopy Reconstruction: An Information-Recovery Perspective",
-     "doi": "https://doi.org/10.3390/e0004706684"
-    }
-   ]
-  },
-  {
-   "title": "시뮬레이션 성능은 보정이 틀린 조건에서 다시 재기",
-   "claim": "그래핀 메타표면 논문은 모든 수치가 모델 예측이라고 밝히고, 흡착 에너지와 장비 결함을 흔든 stress set에서 정확도가 떨어져 표면화학 보정이 병목이라고 짚었습니다. diff-DBFH는 시뮬레이션에 더해 광학 벤치 실험까지 했습니다. 설계 논문을 읽을 때 perturbed forward model 결과가 있는지부터 확인하면 됩니다.",
-   "confidence": "Medium",
-   "papers": [
-    {
-     "title": "Multi‐Pattern Graphene Metasurface Terahertz Absorber for Multi‐Gas Analysis: A Two‐Channel Theoretical Framework and an Identifiability Study",
-     "doi": "https://doi.org/10.1002/adts.70628"
+     "title": "Validation of MRI-Free Diffusion Priors for Low-Count Brain PET Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.42095"
     },
     {
-     "title": "Differential Double Blind Fourier Holography",
-     "doi": "https://doi.org/10.1117/1.jatis.12.4.049003"
+     "title": "Learning Priors for Data-Efficient Low-Count PET Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.42115"
     }
-   ]
+   ],
+   "confidence": "Medium — 2D phantom 시뮬레이션 결과입니다."
+  },
+  {
+   "title": "ptychography는 회절 패턴을 영상처럼 넣지 않는 것만으로 여지가 있습니다",
+   "claim": "SPLICE-Ptycho는 검출기 위치를 산란각으로 보고, 대역별 밝기 눈금과 자기상관의 짝·홀 성분을 입력으로 만듭니다. 같은 PtychoNN 뼈대에서 선량 2%까지 영상 공간 HDR 전처리 두 가지를 앞섰고, 실제 X선 스캔 3개에서 비교한 네 방법보다 좋았다고 합니다. 랩의 FP 입력 전처리에 바로 옮겨 볼 만합니다. 다만 스캔마다 따로 학습한 결과입니다.",
+   "papers": [
+    {
+     "title": "SPLICE-Ptycho: Saturation-Aware Partitioned Lag-Intensity Correlation Encoding for Ptychographic Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.44864"
+    }
+   ],
+   "confidence": "Medium — 단일 논문, 코드 공개를 명시했고 초록 기준입니다."
   }
  ],
  "research_topics": [
   {
-   "title": "두 장의 초점면 영상으로 하는 파면 보정의 작동 지도",
-   "claim": "diff-DBFH의 선형 추정을 랩 광학계 모델에 옮겨, 섭동 크기·광자 수·초기 수차 크기에 따라 언제 dOTF보다 나은지 지도를 그립니다.",
-   "protocol": "1주차: diff-DBFH 식을 시뮬레이터로 구현 → 섭동 크기 3단계 × 광자 수 4단계 × RMS 수차 4단계 → 잔차 RMS를 dOTF와 비교. 실패해도 적용 가능한 수차 범위 표가 남습니다.",
+   "title": "Label-free 가상 염색의 입력 가림 시험",
+   "claim": "모델이 외곽 형태에서 추정한 것과 질감에서 읽은 것을 분리합니다.",
+   "week1": "랩 데이터 1종에서 외곽선만·블러 질감·원본 입력으로 모델 3개 학습. 비교축은 SSIM, 구조별 강도 비율 오차, 처리군 간 차이 보존. 실패해도 어느 염색이 형태 추정에 기대는지 표가 남습니다.",
    "supporting_papers": [
     {
-     "title": "Differential Double Blind Fourier Holography",
-     "doi": "https://doi.org/10.1117/1.jatis.12.4.049003"
-    }
-   ]
-  },
-  {
-   "title": "PSF를 넣은 unrolled 복원이 실제로 얼마를 벌어 주는가",
-   "claim": "비대각 데이터 항을 CG로 푸는 unrolled 망과 PSF를 무시한 망을 같은 파라미터 수로 비교합니다.",
-   "protocol": "1주차: 합성 CASSI 데이터에 Gaussian·측정 PSF 두 조건 → CG 반복 1·3·5회 → PSNR, 분광 각 오차, 추론 시간 기록. 이득이 작으면 PSF 허용 오차 기준이 결과가 됩니다.",
-   "supporting_papers": [
-    {
-     "title": "Conjugate Gradient Unrolling for Non-Diagonal Data Fidelity in PSF-Aware CASSI Reconstruction",
-     "doi": "https://doi.org/10.1109/tci.2026.3768629"
+     "title": "What a virtual stain reads from the specimen and what it fills in from training",
+     "arxiv": "https://arxiv.org/abs/2612.41721"
     },
     {
-     "title": "Federated Multi-Observation Image Deblurring via Consensus ADMM with Partial Overlapping Views",
-     "doi": "https://doi.org/10.4208/csiam-am.26-249818"
+     "title": "Seeing Is Not Knowing: Evaluating the Fidelity of Spatial Gene Expression Prediction from Histopathology Images",
+     "arxiv": "https://arxiv.org/abs/2612.43174"
     }
    ]
   },
   {
-   "title": "single-pixel 학습 샘플링 패턴의 장비 이전 시험",
-   "claim": "학습한 이진 패턴이 조명 불균일과 잡음이 바뀌어도 Hadamard보다 나은지 확인합니다.",
-   "protocol": "1주차: 학습 패턴을 고정 → 조명 vignetting·read noise를 학습 때와 다르게 설정 → 샘플링 비율별 오차 곡선. 우위가 사라지는 조건을 기록합니다.",
+   "title": "산란각 대역 입력을 FP 복원에 옮기기",
+   "claim": "약한 고각 신호를 별도 눈금으로 살리면 저광량 복원이 나아지는지 봅니다.",
+   "week1": "FP 시뮬레이션에서 단일 log, HDR 2채널, 대역별 gain 입력을 같은 망에 적용. 비교축은 위상 RMSE, 분해능, 광자 수 3단계. 이득이 없어도 전처리 선택 근거가 남습니다.",
    "supporting_papers": [
+    {
+     "title": "SPLICE-Ptycho: Saturation-Aware Partitioned Lag-Intensity Correlation Encoding for Ptychographic Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.44864"
+    },
     {
      "title": "Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation",
      "doi": "https://doi.org/10.1109/tci.2026.3768627"
+    }
+   ]
+  },
+  {
+   "title": "복원 불확실도의 ROI 안 적중률 재기",
+   "claim": "전체 평균으로 맞춘 신뢰 구간이 작은 구조에서도 맞는지 확인합니다.",
+   "week1": "위상 phantom에 작은 결함을 넣고 diffusion 표본 16개로 구간 생성. 비교축은 전체 적중률, 결함 안 적중률, 결함 대비 회복률. 실패하면 ROI 조건부 보정이 다음 과제가 됩니다.",
+   "supporting_papers": [
+    {
+     "title": "Validation of MRI-Free Diffusion Priors for Low-Count Brain PET Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.42095"
     },
     {
-     "title": "Image reconstruction and object classification using deep learning in NMF-based single-pixel imaging",
-     "doi": "https://doi.org/10.1016/j.optlaseng.2026.110359"
+     "title": "Trainable Symmetric Stochastic Denoisers for Convergent Image Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.45010"
     }
    ]
   }
- ]
+ ],
+ "phylogeny_tags": []
 }
