@@ -1,7 +1,169 @@
 {
  "date": "2026-12-30",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
+  {
+   "cluster": "장소와 촬영 조건이 바뀌면 성능을 처음부터 다시 재기",
+   "papers": [
+    {
+     "title": "Macular Thickness and Centre-Involving Diabetic Macular Edema from Infrared Fundus Images: A Controlled Benchmark of OCT-Supervised Methods on Public Data",
+     "arxiv": "https://arxiv.org/abs/2612.46172",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Glass Inside the Patch: Explaining and Reducing False Alarms of a Diffusion-Based Artifact Detector on Prostate Biopsies",
+     "arxiv": "https://arxiv.org/abs/2612.46827",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "MRI-QRF: An Evidence-Based Framework for Evaluating the Robustness of Classification Models to MRI Quality Degradation in Alzheimer’s Disease Classification",
+     "doi": "https://doi.org/10.3390/tomography0004703263",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "한 데이터에서 잘 나온 점수가 다른 병원이나 다른 촬영 조건에서도 남는지는 별개의 문제입니다. 적외선 안저 영상의 황반 두께 추정은 내부 AUROC 0.891이었지만 외부 코호트에서는 두께 상관이 0.121에 그쳤습니다. 전립선 생검의 artifact 검출기는 패치에 섞인 유리 영역 때문에 정상 조직을 이상하다고 표시했습니다. 평균 점수보다 무엇이 바뀌면 틀리는지를 먼저 적어야 한다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 저자군 3편에서 촬영 조건·장소 이동이라는 같은 실패 조건이 나왔습니다. 1편은 저널입니다.",
+   "lab_action": "랩의 label-free 분류·복원 모델을 다른 현미경이나 다른 날 촬영분으로 따로 평가하고, 빈 배경 비율 구간별 오차표를 만든다."
+  },
+  {
+   "cluster": "측정 예산을 어디에 쓸지 복원과 함께 정하기",
+   "papers": [
+    {
+     "title": "Where Should the Samples Go? Anchor-Guided Joint Reconstruction for Fast Quantitative MRI",
+     "arxiv": "https://arxiv.org/abs/2612.45984",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "QUBO-Based Sparse-View Selection for Industrial CT",
+     "arxiv": "https://arxiv.org/abs/2612.46698",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Noise-Aware Spatial Sampling of Magnetic Flux Leakage Fields With Circular Sensor Arrays",
+     "arxiv": "https://arxiv.org/abs/2612.46394",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "지금까지는 샘플을 고르게 배분한 뒤 복원 알고리즘을 개선하는 경우가 많았습니다. 이 논문들은 어디에 더 잴지를 복원 방법이나 물리 모델과 같이 정합니다. 정량 MRI는 기준 영상에 샘플을 몰아주되 그 영상이 나머지 복원을 이끌 때만 이득이 났고, 산업 CT는 40개 시점(전체의 3.8%)으로 냉각 구멍 36개를 모두 분할했습니다. 균등 sampling은 같은 조건에서 17개였습니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편이 같은 질문을 다루지만 영상 방식이 서로 다르고, MRI의 이득은 통계적으로 경계선입니다.",
+   "lab_action": "FP 조명 각도를 균등, 중심 집중, 복원 오차 기반 선택의 세 가지로 정해 같은 촬영 장수에서 위상 RMSE를 비교한다."
+  },
+  {
+   "cluster": "학습한 prior는 forward model과 분리해 조건이 바뀌어도 쓰기",
+   "papers": [
+    {
+     "title": "Trained Spatiotemporal Regularization for Perfusion MRI Deconvolution",
+     "arxiv": "https://arxiv.org/abs/2612.47095",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "X-Foam: Multi-Energy Computed Tomography with Voronoi Cells",
+     "arxiv": "https://arxiv.org/abs/2612.45742",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Derivative-Informed Operator Learning without Derivative Data",
+     "arxiv": "https://arxiv.org/abs/2612.46102",
+     "importance_tags": [
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "입력 함수나 장비 조건까지 통째로 학습하면 조건이 바뀔 때마다 다시 학습해야 합니다. 관류 MRI 논문은 denoiser를 측정 모델과 따로 학습해 정칙화 항으로만 썼고, 동맥 입력 함수가 달라져도 재학습 없이 정확도를 유지했다고 합니다. X-Foam은 겹치지 않는 3D 셀로 흡수 스펙트럼을 직접 표현합니다. 물리를 식과 표현에 남겨 두면 무엇이 학습에서 온 값인지 추적하기 쉬워집니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편 모두 물리 식을 유지하지만, 관류 MRI 평가는 합성 데이터에 한정됩니다.",
+   "lab_action": "랩 FP 복원에서 denoiser를 정칙화 항으로만 쓴 방식과 end-to-end 망을 조명 NA를 바꿔 가며 비교한다."
+  },
+  {
+   "cluster": "3D 복원의 카메라 추정 오류를 원인별로 떼어 내기",
+   "papers": [
+    {
+     "title": "The Camera That Never Moved: How Wrong Focal Lengths Create False Motion in Feed-Forward 3D Models",
+     "arxiv": "https://arxiv.org/abs/2612.46169",
+     "importance_tags": [
+      "[해부분석]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Separating Look-Alike Places and Aligning Revisits in Feed-Forward 3D Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.46116",
+     "importance_tags": [
+      "[해부분석]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "VDASplat: Feed-Forward Viewpoint-Guided Decoupled Adaptation and Rendering",
+     "arxiv": "https://arxiv.org/abs/2612.45778",
+     "importance_tags": [
+      "[해부분석]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "여러 장의 사진에서 3D를 한 번에 추정하는 모델은 자세가 틀려도 이유를 알기 어려웠습니다. 한 논문은 고정 카메라가 zoom할 때 생기는 가짜 이동의 80~96%가 초점거리 오류로 설명된다고 보였습니다. Odo3R은 똑같이 생긴 방을 하나로 합치는 문제를 odometry(연속 영상에서 잰 이동량)로 풉니다. 즉 3D 모델의 실패를 광학 파라미터와 장면 혼동으로 나눠 고칠 수 있게 됩니다.",
+   "confidence": "Medium",
+   "confidence_note": "3D 복원 3편이 연결되지만 실패 원인과 평가 데이터가 서로 다릅니다.",
+   "lab_action": "랩의 다시점 촬영에 초점거리를 ±3% 일부러 틀리게 넣고 복원 깊이와 자세가 얼마나 움직이는지 표로 만든다."
+  },
+  {
+   "cluster": "광자 하드웨어와 설계 탐색을 시험 가능한 과제로 만들기",
+   "papers": [
+    {
+     "title": "Scalable photonic neural processing on networking chiplets",
+     "arxiv": "https://arxiv.org/abs/2612.45924",
+     "importance_tags": [
+      "[인프라]",
+      "[스케일업]"
+     ]
+    },
+    {
+     "title": "PhotonBench: One LLM Call Is Worth a Thousand Simulations in Photonic Design",
+     "arxiv": "https://arxiv.org/abs/2612.46612",
+     "importance_tags": [
+      "[인프라]",
+      "[스케일업]"
+     ]
+    },
+    {
+     "title": "Displacement-controlled radiative access for polarization-independent phase-change tuning in a silicon-GSST metasurface",
+     "doi": "https://doi.org/10.1088/1361-6463/aed3a4",
+     "importance_tags": [
+      "[인프라]",
+      "[스케일업]"
+     ]
+    }
+   ],
+   "why": "광학 계산과 광학 설계는 개별 소자 시연에 머물기 쉬웠습니다. 광 네트워크 chiplet 논문은 파라미터 1억 개가 넘는 transformer의 행렬 곱을 광 하드웨어에서 실행했고, PhotonBench는 실리콘 photonics 설계 과제 64개로 LLM과 최적화기를 비교합니다. 다만 에너지 효율 수치는 모델링 예측이고 설계 통과율은 시뮬레이션 결과라, 제작한 소자에서 확인된 것과는 구분해야 합니다.",
+   "confidence": "Medium",
+   "confidence_note": "arXiv 2편과 저널 1편이며 하드웨어 실증은 1편뿐입니다.",
+   "lab_action": "랩 메타표면 설계 과제 3개에 Bayesian optimization만 쓴 경우와 LLM이 초기 설계·탐색 범위를 준 경우의 RCWA 호출 수를 비교한다."
+  },
   {
    "cluster": "보이는 후보와 확정할 수 있는 판정 나누기",
    "papers": [
@@ -34,119 +196,50 @@
    "confidence": "Medium",
    "confidence_note": "서로 다른 분야 3편의 초록을 확인했지만 평가축이 같지는 않습니다.",
    "lab_action": "랩 FPM 복원에서 배경 제거 방식 3가지를 바꿔 결함 후보 수가 얼마나 흔들리는지 표로 만든다."
-  },
-  {
-   "cluster": "상전이·손실 조건을 설계에 넣은 메타표면",
-   "papers": [
-    {
-     "title": "Displacement-controlled radiative access for polarization-independent phase-change tuning in a silicon-GSST metasurface",
-     "doi": "https://doi.org/10.1088/1361-6463/aed3a4",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "A High-Contrast VO 2 -Based Multifunctional Metasurface Absorber for Active Optical Switching and Sensing",
-     "doi": "https://doi.org/10.1088/1402-4896/aed3aa",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Design of a Highly Selective Thermal‐Radiation Metasurface and Its Application as a Mid‐Infrared Stealth Coating",
-     "doi": "https://doi.org/10.1002/adts.70625",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    }
-   ],
-   "why": "메타표면은 한 번 만들면 기능이 고정되는 것이 약점입니다. GSST 논문은 결정화하면 흡수가 늘어 공진 대비가 떨어지는 문제를 패턴 변위로 완화하는 조건을 계산했고, VO₂ 논문은 6.94 THz에서 흡수를 0과 1 가까이 전환하는 설계를 냈습니다. 열복사 메타표면은 대역별로 방출을 나눕니다. 실제 시편에서 이 대비가 남는지가 다음 확인 거리입니다.",
-   "confidence": "Medium",
-   "confidence_note": "3편이지만 초록 기준으로 계산·설계 중심이고 파장 대역이 서로 다릅니다.",
-   "lab_action": "RCWA로 GSST 결정화 분율과 제작 치수 오차를 함께 흔들어 공진 대비가 유지되는 영역을 그린다."
-  },
-  {
-   "cluster": "입력 품질과 촬영 프로토콜이 바뀌면 수치를 다시 재기",
-   "papers": [
-    {
-     "title": "MRI-QRF: An Evidence-Based Framework for Evaluating the Robustness of Classification Models to MRI Quality Degradation in Alzheimer’s Disease Classification",
-     "doi": "https://doi.org/10.3390/tomography0004703263",
-     "importance_tags": [
-      "[평가축]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "The DTI-ALPS Index Is Not Interchangeable Between Conventional and Accelerated Deep Learning–Reconstructed Diffusion Tensor Imaging Protocols",
-     "doi": "https://doi.org/10.13104/imri.2026.0042",
-     "importance_tags": [
-      "[평가축]",
-      "[실사용전환]"
-     ]
-    }
-   ],
-   "why": "깨끗한 영상에서 얻은 성능과 정량 지표는 촬영 조건이 바뀌면 그대로 쓰기 어렵습니다. MRI-QRF는 움직임, 잡음, 흐림 등을 세 단계로 넣었는데, 판독 불가 평가가 14%에서 68%까지 늘었고 다중 분류 모델의 견고성은 조합마다 달랐습니다. DTI-ALPS 논문은 제목상 기존 촬영과 딥러닝 가속 촬영의 지수를 서로 바꿔 쓸 수 없다고 말합니다.",
-   "confidence": "Medium",
-   "confidence_note": "1편은 초록, 1편은 제목 기준입니다.",
-   "lab_action": "복원망 전후의 정량값(위상, 두께 등)을 같은 시료에서 Bland–Altman으로 비교하는 항목을 평가표에 추가한다."
-  },
-  {
-   "cluster": "라벨이 부족할 때 물리 모델과 측정 자체를 학습 재료로 쓰기",
-   "papers": [
-    {
-     "title": "Physics-informed transfer learning for rapid polarization-resolved SHG mapping of collagen microstructure in regenerative cartilage",
-     "doi": "https://doi.org/10.1117/1.jbo.32.1.016502",
-     "importance_tags": [
-      "[데이터전환]",
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Spectral-dynamics-guided dual-stage zero-shot denoising for photoacoustic microscopy",
-     "doi": "https://doi.org/10.1016/j.optlastec.2026.117596",
-     "importance_tags": [
-      "[데이터전환]",
-      "[방법전환]"
-     ]
-    }
-   ],
-   "why": "생체 시료는 정답 라벨을 많이 만들기 어렵습니다. P-SHG 논문은 이론 forward model로 만든 합성 stack 14만 개로 먼저 학습하고 실험 stack 64개로 미세 조정해, 픽셀별 fitting이 몇 분 걸리던 콜라겐 방향 지도를 1초 안에 냈습니다. 광음향 현미경 논문은 제목상 학습 데이터 없이 신호 자체의 분광 변화를 이용해 잡음을 제거합니다. 장비 모델이 곧 학습 데이터가 되는 셈입니다.",
-   "confidence": "Low",
-   "confidence_note": "2편이고 광음향 논문은 제목 기준입니다.",
-   "lab_action": "랩 forward model 합성 데이터로 사전학습한 뒤 실험 데이터 0·8·64장 미세 조정의 오차 곡선을 비교한다."
-  },
-  {
-   "cluster": "광학 부품이 계산 복원의 일부를 맡기",
-   "papers": [
-    {
-     "title": "Multidimensional Optical Sensing With a Single Photonic Crystal: Ultra‐High‐Resolution Computational Hyperspectral Imaging and Coherent Diffractive Imaging",
-     "doi": "https://doi.org/10.1002/adom.72254",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Airy4Cam: Quad-Airy PSF enabled interferenceless coded aperture correlation holographic camera for natural-light full-colour 3D imaging",
-     "doi": "https://doi.org/10.37188/lam.2027.039",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    },
-    {
-     "title": "Modeling and calibration of a single-wedge-prism fiber-bundle system for actuated micro-displacement image super-resolution",
-     "doi": "https://doi.org/10.1016/j.optlastec.2026.117493",
-     "importance_tags": [
-      "[방법전환]"
-     ]
-    }
-   ],
-   "why": "카메라와 렌즈로 받은 영상을 나중에 고치는 대신, 광학 부품이 정보를 어떻게 부호화할지를 먼저 정하는 흐름입니다. 광결정 논문은 1차원 광결정과 파워미터로 분광과 결맞음 회절 영상을 함께 다루는 이론을 내고 회전 대칭 개구로 실험했습니다. Airy⁴Cam은 제목상 PSF를 설계한 3D 컬러 촬영이고, 프리즘-광섬유 다발 논문은 부품 보정으로 초해상을 노립니다.",
-   "confidence": "Low",
-   "confidence_note": "초록 확인은 광결정 1편이며 대상도 회전 대칭 개구로 제한적입니다.",
-   "lab_action": "회전 대칭이 아닌 시료를 넣은 시뮬레이션으로 단일 광결정 측정의 복원 가능 범위를 먼저 확인한다."
   }
  ],
  "insights": [
+  {
+   "title": "3D 복원이 틀리면 초점거리부터 의심해 볼 만합니다",
+   "claim": "고정 카메라를 zoom했을 때 feed-forward 3D 모델은 카메라가 앞으로 갔다고 추정했습니다. 디지털 zoom 실험에서는 이 가짜 이동의 80~96%가 초점거리 오류만으로 예측됐고, 광학 zoom 렌즈에서는 55~74%였습니다. 같은 렌즈의 여러 영상에서 초점거리를 평균해 다시 넣으면 정답 없이도 자세 정확도가 올랐습니다. 우리 광학계에서도 보정값을 모델 추정에 맡기지 말고 따로 재서 넣는 것이 먼저라고 생각합니다.",
+   "confidence": "Medium",
+   "papers": [
+    {
+     "title": "The Camera That Never Moved: How Wrong Focal Lengths Create False Motion in Feed-Forward 3D Models",
+     "arxiv": "https://arxiv.org/abs/2612.46169"
+    }
+   ]
+  },
+  {
+   "title": "불확실도와 평균 점수는 외부 데이터에서 다시 확인해야 합니다",
+   "claim": "안저 영상 연구는 모델 15개의 평균이 정확도를 좌우했고, 불확실도가 높은 사례를 넘기는 방식은 예측 두께를 그냥 쓰는 것보다 나을 게 없었습니다. 저유병률 시험군 안에서는 상수 중앙값 예측이 모든 모델보다 좋았습니다. 랩에서도 상수 예측 같은 가장 단순한 baseline을 표에 함께 넣어야 합니다.",
+   "confidence": "Medium",
+   "papers": [
+    {
+     "title": "Macular Thickness and Centre-Involving Diabetic Macular Edema from Infrared Fundus Images: A Controlled Benchmark of OCT-Supervised Methods on Public Data",
+     "arxiv": "https://arxiv.org/abs/2612.46172"
+    },
+    {
+     "title": "Glass Inside the Patch: Explaining and Reducing False Alarms of a Diffusion-Based Artifact Detector on Prostate Biopsies",
+     "arxiv": "https://arxiv.org/abs/2612.46827"
+    }
+   ]
+  },
+  {
+   "title": "어디를 더 잴지는 복원이 그 정보를 쓸 때만 의미가 있습니다",
+   "claim": "정량 MRI에서 기준 영상에 샘플을 몰아준 배분은, 기준 영상이 다른 영상 복원을 안내하지 않으면 균등 배분보다 나빴습니다. 안내를 켜면 MAE가 T1 16.55 대 17.42 ms로 낮아졌지만 차이는 경계선 수준입니다. FP 조명 설계에서도 sampling 패턴과 복원망을 따로 평가하면 결론이 뒤집힐 수 있습니다.",
+   "confidence": "Low",
+   "papers": [
+    {
+     "title": "Where Should the Samples Go? Anchor-Guided Joint Reconstruction for Fast Quantitative MRI",
+     "arxiv": "https://arxiv.org/abs/2612.45984"
+    },
+    {
+     "title": "QUBO-Based Sparse-View Selection for Industrial CT",
+     "arxiv": "https://arxiv.org/abs/2612.46698"
+    }
+   ]
+  },
   {
    "title": "복원 영상 옆에 ‘확정하지 못한 것’ 칸 두기",
    "claim": "FPM 펠리클 논문은 합성 NA 0.5715라는 계산값과 실제로 확인한 해상도를 따로 적었습니다. MATLAB과 Python 진폭 차이는 0.323%로 작았는데도 결함 후보 수는 배경 제거 방식에 민감했습니다. 코드가 일치해도 판정이 안정한 것은 아니라는 점이 우리에게 바로 적용됩니다.",
@@ -161,65 +254,55 @@
      "doi": "https://doi.org/10.1111/1754-9485.70251"
     }
    ]
-  },
-  {
-   "title": "합성 사전학습 + 소량 실측 미세조정은 물리 식이 있을 때 먼저 시험하기",
-   "claim": "P-SHG 논문은 실험 stack 64개만 추가해 빠른 지도를 만들었고, 비교 기준은 픽셀별 이론 fitting이었습니다. 기준이 독립 정답이 아니라 fitting 결과라는 점과 돼지 4마리라는 표본 범위는 감안해야 합니다. 매끈해진 지도(total variation 감소)가 실제 구조를 지운 것은 아닌지도 봐야 합니다.",
-   "confidence": "Low",
-   "papers": [
-    {
-     "title": "Physics-informed transfer learning for rapid polarization-resolved SHG mapping of collagen microstructure in regenerative cartilage",
-     "doi": "https://doi.org/10.1117/1.jbo.32.1.016502"
-    }
-   ]
-  },
-  {
-   "title": "사람이 못 읽는 영상에서 모델 점수가 높으면 의심하기",
-   "claim": "MRI-QRF에서 심한 열화 영상의 68%가 판독 불가였는데, 이진 분류는 대부분의 열화 조합에서 성능을 잘 유지한 것으로 나옵니다. 모델이 강건한 것일 수도 있지만 병변과 무관한 단서를 쓰는 것일 수도 있습니다. 어느 쪽인지는 초록만으로 알 수 없습니다.",
-   "confidence": "Low",
-   "papers": [
-    {
-     "title": "MRI-QRF: An Evidence-Based Framework for Evaluating the Robustness of Classification Models to MRI Quality Degradation in Alzheimer’s Disease Classification",
-     "doi": "https://doi.org/10.3390/tomography0004703263"
-    }
-   ]
   }
  ],
  "research_topics": [
   {
-   "title": "FPM 결함 후보의 전처리 민감도 지도",
-   "claim": "펠리클 논문의 후보 수 흔들림을 랩 FPM 데이터에서 재현하고, 어떤 후보가 전처리와 무관하게 남는지 정합니다.",
-   "protocol": "1주차: 기존 FPM stack 1개 선택 → 배경 제거 3종 × threshold 3단계 → 후보 위치의 일치율 표. 일치율이 낮으면 그 자체가 판정 금지 조건이 됩니다.",
+   "title": "초점거리·보정 오차의 영향 곡선",
+   "claim": "보정 파라미터를 일부러 흔들어 3D·위상 복원 결과가 어디서부터 가짜 구조를 만드는지 정합니다.",
+   "protocol": "1주차: 고정 시료 1개를 촬영 → 초점거리·조명 각도를 −3~+3%로 5단계 변화 → 깊이·위상·추정 자세 변화량 표. 영향이 작아도 보정 허용 오차가 남습니다.",
    "supporting_papers": [
     {
-     "title": "Wide-field visible-light Fourier ptychographic microscopy for complex-signal inspection of a full-size EUV pellicle",
-     "doi": "https://doi.org/10.1117/1.jmm.25.4.044405"
+     "title": "The Camera That Never Moved: How Wrong Focal Lengths Create False Motion in Feed-Forward 3D Models",
+     "arxiv": "https://arxiv.org/abs/2612.46169"
     }
    ]
   },
   {
-   "title": "복원망 전후 정량값의 교환 가능성 시험",
-   "claim": "딥러닝 복원·가속 촬영이 PSNR은 올려도 알고 싶은 정량값을 옮기는지 확인합니다.",
-   "protocol": "1주차: 위상 영상 20 FOV를 full/감축 조명으로 복원 → 세포 건조질량·두께의 평균 차이와 95% 일치 한계 계산 → 허용 오차와 비교. 실패하면 허용 가속 배율의 상한을 적습니다.",
+   "title": "FP 조명 배분과 복원의 결합 ablation",
+   "claim": "같은 촬영 장수에서 조명 배분과 복원 방식 중 어느 쪽이 성능을 정하는지 나눠 봅니다.",
+   "protocol": "1주차: 배분 3종(균등, 저주파 집중, 오차 기반 선택) × 복원 2종(안내 있음/없음) → 위상 RMSE와 분해능, seed 3개. 차이가 없으면 조명 감축 상한을 적습니다.",
    "supporting_papers": [
     {
-     "title": "The DTI-ALPS Index Is Not Interchangeable Between Conventional and Accelerated Deep Learning–Reconstructed Diffusion Tensor Imaging Protocols",
-     "doi": "https://doi.org/10.13104/imri.2026.0042"
+     "title": "Where Should the Samples Go? Anchor-Guided Joint Reconstruction for Fast Quantitative MRI",
+     "arxiv": "https://arxiv.org/abs/2612.45984"
+    },
+    {
+     "title": "QUBO-Based Sparse-View Selection for Industrial CT",
+     "arxiv": "https://arxiv.org/abs/2612.46698"
+    },
+    {
+     "title": "Noise-Aware Spatial Sampling of Magnetic Flux Leakage Fields With Circular Sensor Arrays",
+     "arxiv": "https://arxiv.org/abs/2612.46394"
+    }
+   ]
+  },
+  {
+   "title": "장소 이동 stress test를 랩 표준 평가표로",
+   "claim": "새 장비·새 날짜 데이터에서 모델과 상수 baseline의 차이가 남는지 확인합니다.",
+   "protocol": "1주차: 기존 label-free 데이터 1종을 촬영일 기준으로 분할 → 내부/외부 성능, 상수 예측, 배경 비율 구간별 오차를 한 표에 기록합니다.",
+   "supporting_papers": [
+    {
+     "title": "Macular Thickness and Centre-Involving Diabetic Macular Edema from Infrared Fundus Images: A Controlled Benchmark of OCT-Supervised Methods on Public Data",
+     "arxiv": "https://arxiv.org/abs/2612.46172"
+    },
+    {
+     "title": "Glass Inside the Patch: Explaining and Reducing False Alarms of a Diffusion-Based Artifact Detector on Prostate Biopsies",
+     "arxiv": "https://arxiv.org/abs/2612.46827"
     },
     {
      "title": "MRI-QRF: An Evidence-Based Framework for Evaluating the Robustness of Classification Models to MRI Quality Degradation in Alzheimer’s Disease Classification",
      "doi": "https://doi.org/10.3390/tomography0004703263"
-    }
-   ]
-  },
-  {
-   "title": "forward model 합성 사전학습의 실측 라벨 절감 곡선",
-   "claim": "P-SHG 방식을 랩의 역문제 하나에 옮겨 실측 데이터가 몇 장부터 효과를 내는지 봅니다.",
-   "protocol": "1주차: 합성 1만 장 사전학습 → 실측 0·8·32·64장 미세 조정 → 독립 시편 오차. 합성 전용과 실측 전용을 baseline으로 둡니다.",
-   "supporting_papers": [
-    {
-     "title": "Physics-informed transfer learning for rapid polarization-resolved SHG mapping of collagen microstructure in regenerative cartilage",
-     "doi": "https://doi.org/10.1117/1.jbo.32.1.016502"
     }
    ]
   }
