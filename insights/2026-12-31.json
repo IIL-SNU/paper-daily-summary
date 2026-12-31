@@ -1,9 +1,42 @@
 {
  "date": "2026-12-31",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
   {
-   "cluster": "데이터에 맞는 복원과 맞는 답을 따로 확인하기",
+   "cluster": "평가에 새어 들어간 정보를 빼고 점수를 다시 매기기",
+   "papers": [
+    {
+     "title": "What Honest Evaluation Changes in Few-View Gaussian Splatting: Poses, Protocols and Geometry",
+     "arxiv": "https://arxiv.org/abs/2612.47553",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Beyond Saturated Validation: Auditing File Format Shortcuts and External Transfer Gaps in Paediatric Pneumonia Classifiers",
+     "arxiv": "https://arxiv.org/abs/2612.47371",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Beyond Global Noise Matching: Regional Noise Magnitude in Low-Dose CT Robustness Assessment of Lung Nodule Detection",
+     "arxiv": "https://arxiv.org/abs/2612.47995",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "점수가 좋아도 평가 절차가 정답 쪽 정보를 빌려 썼다면 실제 성능은 다릅니다. few-view splatting은 test 영상까지 넣어 구한 자세를 쓸 때 손실이 숨었고, 폐렴 X선 데이터는 파일 메타데이터만으로 AUC 0.9996이 나왔습니다. 저선량 CT에서는 잡음의 위치별 세기를 어떻게 모의하느냐에 따라 검출기 견고성 추정이 달라졌습니다. 무엇을 미리 알려 줬는지 적지 않은 점수는 비교하기 어렵다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 영상 분야 3편이 모두 통제 실험으로 평가 절차의 영향을 쟀습니다.",
+   "lab_action": "랩 복원 benchmark에서 보정·정합을 test 측정까지 넣어 한 경우와 훈련 측정만 쓴 경우를 나란히 표로 만든다."
+  },
+  {
+   "cluster": "작은 잔차·높은 PSNR 뒤에 남는 물체 오차 찾기",
    "papers": [
     {
      "title": "Background-Model Mismatch in Geometry-Prior-Guided GPR Permittivity Imaging",
@@ -22,242 +55,174 @@
      ]
     },
     {
-     "title": "Geometric Constraints in Low-Count PET Reconstruction: A Narrative Review and Critical Appraisal of FlowPET",
-     "doi": "https://doi.org/10.31916/sjmi2026-02-09",
+     "title": "TCGSB: Tooth Contour-Guided Schrödinger Bridge for Anatomy-Preserving Motion Artifact Correction in Oral CBCT",
+     "arxiv": "https://arxiv.org/abs/2612.48302",
      "importance_tags": [
       "[평가축]",
       "[경고신호]"
      ]
     }
    ],
-   "why": "측정과 잘 맞으면 복원도 맞다고 보기 쉽습니다. 그런데 GPR 반전의 외부 관측 4건은 모두 파형 오차가 줄면서 모델 RMSE는 커졌고, 음이온 빔 단층영상의 1 mm 이동은 전체 잔차 경보를 울리지 않았습니다. FlowPET 비평도 표의 PSNR과 병변 보존·재현 가능성은 별개라고 짚습니다. 오늘 세 편은 ‘잔차가 작다’ 다음에 무엇을 더 볼지를 묻습니다.",
+   "why": "측정과 잘 맞거나 픽셀 점수가 높으면 복원이 맞다고 보기 쉽습니다. 그런데 GPR 반전의 외부 관측 4건은 모두 파형 오차가 줄면서 모델 RMSE는 커졌고, 음이온 빔 단층영상의 1 mm 횡이동은 전체 잔차 경보가 놓쳤습니다. CBCT 운동 보정 논문은 PSNR·SSIM이 치수처럼 작은 구조의 보존을 잘 못 본다고 짚고 분할 지표로 따로 잽니다. 과제에 필요한 구조를 직접 재야 한다는 말입니다.",
    "confidence": "Medium",
-   "confidence_note": "초록 3편을 확인했지만 분야가 서로 다르고 GPR·빔 연구는 시뮬레이션 중심입니다.",
-   "lab_action": "랩 복원 코드에서 배경 굴절률이나 PSF를 일부러 틀리게 넣고, 측정 잔차와 물체 RMSE가 반대로 움직이는 조건을 격자로 찾는다."
+   "confidence_note": "3편이 같은 방향이지만 GPR·빔 연구는 시뮬레이션 중심입니다.",
+   "lab_action": "홀로그래피 복원에서 측정 잔차, 위상 RMSE, 작은 구조 검출률을 한 그래프에 놓고 서로 어긋나는 조건을 찾는다."
   },
   {
-   "cluster": "정답이 없을 때 영상 방법을 과제 기준으로 비교하기",
+   "cluster": "Gaussian splatting의 기하를 렌더 오차 밖의 단서로 붙잡기",
    "papers": [
     {
-     "title": "Information limits on regression-without-truth evaluation of quantitative imaging methods",
-     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22412",
+     "title": "Patronus: Lighting as Geometric Supervision for 3D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.47729",
      "importance_tags": [
-      "[평가축]",
-      "[통합정리]"
+      "[방법전환]"
      ]
     },
     {
-     "title": "EQUIP-RPT: a framework for objective evaluation of quantitative imaging methods in radiopharmaceutical therapies",
-     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22404",
+     "title": "ChartSplat: Local Geometry from Correspondences for Feedforward Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.48076",
      "importance_tags": [
-      "[평가축]",
-      "[통합정리]"
+      "[방법전환]"
      ]
     },
     {
-     "title": "Deep Learning for Low-Dose CT and Low-Count PET: Reconstruction Models, Image Restoration, and Evaluation Priorities",
-     "doi": "https://doi.org/10.31916/sjmi2026-02-10",
+     "title": "CoSplat: Complementary Surface Geometry Learning for Generalizable Surface Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.48844",
      "importance_tags": [
-      "[평가축]",
-      "[통합정리]"
+      "[방법전환]"
      ]
     }
    ],
-   "why": "새 복원법을 임상이나 현장에서 평가하려면 참값이 없는 경우가 많습니다. CRB 분석은 표본이 충분하면 참값 없이도 방법 순위를 맞힐 확률이 100%에 가까워질 수 있다고 계산했고, EQUIP-RPT는 정량 과제, 촬영 조건, 정보 추출, 평가 지표를 먼저 정하라고 합니다. 저선량 CT·저계수 PET 종설도 겉보기 유사도만으로는 작은 병변 보존을 말할 수 없다고 정리합니다.",
-   "confidence": "Medium",
-   "confidence_note": "초록 3편 확인. 다만 CRB 결과는 특정 RWT 가정 아래의 수치 연구입니다.",
-   "lab_action": "홀로그래피 복원 두세 가지를 PSNR 대신 위상 step 높이, 세포 dry mass 같은 과제 오차로 다시 순위 매기고, 순위가 바뀌는지 표로 만든다."
-  },
-  {
-   "cluster": "파면 센서의 비선형·성긴 측정을 복원으로 메우기",
-   "papers": [
-    {
-     "title": "Review of machine learning for pyramid wavefront sensor reconstruction in adaptive optics systems",
-     "doi": "https://doi.org/10.1117/1.jatis.12.4.040901",
-     "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "Learning full-field optical aberration correction from sparse wavefront measurements",
-     "doi": "https://doi.org/10.1364/oe.623508",
-     "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "Enhancing Sustainable Development Goals through High-Precision Adaptive Optics: Zonal vs Modal Approaches",
-     "doi": "https://doi.org/10.24996/ijs.2026.67.12.28",
-     "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
-     ]
-    }
-   ],
-   "why": "pyramid 파면 센서는 민감하지만 수차가 커지면 비선형이 되고, 빛을 흔들어 선형 범위를 넓히면 민감도를 잃습니다. 종설은 학습 복원으로 이 변조를 없애려는 연구를 데이터·구조·검증으로 나눠 정리합니다. 성긴 파면 측정에서 전체 시야 수차를 학습으로 보정하는 논문과 zonal/modal 복원 시뮬레이션 비교도 같은 날 나왔습니다. 측정 장치를 단순하게 두는 대가를 계산이 얼마나 갚는지가 쟁점입니다.",
-   "confidence": "Low",
-   "confidence_note": "초록은 2편이고 성긴 측정 논문은 제목 기준, 시뮬레이션 비교는 조건이 제한적입니다.",
-   "lab_action": "Zernike 수차를 0.2~3 rad로 바꾸고 측정점을 100·50·25%로 줄인 시뮬레이션에서 modal, zonal, 작은 신경망의 잔차를 비교한다."
-  },
-  {
-   "cluster": "광학 소자에 영상 처리 기능을 겹쳐 싣기",
-   "papers": [
-    {
-     "title": "Tunable dielectric metasurface for dual function of optical edge detection and bright-field imaging",
-     "doi": "https://doi.org/10.1088/1361-6463/aed3ec",
-     "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "All-dielectric metasurface encoding array for cross-band infrared spectral imaging",
-     "doi": "https://doi.org/10.1364/oe.621035",
-     "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
-     ]
-    },
-    {
-     "title": "Misalignment-resilient mode sorting for helico-conical beams based on diffractive neural network in the Fourier domain",
-     "doi": "https://doi.org/10.1016/j.optcom.2026.134162",
-     "importance_tags": [
-      "[방법전환]",
-      "[실사용전환]"
-     ]
-    }
-   ],
-   "why": "보통 메타표면 하나는 기능 하나를 고정해서 합니다. moiré 이중 메타표면 논문은 한 층을 돌려 edge detection 분해능을 1.81~4.01 μm로 바꾸면서 명시야 영상도 같은 시야에서 얻습니다. 분광 영상용 부호화 배열과 정렬 오차에 강한 회절 신경망 모드 분리는 제목 기준입니다. 소자 성능보다 회전·정렬 오차를 얼마나 견디는지가 실사용을 가릅니다.",
-   "confidence": "Low",
-   "confidence_note": "초록을 확인한 것은 moiré 메타표면 1편뿐이고 2편은 제목 기준입니다.",
-   "lab_action": "두 층 위상판 시뮬레이션에 횡방향 어긋남과 회전 오차를 넣고 edge 분해능과 대비가 절반이 되는 허용 오차를 구한다."
-  },
-  {
-   "cluster": "전문가 주석이 붙은 병리·CT 공개 데이터 늘리기",
-   "papers": [
-    {
-     "title": "A Pixel-level Annotated H&E Image Dataset of Tumor Innervation Phenotypes in Oral Squamous Cell Carcinoma",
-     "doi": "https://doi.org/10.1038/s41597-026-08686-y",
-     "importance_tags": [
-      "[인프라]",
-      "[데이터전환]"
-     ]
-    },
-    {
-     "title": "A region-level H&E histopathology image dataset for bone and soft tissue tumors",
-     "doi": "https://doi.org/10.1038/s41597-026-08483-7",
-     "importance_tags": [
-      "[인프라]",
-      "[데이터전환]"
-     ]
-    },
-    {
-     "title": "A clinical dataset of breast cancer pathological images for gland segmentation and classification",
-     "doi": "https://doi.org/10.1038/s41597-026-08931-4",
-     "importance_tags": [
-      "[인프라]",
-      "[데이터전환]"
-     ]
-    },
-    {
-     "title": "DICOM-harmonized anatomy and pathology annotations for the National Lung Screening Trial cohort",
-     "doi": "https://doi.org/10.1038/s41597-026-08883-9",
-     "importance_tags": [
-      "[인프라]",
-      "[데이터전환]"
-     ]
-    },
-    {
-     "title": "A Paired Head CT-MRI Dataset for Cross-Modality Image Synthesis",
-     "doi": "https://doi.org/10.1038/s41597-026-08901-w",
-     "importance_tags": [
-      "[인프라]",
-      "[데이터전환]"
-     ]
-    }
-   ],
-   "why": "방법 비교가 안 되던 영역에 데이터가 채워지고 있습니다. 구강암 신경 분포 H&E, 희귀 골·연부종양 2,252개 영역, 유선 분할 1,420장, NLST CT 주석, 머리 CT–MRI 짝 120명이 같이 올라왔습니다. 신경 분할 Dice가 종양보다 훨씬 낮다는 보고처럼 작고 드문 구조가 아직 어렵다는 것도 드러납니다.",
+   "why": "렌더 영상이 같아 보이는 Gaussian 배치는 여러 가지라서, 영상 오차만 줄이면 표면이 틀려도 색이 보상해 버립니다. Patronus는 그림자가 없는 곳은 광원까지 가리는 것이 없다는 사실로 떠다니는 점을 줄였고, ChartSplat은 대응점 주변의 국소 평면을, CoSplat은 법선과 접평면 깊이를 감독에 씁니다. 물리·기하 단서를 loss에 넣는 방향입니다.",
    "confidence": "High",
-   "confidence_note": "서로 다른 데이터 논문 5편의 초록을 확인했습니다. 다만 모델 성능 흐름이 아니라 데이터 공개 흐름입니다.",
-   "lab_action": "PAIR-BST와 GZMH-GLAND를 내려받아 랩의 염색 정규화·가상 염색 전처리가 기관 밖 분할·분류 성능을 바꾸는지 환자 단위 split으로 잰다."
+   "confidence_note": "서로 다른 저자군 3편이 같은 모호성을 문제로 삼습니다. 모두 저자 보고 결과입니다.",
+   "lab_action": "투과 3D 복원에도 ‘신호가 지나간 경로는 비어 있다’ 같은 음성 제약을 넣고 missing cone 영역 오차가 줄는지 ablation한다."
+  },
+  {
+   "cluster": "약한 측정 둘을 물리적 역할에 맞게 섞어 깊이 얻기",
+   "papers": [
+    {
+     "title": "When RGB goes blind: Robust Depth Estimation via Event-LiDAR Fusion",
+     "arxiv": "https://arxiv.org/abs/2612.47901",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Physical-Prior-Guided Camera-Sonar Fusion for Underwater Metric Depth Estimation",
+     "arxiv": "https://arxiv.org/abs/2612.48226",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Keep the Detail, Leave the Light: RGB-NIR Fusion for Depth at Night and under Overexposure",
+     "arxiv": "https://arxiv.org/abs/2612.48091",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "센서를 하나 더 붙인다고 항상 좋아지지는 않습니다. RGB-NIR 논문은 시험한 경우의 28%에서 섞은 결과가 각 입력보다 나빴고, 그래서 밝기의 완만한 성분은 RGB에서, 세부는 두 대역에서 가져옵니다. event-LiDAR는 둘 다 성긴 점을 RGB 깊이 모델의 지식으로 메우고, 카메라-sonar는 음향 세기에서 경사 prior를 유도합니다. 어떤 성분을 어느 센서에 맡길지가 설계 변수입니다.",
+   "confidence": "Medium",
+   "confidence_note": "3편이 같은 질문을 다루지만 센서 조합과 평가 데이터가 제각각입니다.",
+   "lab_action": "두 조명 파장 위상 복원에서 저주파와 고주파를 서로 다른 채널에 맡기는 결합을 단순 평균과 비교한다."
+  },
+  {
+   "cluster": "카메라 배율·장비 상태가 바뀌어도 거리와 보정이 유지되는지 확인",
+   "papers": [
+    {
+     "title": "Does Zooming In Move the Camera? Testing the Focal-Length Invariance of Metric Spatial Answers in Vision-Language Models",
+     "arxiv": "https://arxiv.org/abs/2612.47983",
+     "importance_tags": [
+      "[평가축]",
+      "[해부분석]"
+     ]
+    },
+    {
+     "title": "Towards Generalizable and Explainable End-to-End Sensor Self-Calibration for Safer Vehicle Perception",
+     "arxiv": "https://arxiv.org/abs/2612.49116",
+     "importance_tags": [
+      "[평가축]",
+      "[해부분석]"
+     ]
+    }
+   ],
+   "why": "영상을 잘라 확대해도 물체까지의 실제 거리는 그대로입니다. 그런데 공개 VLM 6종은 확대한 영상에서 거리를 일관되게 짧게 답했고, 화각을 알려 줘도 이 편향이 남았습니다. 자율주행 self-calibration 논문은 운행 중 흔들림과 온도로 바뀌는 내부·외부 파라미터를 함께 추정합니다. 라벨 없이 불변량으로 검사할 수 있다는 점이 쓸모 있습니다.",
+   "confidence": "Low",
+   "confidence_note": "2편이며 과제가 달라 연결은 ‘보정 의존성’ 수준입니다.",
+   "lab_action": "같은 시료를 배율만 바꿔 복원하고 정량 위상·길이 값이 변하는 폭을 라벨 없는 점검 지표로 만든다."
   }
  ],
  "insights": [
   {
-   "title": "잔차 경보 하나로는 복원을 믿을 수 없다",
-   "claim": "음이온 빔 연구는 카메라 7대 배치가 15대와 거의 같은 envelope 오차(0.4555% 대 0.4409%)를 냈습니다. 그런데 1 mm 횡이동은 전체 잔차 경보가 놓쳤고, 변위 대조를 따로 해야 잡혔습니다. GPR에서도 배경 매질이 틀리면 갱신 영역 밖 오차는 아예 고쳐지지 않았습니다. 측정 수를 줄일 때는 평균 오차와 함께 ‘어떤 고장을 놓치는가’를 같이 봐야 합니다.",
+   "title": "few-view 3D 평가는 자세를 어디서 구했는지부터 적어야 합니다",
+   "claim": "4,244회 실험에서 test 영상까지 써서 구한 자세를 훈련 영상 추정치로 바꾸자, 시점이 늘수록 손실이 커졌습니다. LLFF 9장에서 0.93 dB, Mip-NeRF 360 48장에서 3.07 dB입니다. 자세 오차 자체가 커지지 않았는데도 그랬습니다. 랩의 다시점 복원 비교에도 같은 점검이 필요합니다.",
    "confidence": "Medium",
    "papers": [
     {
-     "title": "Regional Reconstruction and Camera Layout Optimization for Visible Tomography of Large-Area Negative Ion Beams Under Restricted Viewing Conditions",
-     "doi": "https://doi.org/10.3390/photonics0004762265"
-    },
-    {
-     "title": "Background-Model Mismatch in Geometry-Prior-Guided GPR Permittivity Imaging",
-     "doi": "https://doi.org/10.54097/7y1kdb48"
+     "title": "What Honest Evaluation Changes in Few-View Gaussian Splatting: Poses, Protocols and Geometry",
+     "arxiv": "https://arxiv.org/abs/2612.47553"
     }
    ]
   },
   {
-   "title": "배치 최적화는 평균 오차가 아니라 고장 검출까지 넣어서",
-   "claim": "빔 단층영상 논문은 15대에서 한 대씩 빼는 탐욕 탐색으로 7대를 골랐고, 가능한 7대 조합 4887개 중 1위였습니다. 랩의 조명 각도나 coded mask 선택에도 그대로 옮길 수 있는 절차입니다. 다만 aperture 배치와 발산각을 안다는 템플릿 가정이 성능을 받치고 있어, 가정이 틀릴 때의 결과는 따로 필요합니다.",
-   "confidence": "Low",
+   "title": "내부 검증 0.99는 모델 순위를 거의 알려 주지 않습니다",
+   "claim": "폐렴 연구에서는 모든 망의 validation AUC가 0.995~0.999였는데 seed만 바꿔도 test AUC가 9.7점까지 흔들렸습니다. 앙상블은 내부 0.986에서 외부 0.722가 됐고 선별 임계값은 폐렴 170건 중 1건만 잡았습니다. 포화된 내부 점수 대신 외부 데이터와 seed 분산을 함께 봐야 합니다.",
+   "confidence": "Medium",
    "papers": [
     {
-     "title": "Regional Reconstruction and Camera Layout Optimization for Visible Tomography of Large-Area Negative Ion Beams Under Restricted Viewing Conditions",
-     "doi": "https://doi.org/10.3390/photonics0004762265"
+     "title": "Beyond Saturated Validation: Auditing File Format Shortcuts and External Transfer Gaps in Paediatric Pneumonia Classifiers",
+     "arxiv": "https://arxiv.org/abs/2612.47371"
     }
    ]
   },
   {
-   "title": "참값이 없어도 순위는 매길 수 있지만 표본 수가 조건이다",
-   "claim": "CRB 분석에서는 성능이 비슷한 방법도 표본이 충분히 크면 참값 없이 올바른 순위를 고를 수 있었습니다. 뒤집어 말하면 표본이 작으면 순위표를 믿기 어렵습니다. EQUIP-RPT처럼 과제와 평가 지표를 먼저 정하고, 필요한 표본 수를 계산한 뒤 비교하는 순서가 맞아 보입니다.",
+   "title": "잡음 모의는 평균 세기보다 위치별 분포가 문제입니다",
+   "claim": "저선량 CT에서 균일 잡음 모델은 폐 영역 잡음을 23~25% 과대평가했습니다. 폐 잡음을 맞추자 검출 지표 차이가 -0.0306에서 -0.0025로 줄었습니다. 랩에서 합성 데이터로 견고성을 주장할 때는 관심 영역의 잡음이 실측과 맞는지 먼저 보여야 합니다.",
    "confidence": "Medium",
    "papers": [
     {
-     "title": "Information limits on regression-without-truth evaluation of quantitative imaging methods",
-     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22412"
-    },
-    {
-     "title": "EQUIP-RPT: a framework for objective evaluation of quantitative imaging methods in radiopharmaceutical therapies",
-     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22404"
+     "title": "Beyond Global Noise Matching: Regional Noise Magnitude in Low-Dose CT Robustness Assessment of Lung Nodule Detection",
+     "arxiv": "https://arxiv.org/abs/2612.47995"
     }
    ]
   }
  ],
  "research_topics": [
   {
-   "title": "배경 모델이 틀렸을 때의 ‘잔차–물체 오차’ 지도",
-   "claim": "회절 단층영상에서 배경 굴절률과 층 구조를 틀리게 주고, 파형(측정) 잔차와 굴절률 RMSE가 언제 반대로 가는지 찾습니다.",
-   "protocol": "1주차: 2D Born/다중산란 시뮬레이터 → 배경 굴절률 오차 4단계 × 갱신 영역 2종 → 측정 잔차와 RMSE 산점도. 어긋남이 없으면 허용 오차 표가 남습니다.",
+   "title": "보정 누출 점검표 만들기",
+   "claim": "다시점·다각도 복원에서 test 측정이 자세·조명 보정에 쓰였는지에 따라 점수가 얼마나 달라지는지 잽니다.",
+   "protocol": "1주차: 랩 다각도 데이터 1세트 → 보정을 전체 측정/훈련 측정만으로 두 번 수행 → 시점 수 3단계에서 PSNR·위상 RMSE 비교. 차이가 없으면 그 상한을 보고 양식에 남깁니다.",
    "supporting_papers": [
     {
-     "title": "Background-Model Mismatch in Geometry-Prior-Guided GPR Permittivity Imaging",
-     "doi": "https://doi.org/10.54097/7y1kdb48"
+     "title": "What Honest Evaluation Changes in Few-View Gaussian Splatting: Poses, Protocols and Geometry",
+     "arxiv": "https://arxiv.org/abs/2612.47553"
     }
    ]
   },
   {
-   "title": "조명 각도 솎아내기를 고장 검출 기준으로 다시 하기",
-   "claim": "Fourier ptychography 조명 각도를 탐욕 탐색으로 줄이되, 선택 기준에 복원 오차와 위치·밝기 이상 검출률을 함께 넣습니다.",
-   "protocol": "1주차: LED 배열 시뮬레이션 → 각도 제거 순서를 두 기준으로 각각 산출 → 1 px 시편 이동, LED 밝기 5% 변화의 검출률 비교.",
+   "title": "관심 영역 잡음을 맞춘 합성 데이터 검증",
+   "claim": "합성 잡음의 위치별 분산을 실측과 맞췄을 때 복원·검출 결론이 바뀌는지 봅니다.",
+   "protocol": "1주차: 암영상·평탄장 촬영으로 분산 지도 추정 → 균일 Gaussian, 신호 의존, 분산 지도 모델 3종으로 합성 → 같은 복원망의 오차 순위 비교.",
    "supporting_papers": [
     {
-     "title": "Regional Reconstruction and Camera Layout Optimization for Visible Tomography of Large-Area Negative Ion Beams Under Restricted Viewing Conditions",
-     "doi": "https://doi.org/10.3390/photonics0004762265"
+     "title": "Beyond Global Noise Matching: Regional Noise Magnitude in Low-Dose CT Robustness Assessment of Lung Nodule Detection",
+     "arxiv": "https://arxiv.org/abs/2612.47995"
     }
    ]
   },
   {
-   "title": "참값 없는 복원 비교에 필요한 표본 수 추정",
-   "claim": "위상 영상 복원법들을 과제 지표로 비교할 때 RWT 방식이 몇 개 시료부터 순위를 맞히는지 시뮬레이션합니다.",
-   "protocol": "1주차: 참값을 아는 합성 세포 세트에서 방법 3개의 순위 확정 → 표본 10·50·200개로 RWT 추정 → 정답 순위 일치율 곡선.",
+   "title": "광선이 지나간 곳은 비어 있다는 제약의 투과 영상 버전",
+   "claim": "그림자 일관성 아이디어를 각도 제한 단층영상의 배경 억제 항으로 옮깁니다.",
+   "protocol": "1주차: 2D 위상물체 시뮬레이션 → 감쇠·위상 지연이 0인 광선 영역을 마스크로 만들어 loss에 추가 → 각도 범위 60/90/120도에서 배경 오차 비교.",
    "supporting_papers": [
     {
-     "title": "Information limits on regression-without-truth evaluation of quantitative imaging methods",
-     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22412"
+     "title": "Patronus: Lighting as Geometric Supervision for 3D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.47729"
     }
    ]
   }

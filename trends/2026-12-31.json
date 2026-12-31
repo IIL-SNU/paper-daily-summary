@@ -1,49 +1,37 @@
 {
  "date": "2026-12-31",
  "source_listing_date": "2026-12-31",
- "source_mode": "journal-only",
- "note": "/new listing이 5개 카테고리 모두 2026-12-30이라 arXiv 미발행. Crossref 9개 쿼리와 OpenAlex works --days 1, 기존 브리핑 DOI 29건과 2026년 이전 발행분 12건 제외. 437건 중 113건 배정(25.9%, 40% 점검 기준 미만: 저널 키워드 검색의 잡음).",
- "arxiv_gate": {
-  "checked_categories": [
-   "cs.LG",
-   "cs.CV",
-   "cs.AI",
-   "eess.IV",
-   "eess.SP"
-  ],
-  "listing_date_observed": "2026-12-30",
-  "post_date": "2026-12-31",
-  "action": "arXiv 섹션 미발행, journal-only 발행"
- },
+ "source_mode": "new",
+ "note": "오전 journal-only 잠정판을 arXiv 12/31 공개 후 덮어써 업그레이드(backfill 요청). post_date가 /new listing_date와 같아 /new를 사용했고, 5개 카테고리 ID 집합은 /pastweek 12/31 섹션과 일치. 배정률 28.3%는 런북 점검 기준 40% 미만(키워드 분류 특성, parser 대조는 일치). 저널은 다시 수집(--days 1), 이전 브리핑 DOI와 2026년 이전 발행분 제외.",
  "daily_new_counts": {
   "by_cat": {
-   "cs.LG": 0,
-   "cs.CV": 0,
-   "cs.AI": 0,
-   "eess.IV": 0,
-   "eess.SP": 0
+   "cs.LG": 239,
+   "cs.CV": 164,
+   "cs.AI": 188,
+   "eess.IV": 4,
+   "eess.SP": 13
   },
   "scope": "new+cross; replacements excluded",
-  "journal_count": 437
+  "journal_count": 443
  },
  "totals": {
-  "total_scanned": 437,
-  "selected": 113
+  "total_scanned": 951,
+  "selected": 269
  },
  "classified": {
-  "total_scanned": 437,
-  "selected": 113,
+  "total_scanned": 951,
+  "selected": 269,
   "by_bucket": {
-   "Fourier Ptychography/Microscopy": 2,
+   "Fourier Ptychography/Microscopy": 3,
    "Lensless/Coded Imaging": 0,
    "Phase Imaging/Holography": 14,
    "Meta-Optics/Diffractive": 10,
-   "Light-Field/Novel Sensors": 5,
-   "Tomography/3D Imaging": 39,
-   "Virtual Staining/Pathology": 20,
-   "Reconstruction/Inverse Problems": 4,
-   "Deep Learning Methods": 19
+   "Light-Field/Novel Sensors": 9,
+   "Tomography/3D Imaging": 55,
+   "Virtual Staining/Pathology": 29,
+   "Reconstruction/Inverse Problems": 25,
+   "Deep Learning Methods": 124
   }
  },
- "daily_thesis": "arXiv가 아직 12월 30일 listing이라 오늘은 저널만으로 만든 잠정판입니다. 제일 눈에 띄는 건 ‘데이터에 잘 맞는 복원이 정답은 아니다’를 보여 주는 결과입니다. 지표투과레이더 반전에서는 외부 관측 4건 모두 파형 오차는 줄었는데 물성 지도 오차는 커졌으니, 랩에서도 측정 잔차와 물체 오차를 따로 보고하면 좋겠습니다."
+ "daily_thesis": "오늘 arXiv 완성본에서 가장 눈에 띄는 건 ‘평가가 몰래 빌려 쓰던 정보’를 빼 보는 논문입니다. few-view 3D 복원은 test 영상까지 넣어 구한 카메라 자세를 훈련 영상만의 자세로 바꾸자 48장 조건에서 3.07 dB를 잃었고, 소아 폐렴 분류기는 외부 병원에서 AUC가 0.986에서 0.722로 떨어졌습니다. 랩 복원 평가도 보정값, 저장 형식, 잡음 모델 중 무엇을 미리 알려 줬는지부터 적어 두면 좋겠습니다."
 }
