@@ -1,0 +1,265 @@
+{
+ "date": "2026-12-31",
+ "source_mode": "journal-only",
+ "clusters": [
+  {
+   "cluster": "데이터에 맞는 복원과 맞는 답을 따로 확인하기",
+   "papers": [
+    {
+     "title": "Background-Model Mismatch in Geometry-Prior-Guided GPR Permittivity Imaging",
+     "doi": "https://doi.org/10.54097/7y1kdb48",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Regional Reconstruction and Camera Layout Optimization for Visible Tomography of Large-Area Negative Ion Beams Under Restricted Viewing Conditions",
+     "doi": "https://doi.org/10.3390/photonics0004762265",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Geometric Constraints in Low-Count PET Reconstruction: A Narrative Review and Critical Appraisal of FlowPET",
+     "doi": "https://doi.org/10.31916/sjmi2026-02-09",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    }
+   ],
+   "why": "측정과 잘 맞으면 복원도 맞다고 보기 쉽습니다. 그런데 GPR 반전의 외부 관측 4건은 모두 파형 오차가 줄면서 모델 RMSE는 커졌고, 음이온 빔 단층영상의 1 mm 이동은 전체 잔차 경보를 울리지 않았습니다. FlowPET 비평도 표의 PSNR과 병변 보존·재현 가능성은 별개라고 짚습니다. 오늘 세 편은 ‘잔차가 작다’ 다음에 무엇을 더 볼지를 묻습니다.",
+   "confidence": "Medium",
+   "confidence_note": "초록 3편을 확인했지만 분야가 서로 다르고 GPR·빔 연구는 시뮬레이션 중심입니다.",
+   "lab_action": "랩 복원 코드에서 배경 굴절률이나 PSF를 일부러 틀리게 넣고, 측정 잔차와 물체 RMSE가 반대로 움직이는 조건을 격자로 찾는다."
+  },
+  {
+   "cluster": "정답이 없을 때 영상 방법을 과제 기준으로 비교하기",
+   "papers": [
+    {
+     "title": "Information limits on regression-without-truth evaluation of quantitative imaging methods",
+     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22412",
+     "importance_tags": [
+      "[평가축]",
+      "[통합정리]"
+     ]
+    },
+    {
+     "title": "EQUIP-RPT: a framework for objective evaluation of quantitative imaging methods in radiopharmaceutical therapies",
+     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22404",
+     "importance_tags": [
+      "[평가축]",
+      "[통합정리]"
+     ]
+    },
+    {
+     "title": "Deep Learning for Low-Dose CT and Low-Count PET: Reconstruction Models, Image Restoration, and Evaluation Priorities",
+     "doi": "https://doi.org/10.31916/sjmi2026-02-10",
+     "importance_tags": [
+      "[평가축]",
+      "[통합정리]"
+     ]
+    }
+   ],
+   "why": "새 복원법을 임상이나 현장에서 평가하려면 참값이 없는 경우가 많습니다. CRB 분석은 표본이 충분하면 참값 없이도 방법 순위를 맞힐 확률이 100%에 가까워질 수 있다고 계산했고, EQUIP-RPT는 정량 과제, 촬영 조건, 정보 추출, 평가 지표를 먼저 정하라고 합니다. 저선량 CT·저계수 PET 종설도 겉보기 유사도만으로는 작은 병변 보존을 말할 수 없다고 정리합니다.",
+   "confidence": "Medium",
+   "confidence_note": "초록 3편 확인. 다만 CRB 결과는 특정 RWT 가정 아래의 수치 연구입니다.",
+   "lab_action": "홀로그래피 복원 두세 가지를 PSNR 대신 위상 step 높이, 세포 dry mass 같은 과제 오차로 다시 순위 매기고, 순위가 바뀌는지 표로 만든다."
+  },
+  {
+   "cluster": "파면 센서의 비선형·성긴 측정을 복원으로 메우기",
+   "papers": [
+    {
+     "title": "Review of machine learning for pyramid wavefront sensor reconstruction in adaptive optics systems",
+     "doi": "https://doi.org/10.1117/1.jatis.12.4.040901",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Learning full-field optical aberration correction from sparse wavefront measurements",
+     "doi": "https://doi.org/10.1364/oe.623508",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Enhancing Sustainable Development Goals through High-Precision Adaptive Optics: Zonal vs Modal Approaches",
+     "doi": "https://doi.org/10.24996/ijs.2026.67.12.28",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "pyramid 파면 센서는 민감하지만 수차가 커지면 비선형이 되고, 빛을 흔들어 선형 범위를 넓히면 민감도를 잃습니다. 종설은 학습 복원으로 이 변조를 없애려는 연구를 데이터·구조·검증으로 나눠 정리합니다. 성긴 파면 측정에서 전체 시야 수차를 학습으로 보정하는 논문과 zonal/modal 복원 시뮬레이션 비교도 같은 날 나왔습니다. 측정 장치를 단순하게 두는 대가를 계산이 얼마나 갚는지가 쟁점입니다.",
+   "confidence": "Low",
+   "confidence_note": "초록은 2편이고 성긴 측정 논문은 제목 기준, 시뮬레이션 비교는 조건이 제한적입니다.",
+   "lab_action": "Zernike 수차를 0.2~3 rad로 바꾸고 측정점을 100·50·25%로 줄인 시뮬레이션에서 modal, zonal, 작은 신경망의 잔차를 비교한다."
+  },
+  {
+   "cluster": "광학 소자에 영상 처리 기능을 겹쳐 싣기",
+   "papers": [
+    {
+     "title": "Tunable dielectric metasurface for dual function of optical edge detection and bright-field imaging",
+     "doi": "https://doi.org/10.1088/1361-6463/aed3ec",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "All-dielectric metasurface encoding array for cross-band infrared spectral imaging",
+     "doi": "https://doi.org/10.1364/oe.621035",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Misalignment-resilient mode sorting for helico-conical beams based on diffractive neural network in the Fourier domain",
+     "doi": "https://doi.org/10.1016/j.optcom.2026.134162",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    }
+   ],
+   "why": "보통 메타표면 하나는 기능 하나를 고정해서 합니다. moiré 이중 메타표면 논문은 한 층을 돌려 edge detection 분해능을 1.81~4.01 μm로 바꾸면서 명시야 영상도 같은 시야에서 얻습니다. 분광 영상용 부호화 배열과 정렬 오차에 강한 회절 신경망 모드 분리는 제목 기준입니다. 소자 성능보다 회전·정렬 오차를 얼마나 견디는지가 실사용을 가릅니다.",
+   "confidence": "Low",
+   "confidence_note": "초록을 확인한 것은 moiré 메타표면 1편뿐이고 2편은 제목 기준입니다.",
+   "lab_action": "두 층 위상판 시뮬레이션에 횡방향 어긋남과 회전 오차를 넣고 edge 분해능과 대비가 절반이 되는 허용 오차를 구한다."
+  },
+  {
+   "cluster": "전문가 주석이 붙은 병리·CT 공개 데이터 늘리기",
+   "papers": [
+    {
+     "title": "A Pixel-level Annotated H&E Image Dataset of Tumor Innervation Phenotypes in Oral Squamous Cell Carcinoma",
+     "doi": "https://doi.org/10.1038/s41597-026-08686-y",
+     "importance_tags": [
+      "[인프라]",
+      "[데이터전환]"
+     ]
+    },
+    {
+     "title": "A region-level H&E histopathology image dataset for bone and soft tissue tumors",
+     "doi": "https://doi.org/10.1038/s41597-026-08483-7",
+     "importance_tags": [
+      "[인프라]",
+      "[데이터전환]"
+     ]
+    },
+    {
+     "title": "A clinical dataset of breast cancer pathological images for gland segmentation and classification",
+     "doi": "https://doi.org/10.1038/s41597-026-08931-4",
+     "importance_tags": [
+      "[인프라]",
+      "[데이터전환]"
+     ]
+    },
+    {
+     "title": "DICOM-harmonized anatomy and pathology annotations for the National Lung Screening Trial cohort",
+     "doi": "https://doi.org/10.1038/s41597-026-08883-9",
+     "importance_tags": [
+      "[인프라]",
+      "[데이터전환]"
+     ]
+    },
+    {
+     "title": "A Paired Head CT-MRI Dataset for Cross-Modality Image Synthesis",
+     "doi": "https://doi.org/10.1038/s41597-026-08901-w",
+     "importance_tags": [
+      "[인프라]",
+      "[데이터전환]"
+     ]
+    }
+   ],
+   "why": "방법 비교가 안 되던 영역에 데이터가 채워지고 있습니다. 구강암 신경 분포 H&E, 희귀 골·연부종양 2,252개 영역, 유선 분할 1,420장, NLST CT 주석, 머리 CT–MRI 짝 120명이 같이 올라왔습니다. 신경 분할 Dice가 종양보다 훨씬 낮다는 보고처럼 작고 드문 구조가 아직 어렵다는 것도 드러납니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 데이터 논문 5편의 초록을 확인했습니다. 다만 모델 성능 흐름이 아니라 데이터 공개 흐름입니다.",
+   "lab_action": "PAIR-BST와 GZMH-GLAND를 내려받아 랩의 염색 정규화·가상 염색 전처리가 기관 밖 분할·분류 성능을 바꾸는지 환자 단위 split으로 잰다."
+  }
+ ],
+ "insights": [
+  {
+   "title": "잔차 경보 하나로는 복원을 믿을 수 없다",
+   "claim": "음이온 빔 연구는 카메라 7대 배치가 15대와 거의 같은 envelope 오차(0.4555% 대 0.4409%)를 냈습니다. 그런데 1 mm 횡이동은 전체 잔차 경보가 놓쳤고, 변위 대조를 따로 해야 잡혔습니다. GPR에서도 배경 매질이 틀리면 갱신 영역 밖 오차는 아예 고쳐지지 않았습니다. 측정 수를 줄일 때는 평균 오차와 함께 ‘어떤 고장을 놓치는가’를 같이 봐야 합니다.",
+   "confidence": "Medium",
+   "papers": [
+    {
+     "title": "Regional Reconstruction and Camera Layout Optimization for Visible Tomography of Large-Area Negative Ion Beams Under Restricted Viewing Conditions",
+     "doi": "https://doi.org/10.3390/photonics0004762265"
+    },
+    {
+     "title": "Background-Model Mismatch in Geometry-Prior-Guided GPR Permittivity Imaging",
+     "doi": "https://doi.org/10.54097/7y1kdb48"
+    }
+   ]
+  },
+  {
+   "title": "배치 최적화는 평균 오차가 아니라 고장 검출까지 넣어서",
+   "claim": "빔 단층영상 논문은 15대에서 한 대씩 빼는 탐욕 탐색으로 7대를 골랐고, 가능한 7대 조합 4887개 중 1위였습니다. 랩의 조명 각도나 coded mask 선택에도 그대로 옮길 수 있는 절차입니다. 다만 aperture 배치와 발산각을 안다는 템플릿 가정이 성능을 받치고 있어, 가정이 틀릴 때의 결과는 따로 필요합니다.",
+   "confidence": "Low",
+   "papers": [
+    {
+     "title": "Regional Reconstruction and Camera Layout Optimization for Visible Tomography of Large-Area Negative Ion Beams Under Restricted Viewing Conditions",
+     "doi": "https://doi.org/10.3390/photonics0004762265"
+    }
+   ]
+  },
+  {
+   "title": "참값이 없어도 순위는 매길 수 있지만 표본 수가 조건이다",
+   "claim": "CRB 분석에서는 성능이 비슷한 방법도 표본이 충분히 크면 참값 없이 올바른 순위를 고를 수 있었습니다. 뒤집어 말하면 표본이 작으면 순위표를 믿기 어렵습니다. EQUIP-RPT처럼 과제와 평가 지표를 먼저 정하고, 필요한 표본 수를 계산한 뒤 비교하는 순서가 맞아 보입니다.",
+   "confidence": "Medium",
+   "papers": [
+    {
+     "title": "Information limits on regression-without-truth evaluation of quantitative imaging methods",
+     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22412"
+    },
+    {
+     "title": "EQUIP-RPT: a framework for objective evaluation of quantitative imaging methods in radiopharmaceutical therapies",
+     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22404"
+    }
+   ]
+  }
+ ],
+ "research_topics": [
+  {
+   "title": "배경 모델이 틀렸을 때의 ‘잔차–물체 오차’ 지도",
+   "claim": "회절 단층영상에서 배경 굴절률과 층 구조를 틀리게 주고, 파형(측정) 잔차와 굴절률 RMSE가 언제 반대로 가는지 찾습니다.",
+   "protocol": "1주차: 2D Born/다중산란 시뮬레이터 → 배경 굴절률 오차 4단계 × 갱신 영역 2종 → 측정 잔차와 RMSE 산점도. 어긋남이 없으면 허용 오차 표가 남습니다.",
+   "supporting_papers": [
+    {
+     "title": "Background-Model Mismatch in Geometry-Prior-Guided GPR Permittivity Imaging",
+     "doi": "https://doi.org/10.54097/7y1kdb48"
+    }
+   ]
+  },
+  {
+   "title": "조명 각도 솎아내기를 고장 검출 기준으로 다시 하기",
+   "claim": "Fourier ptychography 조명 각도를 탐욕 탐색으로 줄이되, 선택 기준에 복원 오차와 위치·밝기 이상 검출률을 함께 넣습니다.",
+   "protocol": "1주차: LED 배열 시뮬레이션 → 각도 제거 순서를 두 기준으로 각각 산출 → 1 px 시편 이동, LED 밝기 5% 변화의 검출률 비교.",
+   "supporting_papers": [
+    {
+     "title": "Regional Reconstruction and Camera Layout Optimization for Visible Tomography of Large-Area Negative Ion Beams Under Restricted Viewing Conditions",
+     "doi": "https://doi.org/10.3390/photonics0004762265"
+    }
+   ]
+  },
+  {
+   "title": "참값 없는 복원 비교에 필요한 표본 수 추정",
+   "claim": "위상 영상 복원법들을 과제 지표로 비교할 때 RWT 방식이 몇 개 시료부터 순위를 맞히는지 시뮬레이션합니다.",
+   "protocol": "1주차: 참값을 아는 합성 세포 세트에서 방법 3개의 순위 확정 → 표본 10·50·200개로 RWT 추정 → 정답 순위 일치율 곡선.",
+   "supporting_papers": [
+    {
+     "title": "Information limits on regression-without-truth evaluation of quantitative imaging methods",
+     "doi": "https://doi.org/10.1117/1.jmi.13.s2.s22412"
+    }
+   ]
+  }
+ ]
+}
