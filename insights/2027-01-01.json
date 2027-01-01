@@ -1,232 +1,274 @@
 {
  "date": "2027-01-01",
- "source_mode": "journal-only",
+ "source_mode": "new",
  "clusters": [
   {
-   "cluster": "장비 차이가 방법의 효과로 보이지 않게 비교를 짜기",
+   "cluster": "입력 순서·라벨 도구·선택 기준이 순위를 바꾸는지 확인하기",
    "papers": [
     {
-     "title": "Comparison of Deep Learning-Reconstructed and Conventionally Reconstructed Multi-Arterial Phase Images in Gadoxetic Acid-Enhanced Liver MRI",
-     "doi": "https://doi.org/10.2174/0115734056520577261218163522",
+     "title": "Test-Batch Leakage in Cross-Image Visual Place Recognition: Implications for Benchmarking and Robotic Localisation",
+     "arxiv": "https://arxiv.org/abs/2612.49549",
      "importance_tags": [
       "[평가축]",
       "[경고신호]"
      ]
     },
     {
-     "title": "Brain-Age Models in Neurodegenerative Imaging: Scanner Transfer, Detection Limits and the Stability of Model Explanations",
-     "doi": "https://doi.org/10.3390/a0004805476",
+     "title": "Agreement Is Not Enough: Model-Refined Segmentation Benchmarks Can Favor the Refiner's Family",
+     "arxiv": "https://arxiv.org/abs/2612.50800",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Every Class Unseen Once: Nested Cross-Validation in Model Selection for Benchmarking Generalized Zero-Shot Learning",
+     "arxiv": "https://arxiv.org/abs/2612.49176",
+     "importance_tags": [
+      "[평가축]",
+      "[경고신호]"
+     ]
+    },
+    {
+     "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
+     "arxiv": "https://arxiv.org/abs/2612.50941",
      "importance_tags": [
       "[평가축]",
       "[경고신호]"
      ]
     }
    ],
-   "why": "간 MRI 연구에서 딥러닝 복원군은 병변 민감도가 더 높게 나왔지만, 두 군이 서로 다른 스캐너로 촬영돼 저자들도 복원 효과만 분리하지 못했다고 적었습니다. 뇌 나이 연구에서는 스캐너마다 평균을 빼는 전처리가 7.4년의 편향을 만들었는데, 이는 두 스캐너 집단의 평균 나이 차이와 같았습니다. 점수 차이를 방법 덕분이라고 말하려면 장비와 표본 구성이 같은지부터 확인해야 한다는 뜻입니다.",
+   "why": "예전에는 같은 benchmark 점수면 같은 조건에서 비교했다고 여겼습니다. 그런데 장소 인식은 query와 database를 파일명으로 나란히 정렬한 탓에 배치 안에서 정답 장소가 새어 들었고, SAM으로 다듬은 COCO는 사람 라벨에 더 가까워지면서도 SAM 계열에 점수를 더 줬습니다. test 점수로 checkpoint를 고르는 관행과 채점기 결함까지 보면, 점수보다 채점 절차를 먼저 확인해야 한다는 뜻입니다.",
+   "confidence": "High",
+   "confidence_note": "서로 다른 과제의 4편이 통제 비교로 평가 절차의 영향을 쟀습니다.",
+   "lab_action": "랩 복원 benchmark에서 test 순서 섞기, 배치 크기 1, 검증셋으로만 고른 checkpoint 세 조건의 PSNR·위상 RMSE를 기존 값과 나란히 적는다."
+  },
+  {
+   "cluster": "복원 결과 너머로 solver가 배운 prior와 불확실성 들여다보기",
+   "papers": [
+    {
+     "title": "Response Fingerprints: Attributing Learned Priors in Inverse Problems",
+     "arxiv": "https://arxiv.org/abs/2612.50786",
+     "importance_tags": [
+      "[해부분석]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "Neural Measure Spaces for Bayesian Inverse Problems in Infinite Dimensions",
+     "arxiv": "https://arxiv.org/abs/2612.49379",
+     "importance_tags": [
+      "[해부분석]",
+      "[방법전환]"
+     ]
+    },
+    {
+     "title": "High-dimensional Bayesian Inversion with Black-box Simulators",
+     "arxiv": "https://arxiv.org/abs/2612.51164",
+     "importance_tags": [
+      "[해부분석]",
+      "[방법전환]"
+     ]
+    }
+   ],
+   "why": "역문제에서는 서로 다른 학습 prior가 거의 같은 복원 영상을 낼 수 있어, 결과만 보면 무엇을 믿은 것인지 모릅니다. Response Fingerprints는 측정값을 조금 흔들었을 때 복원이 어떻게 변하는지로 prior를 구분합니다. 나머지 두 편은 정답 하나 대신 가능한 해의 분포를 구하며, forward 모델이 미분되지 않는 경우까지 다룹니다.",
    "confidence": "Medium",
-   "confidence_note": "2편 모두 초록 수치가 있지만 임상 MRI이고, 후향 분석과 공개 데이터 실험입니다.",
-   "lab_action": "랩 복원 비교에서 장비·세션·전처리 통계(평균, 분산)를 표 한 칸씩 적고, 장비별 정규화와 전체 정규화 두 조건의 RMSE 차이를 낸다."
+   "confidence_note": "3편이 같은 문제를 다루지만 실험 대상과 평가 지표가 다릅니다.",
+   "lab_action": "FPM·위상 복원망에 잡음 섭동 32회를 넣어 주파수 대역별 출력 변화를 재고, 학습 데이터가 다른 두 모델이 갈리는지 본다."
   },
   {
-   "cluster": "조명·광학 패턴을 뒤의 알고리즘과 함께 정하기",
+   "cluster": "카메라 응답과 투영 모델의 근사가 숨기는 오차 줄이기",
    "papers": [
     {
-     "title": "Joint optimization of speckle patterns and quantum networks for ghost imaging recognition",
-     "doi": "https://doi.org/10.1088/1674-1056/aed403",
+     "title": "Monotone Camera Response Calibration for HDR 3D Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.49401",
      "importance_tags": [
       "[방법전환]",
-      "[실사용전환]"
+      "[평가축]"
      ]
     },
     {
-     "title": "Inner-wall shape reconstruction of through-glass vias using coded illumination and indirect light transport modeling",
-     "doi": "https://doi.org/10.1016/j.optlastec.2026.117641",
+     "title": "CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.51075",
      "importance_tags": [
       "[방법전환]",
-      "[실사용전환]"
+      "[평가축]"
      ]
     },
     {
-     "title": "Orbital angular momentum mode light field transformation via a modular cascaded diffractive deep neural network",
-     "doi": "https://doi.org/10.1016/j.optlaseng.2026.110371",
+     "title": "Revisiting spherical SIFT",
+     "arxiv": "https://arxiv.org/abs/2612.50864",
      "importance_tags": [
       "[방법전환]",
-      "[실사용전환]"
+      "[평가축]"
      ]
     }
    ],
-   "why": "ghost imaging 논문은 예전처럼 패턴을 정해 놓고 분류기만 학습하지 않고, speckle 패턴과 특징 추출망을 같이 최적화합니다. 샘플링 1.5625%에서 MNIST 90.1%를 시뮬레이션으로 보였고 실제 광학계에서도 평균 88.7%를 얻었습니다. 유리 관통전극 내벽 복원과 회절 신경망 논문은 제목상 같은 방향이지만 초록이 없어 내용 확인이 필요합니다.",
-   "confidence": "Low",
-   "confidence_note": "초록으로 확인한 근거는 1편이고 나머지 2편은 제목 기준입니다.",
-   "lab_action": "랩의 coded illumination 시스템에서 무작위 패턴, 시뮬레이션 최적 패턴, 실측 보정 후 패턴을 같은 촬영 수로 비교해 복원 RMSE 표를 만든다."
-  },
-  {
-   "cluster": "분광기나 조직 절제 없이 볼 수 있는 범위를 측정 하드웨어로 넓히기",
-   "papers": [
-    {
-     "title": "Multichannel Microfluidic-SPRi Intensity Imaging Platform Based on a Nanohole-Array Metasurface",
-     "doi": "https://doi.org/10.26599/phos.2026.9560034",
-     "importance_tags": [
-      "[방법전환]",
-      "[인프라]"
-     ]
-    },
-    {
-     "title": "Visualizing Internal Structures of Mitotic Chromosomes Using Three-Dimensional Atomic Force Microscopy",
-     "doi": "https://doi.org/10.1021/acsnano.6c18953",
-     "importance_tags": [
-      "[방법전환]",
-      "[인프라]"
-     ]
-    },
-    {
-     "title": "Assessment of periocular basal cell carcinoma by in vivo multibeam optical coherence tomography",
-     "doi": "https://doi.org/10.1136/bjo-2026-331122",
-     "importance_tags": [
-      "[방법전환]",
-      "[인프라]"
-     ]
-    }
-   ],
-   "why": "메타표면 센서는 분광기 대신 카메라의 밝기 영상으로 다섯 채널을 동시에 읽고 채널 간 편차 2.34%를 보고했습니다. 3D 원자힘현미경은 탄소나노튜브 탐침으로 염색체 내부를 덜 누르며 들여다봤고, 다중 빔 OCT는 눈 주위 기저세포암의 경계층 소실을 절제 전에 관찰했습니다. 계산을 키우기 전에 검출 방식이 무엇을 볼 수 있게 하는지를 먼저 바꾸는 접근입니다.",
+   "why": "렌더한 영상이 그럴듯해도 카메라 모델이 틀릴 수 있습니다. CalCRF는 부정확한 응답 곡선이 radiance 오차를 덮는 문제를 단조성을 보장한 곡선으로 줄이고, CATCH는 어안·rolling shutter에서 7점 근사가 놓치는 화면 타일을 보수적으로 잡습니다. spherical SIFT는 좌표계를 국소 접평면으로 바꿔 파노라마 위아래의 정합 손실을 줄였습니다.",
    "confidence": "Medium",
-   "confidence_note": "실험 논문 3편이지만 측정 대상과 원리가 서로 다릅니다.",
-   "lab_action": "랩 label-free 시료 1종에서 분광 측정과 단일 파장 밝기 측정의 검출 한계를 같은 노출 시간으로 비교한다."
+   "confidence_note": "3편 모두 영상 형성 모델의 근사를 고치지만 과제는 서로 다릅니다.",
+   "lab_action": "랩 카메라의 응답 곡선을 단조 spline, MLP, 선형 가정으로 각각 보정하고 다중 노출 정량 위상의 오차를 비교한다."
   },
   {
-   "cluster": "덜 찍거나 잡음이 많은 데이터에서 가는 구조를 되살리기",
+   "cluster": "Gaussian splatting 장면을 고치며 쓰는 지도와 메모리로 만들기 (geometry/SLAM)",
    "papers": [
     {
-     "title": "Reference-guided vascular restoration for optical coherence tomography angiography with reduced scan repetitions",
-     "doi": "https://doi.org/10.1016/j.optlaseng.2026.110364",
+     "title": "Online-Instant2DGS: Persistent, Oriented, and Transactional 2D Gaussian Splatting for High-Speed Online Surface Mapping",
+     "arxiv": "https://arxiv.org/abs/2612.49609",
      "importance_tags": [
-      "[방법전환]"
+      "[방법전환]",
+      "[실사용전환]"
      ]
     },
     {
-     "title": "RSAFNet: A reliability-guided self-attention and structure-guided feed-forward network for fluorescence microscopy image denoising",
-     "doi": "https://doi.org/10.1016/j.optlastec.2026.117594",
+     "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
+     "arxiv": "https://arxiv.org/abs/2612.51197",
      "importance_tags": [
-      "[방법전환]"
+      "[방법전환]",
+      "[실사용전환]"
      ]
     },
     {
-     "title": "Physics-conditioned refinement for Fourier ptychographic microscopy",
-     "doi": "https://doi.org/10.1016/j.optlastec.2026.117531",
+     "title": "ConsCa: Context-Aware Scale Estimation for Long-Horizon Monocular 3D Reconstruction",
+     "arxiv": "https://arxiv.org/abs/2612.49943",
      "importance_tags": [
-      "[방법전환]"
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting",
+     "arxiv": "https://arxiv.org/abs/2612.51054",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
      ]
     }
    ],
-   "why": "OCT 혈관조영은 반복 촬영 수를 줄이면 빨라지지만 가는 혈관이 잡음에 묻히기 쉽습니다. 이번에는 참조 영상으로 혈관을 되살리는 논문, 형광 현미경 잡음 제거망, Fourier ptychography 복원을 물리 조건으로 다듬는 논문이 함께 등록됐습니다. 세 편 모두 제목만 확인했으므로, 되살아난 구조가 실제 구조인지 만들어 낸 구조인지는 본문에서 봐야 합니다.",
-   "confidence": "Low",
-   "confidence_note": "3편 모두 초록이 없어 제목 기준으로 묶었습니다.",
-   "lab_action": "랩 반복 촬영 데이터에서 프레임 수를 1·2·4로 줄여 복원한 뒤, 전체 PSNR과 가는 선 구조의 검출 재현율·거짓 검출률을 따로 표로 낸다."
+   "why": "지금까지의 splatting은 한 번 최적화해 렌더하는 표현에 가까웠습니다. 이번에는 새 영역을 넣다가 앞서 만든 곳이 망가지지 않게 하는 online mapping, 생성 영상의 장기 기억으로 쓰는 world model, 긴 궤적의 scale drift를 잡는 단안 복원, 여러 카메라가 한 장면을 나눠 쓰는 렌더링이 같이 나왔습니다. 장면을 갱신할 때의 일관성이 새 평가 대상입니다.",
+   "confidence": "Medium",
+   "confidence_note": "4편 이상이 지속 갱신·장기 일관성을 다루며 저자 보고 결과입니다.",
+   "lab_action": "시료 stage를 옮겨 가며 찍는 3D 현미경 데이터에 순차 갱신을 적용해, 처음 영역의 오차가 갱신 후 얼마나 늘어나는지 잰다."
   },
   {
-   "cluster": "비싼 forward 계산을 줄인 모델로 바꿔 역문제와 설계 풀기",
+   "cluster": "광자가 적거나 표적이 몇 화소일 때의 검출과 복원",
    "papers": [
     {
-     "title": "Adaptive reduced-basis trust-region methods for defect identification in elastic materials",
-     "doi": "https://doi.org/10.3934/ipi.2026082",
+     "title": "Low-count Whole-body PET Denoising with a Residual-scaled Diffusion Bridge (ReSPET)",
+     "arxiv": "https://arxiv.org/abs/2612.51173",
      "importance_tags": [
-      "[방법전환]"
+      "[방법전환]",
+      "[실사용전환]"
      ]
     },
     {
-     "title": "Gain Recovery of Antenna–Radome Systems via Radome‐Induced Phase‐Delay Compensation Using a Transmissive Metasurface",
-     "doi": "https://doi.org/10.1155/ijap/5140803",
+     "title": "Sparse-ILT Densities for Spectroscopy: Recovering Lifetime Distributions in Standard-FOV Clinical PET",
+     "arxiv": "https://arxiv.org/abs/2612.49470",
      "importance_tags": [
-      "[방법전환]"
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "DualRepNet: Exploiting Complementary Evidence for Event-Based Tiny Object Detection",
+     "arxiv": "https://arxiv.org/abs/2612.50796",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
+     ]
+    },
+    {
+     "title": "Size Matters in Anomaly Detection, Especially for Small Defects",
+     "arxiv": "https://arxiv.org/abs/2612.49941",
+     "importance_tags": [
+      "[방법전환]",
+      "[실사용전환]"
      ]
     }
    ],
-   "why": "탄성파 결함 검출 논문은 상태와 파라미터 공간을 함께 줄인 대리 모델을 쓰되, trust-region(믿을 수 있는 범위를 정해 그 안에서만 갱신하는 방법)으로 근사 오차를 관리합니다. radome 안테나 논문은 상반성 원리를 써서 소자마다 전파 해석을 반복하지 않고 위상 지연을 뽑습니다. 빠르게 만드는 만큼 줄인 모델이 언제 틀리는지 확인하는 장치가 같이 있어야 합니다.",
-   "confidence": "Low",
-   "confidence_note": "2편 모두 수치 실험이고 가시광 영상 문제가 아닙니다.",
-   "lab_action": "랩 위상 복원에서 축소 forward model과 전체 모델의 residual 비를 반복마다 기록하고, 비가 커지면 전체 모델로 돌아가는 규칙을 넣어 ms/iter와 RMSE를 잰다."
+   "why": "신호가 약하면 영상 전체 점수는 거의 그대로인데 필요한 정보는 사라질 수 있습니다. ReSPET은 1% 선량 PET에서 이득이 크고 25%에서는 사라졌으며, 병변 검출은 아직 평가하지 않았습니다. 수명 분포 PET은 censoring을 모델에 넣고, event 카메라와 결함 검출 논문은 작은 표적의 근거가 뭉개지지 않게 따로 보존합니다.",
+   "confidence": "Medium",
+   "confidence_note": "4편이 같은 어려움을 다루지만 센서와 지표가 제각각입니다.",
+   "lab_action": "저광량 복원에서 광량 1·5·25% 조건마다 PSNR과 함께 작은 점 표적의 검출 재현율·거짓 검출률을 표로 낸다."
   }
  ],
  "insights": [
   {
-   "title": "장비가 섞인 비교는 ‘좋아졌다’까지만 말해야 합니다",
-   "claim": "간 MRI 비교에서 판독자 1의 민감도는 딥러닝 복원군 97.6%, 기존 복원군 90.4%였습니다. 그런데 차이 7.1%p의 cluster 보정 95% 신뢰구간은 −0.3~14.5%p로 0을 포함했고, 환자 단위 bootstrap에서만 가까스로 0을 벗어났습니다. 게다가 스캐너와 촬영 조건이 달라 복원의 효과라고 단정할 수 없습니다. 합성한 듯한 느낌이 딥러닝 쪽에서 더 강했다는 판독 결과도 같이 봐야 합니다.",
+   "title": "측정을 흔들어 보면 같은 영상을 내는 prior가 갈립니다",
+   "claim": "최소자승 데이터 항과 학습 regularizer를 결합한 solver에서는, 연산자와 섭동 크기를 알고 섭동이 작으면 복원 변화의 공분산으로 solver의 Jacobian이 정해진다는 증명이 나왔습니다. 이를 주파수 대역 에너지로 읽어 denoising부터 MRI·CT까지 prior를 구분했습니다. 정답 영상 없이 쓰는 신뢰도 지표도 붙어 있어 랩 실측 데이터에 써 볼 만합니다.",
    "papers": [
     {
-     "title": "Comparison of Deep Learning-Reconstructed and Conventionally Reconstructed Multi-Arterial Phase Images in Gadoxetic Acid-Enhanced Liver MRI",
-     "doi": "https://doi.org/10.2174/0115734056520577261218163522"
+     "title": "Response Fingerprints: Attributing Learned Priors in Inverse Problems",
+     "arxiv": "https://arxiv.org/abs/2612.50786",
+     "importance_tags": []
     }
    ],
    "confidence": "Medium"
   },
   {
-   "title": "장비별 정규화가 오히려 편향을 만들 수 있습니다",
-   "claim": "뇌 나이 모델을 한 스캐너에서 다른 스캐너로 옮길 때, 두 집단의 나이 분포를 고려하면 이동 비용은 작았습니다. 반대로 스캐너별 중심화를 하자 예측에 7.4년의 계통 편향이 생겨 평균 절대 오차가 방향에 따라 2.0년과 1.1년 늘었습니다. 장비 차이를 지운다고 한 전처리가 실제 생물학적 차이까지 지운 셈입니다.",
+   "title": "배치 안에서 서로를 보는 모델은 test 순서도 평가 조건입니다",
+   "claim": "query 순서만 섞었더니 세 장소 인식 모델의 Recall@1이 2~19%p 떨어졌고, 단일 영상 모델과의 비교 54건 중 28건에서 통계 판정이 달라졌습니다. 그중 6건은 유의하게 뒤집혔습니다. 배치 정규화나 cross-attention을 쓰는 복원망도 test 배치 구성에 따라 값이 바뀌는지 확인해야 합니다.",
    "papers": [
     {
-     "title": "Brain-Age Models in Neurodegenerative Imaging: Scanner Transfer, Detection Limits and the Stability of Model Explanations",
-     "doi": "https://doi.org/10.3390/a0004805476"
+     "title": "Test-Batch Leakage in Cross-Image Visual Place Recognition: Implications for Benchmarking and Robotic Localisation",
+     "arxiv": "https://arxiv.org/abs/2612.49549",
+     "importance_tags": []
     }
    ],
    "confidence": "Medium"
   },
   {
-   "title": "패턴을 같이 학습할 때는 실측 간극을 따로 봐야 합니다",
-   "claim": "ghost imaging 논문은 조명 패턴까지 학습 대상으로 넣어 1.5625% 샘플링에서 MNIST 90.1%, Fashion-MNIST 81.7%를 시뮬레이션으로 얻었습니다. 실제 광학계 평균은 88.7%인데 초록만으로는 어느 데이터셋인지 알 수 없습니다. 과제도 작은 분류 문제라, 복원 문제에서도 같은 이득이 나는지는 아직 모릅니다.",
+   "title": "라벨을 모델로 다듬으면 그 모델의 친척이 유리해질 수 있습니다",
+   "claim": "SAM으로 고친 COCO는 LVIS 대비 순위 역전 12건을 없애면서 13건을 새로 만들었고, 새 역전은 모두 SAM 계열에 유리했습니다. 병리 분할처럼 human-in-the-loop으로 대량 주석을 만드는 데이터도 초안을 낸 모델이 비교군에 있으면 같은 점검이 필요합니다.",
    "papers": [
     {
-     "title": "Joint optimization of speckle patterns and quantum networks for ghost imaging recognition",
-     "doi": "https://doi.org/10.1088/1674-1056/aed403"
+     "title": "Agreement Is Not Enough: Model-Refined Segmentation Benchmarks Can Favor the Refiner's Family",
+     "arxiv": "https://arxiv.org/abs/2612.50800",
+     "importance_tags": []
     }
    ],
-   "confidence": "Low"
+   "confidence": "Medium"
   }
  ],
  "research_topics": [
   {
-   "title": "장비별 전처리가 복원 비교를 흔드는 정도 재기",
-   "claim": "같은 시료를 두 장비(또는 두 조명 조건)에서 찍은 데이터로 정규화 방식의 영향을 확인합니다.",
-   "week1_protocol": "시료 구성을 일부러 다르게 만든 두 묶음에 장비별 정규화, 전체 정규화, 물리 보정(암전류·플랫필드)만 적용해 복원합니다. 비교축은 RMSE와 집단 평균값 편향. 실패해도 랩 전처리 점검표가 남습니다.",
+   "title": "복원망의 응답 지문 만들기",
+   "claim": "학습 데이터나 구조가 다른 복원망을 출력이 아니라 섭동에 대한 반응으로 구분해 봅니다. 1주차: FPM 시뮬레이션에서 복원망 2종 학습 → 측정에 작은 잡음 32회 추가 → 출력 차이의 대역별 에너지 비교 → 분포 밖 시료에서 이 값이 실제 오차와 같이 커지는지 확인.",
    "supporting_papers": [
     {
-     "title": "Brain-Age Models in Neurodegenerative Imaging: Scanner Transfer, Detection Limits and the Stability of Model Explanations",
-     "doi": "https://doi.org/10.3390/a0004805476"
-    },
-    {
-     "title": "Comparison of Deep Learning-Reconstructed and Conventionally Reconstructed Multi-Arterial Phase Images in Gadoxetic Acid-Enhanced Liver MRI",
-     "doi": "https://doi.org/10.2174/0115734056520577261218163522"
+     "title": "Response Fingerprints: Attributing Learned Priors in Inverse Problems",
+     "arxiv": "https://arxiv.org/abs/2612.50786",
+     "importance_tags": []
     }
    ]
   },
   {
-   "title": "조명 패턴 공동 최적화의 시뮬레이션-실측 간극",
-   "claim": "학습한 패턴의 이득이 실제 광학계에서 얼마나 남는지 봅니다.",
-   "week1_protocol": "단일 화소 또는 LED array 조명에서 무작위·학습 패턴을 같은 촬영 수로 씁니다. 비교축은 시뮬레이션 대비 실측 성능 하락폭, 패턴 정렬 오차 1·2 화소. 실패해도 허용 정렬 오차 곡선이 남습니다.",
+   "title": "test 배치와 선택 기준 점검표",
+   "claim": "평가 코드에서 순서, 배치 크기, checkpoint 선택이 점수를 바꾸는지 잽니다. 1주차: 랩 복원 코드 1개 → 순서 5회 섞기, 배치 1/8/32, 검증셋 선택과 test 선택 비교 → 변동 폭을 보고 양식에 한 줄로 추가.",
    "supporting_papers": [
     {
-     "title": "Joint optimization of speckle patterns and quantum networks for ghost imaging recognition",
-     "doi": "https://doi.org/10.1088/1674-1056/aed403"
+     "title": "Test-Batch Leakage in Cross-Image Visual Place Recognition: Implications for Benchmarking and Robotic Localisation",
+     "arxiv": "https://arxiv.org/abs/2612.49549",
+     "importance_tags": []
     },
     {
-     "title": "Inner-wall shape reconstruction of through-glass vias using coded illumination and indirect light transport modeling",
-     "doi": "https://doi.org/10.1016/j.optlastec.2026.117641"
+     "title": "Every Class Unseen Once: Nested Cross-Validation in Model Selection for Benchmarking Generalized Zero-Shot Learning",
+     "arxiv": "https://arxiv.org/abs/2612.49176",
+     "importance_tags": []
     }
    ]
   },
   {
-   "title": "촬영 반복을 줄일 때 생기는 거짓 구조 세기",
-   "claim": "잡음 제거망이 가는 구조를 살리는지 만들어 내는지 나눠 봅니다.",
-   "week1_protocol": "많이 평균한 영상을 기준으로 프레임 1·2·4장 입력을 복원합니다. 비교축은 PSNR, 선 구조 재현율, 거짓 검출률. 실패해도 필요한 최소 프레임 수가 남습니다.",
+   "title": "순차 갱신 3D 복원의 망각 재기",
+   "claim": "새 시야를 더할 때 앞 영역이 유지되는지 확인합니다. 1주차: 겹치는 시야 3개짜리 단층 시뮬레이션 → 전체 동시 최적화와 순차 갱신 비교 → 갱신 단계별 첫 영역 RMSE 곡선 작성.",
    "supporting_papers": [
     {
-     "title": "Reference-guided vascular restoration for optical coherence tomography angiography with reduced scan repetitions",
-     "doi": "https://doi.org/10.1016/j.optlaseng.2026.110364"
-    },
-    {
-     "title": "RSAFNet: A reliability-guided self-attention and structure-guided feed-forward network for fluorescence microscopy image denoising",
-     "doi": "https://doi.org/10.1016/j.optlastec.2026.117594"
+     "title": "Online-Instant2DGS: Persistent, Oriented, and Transactional 2D Gaussian Splatting for High-Speed Online Surface Mapping",
+     "arxiv": "https://arxiv.org/abs/2612.49609",
+     "importance_tags": []
     }
    ]
   }
- ]
+ ],
+ "phylogeny_tags": []
 }

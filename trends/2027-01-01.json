@@ -1,49 +1,37 @@
 {
  "date": "2027-01-01",
  "source_listing_date": "2027-01-01",
- "source_mode": "journal-only",
- "note": "5개 카테고리 /new가 모두 'Thursday, 31 December 2026'이라 arXiv 미발행(규칙 2.1). Crossref 9개 쿼리 --days 1 수집 430건에서 최근 브리핑에 쓴 DOI 17건을 제외. OpenAlex enrich 일부 429 실패, works 0건. 배정 비율 19.9%로 40% 점검 기준 미만(저널 키워드 노이즈). /pastweek에 2027-01-01 섹션이 생기면 Backfill로 업그레이드.",
- "arxiv_gate": {
-  "checked_categories": [
-   "cs.LG",
-   "cs.CV",
-   "cs.AI",
-   "eess.IV",
-   "eess.SP"
-  ],
-  "listing_date_observed": "2026-12-31",
-  "post_date": "2027-01-01",
-  "action": "arXiv 섹션 미발행, journal-only 발행"
- },
+ "source_mode": "new",
+ "note": "오전 journal-only 잠정판을 arXiv 1/1 공개 후 덮어써 업그레이드(backfill 요청). post_date가 /new listing_date와 같아 /new를 사용했고, 5개 카테고리 ID 집합은 /pastweek 1/1 섹션과 일치. ID prefix 2612는 12/31 제출분이라 정상. 배정률 26.4%는 런북 점검 기준 40% 미만(키워드 분류 특성). 저널은 다시 수집(--days 1), 이전 브리핑 DOI와 2026년 이전 발행분 제외.",
  "daily_new_counts": {
   "by_cat": {
-   "cs.LG": 0,
-   "cs.CV": 0,
-   "cs.AI": 0,
-   "eess.IV": 0,
-   "eess.SP": 0
+   "cs.LG": 261,
+   "cs.CV": 141,
+   "cs.AI": 160,
+   "eess.IV": 8,
+   "eess.SP": 22
   },
   "scope": "new+cross; replacements excluded",
-  "journal_count": 413
+  "journal_count": 456
  },
  "totals": {
-  "total_scanned": 413,
-  "selected": 82
+  "total_scanned": 939,
+  "selected": 248
  },
  "classified": {
-  "total_scanned": 413,
-  "selected": 82,
+  "total_scanned": 939,
+  "selected": 248,
   "by_bucket": {
-   "Fourier Ptychography/Microscopy": 2,
+   "Fourier Ptychography/Microscopy": 3,
    "Lensless/Coded Imaging": 0,
-   "Phase Imaging/Holography": 1,
-   "Meta-Optics/Diffractive": 5,
-   "Light-Field/Novel Sensors": 2,
-   "Tomography/3D Imaging": 33,
-   "Virtual Staining/Pathology": 22,
-   "Reconstruction/Inverse Problems": 4,
-   "Deep Learning Methods": 13
+   "Phase Imaging/Holography": 4,
+   "Meta-Optics/Diffractive": 7,
+   "Light-Field/Novel Sensors": 4,
+   "Tomography/3D Imaging": 43,
+   "Virtual Staining/Pathology": 37,
+   "Reconstruction/Inverse Problems": 18,
+   "Deep Learning Methods": 132
   }
  },
- "daily_thesis": "arXiv 1월 1일 목록이 없어 저널만으로 만든 잠정판입니다. 오늘 제일 눈에 띄는 건 ‘새 방법이 더 좋다’는 비교 안에 장비 차이가 섞여 있을 수 있다는 점이라, 랩에서도 복원 방법을 비교할 때는 같은 장비·같은 전처리 조건을 먼저 맞추고 못 맞췄으면 그렇게 적는 게 좋겠습니다."
+ "daily_thesis": "오늘 arXiv 완성본에서 가장 눈에 띄는 건 ‘평가를 돌리는 방식’이 순위를 바꾼다는 결과들입니다. 장소 인식 모델은 query 순서만 섞어도 Recall@1이 2~19%p 떨어졌고, SAM으로 다듬은 COCO 라벨은 SAM 계열 모델에 유리하게 순위를 바꿨습니다. 랩에서도 복원 benchmark를 낼 때 입력 순서, 라벨을 만든 도구, 모델을 고른 데이터를 같이 적어 두면 좋겠습니다."
 }
